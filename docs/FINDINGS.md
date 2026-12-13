@@ -401,3 +401,7 @@ Newest entries at the bottom. Never rewrite old entries; add a correcting entry 
 
 ## 2026-12-13 — P1: Graphics candidate verified
 - Full Graphics run `49166816151` on `84bd9fb` passed (485 tests, zero failures; debug APK build passed). Motion candidate `49166818034` was still in the gallery step at the time of this checkpoint. No baseline acceptance or production merge has happened.
+
+## 2026-12-13 — P1 resumed (new session): candidate re-dispatched
+- Resume check: REST GET 200 on SaltyMotion, saltymotion-signing, salty-graphics (admin/push true); git over HTTPS with GIT_ASKPASS reading the token from the environment (each shell call needs the env re-exported). Public repo is non-fork, private repo is private.
+- Motion candidate 49166818034 had ended `cancelled` (not failed), so no replacement tool-picker baselines existed. Re-dispatched `ci.yml` on public `main` with `ref=wip-p1-gallery`, `golden_candidates=true`: run 49172768741. Next: review the four tool-picker PNGs from its private output, commit them to `wip-p1-gallery`, run strict CI, then merge only if strict Motion is green.

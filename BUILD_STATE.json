@@ -609,6 +609,6 @@
     "known_issues": [
       "P0: app not yet installed on a physical phone; install-over-Classic relies on same applicationId, same certificate, higher versionCode (all verified from the APKs)."
     ],
-    "last_session_note": "P1: Graphics full candidate suite passed (485 tests and debug APK). Await Motion candidate 49166818034, review and commit four tool-picker baselines, then dispatch strict CI and merge only after strict Motion passes."
+    "last_session_note": "P1: candidate 49166818034 was cancelled; re-dispatched as 49172768741 on wip-p1-gallery (golden_candidates=true). Next: review four tool-picker PNGs, commit baselines, strict CI, merge if green, then P2."
   }
 }
