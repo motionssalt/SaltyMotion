@@ -405,3 +405,9 @@ Newest entries at the bottom. Never rewrite old entries; add a correcting entry 
 ## 2026-12-13 — P1 resumed (new session): candidate re-dispatched
 - Resume check: REST GET 200 on SaltyMotion, saltymotion-signing, salty-graphics (admin/push true); git over HTTPS with GIT_ASKPASS reading the token from the environment (each shell call needs the env re-exported). Public repo is non-fork, private repo is private.
 - Motion candidate 49166818034 had ended `cancelled` (not failed), so no replacement tool-picker baselines existed. Re-dispatched `ci.yml` on public `main` with `ref=wip-p1-gallery`, `golden_candidates=true`: run 49172768741. Next: review the four tool-picker PNGs from its private output, commit them to `wip-p1-gallery`, run strict CI, then merge only if strict Motion is green.
+
+## 2026-12-13 — P1 DONE: library merged, strict CI green on main
+- Candidate 49172768741 (golden_candidates=true) succeeded; reviewed the four `tools_{light,dark}_{1.0,1.3}.png` shots by eye: tool picker sits in the fixed bottom panel, preview canvas above is uncovered, same layout in both themes and scales. Committed them to private `wip-p1-gallery` (347e9cb34); strict run 49173147231 green (all 64+ baselines compared with update disabled).
+- Graphics `main` fast-forwarded to verified `84bd9fb` (its full run 49166816151 was green: 485 tests). Private `main` pins that exact commit.
+- Mistake caught: `ff-only` failed on private main (CI-output commits had landed there), and my `&&` chain skipped the push but still dispatched CI on the OLD main (run 49173481308, cancelled). Lesson: after a failed merge never dispatch; use a plain merge commit (`e2ebff60c`) because CI-output commits keep main ahead of WIP branches.
+- Strict CI on merged private main: run 49173513966 success. P1 acceptance met (library, 60+ reviewed baselines, 9 pointer gesture tests, guards, Graphics build still green).
