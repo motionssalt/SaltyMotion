@@ -469,7 +469,7 @@
         "id": "P1",
         "title": "Component library and scaffold",
         "status": "in_progress",
-        "notes": "Strict Motion 49160492221 passed 60 baselines, nine gestures and guards. Candidate 49161343505 passed; eight additional baselines reviewed/committed. Four tool-picker screenshots rejected and regenerated in a fixed editor panel in 49161745971. Full Graphics retry 49161272193 passed priming and is running tests."
+        "notes": "Strict Motion 49160492221 passed 60 reviewed baselines, 9 pointer gestures and guards. 68 baselines currently reviewed on WIP. Graphics 49161272193: 484 passed, one failed after extraction changed the thumbnail slot test tag; compatibility restored on the candidate. Graphics full rerun 49166816151; Motion fixed-panel golden candidate rerun 49166818034 (prior run cancelled)."
       },
       {
         "id": "P2",
@@ -609,6 +609,6 @@
     "known_issues": [
       "P0: app not yet installed on a physical phone; install-over-Classic relies on same applicationId, same certificate, higher versionCode (all verified from the APKs)."
     ],
-    "last_session_note": "P1: inspect Graphics 49161272193 and Motion 49161745971; review and commit four fixed-panel picker screenshots; run strict Motion CI on final WIP. Merge only after both app suites pass, then advance to P2."
+    "last_session_note": "P1: verify Graphics 49166816151 and Motion 49166818034, visually review and commit the four fixed-panel tool-picker baselines, then dispatch strict CI and merge only after both full suites pass."
   }
 }
