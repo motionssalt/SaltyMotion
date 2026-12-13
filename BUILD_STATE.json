@@ -469,7 +469,7 @@
         "id": "P1",
         "title": "Component library and scaffold",
         "status": "in_progress",
-        "notes": "Motion strict CI 49160080271 passed (44 screenshots, nine gallery gestures, thumbnail fallback and shared history). Candidate CI 49160146615 passed, and 16 further baselines were visually reviewed and committed on private WIP 52c3f9f. Expanded strict run 49160492221; Graphics integration run 49160046578."
+        "notes": "Motion strict 49160492221 passed (60 screenshots, nine gestures, shared and guard tests). Graphics 49160046578 failed before Gradle in Robolectric priming; fallback retry 49161272193. More gallery coverage still required."
       },
       {
         "id": "P2",
@@ -609,6 +609,6 @@
     "known_issues": [
       "P0: app not yet installed on a physical phone; install-over-Classic relies on same applicationId, same certificate, higher versionCode (all verified from the APKs)."
     ],
-    "last_session_note": "P1 remains in progress. Read Graphics 49160046578 and expanded strict Motion 49160492221; complete outstanding DS widget gallery coverage and guard checks before merging and advancing to P2. Do not merge unless both suites are green."
+    "last_session_note": "Finish and review remaining P1 gallery cases and confirm Graphics CI 49161272193 before any merge; then advance to P2."
   }
 }
