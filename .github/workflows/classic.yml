@@ -1,0 +1,40 @@
+# One-off: republish the newest archived "Salty Motion Classic" APK from the private archive.
+name: classic-republish
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  republish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      SOURCE_REPO: ${{ secrets.SOURCE_REPO }}
+      OLD: salty-1.0.61462776
+    steps:
+      - name: Fetch the archived APK
+        env:
+          SOURCE_DEPLOY_KEY: ${{ secrets.SOURCE_DEPLOY_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          umask 077
+          key="$RUNNER_TEMP/read_key"; hosts="$RUNNER_TEMP/known_hosts"; trap 'rm -f "$key"' EXIT
+          printf '%s\n' "$SOURCE_DEPLOY_KEY" > "$key"
+          gh api meta --jq '.ssh_keys[] | "github.com " + .' > "$hosts"
+          export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o UserKnownHostsFile=$hosts"
+          git clone -q --depth 1 --single-branch --branch classic-archive-assets "git@github.com:$SOURCE_REPO.git" "$RUNNER_TEMP/arch" > "$RUNNER_TEMP/clone.log" 2>&1
+          mkdir -p "$RUNNER_TEMP/out"
+          cp "$RUNNER_TEMP/arch/apks/${OLD}__SaltyMotion-"*.apk "$RUNNER_TEMP/out/SaltyMotion-1.0.61462776-arm64-v8a.apk"
+          cp "$RUNNER_TEMP/arch/apks/${OLD}__SHA256SUMS.txt" "$RUNNER_TEMP/out/SHA256SUMS.txt"
+          (cd "$RUNNER_TEMP/out" && sha256sum -c SHA256SUMS.txt)
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="classic-$OLD"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then echo "already published"; exit 0; fi
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --prerelease --target "$GITHUB_SHA" \
+            --title "Salty Motion Classic (archived build)" \
+            --notes "Last build of the earlier Salty Motion, based on AbsentMotion (Apache-2.0). Not updated any more. 64-bit phones only." \
+            "$RUNNER_TEMP/out/SaltyMotion-1.0.61462776-arm64-v8a.apk" "$RUNNER_TEMP/out/SHA256SUMS.txt"

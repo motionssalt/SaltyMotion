@@ -1,0 +1,11 @@
+# Placeholder. Emulator golden and gesture tests are added with the first rendering phase (P3).
+name: emulator
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  placeholder:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - run: echo "No emulator tests yet."
