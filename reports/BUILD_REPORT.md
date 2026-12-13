@@ -1,0 +1,7 @@
+# Salty Motion build checkpoint — 2026-12-13
+
+- **Done:** P0. Latest signed APKs: [sm-0.0.3](https://github.com/motionssalt/SaltyMotion/releases/tag/sm-0.0.3) (universal, arm64-v8a, armeabi-v7a). The [Classic archived build](https://github.com/motionssalt/SaltyMotion/releases/tag/classic-salty-1.0.61462776) remains published separately.
+- **In progress:** P1 (component library/scaffold). [Run 49157892899](https://github.com/motionssalt/SaltyMotion/actions/runs/49157892899) passed all nine gallery gesture tests, but the screenshot cases timed out in Robolectric `captureToImage()`. The Canvas-based candidate rerun is [49158212802](https://github.com/motionssalt/SaltyMotion/actions/runs/49158212802). Candidates require visual review and strict comparison in a subsequent run.
+- **Shared library:** [Thumbnail/loading run 49157868348](https://github.com/motionssalt/salty-graphics/actions/runs/49157868348) and [history run 49158209023](https://github.com/motionssalt/salty-graphics/actions/runs/49158209023). The unverified history branch is not merged into Salty Graphics main.
+- **Verified:** `check_build_plan.py` checked all 78 KEEP IDs across 16 phases. This verifies plan coverage, not implementation. No new APK or stable release was published in this session.
+- **Remaining:** P1 acceptance and P2–P13, including P8b and P8c. The next exact steps and workflow IDs are recorded in `BUILD_STATE.json` and `docs/FINDINGS.md`. No owner testing or action is needed to continue the engineering work.

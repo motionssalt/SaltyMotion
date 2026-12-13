@@ -469,7 +469,7 @@
         "id": "P1",
         "title": "Component library and scaffold",
         "status": "in_progress",
-        "notes": "Library reorder green (49155646541); candidate thumbnail/loading build 49157868348; gallery pointer/screenshot candidate CI 49157892899 on private WIP. Review and commit baselines, finish history and component audit, run strict CI before P2."
+        "notes": "Nine real gallery gesture tests passed in 49157892899; screenshot capture timed out. Canvas snapshot rerun 49158212802. Shared thumbnails/loading and generic history branch CI 49157868348 and 49158209023. No new APK."
       },
       {
         "id": "P2",
@@ -609,6 +609,6 @@
     "known_issues": [
       "P0: app not yet installed on a physical phone; install-over-Classic relies on same applicationId, same certificate, higher versionCode (all verified from the APKs)."
     ],
-    "last_session_note": "P1 remains in progress. Read fresh Actions results and private gallery logs first. Do not mark complete before all P1 acceptance gates pass."
+    "last_session_note": "P1 remains in progress. Inspect 49158212802 and private ci-logs/gallery-49158212802-1.tgz; review each candidate snapshot before committing. Verify 49157868348 and 49158209023, fix and merge the shared library only after green, pin it, then run strict CI and audit remaining P1 controls/guards before starting P2."
   }
 }
