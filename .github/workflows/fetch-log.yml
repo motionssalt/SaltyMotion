@@ -1,0 +1,30 @@
+# Copies the public log of one run into the private repo so it can be checked for leaked source.
+name: fetch-log
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Run to copy
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      SOURCE_REPO: ${{ secrets.SOURCE_REPO }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Copy log
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.run_id }}
+          PRIVATE_LOG_KEY: ${{ secrets.PRIVATE_LOG_KEY }}
+        run: |
+          set -euo pipefail
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          gh run view "$RUN_ID" --log > "$RUNNER_TEMP/run.log"
+          gh api meta --jq '.ssh_keys[] | "github.com " + .' > "$RUNNER_TEMP/known_hosts"
+          tools/ci/push_private.sh "ci-logs/public-$RUN_ID.log" "$RUNNER_TEMP/run.log"
