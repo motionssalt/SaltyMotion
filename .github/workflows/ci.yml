@@ -33,7 +33,7 @@ jobs:
         run: tools/ci/fetch_source.sh
       - name: Test
         if: ${{ !inputs.golden_candidates }}
-        run: tools/ci/run_gradle.sh :core-model:test :core-effects:test testDebugUnitTest :app:checkDependencyAllowList
+        run: tools/ci/run_gradle.sh :core-model:test :core-effects:test :history:test testDebugUnitTest :app:checkDependencyAllowList
       - name: Generate gallery candidates
         if: ${{ inputs.golden_candidates }}
         env:
