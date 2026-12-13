@@ -469,7 +469,7 @@
         "id": "P1",
         "title": "Component library and scaffold",
         "status": "in_progress",
-        "notes": "Existing strict comparison passed all 44 reviewed snapshots and the 9 gallery gesture tests, but the complete job failed in the shared thumbnail test. Thumbnail adapter JVM collision fixed on shared candidate 0c6c971; new runs: Graphics 49160046578 and Motion 49160080271 (includes shared history)."
+        "notes": "Existing strict comparison passed all 44 reviewed snapshots and the 9 gallery gesture tests, but the complete job failed in the shared thumbnail test. Thumbnail adapter JVM collision fixed on shared candidate 0c6c971; new runs: Graphics 49160046578 and Motion 49160080271 (includes shared history). Added four gallery fixtures (fields, position, picker and shell); candidate run 49160146615 awaits review."
       },
       {
         "id": "P2",
@@ -609,6 +609,6 @@
     "known_issues": [
       "P0: app not yet installed on a physical phone; install-over-Classic relies on same applicationId, same certificate, higher versionCode (all verified from the APKs)."
     ],
-    "last_session_note": "P1 remains in progress. Check Graphics 49160046578 and Motion 49160080271; merge/pin only after green. Complete remaining component gallery matrix and guard coverage before starting P2."
+    "last_session_note": "P1 remains in progress. Read Graphics 49160046578 and strict Motion 49160080271. Inspect candidate run 49160146615, visually review the 16 new PNGs before staging, complete remaining gallery and guard coverage, then rerun strict checks and merge only once green. Do not begin P2 yet."
   }
 }
