@@ -317,3 +317,10 @@ Newest entries at the bottom. Never rewrite old entries; add a correcting entry 
 - Dead ends: `uploads.github.com` blocked from the sandbox (release assets must be uploaded by Actions); no `ssh-keygen` in the sandbox (keys made with python `cryptography`); unauthenticated api.github.com is rate-limited (use `git ls-remote` for action SHAs).
 - V2 (Actions disabled in private repo), V3/V4 (deploy keys `ci-source-read`, `ci-log-write`; secrets), V5 (fork PR approval, read-only default token) done by API. V6 not needed (fresh repo).
 - Android builds cannot run in the sandbox (Google Maven unreachable); all builds and tests run on Actions.
+
+## 2026-12-13 — P0 verification results; D8
+- `release.yml` run 49113228481 passed first try: `sm-0.0.1` (universal 1,026,219 B, arm64 976,810 B, v7a 972,716 B, versionCode 70000010+abi, cert matches fork). Second run 49114230021 made `sm-0.0.2`; `sm-0.0.1` asset ids/sizes/digests unchanged.
+- Log-leak test: branch with a compile error carrying a sentinel, `ci.yml` run 49114228133: public log 0 hits for sentinel/`.kt`/class names; compile error present in the private `ci-logs/`. Test branch deleted.
+- Release log hosts are unreachable from the sandbox: use `fetch-log.yml` (input run_id) then read `ci-logs/public-<id>.log` in the private repo.
+- Universal APK of `sm-0.0.1/2` contained x86/x86_64 AndroidX libs; fixed by excluding them in release variants; audit now fails on any non-ARM ABI.
+- D8: deleted the `reference-keyflaw` release and tag in `salty-graphics` (third-party APK; no .apk was in its git tree). APK was not opened or inspected.

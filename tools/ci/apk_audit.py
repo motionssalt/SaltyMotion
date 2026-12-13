@@ -72,6 +72,8 @@ def audit(path, aapt2):
             sources = [s for s in strings if re.fullmatch(r"[\w$-]+\.(kt|java)", s)]
             if sources:
                 problems.append(f"source file names in {name}: {sources[:3]}")
+        if name.startswith("lib/") and name.split("/")[1] not in ("arm64-v8a", "armeabi-v7a"):
+            problems.append(f"library for an ABI that is not shipped: {name}")
         if name.endswith(".so") and (b".debug_info" in data or b".symtab\0" in data):
             problems.append(f"native library not stripped: {name}")
     if dex_count == 0:
