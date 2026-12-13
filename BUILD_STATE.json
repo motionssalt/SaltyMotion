@@ -469,7 +469,7 @@
         "id": "P1",
         "title": "Component library and scaffold",
         "status": "in_progress",
-        "notes": "ui-core (25 files) extracted on salty-graphics branch lib-extract; CI run 49115733578 pending."
+        "notes": "Library reorder green (49155646541); candidate thumbnail/loading build 49157868348; gallery pointer/screenshot candidate CI 49157892899 on private WIP. Review and commit baselines, finish history and component audit, run strict CI before P2."
       },
       {
         "id": "P2",
@@ -609,6 +609,6 @@
     "known_issues": [
       "P0: app not yet installed on a physical phone; install-over-Classic relies on same applicationId, same certificate, higher versionCode (all verified from the APKs)."
     ],
-    "last_session_note": "P1 in progress. Next: confirm lib-extract CI green and merge to salty-graphics main; then ui-scaffold (generic registry), new components (rows 2,17,20,21), theme System mode, gallery, goldens, guard tests, submodule in private repo."
+    "last_session_note": "P1 remains in progress. Read fresh Actions results and private gallery logs first. Do not mark complete before all P1 acceptance gates pass."
   }
 }
