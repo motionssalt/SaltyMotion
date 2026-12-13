@@ -328,3 +328,12 @@ Newest entries at the bottom. Never rewrite old entries; add a correcting entry 
 ## 2026-12-13 — P0 done
 - `release.yml` run 49114553752 published `sm-0.0.3`; universal APK now ARM only. Release build about 3 min of Gradle (cached deps), far under the 5-14 min estimate.
 - Older salty-graphics docs say never delete `reference-keyflaw`; the owner's newer D8 order overrides them (BUILD_STATE decision B8).
+
+## 2026-12-13 — P1 started: ui-core extraction (salty-graphics branch `lib-extract`)
+- Resume: P0 done by an earlier session; `rewrite_build.current_item` = P1. Read BUILD_PLAN P0-P4, SALTY_GRAPHICS_LIBRARY_STUDY, DESIGN_SYSTEM_PLAN section 5, REPOS plan section 9.
+- Method: symbol-level closure script over `ui-kit` (declared class/object/fun names; a file is coupled if it imports `saltygraphics.engine` or uses a name declared in a coupled file). Plain import grep is not enough because Kotlin same-package use needs no import. Result: 25 domain-free files (5.3k lines). `SaltyLayerRow` stays in ui-kit (layer specific).
+- Decision: new module `:ui-core` at `libs/ui-core`, package names unchanged (`com.motionssalt.saltygraphics.uikit.*`), namespace `com.motionssalt.saltyui.core`; `:ui-kit` has `api(project(":ui-core"))`, so Salty Graphics compiles with no import changes. Reason: mechanical, low risk, CI-only build loop. Renaming packages is a later separate step.
+- Only one `internal` symbol moved (`drawStrokeGlyph`), unused outside the moved files.
+- Source-scanning tests in `app/src/test` pointed at `ui-kit/src/main/...`: patched BottomPanelArchitectureEnforcementTest, ControlEngineArchitectureTest, IconButtonSharedComponentTest, HapticsAndToastTest to include `libs/ui-core/src/main/...`. `tests.yml` path filter gets `libs/**`.
+- Verification: salty-graphics `tests.yml` dispatched on branch `lib-extract`, run 49115733578 (result appended below when known).
+- Sandbox tooling that works: `curl` with a Bearer header from an env var; `git` via a `GIT_ASKPASS` script reading `GH_TOKEN`.
