@@ -12,7 +12,7 @@ if printf '%s\n' "$@" | grep -qi 'test'; then
   for v in 13-robolectric-9030017-i7 14-robolectric-10818077-i7 15-robolectric-12650502-i7; do
     curl -fsSL --connect-timeout 20 --max-time 150 --retry 4 --retry-delay 4 \
       -o "$RUNNER_TEMP/robodeps/android-all-instrumented-$v.jar" \
-      "https://repo1.maven.org/maven2/org/robolectric/android-all-instrumented/$v/android-all-instrumented-$v.jar" || ok=0
+      "https://repo.maven.apache.org/maven2/org/robolectric/android-all-instrumented/$v/android-all-instrumented-$v.jar" || ok=0
   done
   # Offline only when every jar is present; otherwise Robolectric may still fetch a missing one itself.
   if [ "$ok" = 1 ]; then

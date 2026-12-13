@@ -7,6 +7,10 @@ on:
         description: Source commit or branch
         required: true
         default: main
+      golden_candidates:
+        description: Generate review-only P1 gallery snapshots
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -28,7 +32,23 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: tools/ci/fetch_source.sh
       - name: Test
+        if: ${{ !inputs.golden_candidates }}
         run: tools/ci/run_gradle.sh :core-model:test :core-effects:test testDebugUnitTest :app:checkDependencyAllowList
+      - name: Generate gallery candidates
+        if: ${{ inputs.golden_candidates }}
+        env:
+          SALTY_UPDATE_GOLDENS: '1'
+        run: |
+          tools/ci/run_gradle.sh :app:testDebugUnitTest --tests '*.GalleryGoldenTest' --tests '*.GalleryGestureTest'
+      - name: Store candidates privately
+        if: ${{ always() && inputs.golden_candidates }}
+        env:
+          PRIVATE_LOG_KEY: ${{ secrets.PRIVATE_LOG_KEY }}
+        run: |
+          if [ -d "$RUNNER_TEMP/src/app/build/outputs/gallery-goldens" ]; then
+            tar -czf "$RUNNER_TEMP/gallery.tgz" -C "$RUNNER_TEMP/src/app/build/outputs/gallery-goldens" .
+            tools/ci/push_private.sh "ci-logs/gallery-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.tgz" "$RUNNER_TEMP/gallery.tgz"
+          fi
       - name: Store log privately
         if: always()
         env:
