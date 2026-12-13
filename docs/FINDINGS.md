@@ -324,3 +324,7 @@ Newest entries at the bottom. Never rewrite old entries; add a correcting entry 
 - Release log hosts are unreachable from the sandbox: use `fetch-log.yml` (input run_id) then read `ci-logs/public-<id>.log` in the private repo.
 - Universal APK of `sm-0.0.1/2` contained x86/x86_64 AndroidX libs; fixed by excluding them in release variants; audit now fails on any non-ARM ABI.
 - D8: deleted the `reference-keyflaw` release and tag in `salty-graphics` (third-party APK; no .apk was in its git tree). APK was not opened or inspected.
+
+## 2026-12-13 — P0 done
+- `release.yml` run 49114553752 published `sm-0.0.3`; universal APK now ARM only. Release build about 3 min of Gradle (cached deps), far under the 5-14 min estimate.
+- Older salty-graphics docs say never delete `reference-keyflaw`; the owner's newer D8 order overrides them (BUILD_STATE decision B8).

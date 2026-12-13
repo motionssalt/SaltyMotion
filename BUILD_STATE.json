@@ -457,18 +457,18 @@
   },
   "rewrite_build": {
     "status": "in_progress",
-    "current_item": "P0",
+    "current_item": "P1",
     "queue": [
       {
         "id": "P0",
         "title": "Repo layout, CI skeleton, signed obfuscated release",
-        "status": "in_progress",
-        "notes": ""
+        "status": "done",
+        "notes": "Public non-fork SaltyMotion + private source. sm-0.0.1..0.0.3 pre-releases (universal, arm64-v8a, armeabi-v7a; R8+shrink; cert = fork's). Verified: audit on published files, two releases distinct and first untouched, failed build leaks no source in public log, fork preserved (77 refs, 15 checksums), Classic APK republished."
       },
       {
         "id": "P1",
         "title": "Component library and scaffold",
-        "status": "pending",
+        "status": "in_progress",
         "notes": ""
       },
       {
@@ -598,9 +598,17 @@
         "date": "2026-12-13",
         "decision": "'Build on every source push' is done by the builder dispatching release.yml after a push; no push triggers",
         "reason": "Actions are disabled in the private repo (no private minutes); plan 5.1"
+      },
+      {
+        "id": "B8",
+        "date": "2026-12-13",
+        "decision": "Deleted reference-keyflaw release and tag in salty-graphics",
+        "reason": "PROMPT_5 D8; newer than the older 'never delete' note in salty-graphics docs/FIX_ROUND_3_PROMPT.md"
       }
     ],
-    "known_issues": [],
-    "last_session_note": "Fork preserved and verified; new non-fork SaltyMotion created with secrets and deploy keys; public workflows written. Next: push, delete old repo, republish Classic, run release."
+    "known_issues": [
+      "P0: app not yet installed on a physical phone; install-over-Classic relies on same applicationId, same certificate, higher versionCode (all verified from the APKs)."
+    ],
+    "last_session_note": "P0 done. Next: P1 (component library in salty-graphics/libs, per BUILD_PLAN P1)."
   }
 }
