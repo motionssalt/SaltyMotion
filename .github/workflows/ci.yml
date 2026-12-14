@@ -39,7 +39,7 @@ jobs:
         env:
           SALTY_UPDATE_GOLDENS: '1'
         run: |
-          tools/ci/run_gradle.sh :app:testDebugUnitTest --tests '*.GalleryGoldenTest' --tests '*.GalleryGestureTest'
+          tools/ci/run_gradle.sh :app:testDebugUnitTest --tests '*.GalleryGoldenTest' --tests '*.GalleryGestureTest' --tests '*.ScreensGoldenTest'
       - name: Store candidates privately
         if: ${{ always() && inputs.golden_candidates }}
         env:
