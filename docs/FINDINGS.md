@@ -417,3 +417,10 @@ Newest entries at the bottom. Never rewrite old entries; add a correcting entry 
 - Private branch `wip-p2` (not on main yet). CI run 49174095575 success; the private log shows `:core-model:test` and `:storage:testDebugUnitTest` executed (not skipped/up-to-date). Tests cover: persistence across a new repository instance incl. 24000/1001 fps, rename/duplicate/delete, bad names refused with nothing written, corrupt file skipped, no .tmp left, settings round trip and fallbacks, preset sizes even and ratio-correct, search/sort exactness.
 - Lesson: I first wrote two loose search assertions (filter/ifEmpty fallbacks) that could pass on wrong results; replaced with exact expectations before CI.
 - Next: app navigation + Home/New/Settings/Editor screens built from library components, with Robolectric pointer tests (create via New with 23.976 fps, long-press select/duplicate/rename/delete, recreate persistence).
+
+## 2026-12-14T10:52Z — P2 resumed (new session)
+- Verified GitHub API access (200 on SaltyMotion, saltymotion-signing, salty-graphics, vjumbo264/forgebuild); cloned repos with GIT_ASKPASS reading PAT at runtime (no secrets in git config or files).
+- Read BUILD_STATE.json, docs/FINDINGS.md, and all 13 docs/rewrite/ specifications.
+- Found `salty-graphics` branch `lib-toolstrip` (`4ebbf09`) already implemented `SaltyToolStrip` (DS row 15) and passed Graphics CI run `49175450210` (489 passed, 0 failed), not yet merged to `main`.
+- Found `saltymotion-signing` branch `wip-p2` (`2cf22a8e0`) has P2 unit 1 (`core-model` + `storage` + tests, green in run `49174095575`).
+- Intent: complete P2 library rows first on `salty-graphics` branch `lib-p2-shells` from `lib-toolstrip` (DS row 45 `SaltyLoadingSkeleton`, DS row 39 `SaltyMediaPickerGrid` + `SaltyProjectCard` + `SaltyAspectRatioTile` extracted to `ui-core`, DS row 42 domain-free `SaltyHomeShell`/`SaltyNewProjectShell`/`SaltySettingsShell` in `ui-scaffold`, `activeToolId` on `SaltyToolStrip`), verify Graphics CI green, merge to `salty-graphics` `main`, then build P2 screens, navigation, media interface, pointer tests, goldens, and pre-release APK in `saltymotion-signing`.
