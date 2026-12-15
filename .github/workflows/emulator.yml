@@ -6,17 +6,45 @@ on:
         description: Published Salty Motion pre-release tag to smoke test
         required: true
         type: string
+      release_run:
+        description: Optional release workflow run ID to wait for before testing
+        required: false
+        type: string
 permissions:
+  actions: read
   contents: read
 jobs:
   signed-smoke:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    timeout-minutes: 63
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
+      - name: Wait for the signed release to finish
+        if: inputs.release_run != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_RUN: ${{ inputs.release_run }}
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_RUN" =~ ^[1-9][0-9]*$ ]]
+          route="repos/$GITHUB_REPOSITORY/actions/runs/$RELEASE_RUN"
+          deadline=$((SECONDS + 2700))
+          while (( SECONDS < deadline )); do
+            read -r path branch status conclusion < <(gh api "$route" \
+              --jq '[.path, .head_branch, .status, (.conclusion // "pending")] | @tsv')
+            [[ "$path" == '.github/workflows/release.yml' && "$branch" == main ]]
+            if [[ "$status" == completed ]]; then
+              printf 'Release run %s: %s\n' "$RELEASE_RUN" "$conclusion"
+              [[ "$conclusion" == success ]]
+              exit
+            fi
+            sleep 20
+          done
+          printf 'Release run %s exceeded the smoke-test wait limit\n' "$RELEASE_RUN" >&2
+          exit 1
       - name: Verify published universal APK
         env:
           GH_TOKEN: ${{ github.token }}
