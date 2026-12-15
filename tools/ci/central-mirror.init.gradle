@@ -1,10 +1,25 @@
-// Release CI transport fallback for HTTP 429 from Maven Central. Module coordinates are unchanged.
+// Release & CI transport fallback for HTTP 429 from Maven Central. Module coordinates are unchanged.
 import org.gradle.api.artifacts.repositories.MavenArtifactRepository
 
-gradle.settingsEvaluated { settings ->
-    settings.dependencyResolutionManagement.repositories.withType(MavenArtifactRepository).configureEach { repo ->
-        if (repo.url.toString().replaceAll('/+$', '') == 'https://repo.maven.apache.org/maven2') {
+void rewriteRepos(def repos) {
+    repos.withType(MavenArtifactRepository).configureEach { repo ->
+        def u = repo.url.toString().replaceAll('/+$', '')
+        if (u == 'https://repo.maven.apache.org/maven2' || u == 'http://repo.maven.apache.org/maven2') {
             repo.url = 'https://maven-central.storage-download.googleapis.com/maven2/'
         }
     }
+}
+
+gradle.settingsEvaluated { settings ->
+    rewriteRepos(settings.pluginManagement.repositories)
+    rewriteRepos(settings.dependencyResolutionManagement.repositories)
+    // Put Google's Maven Central mirror before gradlePluginPortal() so plugin transitive deps avoid Central 429s.
+    settings.pluginManagement.repositories.maven {
+        url = 'https://maven-central.storage-download.googleapis.com/maven2/'
+    }
+}
+
+gradle.allprojects { project ->
+    rewriteRepos(project.buildscript.repositories)
+    rewriteRepos(project.repositories)
 }
