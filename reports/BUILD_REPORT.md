@@ -1,7 +1,8 @@
-# Salty Motion build checkpoint — 2026-12-15
+# Salty Motion build report, 2026-12-15 (session end)
 
-- **Complete:** P0 and P1. [Salty Graphics CI](https://github.com/motionssalt/salty-graphics/actions/runs/49423394575) passed 496 tests and built its debug APK.
-- **P2 in progress:** [Strict CI](https://github.com/motionssalt/SaltyMotion/actions/runs/49469851095) passed pointer gestures, recreation, screen goldens, unit tests and architecture guards. The [first signed release run](https://github.com/motionssalt/SaltyMotion/actions/runs/49470389218) hit its 45-minute limit in Test and build. No P2 APK was produced and the emulator did not reach installation. The [bounded retry](https://github.com/motionssalt/SaltyMotion/actions/runs/49476615925) captured HTTP 429 responses from Maven Central during dependency resolution. The [mirror release](https://github.com/motionssalt/SaltyMotion/actions/runs/49477116520) and its dependent [signed install and navigation run](https://github.com/motionssalt/SaltyMotion/actions/runs/49477119858) are now queued.
-- **Remaining:** P2 acceptance and P3–P13, including P8b/P8c. Plan coverage passed (78 KEEP IDs assigned once across 16 phases); it does not verify implementation. No stable release.
-- **Latest published APK at checkpoint:** [sm-0.0.3](https://github.com/motionssalt/SaltyMotion/releases/tag/sm-0.0.3). [Salty Motion Classic](https://github.com/motionssalt/SaltyMotion/releases/tag/classic-salty-1.0.61462776) is unchanged.
-- **Next:** Check the retry. If it fails, diagnose the private Gradle log. Mark P2 done and start P3 only when the published APK passes signature/checksum checks, installation, navigation and restart persistence. No owner testing is required.
+- **Done (verified):** P0, P1, P2, P3, P4.
+  - P4: strict ci 49553862691 (JVM + Robolectric real-pointer gesture tests, EditorController tests, reviewed goldens) and SwiftShader android-tests 49555470575 passed on wip-p4; merged to private main; signed release run 49556698531 published pre-release [sm-0.4.6](https://github.com/motionssalt/SaltyMotion/releases/tag/sm-0.4.6) (universal, arm64-v8a, armeabi-v7a).
+- **In progress:** P5 (text layers and animators). Nothing built yet; next steps are in BUILD_STATE.json `rewrite_build.last_session_note`.
+- **Remaining:** P5, P6, P7, P8, P8b, P8c, P9, P10, P11, P12, P13. No stable release (D10: only after P13).
+- **Known gaps (carried to P13):** emulator-level speed-curve decoder-request test; curve-editor vs evaluator golden at 5 sample times (covered only by JVM/library math tests). App not yet installed on a physical phone; hypotheses H1, H2, H5 await a device measurement.
+- **Needs Victor:** nothing blocking. Optional: install sm-0.4.6 over the Classic build and run Settings, Device Self-Test.
