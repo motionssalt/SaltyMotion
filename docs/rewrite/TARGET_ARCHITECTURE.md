@@ -239,3 +239,9 @@ What this guarantees: a decompiled APK shows renamed classes, methods and fields
 | `glProgramBinary` caching removes first-use hitches | P7 |
 | Kotlin + GLES stays within budget; no C++ needed | P3, P9; gate rule in section 2 |
 | Thermal/GPU watchdog is the cause of the earlier phone reboot | P13 soak test (cannot be proven from code reading) |
+
+### As-built notes (P3)
+- `:core-model`: `MemoryBudget` (`GPU`, `MEDIA_RAM`, `DISK` buckets + priority eviction + `onTrimMemory` callbacks), `RenderPlan` / `FramePlanner` (`LiveFrameSlot`, zero-alloc preallocated `RenderCommand` pool), `FrameCounters` / `FrameTimingHistory`, `Transform2D` (canonical model -> 4x4 column-major NDC matrix).
+- `:engine-gpu`: `GpuDevice` (EGL14 + GLES 3.0 pbuffer & window surfaces, shared context for shader warmup, nullable EGL handles for Robolectric safety), `ProgramCache` (background `sm-shader-warmup` + `glProgramBinary` file cache), `TargetPool` & `TexturePool` (ping-pong RGBA8/RGBA16F FBOs, external OES textures, 2D bitmap textures, `MemoryBudget` eviction), `RenderGraphExecutor` (0-alloc live execution with `MutableTextureBinding`).
+- `:engine-media`: `HardwareCodecSelector` (rejects software decoders/encoders; optional virtual hardware opt-in on CI emulators only), `DecoderPool` / `VideoDecoderSession` (single `sm-decode` + dedicated `sm-frame-notify` thread, Surface-mode Codec2 `size==0` frame handling, latest-wins), `ScrubController` (120 ms settle to exact decode), `MediaProbe`, `SafMediaSource`, `ImageTextureLoader`, `GifDecoder`, `ProxyGenerator`, `AudioPeaksExtractor`.
+- `:ui-domain`: `PreviewSession` (Choreographer vsync render loop, `SurfaceView.setFixedSize`, diagnostics snapshot, offscreen pbuffer test hook), `SelfTestRunner` (`SelfTestScreen` benchmark for H1/H2/H5).

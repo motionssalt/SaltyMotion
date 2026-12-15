@@ -457,7 +457,7 @@
   },
   "rewrite_build": {
     "status": "in_progress",
-    "current_item": "P3",
+    "current_item": "P4",
     "queue": [
       {
         "id": "P0",
@@ -480,14 +480,14 @@
       {
         "id": "P3",
         "title": "Engine core: decode, compositor, preview, memory budget, import",
-        "status": "in_progress",
-        "notes": "Started: library DS rows 30/34/35 in salty-graphics + engine core (:core-model, :engine-gpu, :engine-media, :ui-domain, :app)."
+        "status": "done",
+        "notes": "P3 complete. salty-graphics 9c15afd merged DS rows 30/34/35 (SaltyTransportBar, SaltyTransformSelectionOverlay, SaltyCanvasGuidesOverlay, SaltySnappingGuidesOverlay, SaltyAngleReadoutPill) + LIBRARY_API.md. Engine & app implemented (:core-model MemoryBudget/RenderPlan/RenderStats/Transform2D; :engine-gpu GpuDevice/ProgramCache/TargetPool/TexturePool/RenderGraphExecutor; :engine-media HardwareCodecSelector/DecoderPool/MediaProbe/SafMediaSource/ImageTextureLoader/GifDecoder/ProxyGenerator/AudioPeaksExtractor/ScrubController; :ui-domain PreviewSession/SelfTestRunner; :app PreviewCanvasHost/SelfTestScreen). Fixes: Surface-mode Codec2 bufferInfo.size==0 frame acceptance & bounded 400ms frame-notify wait in DecoderPool/ProxyGenerator, nullable EGL handles for Robolectric, ThreadMXBean warmup in 0-alloc test, USE_CENTRAL_MIRROR + curl retry-max-time in android-tests/run_gradle.sh. Verified: ci 49503644522 green (all unit/Robolectric/golden/guard/0-alloc tests), android-tests 49502436330 green (4/4 SwiftShader instrumented tests: hardware video decode 0/15/59, 200 scrubs, 4K budget+onTrimMemory, pointer drag+pinch), release 49504321618 published sm-0.3.5 (universal, arm64-v8a, armeabi-v7a, R8+shrink), emulator 49504341730 smoke green on Android 34. Hypotheses H1, H2, H5 recorded to verify on physical device via Settings -> Device Self-Test."
       },
       {
         "id": "P4",
         "title": "Timeline, layers, transform, keyframes, curves, markers, time remap",
-        "status": "pending",
-        "notes": ""
+        "status": "in_progress",
+        "notes": "Starting library work (DS rows 27, 28, 29, 32, 37) on salty-graphics branch lib-p4-timeline-curves."
       },
       {
         "id": "P5",
@@ -609,6 +609,6 @@
     "known_issues": [
       "P0: app not yet installed on a physical phone; install-over-Classic relies on same applicationId, same certificate, higher versionCode (all verified from the APKs)."
     ],
-    "last_session_note": "P2 marked done after sm-0.2.4 release 49477116520 and signed emulator smoke 49481111408 passed. Now building P3 (library rows 30/34/35 in salty-graphics, then :core-model/:engine-gpu/:engine-media/:ui-domain/:app)."
+    "last_session_note": "P3 complete and released as sm-0.3.5 (release 49504321618, emulator 49504341730 green). Starting P4: timeline, layers, transform, keyframes, curve editor, markers, time remap."
   }
 }
