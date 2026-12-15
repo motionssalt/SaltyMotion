@@ -12,6 +12,7 @@ concurrency:
   group: release
 jobs:
   release:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     permissions:
@@ -58,7 +59,18 @@ jobs:
       - name: Test and build
         env:
           BUILD_NUMBER: ${{ steps.ver.outputs.n }}
-        run: tools/ci/run_gradle.sh :core-model:test :core-effects:test testDebugUnitTest :app:checkDependencyAllowList :app:assembleRelease
+        run: |
+          set -euo pipefail
+          # Leave time to preserve private Gradle diagnostics before the job deadline.
+          if timeout --kill-after=15s 22m tools/ci/run_gradle.sh :core-model:test :core-effects:test testDebugUnitTest :app:checkDependencyAllowList :app:assembleRelease; then
+            exit 0
+          else
+            status=$?
+            if [[ "$status" == 124 || "$status" == 137 ]]; then
+              echo 'FAILED: test/build exceeded the 22-minute diagnostic deadline'
+            fi
+            exit "$status"
+          fi
       - name: Sign
         env:
           KEYSTORE_B64: ${{ secrets.SALTY_KEYSTORE_B64 }}
