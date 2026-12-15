@@ -492,14 +492,14 @@
       {
         "id": "P5",
         "title": "Text layers and animators",
-        "status": "in_progress",
-        "notes": "In progress on private branch wip-p5. DONE+verified (ci 49560233619 green): core-model TextAnimator/TextUnits (unit split, delay orders, unclamped per-unit progress = Progress track at (t - rank*delay), UnitChange lerp(rest+change, rest, p), only opacity clamped at draw). Spec 4b tests a-e pass at model level (elastic/back/bounce/bezier-beyond-1/anticipation, delay shift exactness, linear exact, rest at start/end). TODO: text layer model + layout (StaticLayout, glyph atlas within MemoryBudget), fonts + SaltyFontSelectionPage (salty-graphics row 38), rich-text panel, 12 text effects as definitions, 3D unit transforms, rendered-pixel overshoot test (spec 4b real path), determinism + allocation tests, emulator tests, release. Checkpoint 2: immutable styled runs, paragraph/font model, undoable content command and render-plan handoff (0781bbc); off-frame StaticLayout compiler and Android Canvas tests (1c79a96). Local core-model JUnit: 125 passed; layout compiled against API 35. Android/CI verification dispatched (49565648773, 49565653027). This does not yet produce text pixels through the app preview renderer."
+        "status": "done",
+        "notes": "P5 complete on main (25fe826c9), released sm-0.5.8 (run 49603030435, universal+arm64-v8a+armeabi-v7a, R8+shrink, cert verified). Verified: ci 49601766455 green (core-model TextAnimator/TextLayer/TextUnitSplitter, core-effects TextEffectCatalog+Evaluator, engine-gpu TextAtlas+FontValidator, app P5TextUiRealPathTest IME/corrupt font/overshoot UI, reviewed editor goldens, ArchitectureGuardTest); android-tests 49601771177 green on SwiftShader (P5TextLayoutInstrumentedTest BiDi/fallback/tracking, P5TextGpuInstrumentedTest all 9 text effects at progress 0/0.5/1 determinism+identity, spec 4b overshoot/bounce/elastic/linear/delay/rest in GPU pixels, 3D perspective rotY+posZ, multiscript Latin/Arabic/CJK, 0-alloc steady state, 200-char 5-font MemoryBudget+trim recovery); emulator 49604556802 smoke passed on Android 34 for signed sm-0.5.8 universal APK. salty-graphics 33d760b promoted SaltyFontSelectionPage (DS row 38) and added SaltyRichTextControl (DS row 46); logged in DESIGN_SYSTEM_PLAN.md."
       },
       {
         "id": "P6",
         "title": "Shapes, vector, masks, blending, groups",
-        "status": "pending",
-        "notes": ""
+        "status": "in_progress",
+        "notes": "Starting P6: shapes, vector paths & pen tool, SVG import, fills (solid/gradient/media), strokes/shadows/crop, masks & mattes, groups & precompose, 28 blend modes."
       },
       {
         "id": "P7",
@@ -644,6 +644,6 @@
     "known_issues": [
       "P0: app not yet installed on a physical phone; install-over-Classic relies on same applicationId, same certificate, higher versionCode (all verified from the APKs)."
     ],
-    "last_session_note": "P5 checkpoint 2 at 1c79a96 on the existing WIP branch. Check 49565648773 and 49565653027 first and fix any failures. Next: budgeted glyph/cluster atlas and live/offscreen GPU wiring, font import and licensing, shared picker and text panel, rendered per-unit effect tests. Do not release P5 until the acceptance criteria pass."
+    "last_session_note": "P5 done and released (sm-0.5.8, emulator smoke 49604556802 green). Starting P6: add DS rows 33/35/36 to salty-graphics libs/ui-core first, then build P6 models, GPU renderer, SVG importer, 28 blend modes + CPU reference, masks/groups/precomps, and real-path tests."
   }
 }
