@@ -1,8 +1,11 @@
-# Salty Motion build report, 2026-12-15 (session end)
+# Salty Motion build checkpoint — 2026-12-15
 
-- **Done (verified):** P0, P1, P2, P3, P4.
-  - P4: strict ci 49553862691 (JVM + Robolectric real-pointer gesture tests, EditorController tests, reviewed goldens) and SwiftShader android-tests 49555470575 passed on wip-p4; merged to private main; signed release run 49556698531 published pre-release [sm-0.4.6](https://github.com/motionssalt/SaltyMotion/releases/tag/sm-0.4.6) (universal, arm64-v8a, armeabi-v7a).
-- **In progress:** P5 (text layers and animators). Nothing built yet; next steps are in BUILD_STATE.json `rewrite_build.last_session_note`.
-- **Remaining:** P5, P6, P7, P8, P8b, P8c, P9, P10, P11, P12, P13. No stable release (D10: only after P13).
-- **Known gaps (carried to P13):** emulator-level speed-curve decoder-request test; curve-editor vs evaluator golden at 5 sample times (covered only by JVM/library math tests). App not yet installed on a physical phone; hypotheses H1, H2, H5 await a device measurement.
-- **Needs Victor:** nothing blocking. Optional: install sm-0.4.6 over the Classic build and run Settings, Device Self-Test.
+**Verified and released previously:** P0–P4. Latest signed APKs: [sm-0.4.6](https://github.com/motionssalt/SaltyMotion/releases/tag/sm-0.4.6) (universal, arm64-v8a, armeabi-v7a). No new APK or stable release at this checkpoint.
+
+**P5 in progress:** Pushed two units on the private WIP branch: the styled-text model and undoable edit path (`0781bbc`), then the Android StaticLayout compiler and Canvas tests (`1c79a96`). The earlier per-unit progress evaluator remains intact.
+
+**Verified locally:** All 125 core-model JUnit tests passed; the layout compiler built against Android API 35; the plan coverage checker passed (78 KEEP IDs in 16 phases). [Strict CI](https://github.com/motionssalt/SaltyMotion/actions/runs/49565648773) and [Android emulator tests](https://github.com/motionssalt/SaltyMotion/actions/runs/49565653027) were dispatched; no pass was established before this report.
+
+**Remaining:** P5 needs a budgeted atlas and preview integration, font import and shared editor controls, text effects and real renderer/IME acceptance tests. P6–P13 (including P8b and P8c) remain pending. P4's decoder-request and curve-vs-evaluator golden gaps remain in the build state. Physical-device measurements are not established.
+
+**Next:** Check the two P5 workflow conclusions, then continue with layout-to-atlas integration without enabling unfinished text tools or publishing an APK. No owner action needed to resume development.

@@ -493,7 +493,7 @@
         "id": "P5",
         "title": "Text layers and animators",
         "status": "in_progress",
-        "notes": "In progress on private branch wip-p5. DONE+verified (ci 49560233619 green): core-model TextAnimator/TextUnits (unit split, delay orders, unclamped per-unit progress = Progress track at (t - rank*delay), UnitChange lerp(rest+change, rest, p), only opacity clamped at draw). Spec 4b tests a-e pass at model level (elastic/back/bounce/bezier-beyond-1/anticipation, delay shift exactness, linear exact, rest at start/end). TODO: text layer model + layout (StaticLayout, glyph atlas within MemoryBudget), fonts + SaltyFontSelectionPage (salty-graphics row 38), rich-text panel, 12 text effects as definitions, 3D unit transforms, rendered-pixel overshoot test (spec 4b real path), determinism + allocation tests, emulator tests, release."
+        "notes": "In progress on private branch wip-p5. DONE+verified (ci 49560233619 green): core-model TextAnimator/TextUnits (unit split, delay orders, unclamped per-unit progress = Progress track at (t - rank*delay), UnitChange lerp(rest+change, rest, p), only opacity clamped at draw). Spec 4b tests a-e pass at model level (elastic/back/bounce/bezier-beyond-1/anticipation, delay shift exactness, linear exact, rest at start/end). TODO: text layer model + layout (StaticLayout, glyph atlas within MemoryBudget), fonts + SaltyFontSelectionPage (salty-graphics row 38), rich-text panel, 12 text effects as definitions, 3D unit transforms, rendered-pixel overshoot test (spec 4b real path), determinism + allocation tests, emulator tests, release. Checkpoint 2: immutable styled runs, paragraph/font model, undoable content command and render-plan handoff (0781bbc); off-frame StaticLayout compiler and Android Canvas tests (1c79a96). Local core-model JUnit: 125 passed; layout compiled against API 35. Android/CI verification dispatched (49565648773, 49565653027). This does not yet produce text pixels through the app preview renderer."
       },
       {
         "id": "P6",
@@ -634,11 +634,16 @@
         "id": "P4-6",
         "decision": "Easing output and keyframed values are never clamped; only the segment time window is clamped. Speed values are limited to 0.1..10 because that is the speed parameter's own legal range.",
         "reason": "Spec section 4b (elastic/back/bounce overshoot must reach the effect untouched)."
+      },
+      {
+        "id": "P5-1",
+        "decision": "Store rich text as canonical non-overlapping UTF-16 style overrides and shape whole BiDi paragraphs with StaticLayout.",
+        "reason": "Style edits retain neighbouring spans; whole-paragraph shaping preserves shaping context instead of drawing isolated code units."
       }
     ],
     "known_issues": [
       "P0: app not yet installed on a physical phone; install-over-Classic relies on same applicationId, same certificate, higher versionCode (all verified from the APKs)."
     ],
-    "last_session_note": "P5 session 1: TextAnimator done on wip-p5 (green). Next: text layer model in core-model, layout/atlas in engine-gpu, then library row 38 in salty-graphics, panel, effects, rendered-pixel 4b test. Always source env (GIT_ASKPASS) before git; poll CI in <=200s loops."
+    "last_session_note": "P5 checkpoint 2 at 1c79a96 on the existing WIP branch. Check 49565648773 and 49565653027 first and fix any failures. Next: budgeted glyph/cluster atlas and live/offscreen GPU wiring, font import and licensing, shared picker and text panel, rendered per-unit effect tests. Do not release P5 until the acceptance criteria pass."
   }
 }
