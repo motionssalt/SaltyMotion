@@ -171,7 +171,7 @@
     "release_url": "https://github.com/motionssalt/SaltyMotion/releases/tag/salty-1.0.61409275",
     "apk_url": "https://github.com/motionssalt/SaltyMotion/releases/download/salty-1.0.61409275/SaltyMotion-1.0.61409275-arm64-v8a.apk"
   },
-  "last_updated": "2026-12-15",
+  "last_updated": "2026-12-15T12:45Z",
   "last_session_note": "Round 2 complete: merged to main (271de68a8), salty-build 49007111023 & salty-sync 49007109506 & salty-sm-math 49007110992 all green, published signed release salty-1.0.61409275.",
   "round_2": {
     "status": "done",
@@ -487,7 +487,7 @@
         "id": "P4",
         "title": "Timeline, layers, transform, keyframes, curves, markers, time remap",
         "status": "in_progress",
-        "notes": "In progress (branch wip-p4 in saltymotion-signing). DONE: core-model keyframes/easing (unclamped, spec 4b), AnimatableFloat, TransformTracks+ParamEvaluator (0-alloc), SpeedMap, LayerGraph (cycle refusal), Edits commands, History (tree-ready), TimelineMath; 92 JVM tests pass locally. TODO: library rows 27/28/29/32/37 in salty-graphics, planner wiring of tracks/speed/parenting, Timeline/curve editor/panels UI, real-path gesture + golden tests, merge + release."
+        "notes": "In progress (branch wip-p4 in saltymotion-signing, head 739aa9f). DONE: core-model keyframes/easing (unclamped, spec 4b), AnimatableFloat, TransformTracks+ParamEvaluator, SpeedMap, LayerGraph, Edits (+setTransformAt, addLayerAndFit), History, TimelineMath; FramePlanner evaluates tracks/parenting/speed; library rows 27/28/29/32/37 merged to salty-graphics main 55e2efe (Graphics CI green); EditorController, EditorTimeline, six editing panels; EditorScreen wired to the controller. 108 JVM tests pass locally. TODO: CI green on wip-p4 (run 49542405507), regenerate+review editor goldens, app-level real-path gesture tests (timeline drag/trim, canvas drag creates one undo step, keyframe button, curve editor overshoot), android-tests, merge, release."
       },
       {
         "id": "P5",
@@ -639,6 +639,6 @@
     "known_issues": [
       "P0: app not yet installed on a physical phone; install-over-Classic relies on same applicationId, same certificate, higher versionCode (all verified from the APKs)."
     ],
-    "last_session_note": "P4 model layer done on saltymotion-signing branch wip-p4 (commit 350cacc, CI ci.yml dispatched on it). Next: add library rows 27/28/29/32/37 in salty-graphics branch lib-p4-timeline-curves, wire tracks/speed/parenting into FramePlanner, build timeline/curve editor/panels, real-path tests, merge, release."
+    "last_session_note": "P4 session 3: EditorScreen on EditorController, real timeline in slot, library merged to salty-graphics main (55e2efe). wip-p4 head 739aa9f, ci run 49542405507 dispatched. Next: read its result (private ci-logs), fix compile errors, regenerate editor goldens (golden_candidates), add app-level gesture tests, android-tests, merge wip-p4, release sm-0.4.x."
   }
 }
