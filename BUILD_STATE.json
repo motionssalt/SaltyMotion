@@ -475,7 +475,7 @@
         "id": "P2",
         "title": "App shell and screens",
         "status": "in_progress",
-        "notes": "App shell merged to private main. Strict 49469851095 passed all five dark/light screen golden cases, persistence/recreation, non-default rational fps and aspect, project management pointer gestures, fixed-height data registration, shared unit tests, and guards. Release workflow 49470389218. The release build is in progress; signed APK installation and navigation are not yet verified."
+        "notes": "App shell merged to private main. Strict 49469851095 passed all five dark/light screen golden cases, persistence/recreation, non-default rational fps and aspect, project management pointer gestures, fixed-height data registration, shared unit tests, and guards. Release workflow 49470389218. The release build is in progress; signed APK installation and navigation are not yet verified. Emulator smoke 49474563550 was dispatched and is waiting for the signed release to succeed; no signed installation or navigation result yet."
       },
       {
         "id": "P3",
@@ -609,6 +609,6 @@
     "known_issues": [
       "P0: app not yet installed on a physical phone; install-over-Classic relies on same applicationId, same certificate, higher versionCode (all verified from the APKs)."
     ],
-    "last_session_note": "Verify the signed release assets, then run the signed APK smoke workflow. Mark P2 done only after that test passes; then start P3."
+    "last_session_note": "Signed release 49470389218 is required by emulator smoke run 49474563550 (expected tag sm-0.2.4). Check both conclusions; if either failed, diagnose and rerun before marking P2 done. P3 stays pending until signed installation and navigation pass."
   }
 }

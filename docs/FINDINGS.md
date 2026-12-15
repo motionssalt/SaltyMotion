@@ -445,3 +445,9 @@ Newest entries at the bottom. Never rewrite old entries; add a correcting entry 
 - Added a signed universal APK smoke workflow (published checksum and certificate check, install, touch navigation and restart persistence). Workflow YAML and coordinate parser passed local checks; do not count it as passing until an Actions run confirms it.
 - The release build is in progress; signed APK installation and navigation are not yet verified.
 - Next: Verify the signed release assets, then run the signed APK smoke workflow. Mark P2 done only after that test passes; then start P3.
+
+## 2026-12-15T05:53Z — P2: queued emulator acceptance behind signed release
+- GitHub REST returned 200 and Git HTTPS worked. Public front is already non-fork, source is private; no migration, signing material change or Classic rebuild was needed.
+- Release run [49470389218](https://github.com/motionssalt/SaltyMotion/actions/runs/49470389218) was still at **Test and build**. No P2 signed APK had been published at this check. Source was not changed.
+- Added an optional, bounded wait for a named release run to the emulator job and pushed it (`2d84db1`). Shell syntax and mocked success, failure and wrong-workflow cases passed, as did the build-plan checker (78 KEEP IDs, 16 phases). Dispatched [49474563550](https://github.com/motionssalt/SaltyMotion/actions/runs/49474563550) for expected tag `sm-0.2.4`; verified that the job reached the wait step. This is not an APK install or navigation pass.
+- Local environment lacks Android SDK tools and `/dev/kvm`; the GitHub Actions job owns the Android emulator test. Keep P2 in progress and P3 pending until the signed test passes; investigate the failing step first if either run ends unsuccessfully.
