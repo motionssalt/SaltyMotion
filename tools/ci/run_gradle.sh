@@ -10,9 +10,16 @@ if printf '%s\n' "$@" | grep -qi 'test'; then
   mkdir -p "$RUNNER_TEMP/robodeps"
   ok=1
   for v in 13-robolectric-9030017-i7 14-robolectric-10818077-i7 15-robolectric-12650502-i7; do
+    base_url="https://repo.maven.apache.org/maven2"
+    if [ "${USE_CENTRAL_MIRROR:-false}" = "true" ]; then
+      base_url="https://maven-central.storage-download.googleapis.com/maven2"
+    fi
     curl -fsSL --connect-timeout 20 --max-time 150 --retry 4 --retry-delay 4 \
       -o "$RUNNER_TEMP/robodeps/android-all-instrumented-$v.jar" \
-      "https://repo.maven.apache.org/maven2/org/robolectric/android-all-instrumented/$v/android-all-instrumented-$v.jar" || ok=0
+      "$base_url/org/robolectric/android-all-instrumented/$v/android-all-instrumented-$v.jar" || \
+      curl -fsSL --connect-timeout 20 --max-time 150 --retry 3 --retry-delay 4 \
+        -o "$RUNNER_TEMP/robodeps/android-all-instrumented-$v.jar" \
+        "https://maven-central.storage-download.googleapis.com/maven2/org/robolectric/android-all-instrumented/$v/android-all-instrumented-$v.jar" || ok=0
   done
   # Offline only when every jar is present; otherwise Robolectric may still fetch a missing one itself.
   if [ "$ok" = 1 ]; then

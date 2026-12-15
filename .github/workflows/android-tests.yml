@@ -7,6 +7,11 @@ on:
         description: Source commit or branch
         required: true
         default: main
+      maven_mirror:
+        description: Use the Google-hosted Maven Central mirror after a Central rate limit
+        required: false
+        default: true
+        type: boolean
 permissions:
   contents: read
 jobs:
@@ -53,7 +58,11 @@ jobs:
           timeout 240 adb wait-for-device
           timeout 180 bash -c 'until [[ "$(adb shell getprop sys.boot_completed | tr -d "\r")" == 1 ]]; do sleep 2; done'
           adb shell wm dismiss-keyguard
-          timeout 1500 tools/ci/run_gradle.sh :app:connectedDebugAndroidTest
+          gradle_opts=()
+          if [[ "${{ inputs.maven_mirror }}" == true ]]; then
+            gradle_opts+=(--init-script "$GITHUB_WORKSPACE/tools/ci/central-mirror.init.gradle")
+          fi
+          timeout 1500 tools/ci/run_gradle.sh "${gradle_opts[@]}" :app:connectedDebugAndroidTest
       - name: Store log privately
         if: always()
         env:

@@ -473,3 +473,13 @@ Newest entries at the bottom. Never rewrite old entries; add a correcting entry 
 - Intent for P3:
   1. First update `salty-graphics` on a branch (`lib-p3-preview-overlays`) for DS rows 30 (`SaltyTransportBar`), 34 (`SaltySelectionOverlay` adapted for domain-free transform/pivot handles), and 35 (canvas guides/grid/safe-area/angle pill) + Gallery/unit tests/goldens + `LIBRARY_API.md`, verify Graphics CI green, merge to `salty-graphics` `main`.
   2. Update `third_party/salty-graphics` submodule in `saltymotion-signing` and implement P3 across `:core-model`, `:engine-gpu`, `:engine-media`, `:ui-domain`, `:app`, and `tools/ci/release.yml`/tests, including real-path SwiftShader emulator tests, allocation counter tests, memory budget/trim tests, and gesture tests.
+
+## 2026-12-15T07:30Z — P3: diagnose CI 49485870443 / 49485873579 and fix compile + decoder + mirror
+- Diagnosed private logs `ci-logs/49485870443-1.log` (`ci.yml`) and `ci-logs/android-it-49485873579-1.log` (`android-tests.yml`):
+  - `ci.yml` failed on HTTP 429 from `repo.maven.apache.org` (same rate-limit seen in P2).
+  - `android-tests.yml` compiled `:core-model`, `:core-effects`, `:ui-core`, `:ui-scaffold`, `:storage`, `:engine-gpu`, `:engine-media`, `:ui-domain`, and failed only in `:app:compileDebugKotlin` on 6 signature/import mismatches (`MainActivity`, `EditorRegistries`, `PreviewCanvasHost`, `EditorScreen`, `SelfTestScreen`, `SettingsScreen`).
+- Also fixed two runtime bugs found during code review on `wip-p3`:
+  1. `PreviewCanvasHost` had `.pointerInput(viewport.zoom, viewport.panX, viewport.panY)` which restarted the gesture coroutine mid-pinch/pan; changed to `.pointerInput(Unit)` with `rememberUpdatedState`, and positioned/sized `SurfaceView` to `canvasRect` inside `.clipToBounds()` so composition aspect ratio and pan/zoom match the guides and selection overlay.
+  2. `DecoderPool.VideoDecoderSession` registered `SurfaceTexture.setOnFrameAvailableListener` on `decodeHandler` itself, queuing frame-available callbacks behind `decodeFrameAt` and risking `updateTexImage()` skipping the freshly decoded frame; moved listener to a dedicated `sm-frame-notify` thread with a bounded 60 ms arrival signal.
+- Added `maven_mirror` option (default `true`) to `ci.yml` and `android-tests.yml` plus Robolectric mirror fallback in `tools/ci/run_gradle.sh`.
+- Next: push `wip-p3` and public CI updates, generate reviewable P3 gallery/screen golden candidates via `ci.yml` (`golden_candidates=true`), run strict `ci.yml`, and run `android-tests.yml` (`connectedDebugAndroidTest` on SwiftShader).

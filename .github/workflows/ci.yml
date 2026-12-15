@@ -11,6 +11,11 @@ on:
         description: Generate review-only P1 gallery snapshots
         type: boolean
         default: false
+      maven_mirror:
+        description: Use the Google-hosted Maven Central mirror after a Central rate limit
+        required: false
+        default: true
+        type: boolean
 permissions:
   contents: read
 jobs:
@@ -33,13 +38,25 @@ jobs:
         run: tools/ci/fetch_source.sh
       - name: Test
         if: ${{ !inputs.golden_candidates }}
-        run: tools/ci/run_gradle.sh :core-model:test :core-effects:test :history:test testDebugUnitTest :app:checkDependencyAllowList
+        env:
+          USE_CENTRAL_MIRROR: ${{ inputs.maven_mirror }}
+        run: |
+          gradle_opts=()
+          if [[ "${USE_CENTRAL_MIRROR:-false}" == true ]]; then
+            gradle_opts+=(--init-script "$GITHUB_WORKSPACE/tools/ci/central-mirror.init.gradle")
+          fi
+          tools/ci/run_gradle.sh "${gradle_opts[@]}" :core-model:test :core-effects:test :history:test testDebugUnitTest :app:checkDependencyAllowList
       - name: Generate gallery candidates
         if: ${{ inputs.golden_candidates }}
         env:
           SALTY_UPDATE_GOLDENS: '1'
+          USE_CENTRAL_MIRROR: ${{ inputs.maven_mirror }}
         run: |
-          tools/ci/run_gradle.sh :app:testDebugUnitTest --tests '*.GalleryGoldenTest' --tests '*.GalleryGestureTest' --tests '*.ScreensGoldenTest'
+          gradle_opts=()
+          if [[ "${USE_CENTRAL_MIRROR:-false}" == true ]]; then
+            gradle_opts+=(--init-script "$GITHUB_WORKSPACE/tools/ci/central-mirror.init.gradle")
+          fi
+          tools/ci/run_gradle.sh "${gradle_opts[@]}" :app:testDebugUnitTest --tests '*.GalleryGoldenTest' --tests '*.GalleryGestureTest' --tests '*.ScreensGoldenTest'
       - name: Store candidates privately
         if: ${{ always() && inputs.golden_candidates }}
         env:
