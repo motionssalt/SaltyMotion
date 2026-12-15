@@ -6,6 +6,11 @@ on:
         description: Source commit or branch
         required: true
         default: main
+      maven_mirror:
+        description: Use the Google-hosted Maven Central mirror after a Central rate limit
+        required: false
+        default: false
+        type: boolean
 permissions:
   contents: read
 concurrency:
@@ -59,10 +64,15 @@ jobs:
       - name: Test and build
         env:
           BUILD_NUMBER: ${{ steps.ver.outputs.n }}
+          USE_CENTRAL_MIRROR: ${{ inputs.maven_mirror }}
         run: |
           set -euo pipefail
+          gradle_opts=()
+          if [[ "$USE_CENTRAL_MIRROR" == true ]]; then
+            gradle_opts+=(--init-script "$GITHUB_WORKSPACE/tools/ci/central-mirror.init.gradle")
+          fi
           # Leave time to preserve private Gradle diagnostics before the job deadline.
-          if timeout --kill-after=15s 22m tools/ci/run_gradle.sh :core-model:test :core-effects:test testDebugUnitTest :app:checkDependencyAllowList :app:assembleRelease; then
+          if timeout --kill-after=15s 22m tools/ci/run_gradle.sh "${gradle_opts[@]}" :core-model:test :core-effects:test testDebugUnitTest :app:checkDependencyAllowList :app:assembleRelease; then
             exit 0
           else
             status=$?

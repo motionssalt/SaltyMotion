@@ -1,0 +1,10 @@
+// Release CI transport fallback for HTTP 429 from Maven Central. Module coordinates are unchanged.
+import org.gradle.api.artifacts.repositories.MavenArtifactRepository
+
+gradle.settingsEvaluated { settings ->
+    settings.dependencyResolutionManagement.repositories.withType(MavenArtifactRepository).configureEach { repo ->
+        if (repo.url.toString().replaceAll('/+$', '') == 'https://repo.maven.apache.org/maven2') {
+            repo.url = 'https://maven-central.storage-download.googleapis.com/maven2/'
+        }
+    }
+}
