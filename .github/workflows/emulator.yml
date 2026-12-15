@@ -66,12 +66,17 @@ jobs:
           { yes 2>/dev/null || true; } | sdkmanager --licenses >/dev/null || true
           sdkmanager --install 'emulator' "$image"
           echo no | avdmanager create avd --force --name salty-smoke --package "$image" --device pixel_6
-          sudo chmod a+rw /dev/kvm
+          ls -la /dev/kvm || echo "WARNING: /dev/kvm missing"
+          if [ -e /dev/kvm ]; then sudo chmod a+rw /dev/kvm; fi
+          accel_args=()
+          if [ ! -e /dev/kvm ]; then accel_args=(-no-accel); fi
           "$ANDROID_HOME/emulator/emulator" -avd salty-smoke -no-window -no-audio -no-boot-anim \
-            -no-snapshot -gpu swiftshader_indirect > "$RUNNER_TEMP/emulator.log" 2>&1 &
+            -no-snapshot -gpu swiftshader_indirect "${accel_args[@]}" > "$RUNNER_TEMP/emulator.log" 2>&1 &
           emulator_pid=$!
-          trap 'kill "$emulator_pid" 2>/dev/null || true' EXIT
-          timeout 180 adb wait-for-device
+          trap 'rc=$?; if [ "$rc" -ne 0 ]; then echo "=== emulator.log ==="; cat "$RUNNER_TEMP/emulator.log" || true; fi; kill "$emulator_pid" 2>/dev/null || true' EXIT
+          sleep 3
+          if ! kill -0 "$emulator_pid" 2>/dev/null; then echo "Emulator exited early"; exit 1; fi
+          timeout 240 adb wait-for-device
           timeout 180 bash -c 'until [[ "$(adb shell getprop sys.boot_completed | tr -d "\r")" == 1 ]]; do sleep 2; done'
           adb shell wm dismiss-keyguard
           python3 tools/ci/release_smoke.py "$RUNNER_TEMP"/published/*-universal.apk
