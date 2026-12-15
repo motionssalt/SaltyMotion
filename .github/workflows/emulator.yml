@@ -60,7 +60,10 @@ jobs:
       - name: Boot Android and exercise real signed app
         run: |
           set -euo pipefail
+          cmdline_bin=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin | sort -V | tail -1)
+          export PATH="$cmdline_bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
           image='system-images;android-34;google_apis;x86_64'
+          { yes 2>/dev/null || true; } | sdkmanager --licenses >/dev/null || true
           sdkmanager --install 'emulator' "$image"
           echo no | avdmanager create avd --force --name salty-smoke --package "$image" --device pixel_6
           sudo chmod a+rw /dev/kvm
