@@ -529,3 +529,10 @@ Newest entries at the bottom. Never rewrite old entries; add a correcting entry 
   1. REAL BUG: `EditorController` started `publishCounter` at 0 while the initial document is stamped version 1, so the first publish was also 1 and a plan cached by `documentVersion` could be reused for a different document. Fixed: counter starts at 1.
   2. Test mistake, not a bug: easing is stored on the segment's START key (`withKey(easing)` on the end key only affects the outgoing segment). Test now uses `Edits.setSegmentEasing(.., 0, BackOut)`.
 - Method note: `ci-logs/<run>-1.log` in the private repo is the way to read failures (artifacts are blocked in the sandbox). Private files only exist on the branch you check out: check out `wip-p4` before reading model sources.
+
+## 2026-12-15T14:05Z — P4 complete: sm-0.4.6 released
+- ci 49553862691 and android-tests 49555470575 (ref=wip-p4) green; merged wip-p4 into private main (88c38a7cd), phase=4, release run 49556698531 published pre-release sm-0.4.6.
+- Mistake caught: I dispatched release before my merge push landed (push was rejected as non-fast-forward because ci-log commits had advanced main). The run 49556647803 would have built the old main; cancelled it and re-dispatched after the push. Lesson: check the push succeeded and `git ls-remote origin refs/heads/main` before dispatching release.
+- Gotcha: `git ls-remote origin main` also matches `classic-fork-history/main`; use the full ref name.
+- Gotcha: a single bash call is killed at 300 s; poll in loops of at most ~200 s.
+- Known gaps carried forward: emulator-level speed-curve decoder-request test, and a curve-editor vs evaluator golden at 5 sample times. Logged in the P4 queue note.

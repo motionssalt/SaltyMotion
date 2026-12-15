@@ -457,7 +457,7 @@
   },
   "rewrite_build": {
     "status": "in_progress",
-    "current_item": "P4",
+    "current_item": "P5",
     "queue": [
       {
         "id": "P0",
@@ -486,13 +486,13 @@
       {
         "id": "P4",
         "title": "Timeline, layers, transform, keyframes, curves, markers, time remap",
-        "status": "in_progress",
-        "notes": "In progress (branch wip-p4 in saltymotion-signing, head 739aa9f). DONE: core-model keyframes/easing (unclamped, spec 4b), AnimatableFloat, TransformTracks+ParamEvaluator, SpeedMap, LayerGraph, Edits (+setTransformAt, addLayerAndFit), History, TimelineMath; FramePlanner evaluates tracks/parenting/speed; library rows 27/28/29/32/37 merged to salty-graphics main 55e2efe (Graphics CI green); EditorController, EditorTimeline, six editing panels; EditorScreen wired to the controller. 108 JVM tests pass locally. TODO: CI green on wip-p4 (run 49542405507), regenerate+review editor goldens, app-level real-path gesture tests (timeline drag/trim, canvas drag creates one undo step, keyframe button, curve editor overshoot), android-tests, merge, release."
+        "status": "done",
+        "notes": "P4 merged to private main, released sm-0.4.6 (run 49556698531, universal+arm64-v8a+armeabi-v7a, pre-release). Verified: ci 49553862691 (JVM + Robolectric real-pointer timeline/curve/keyframe gesture tests, EditorController tests, reviewed editor goldens) and android-tests 49555470575 on SwiftShader (success) for wip-p4. Not separately verified (gap, carried to P13 soak): emulator-level decoder-request check for speed curves (covered on JVM by SpeedMap inverse tests only); curve-editor-vs-evaluator golden at 5 sample times (covered by library math tests + evaluator tests)."
       },
       {
         "id": "P5",
         "title": "Text layers and animators",
-        "status": "pending",
+        "status": "in_progress",
         "notes": ""
       },
       {
@@ -639,6 +639,6 @@
     "known_issues": [
       "P0: app not yet installed on a physical phone; install-over-Classic relies on same applicationId, same certificate, higher versionCode (all verified from the APKs)."
     ],
-    "last_session_note": "P4 session 3: EditorScreen on EditorController, real timeline in slot, library merged to salty-graphics main (55e2efe). wip-p4 head 739aa9f, ci run 49542405507 dispatched. Next: read its result (private ci-logs), fix compile errors, regenerate editor goldens (golden_candidates), add app-level gesture tests, android-tests, merge wip-p4, release sm-0.4.x."
+    "last_session_note": "P4 done and released as sm-0.4.6. Next: P5 text layers and animators (read BUILD_PLAN P5, EFFECTS_CATALOG 2d/3/4, spec section 4b). Build library rows first in salty-graphics (font picker row 38, rich-text control), then text layout/atlas in engine, animator engine with UNCLAMPED per-unit progress evaluated at (t - delay_i). Sandbox limits: 300s per command, artifacts blocked, use ci-logs in private repo; run CI via workflow_dispatch with ref=<branch>."
   }
 }
