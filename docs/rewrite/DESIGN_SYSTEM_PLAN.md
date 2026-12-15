@@ -145,8 +145,9 @@ Panel = a page registered as data in the bottom panel (or a timeline-shell featu
 | 43 | Architecture guard tests (no raw Material, no literal dp/sp/colour, no popups, no emoji, features declare data only) | E (tests) | copy `ControlEngineArchitectureTest`, `ScaffoldMigrationBoundaryTest`, `ControlDesignLanguageTest` and extend with emoji and popup scans | all | P0/P1 |
 | 44 | Golden harness (Robolectric, one theme per worker, strict missing-baseline failure) | E (tests) | copy; matrix runner for parallelism | all | P1 |
 | 45 | `SaltyLoadingSkeleton` for thumbnails | NEW (small) | avoids layout jumps in grids | home, effects | P2 |
+| 46 | `SaltyRichTextControl` (rich text formatting bar + `TextFieldValue` input) | NEW (small, P5 addition) | bold/italic/align bar paired with inline `TextFieldValue` editing above keyboard | text | P5 |
 
-Count: 45 rows = 19 NEW (rows 2, 15, 17, 21, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 36, 37, 41, 45; row 29 groups four small widgets), 11 E-adapt (incl. row 35), 15 E (incl. the two test rows 43 and 44). Phase 2 must add the NEW rows **to the library first**, in the phase shown, before any feature uses them.
+Count: 46 rows (row 46 added in P5) = 19 NEW (rows 2, 15, 17, 21, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 36, 37, 41, 45; row 29 groups four small widgets), 11 E-adapt (incl. row 35), 15 E (incl. the two test rows 43 and 44). Phase 2 must add the NEW rows **to the library first**, in the phase shown, before any feature uses them.
 
 ## 6. Generated parameter UI (the control engine mapping)
 
