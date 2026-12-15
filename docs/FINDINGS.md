@@ -433,3 +433,9 @@ Newest entries at the bottom. Never rewrite old entries; add a correcting entry 
 ## 2026-12-15T00:03Z — Graphics P2 shells green and merged; Motion candidate dispatched
 - `salty-graphics` `lib-p2-shells` run `49423394575` passed (`496 passed, 0 failed`, debug APK built); fast-forwarded `salty-graphics` `main` to `1f3ff100cac319b636c9c84fff5ecb8cfdd89b7e`.
 - Pinned `1f3ff100cac319b636c9c84fff5ecb8cfdd89b7e` in `saltymotion-signing` `wip-p2` (`3029794cb`) and dispatched `ci.yml` (`ref=wip-p2`, `golden_candidates=true`) run `49425340526`.
+
+## 2026-12-15T05:18Z — P2 strict CI checkpoint
+- Authorized GitHub REST read returned HTTP 200 for the public front and private source; Git HTTPS works. No repository migration repeated.
+- Motion 49427136067 succeeded as a review-only candidate. In strict run 49427735605 all five screen golden suites and the fixed panel/data registry gesture case passed; three tests failed at text replacement using an ancestor matcher. The replacement targets the tagged text field directly, as in the verified shared-library tests. The initial retry 49428512275 was cancelled.
+- Strict CI restarted after the preceding dispatch was cancelled. [strict run 49469851095](https://github.com/motionssalt/SaltyMotion/actions/runs/49469851095), on the tagged-field fix (pending at checkpoint). Plan checker reports all 78 KEEP IDs assigned exactly once across 16 phases (plan coverage only).
+- Next: After strict CI is green, merge the verified P2 revision, set the release phase to 2, publish the signed APKs and verify navigation on an emulator before starting P3.

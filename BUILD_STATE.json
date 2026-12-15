@@ -475,7 +475,7 @@
         "id": "P2",
         "title": "App shell and screens",
         "status": "in_progress",
-        "notes": "Unit 1 done on private wip-p2: model/rules/presets, JSON repository, settings store, JVM tests green (run 49174095575). Remaining: app navigation, Home, New, Editor frame + panel registry, Settings, media picker grid wiring, pointer tests, goldens, pre-release APK."
+        "notes": "P2 screens and tests are on WIP. Shared library 496/496 green. Review-only Motion golden run 49427136067 green; strict 49427735605 passed all five screen golden suites but failed three text input tests using an ancestor matcher. Pending exact-revision strict check: [strict run 49469851095](https://github.com/motionssalt/SaltyMotion/actions/runs/49469851095), on the tagged-field fix (pending at checkpoint). Strict CI restarted after the preceding dispatch was cancelled."
       },
       {
         "id": "P3",
@@ -609,6 +609,6 @@
     "known_issues": [
       "P0: app not yet installed on a physical phone; install-over-Classic relies on same applicationId, same certificate, higher versionCode (all verified from the APKs)."
     ],
-    "last_session_note": "P2 unit 1 verified on wip-p2. Next: write app screens (package com.motionsalt.saltymotion.screens) using only library components; guards forbid literal dp/colours, Material imports, dialogs."
+    "last_session_note": "After strict CI is green, merge the verified P2 revision, set the release phase to 2, publish the signed APKs and verify navigation on an emulator before starting P3."
   }
 }
