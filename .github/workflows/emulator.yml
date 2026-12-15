@@ -1,11 +1,46 @@
-# Placeholder. Emulator golden and gesture tests are added with the first rendering phase (P3).
 name: emulator
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Published Salty Motion pre-release tag to smoke test
+        required: true
+        type: string
 permissions:
   contents: read
 jobs:
-  placeholder:
+  signed-smoke:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 18
     steps:
-      - run: echo "No emulator tests yet."
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Verify published universal APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_TAG" =~ ^sm-0\.[0-9a-z]+\.[0-9]+$ ]]
+          dir="$RUNNER_TEMP/published"
+          mkdir -p "$dir"
+          gh release download "$RELEASE_TAG" --dir "$dir" --pattern '*-universal.apk' --pattern 'SHA256SUMS.txt'
+          (cd "$dir" && grep -E '^[0-9a-f]{64}  SaltyMotion-0\.[0-9a-z]+\.[0-9]+-universal\.apk$' SHA256SUMS.txt | sha256sum --check --strict)
+          tools/ci/verify_cert.sh "$dir"/*-universal.apk
+      - name: Boot Android and exercise real signed app
+        run: |
+          set -euo pipefail
+          image='system-images;android-34;google_apis;x86_64'
+          sdkmanager --install 'emulator' "$image"
+          echo no | avdmanager create avd --force --name salty-smoke --package "$image" --device pixel_6
+          sudo chmod a+rw /dev/kvm
+          "$ANDROID_HOME/emulator/emulator" -avd salty-smoke -no-window -no-audio -no-boot-anim \
+            -no-snapshot -gpu swiftshader_indirect > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          emulator_pid=$!
+          trap 'kill "$emulator_pid" 2>/dev/null || true' EXIT
+          timeout 180 adb wait-for-device
+          timeout 180 bash -c 'until [[ "$(adb shell getprop sys.boot_completed | tr -d "\r")" == 1 ]]; do sleep 2; done'
+          adb shell wm dismiss-keyguard
+          python3 tools/ci/release_smoke.py "$RUNNER_TEMP"/published/*-universal.apk
