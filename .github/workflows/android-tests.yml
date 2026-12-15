@@ -1,0 +1,64 @@
+# Instrumented Android tests on the CI SwiftShader emulator. Never publishes a Release.
+name: android-tests
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Source commit or branch
+        required: true
+        default: main
+permissions:
+  contents: read
+jobs:
+  instrumented:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE_REPO: ${{ secrets.SOURCE_REPO }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Check out source
+        env:
+          SOURCE_DEPLOY_KEY: ${{ secrets.SOURCE_DEPLOY_KEY }}
+          SRC_REF: ${{ inputs.ref }}
+          GH_TOKEN: ${{ github.token }}
+        run: tools/ci/fetch_source.sh
+      - name: Boot SwiftShader emulator and run connectedDebugAndroidTest
+        run: |
+          set -euo pipefail
+          cmdline_bin=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin | sort -V | tail -1)
+          export PATH="$cmdline_bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          image='system-images;android-34;google_apis;x86_64'
+          { yes 2>/dev/null || true; } | sdkmanager --licenses >/dev/null || true
+          sdkmanager --install 'emulator' "$image"
+          echo no | avdmanager create avd --force --name salty-it --package "$image" --device pixel_6
+          if [ -e /dev/kvm ]; then sudo chmod a+rw /dev/kvm; fi
+          accel_args=()
+          if [ ! -e /dev/kvm ]; then accel_args=(-no-accel); fi
+          "$ANDROID_HOME/emulator/emulator" -avd salty-it -no-window -no-audio -no-boot-anim \
+            -no-snapshot -gpu swiftshader_indirect "${accel_args[@]}" > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          emulator_pid=$!
+          trap 'rc=$?; if [ "$rc" -ne 0 ]; then echo "=== emulator.log ==="; cat "$RUNNER_TEMP/emulator.log" || true; fi; kill "$emulator_pid" 2>/dev/null || true' EXIT
+          sleep 3
+          if ! kill -0 "$emulator_pid" 2>/dev/null; then echo "Emulator exited early"; exit 1; fi
+          timeout 240 adb wait-for-device
+          timeout 180 bash -c 'until [[ "$(adb shell getprop sys.boot_completed | tr -d "\r")" == 1 ]]; do sleep 2; done'
+          adb shell wm dismiss-keyguard
+          timeout 1500 tools/ci/run_gradle.sh :app:connectedDebugAndroidTest
+      - name: Store log privately
+        if: always()
+        env:
+          PRIVATE_LOG_KEY: ${{ secrets.PRIVATE_LOG_KEY }}
+        run: |
+          if [ -f "$RUNNER_TEMP/gradle.log" ]; then
+            tools/ci/push_private.sh "ci-logs/android-it-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.log" "$RUNNER_TEMP/gradle.log"
+          fi
