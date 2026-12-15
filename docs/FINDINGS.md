@@ -439,3 +439,9 @@ Newest entries at the bottom. Never rewrite old entries; add a correcting entry 
 - Motion 49427136067 succeeded as a review-only candidate. In strict run 49427735605 all five screen golden suites and the fixed panel/data registry gesture case passed; three tests failed at text replacement using an ancestor matcher. The replacement targets the tagged text field directly, as in the verified shared-library tests. The initial retry 49428512275 was cancelled.
 - Strict CI restarted after the preceding dispatch was cancelled. [strict run 49469851095](https://github.com/motionssalt/SaltyMotion/actions/runs/49469851095), on the tagged-field fix (pending at checkpoint). Plan checker reports all 78 KEEP IDs assigned exactly once across 16 phases (plan coverage only).
 - Next: After strict CI is green, merge the verified P2 revision, set the release phase to 2, publish the signed APKs and verify navigation on an emulator before starting P3.
+
+## 2026-12-15T05:22Z — P2 acceptance checkpoint
+- Strict CI 49469851095 passed, including all three previously failing tests. Merged the verified P2 source into private main; the code tree matched the strict-tested revision. Subsequently bumped only the phase in version.properties and dispatched signed build 49470389218.
+- Added a signed universal APK smoke workflow (published checksum and certificate check, install, touch navigation and restart persistence). Workflow YAML and coordinate parser passed local checks; do not count it as passing until an Actions run confirms it.
+- The release build is in progress; signed APK installation and navigation are not yet verified.
+- Next: Verify the signed release assets, then run the signed APK smoke workflow. Mark P2 done only after that test passes; then start P3.

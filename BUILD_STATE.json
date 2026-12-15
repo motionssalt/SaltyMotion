@@ -171,7 +171,7 @@
     "release_url": "https://github.com/motionssalt/SaltyMotion/releases/tag/salty-1.0.61409275",
     "apk_url": "https://github.com/motionssalt/SaltyMotion/releases/download/salty-1.0.61409275/SaltyMotion-1.0.61409275-arm64-v8a.apk"
   },
-  "last_updated": "2026-12-13T09:54:40Z",
+  "last_updated": "2026-12-15",
   "last_session_note": "Round 2 complete: merged to main (271de68a8), salty-build 49007111023 & salty-sync 49007109506 & salty-sm-math 49007110992 all green, published signed release salty-1.0.61409275.",
   "round_2": {
     "status": "done",
@@ -475,7 +475,7 @@
         "id": "P2",
         "title": "App shell and screens",
         "status": "in_progress",
-        "notes": "P2 screens and tests are on WIP. Shared library 496/496 green. Review-only Motion golden run 49427136067 green; strict 49427735605 passed all five screen golden suites but failed three text input tests using an ancestor matcher. Pending exact-revision strict check: [strict run 49469851095](https://github.com/motionssalt/SaltyMotion/actions/runs/49469851095), on the tagged-field fix (pending at checkpoint). Strict CI restarted after the preceding dispatch was cancelled."
+        "notes": "App shell merged to private main. Strict 49469851095 passed all five dark/light screen golden cases, persistence/recreation, non-default rational fps and aspect, project management pointer gestures, fixed-height data registration, shared unit tests, and guards. Release workflow 49470389218. The release build is in progress; signed APK installation and navigation are not yet verified."
       },
       {
         "id": "P3",
@@ -609,6 +609,6 @@
     "known_issues": [
       "P0: app not yet installed on a physical phone; install-over-Classic relies on same applicationId, same certificate, higher versionCode (all verified from the APKs)."
     ],
-    "last_session_note": "After strict CI is green, merge the verified P2 revision, set the release phase to 2, publish the signed APKs and verify navigation on an emulator before starting P3."
+    "last_session_note": "Verify the signed release assets, then run the signed APK smoke workflow. Mark P2 done only after that test passes; then start P3."
   }
 }
