@@ -62,10 +62,13 @@ jobs:
           set -euo pipefail
           cmdline_bin=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin | sort -V | tail -1)
           export PATH="$cmdline_bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
           image='system-images;android-34;google_apis;x86_64'
           { yes 2>/dev/null || true; } | sdkmanager --licenses >/dev/null || true
           sdkmanager --install 'emulator' "$image"
           echo no | avdmanager create avd --force --name salty-smoke --package "$image" --device pixel_6
+          ls -la "$ANDROID_AVD_HOME" 
           ls -la /dev/kvm || echo "WARNING: /dev/kvm missing"
           if [ -e /dev/kvm ]; then sudo chmod a+rw /dev/kvm; fi
           accel_args=()
