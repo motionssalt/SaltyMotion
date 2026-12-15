@@ -36,6 +36,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: tools/ci/fetch_source.sh
       - name: Boot SwiftShader emulator and run connectedDebugAndroidTest
+        env:
+          USE_CENTRAL_MIRROR: ${{ inputs.maven_mirror }}
         run: |
           set -euo pipefail
           cmdline_bin=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin | sort -V | tail -1)

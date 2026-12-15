@@ -6,7 +6,7 @@ cd "$RUNNER_TEMP/src" || exit 1
 # Robolectric tests: fetch the instrumented Android jars once, before the parallel test JVMs start
 # (many JVMs downloading them at the same moment fail, see FINDINGS 2026-12-13 P1). The three versions are
 # the ones the shared library's tests use (same list as salty-graphics tests.yml).
-if printf '%s\n' "$@" | grep -qi 'test'; then
+if printf '%s\n' "$@" | grep -qiE '(^|[: ])test'; then
   mkdir -p "$RUNNER_TEMP/robodeps"
   ok=1
   for v in 13-robolectric-9030017-i7 14-robolectric-10818077-i7 15-robolectric-12650502-i7; do
@@ -14,10 +14,10 @@ if printf '%s\n' "$@" | grep -qi 'test'; then
     if [ "${USE_CENTRAL_MIRROR:-false}" = "true" ]; then
       base_url="https://maven-central.storage-download.googleapis.com/maven2"
     fi
-    curl -fsSL --connect-timeout 20 --max-time 150 --retry 4 --retry-delay 4 \
+    curl -fsSL --connect-timeout 20 --max-time 150 --retry 4 --retry-delay 2 --retry-max-time 60 \
       -o "$RUNNER_TEMP/robodeps/android-all-instrumented-$v.jar" \
       "$base_url/org/robolectric/android-all-instrumented/$v/android-all-instrumented-$v.jar" || \
-      curl -fsSL --connect-timeout 20 --max-time 150 --retry 3 --retry-delay 4 \
+      curl -fsSL --connect-timeout 20 --max-time 150 --retry 3 --retry-delay 2 --retry-max-time 60 \
         -o "$RUNNER_TEMP/robodeps/android-all-instrumented-$v.jar" \
         "https://maven-central.storage-download.googleapis.com/maven2/org/robolectric/android-all-instrumented/$v/android-all-instrumented-$v.jar" || ok=0
   done
