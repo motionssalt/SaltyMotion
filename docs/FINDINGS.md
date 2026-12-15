@@ -536,3 +536,8 @@ Newest entries at the bottom. Never rewrite old entries; add a correcting entry 
 - Gotcha: `git ls-remote origin main` also matches `classic-fork-history/main`; use the full ref name.
 - Gotcha: a single bash call is killed at 300 s; poll in loops of at most ~200 s.
 - Known gaps carried forward: emulator-level speed-curve decoder-request test, and a curve-editor vs evaluator golden at 5 sample times. Logged in the P4 queue note.
+
+## 2026-12-15T14:40Z — P5 started: per-unit TextAnimator verified
+- Private branch wip-p5, `model.text.TextAnimator`: delay applied in time (unit i evaluates the Progress track at t - rank*delay), values never clamped, UnitChange is an offset from rest, only opacity clamped at the drawing stage. 12 JVM tests incl. spec 4b a-e (model level) green in ci run 49560233619.
+- Not yet verified: the same behaviour through the real renderer (pixel/matrix of a drawn glyph) - required before P5 is done.
+- Gotcha: `EasingSpec.presets` is a List<Pair>, use constants (EasingSpec.ElasticOut). Shell needs `. /home/claude/work/env.sh` (GIT_ASKPASS) in every new call.

@@ -493,7 +493,7 @@
         "id": "P5",
         "title": "Text layers and animators",
         "status": "in_progress",
-        "notes": ""
+        "notes": "In progress on private branch wip-p5. DONE+verified (ci 49560233619 green): core-model TextAnimator/TextUnits (unit split, delay orders, unclamped per-unit progress = Progress track at (t - rank*delay), UnitChange lerp(rest+change, rest, p), only opacity clamped at draw). Spec 4b tests a-e pass at model level (elastic/back/bounce/bezier-beyond-1/anticipation, delay shift exactness, linear exact, rest at start/end). TODO: text layer model + layout (StaticLayout, glyph atlas within MemoryBudget), fonts + SaltyFontSelectionPage (salty-graphics row 38), rich-text panel, 12 text effects as definitions, 3D unit transforms, rendered-pixel overshoot test (spec 4b real path), determinism + allocation tests, emulator tests, release."
       },
       {
         "id": "P6",
@@ -639,6 +639,6 @@
     "known_issues": [
       "P0: app not yet installed on a physical phone; install-over-Classic relies on same applicationId, same certificate, higher versionCode (all verified from the APKs)."
     ],
-    "last_session_note": "P4 done and released as sm-0.4.6. Next: P5 text layers and animators (read BUILD_PLAN P5, EFFECTS_CATALOG 2d/3/4, spec section 4b). Build library rows first in salty-graphics (font picker row 38, rich-text control), then text layout/atlas in engine, animator engine with UNCLAMPED per-unit progress evaluated at (t - delay_i). Sandbox limits: 300s per command, artifacts blocked, use ci-logs in private repo; run CI via workflow_dispatch with ref=<branch>."
+    "last_session_note": "P5 session 1: TextAnimator done on wip-p5 (green). Next: text layer model in core-model, layout/atlas in engine-gpu, then library row 38 in salty-graphics, panel, effects, rendered-pixel 4b test. Always source env (GIT_ASKPASS) before git; poll CI in <=200s loops."
   }
 }
