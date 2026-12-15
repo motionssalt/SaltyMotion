@@ -464,3 +464,12 @@ Newest entries at the bottom. Never rewrite old entries; add a correcting entry 
 ## 2026-12-15T06:34Z — P2: fix emulator.yml Android SDK PATH and re-run signed smoke on sm-0.2.4
 - Diagnosed run `49477119858`: `release` `49477116520` succeeded and published `sm-0.2.4` (`SaltyMotion-0.2.4-universal.apk`, `arm64-v8a`, `armeabi-v7a`, `SHA256SUMS.txt`). The `signed-smoke` job verified the checksum and certificate of `SaltyMotion-0.2.4-universal.apk`, then failed at `Boot Android and exercise real signed app` with `sdkmanager: command not found` because `$ANDROID_HOME/cmdline-tools/*/bin` is not in default `PATH` on `ubuntu-24.04`.
 - Intent: add `$ANDROID_HOME/cmdline-tools/*/bin`, `$ANDROID_HOME/platform-tools`, and `$ANDROID_HOME/emulator` to `PATH` and pre-accept SDK licenses in `.github/workflows/emulator.yml`, push, and dispatch `emulator.yml` against `release_tag=sm-0.2.4`.
+
+## 2026-12-15T06:42Z — P2 complete: signed emulator smoke 49481111408 green on sm-0.2.4; starting P3
+- First fix (`6d628cb`) put `sdkmanager` on `PATH`; run `49480910069` revealed `emulator` looked in `$HOME/.android/avd` while `avdmanager` wrote elsewhere, causing `Unknown AVD name [salty-smoke]`.
+- Second fix (`8f0e271`) exported `ANDROID_AVD_HOME="$HOME/.android/avd"` before `avdmanager create avd`.
+- Run `49481111408` succeeded on `ubuntu-24.04` with `/dev/kvm`: downloaded `sm-0.2.4` `SaltyMotion-0.2.4-universal.apk`, verified SHA256 and release certificate, installed on Android 34 emulator, and passed `release_smoke.py` (`Home → New → Editor → Export → Home → Settings; project survives process restart`).
+- Marked `P2` as `done` and `P3` as `in_progress` in `BUILD_STATE.json`.
+- Intent for P3:
+  1. First update `salty-graphics` on a branch (`lib-p3-preview-overlays`) for DS rows 30 (`SaltyTransportBar`), 34 (`SaltySelectionOverlay` adapted for domain-free transform/pivot handles), and 35 (canvas guides/grid/safe-area/angle pill) + Gallery/unit tests/goldens + `LIBRARY_API.md`, verify Graphics CI green, merge to `salty-graphics` `main`.
+  2. Update `third_party/salty-graphics` submodule in `saltymotion-signing` and implement P3 across `:core-model`, `:engine-gpu`, `:engine-media`, `:ui-domain`, `:app`, and `tools/ci/release.yml`/tests, including real-path SwiftShader emulator tests, allocation counter tests, memory budget/trim tests, and gesture tests.

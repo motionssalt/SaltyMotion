@@ -457,7 +457,7 @@
   },
   "rewrite_build": {
     "status": "in_progress",
-    "current_item": "P2",
+    "current_item": "P3",
     "queue": [
       {
         "id": "P0",
@@ -474,14 +474,14 @@
       {
         "id": "P2",
         "title": "App shell and screens",
-        "status": "in_progress",
-        "notes": "P2 app-shell strict CI 49469851095 passed gestures, recreation, five golden cases, fixed panel, unit tests, and guards. Signed release 49470389218 timed out; retry 49476615925 failed due to dependency-download HTTP 429. Identical P2 source and test suite retried through the Google-hosted Central mirror in 49477116520; signed emulator 49477119858 waits for expected release sm-0.2.4. No signed install or navigation pass yet."
+        "status": "done",
+        "notes": "Strict CI 49469851095 passed (gestures, recreation, 5 screen goldens, fixed panel, unit tests, guards). Signed release 49477116520 published sm-0.2.4 (universal, arm64-v8a, armeabi-v7a, R8+shrink, cert verified). Emulator smoke 49481111408 passed on Android 34 after pinning ANDROID_HOME PATH and ANDROID_AVD_HOME: Home -> New -> Editor -> Export -> Home -> Settings + process-restart persistence verified on real signed universal APK."
       },
       {
         "id": "P3",
         "title": "Engine core: decode, compositor, preview, memory budget, import",
-        "status": "pending",
-        "notes": ""
+        "status": "in_progress",
+        "notes": "Started: library DS rows 30/34/35 in salty-graphics + engine core (:core-model, :engine-gpu, :engine-media, :ui-domain, :app)."
       },
       {
         "id": "P4",
@@ -609,6 +609,6 @@
     "known_issues": [
       "P0: app not yet installed on a physical phone; install-over-Classic relies on same applicationId, same certificate, higher versionCode (all verified from the APKs)."
     ],
-    "last_session_note": "Release 49470389218 timed out; retry 49476615925 failed on HTTP 429 from Maven Central. Check release 49477116520 using the Google-hosted Central mirror and dependent signed smoke 49477119858. If release fails, diagnose the new private Gradle log. P3 stays pending until signed install and navigation pass."
+    "last_session_note": "P2 marked done after sm-0.2.4 release 49477116520 and signed emulator smoke 49481111408 passed. Now building P3 (library rows 30/34/35 in salty-graphics, then :core-model/:engine-gpu/:engine-media/:ui-domain/:app)."
   }
 }
