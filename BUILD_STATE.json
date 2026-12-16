@@ -668,13 +668,13 @@
     "id": "U1",
     "title": "AbsentMotion UI reference capture and ABSENTMOTION_UI_SPEC.md",
     "status": "in_progress",
-    "notes": "Code-based ABSENTMOTION_UI_SPEC.md pushed (private 85f797ecd). Screenshots (ui-reference.yml) and spec section 12 gaps pending. U1 still in_progress. ui-reference run 49694986273 (package-id fix) was running at session end; NOT yet verified. Next: check it; screenshots land in private ci-logs/ui-reference-<run>.tgz; unpack to docs/ui-reference/absentmotion/ + INDEX.md (fix capture script if shots are missing), close spec section 12, mark U1 done, then U2 (restyle library to the spec), U3, P0, P3..P13."
+    "notes": "Run 49694986273 succeeded; screenshots in private docs/ui-reference/absentmotion (editor shots partly under tutorial). Fixed script and re-dispatched ui-reference. U2 started: private branch wip-u2, module ui-am (tokens, play bar, tool tile), ci 49696687716 green. Next: unpack newest ci-logs/ui-reference-*.tgz, verify no tutorial, close spec section 12, finish U2 (top bar, quick-tool row, timeline, icons, gallery, goldens), merge, then U3."
    },
    {
     "id": "U2",
     "title": "Component library re-skinned to AbsentMotion look and behaviour + debug gallery",
-    "status": "pending",
-    "notes": ""
+    "status": "in_progress",
+    "notes": "Run 49694986273 succeeded; screenshots in private docs/ui-reference/absentmotion (editor shots partly under tutorial). Fixed script and re-dispatched ui-reference. U2 started: private branch wip-u2, module ui-am (tokens, play bar, tool tile), ci 49696687716 green. Next: unpack newest ci-logs/ui-reference-*.tgz, verify no tutorial, close spec section 12, finish U2 (top bar, quick-tool row, timeline, icons, gallery, goldens), merge, then U3."
    },
    {
     "id": "U3",
@@ -794,6 +794,6 @@
    }
   ],
   "known_issues": [],
-  "last_session_note": "U1 still in_progress. ui-reference run 49694986273 (package-id fix) was running at session end; NOT yet verified. Next: check it; screenshots land in private ci-logs/ui-reference-<run>.tgz; unpack to docs/ui-reference/absentmotion/ + INDEX.md (fix capture script if shots are missing), close spec section 12, mark U1 done, then U2 (restyle library to the spec), U3, P0, P3..P13."
+  "last_session_note": "Run 49694986273 succeeded; screenshots in private docs/ui-reference/absentmotion (editor shots partly under tutorial). Fixed script and re-dispatched ui-reference. U2 started: private branch wip-u2, module ui-am (tokens, play bar, tool tile), ci 49696687716 green. Next: unpack newest ci-logs/ui-reference-*.tgz, verify no tutorial, close spec section 12, finish U2 (top bar, quick-tool row, timeline, icons, gallery, goldens), merge, then U3."
  }
 }

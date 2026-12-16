@@ -567,3 +567,7 @@ Newest entries at the bottom. Never rewrite old entries; add a correcting entry 
 
 ## 2026-12-16 — session end
 - ui-reference run 49694986273 dispatched, result not yet seen. U1 not done. No UI code written and no APK built this session.
+
+## 2026-12-16T02:30Z
+- Upstream onboarding starts a 16-step tutorial that covered editor captures; Back shows "Leave the tutorial?" then Leave. Script updated.
+- Decision: the AbsentMotion-styled library is a new private module `ui-am`, not a restyle of salty-graphics (keeps that app unaffected). CI ref input accepts wip branches; run 49696687716 green incl. ui-am tests.
