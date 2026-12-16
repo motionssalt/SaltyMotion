@@ -80,7 +80,7 @@ jobs:
           timeout 300 adb wait-for-device
           for i in $(seq 1 90); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 5; done
           adb install -r apk/*.apk
-          pkg=$(aapt2 dump packagename apk/*.apk 2>/dev/null || echo com.motionsalt.saltymotion)
+          aapt2=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1); pkg=$("$aapt2" dump packagename $(ls apk/*.apk | head -1)) || exit 1
           echo "package: $pkg"
           python3 tools/ci/ui_reference_capture.py "$RUNNER_TEMP/shots" "$pkg" || true
           tar -czf "$RUNNER_TEMP/ui-reference.tgz" -C "$RUNNER_TEMP/shots" .

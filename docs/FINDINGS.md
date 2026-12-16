@@ -561,3 +561,6 @@ Newest entries at the bottom. Never rewrite old entries; add a correcting entry 
 - Pre-render bar (SM) opens from the long-press menu of the Play button; sits between play bar and lower region.
 - Spec written: private `docs/ui-reference/ABSENTMOTION_UI_SPEC.md`. Gaps listed in its section 12.
 - Saved PROMPT_6 with the PAT redacted (the prompt text contains the token).
+
+## 2026-12-16T01:45Z — U1: fixed package detection in ui-reference capture
+- `aapt2` is not on PATH on the runner, so the script fell back to `com.motionsalt.saltymotion` and would have launched nothing for upstream AbsentMotion. Now uses build-tools aapt2 and fails loudly. Cancelled run 49694406204 (old script) and re-dispatched.
