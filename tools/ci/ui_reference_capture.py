@@ -67,6 +67,13 @@ for i in range(14):   # get through onboarding / permission prompts
     if find("Your projects") or find("No projects yet"): break
     if not any(tap(l) for l in ("Skip", "Continue", "Next", "Get started", "Done", "Allow", "While using", "OK", "Start")): time.sleep(2)
     shot(f"onboarding_{i}")
+def leave_tutorial():
+    for _ in range(4):
+        if find("Step ") or find("Leave the tutorial"):
+            if not tap("Leave", exact=True): back(); tap("Leave", exact=True)
+        else: return
+leave_tutorial()
+if not (find("Your projects") or find("No projects yet")): back(); leave_tutorial()
 shot("home_empty")
 def home():
     tap("Settings", exact=True); shot("settings_drawer"); back()
@@ -80,7 +87,7 @@ step("home", home)
 def newproject():
     tap("New project"); shot("new_project_sheet")
     tap("Custom aspect ratio"); shot("new_project_custom_aspect")
-    tap("CREATE PROJECT"); time.sleep(4)
+    tap("CREATE PROJECT"); time.sleep(4); leave_tutorial()
 step("newproject", newproject)
 shot("editor_empty")
 def editor_chrome():
