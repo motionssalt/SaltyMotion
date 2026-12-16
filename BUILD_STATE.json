@@ -171,7 +171,7 @@
     "release_url": "https://github.com/motionssalt/SaltyMotion/releases/tag/salty-1.0.61409275",
     "apk_url": "https://github.com/motionssalt/SaltyMotion/releases/download/salty-1.0.61409275/SaltyMotion-1.0.61409275-arm64-v8a.apk"
   },
-  "last_updated": "2026-12-15T12:45Z",
+  "last_updated": "2026-12-16T01:11Z",
   "last_session_note": "Round 2 complete: merged to main (271de68a8), salty-build 49007111023 & salty-sync 49007109506 & salty-sm-math 49007110992 all green, published signed release salty-1.0.61409275.",
   "round_2": {
     "status": "done",
@@ -645,5 +645,149 @@
       "P0: app not yet installed on a physical phone; install-over-Classic relies on same applicationId, same certificate, higher versionCode (all verified from the APKs)."
     ],
     "last_session_note": "P5 done and released (sm-0.5.8, emulator smoke 49604556802 green). Starting P6: add DS rows 33/35/36 to salty-graphics libs/ui-core first, then build P6 models, GPU renderer, SVG importer, 28 blend modes + CPU reference, masks/groups/precomps, and real-path tests."
+  },
+  "rewrite_build_v2": {
+    "status": "in_progress",
+    "started": "2026-12-16T01:11Z",
+    "prompt": "docs/prompts/PROMPT_6_new_app_rebuild_absentmotion_ui.md",
+    "history_section": "rewrite_build (attempt 1, Salty-Graphics-style UI; P0-P5 engine work done there)",
+    "queue": [
+      {
+        "id": "R0",
+        "title": "Reset: archive attempt-1 UI, restart UI on main",
+        "status": "in_progress",
+        "notes": ""
+      },
+      {
+        "id": "U0",
+        "title": "Reset bookkeeping and rewrite_build_v2 queue",
+        "status": "in_progress",
+        "notes": ""
+      },
+      {
+        "id": "U1",
+        "title": "AbsentMotion UI reference capture and ABSENTMOTION_UI_SPEC.md",
+        "status": "pending",
+        "notes": ""
+      },
+      {
+        "id": "U2",
+        "title": "Component library re-skinned to AbsentMotion look and behaviour + debug gallery",
+        "status": "pending",
+        "notes": ""
+      },
+      {
+        "id": "U3",
+        "title": "App shell rebuilt to spec: Home, project settings, Editor frame, app Settings",
+        "status": "pending",
+        "notes": ""
+      },
+      {
+        "id": "P0",
+        "title": "Verify repos, CI, signing, release (verify only)",
+        "status": "pending",
+        "notes": ""
+      },
+      {
+        "id": "P3",
+        "title": "Engine core: decode, compositor, preview, memory budget, import (verify/keep or redo)",
+        "status": "pending",
+        "notes": ""
+      },
+      {
+        "id": "P4",
+        "title": "Timeline, layers, transform, keyframes, curves, markers, time remap",
+        "status": "pending",
+        "notes": ""
+      },
+      {
+        "id": "P5",
+        "title": "Text layers and animators (4b kinetic text)",
+        "status": "pending",
+        "notes": ""
+      },
+      {
+        "id": "P6",
+        "title": "Shapes, vector, masks, blending, groups",
+        "status": "pending",
+        "notes": ""
+      },
+      {
+        "id": "P7",
+        "title": "Effect system and first effects",
+        "status": "pending",
+        "notes": ""
+      },
+      {
+        "id": "P8",
+        "title": "The eight SM effects",
+        "status": "pending",
+        "notes": ""
+      },
+      {
+        "id": "P8b",
+        "title": "Effect batch 1",
+        "status": "pending",
+        "notes": ""
+      },
+      {
+        "id": "P8c",
+        "title": "Effect batch 2 and transitions",
+        "status": "pending",
+        "notes": ""
+      },
+      {
+        "id": "P9",
+        "title": "Pre-render and disk cache",
+        "status": "pending",
+        "notes": ""
+      },
+      {
+        "id": "P10",
+        "title": "Audio",
+        "status": "pending",
+        "notes": ""
+      },
+      {
+        "id": "P11",
+        "title": "Export",
+        "status": "pending",
+        "notes": ""
+      },
+      {
+        "id": "P12",
+        "title": "Save/load, recovery, relink, import, undo tree",
+        "status": "pending",
+        "notes": ""
+      },
+      {
+        "id": "P13",
+        "title": "Hardening and first stable release",
+        "status": "pending",
+        "notes": ""
+      }
+    ],
+    "decisions": [
+      {
+        "id": "V2-1",
+        "date": "2026-12-16",
+        "decision": "UI authority is AbsentMotion (PROMPT_6 section 3b); attempt-1 UI is archived and redone",
+        "reason": "Owner order after attempt 1 produced a non-editor UI"
+      },
+      {
+        "id": "V2-2",
+        "date": "2026-12-16",
+        "decision": "Saved PROMPT_6 with the PAT redacted",
+        "reason": "Public repo must never contain the token"
+      },
+      {
+        "id": "V2-3",
+        "date": "2026-12-16",
+        "decision": "Repo operations of D2 already done (public SaltyMotion is non-fork; private saltymotion-signing holds history); verify only",
+        "reason": "rewrite_build B1-B8 show them done"
+      }
+    ],
+    "known_issues": [],
+    "last_session_note": "Session started. Next: R0 tag attempt-1-salty-graphics-ui in private repo, then U1 (reference capture)."
   }
 }
