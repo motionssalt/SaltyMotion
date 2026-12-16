@@ -564,3 +564,6 @@ Newest entries at the bottom. Never rewrite old entries; add a correcting entry 
 
 ## 2026-12-16T01:45Z — U1: fixed package detection in ui-reference capture
 - `aapt2` is not on PATH on the runner, so the script fell back to `com.motionsalt.saltymotion` and would have launched nothing for upstream AbsentMotion. Now uses build-tools aapt2 and fails loudly. Cancelled run 49694406204 (old script) and re-dispatched.
+
+## 2026-12-16 — session end
+- ui-reference run 49694986273 dispatched, result not yet seen. U1 not done. No UI code written and no APK built this session.
