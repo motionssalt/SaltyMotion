@@ -1,0 +1,92 @@
+# Reference capture of the ORIGINAL AbsentMotion (Apache-2.0) for UI conformance. Never creates releases or tags.
+# Builds upstream at a pinned commit for x86_64, runs it on an emulator, stores screenshots in the private repo.
+name: ui-reference
+on:
+  workflow_dispatch:
+    inputs:
+      upstream_ref:
+        description: Upstream AbsentMotion commit
+        default: 770c98dfedb0acaae8429e6a794df3fbd7518792
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 175
+    container: debian:trixie
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      ANDROID_HOME: /opt/android-sdk
+      ANDROID_NDK: /opt/android-sdk/ndk/30.0.16248370
+    steps:
+      - name: Install packages
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git ca-certificates curl unzip xz-utils bzip2 python3 build-essential clang lld ninja-build openjdk-21-jdk-headless
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: Comett1225/AbsentMotion
+          ref: ${{ inputs.upstream_ref }}
+          submodules: recursive
+          persist-credentials: false
+      - name: Install the Android SDK
+        run: |
+          mkdir -p "$ANDROID_HOME/cmdline-tools"
+          curl -fsSL -o /tmp/cmdline-tools.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+          echo '2d2d50857e4eb553af5a6dc3ad507a17adf43d115264b1afc116f95c92e5e258  /tmp/cmdline-tools.zip' | sha256sum -c -
+          unzip -q /tmp/cmdline-tools.zip -d /tmp/cmdline-tools
+          mv /tmp/cmdline-tools/cmdline-tools "$ANDROID_HOME/cmdline-tools/latest"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-37.0" "build-tools;37.0.0" "cmake;3.31.6" "ndk;30.0.16248370"
+      - name: Prepare the source
+        run: |
+          rm -rf third_party/whisper.cpp/models third_party/whisper.cpp/examples third_party/whisper.cpp/bindings third_party/ncnn/examples third_party/ncnn/benchmark third_party/ncnn/python third_party/ncnn/images
+          echo 'org.gradle.java.home=/usr/lib/jvm/java-21-openjdk-amd64' >> gradle.properties
+      - name: Build Skia for x86_64
+        run: tools/build_skia.sh x64
+      - name: Build the foss debug APK for x86_64
+        run: ./gradlew -PamAbi=x86_64 -PtoolVerificationOff=true :app:assembleFossDebug --no-daemon
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: reference-apk
+          path: android/build/outputs/apk/foss/debug/*.apk
+          retention-days: 3
+  capture:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      SOURCE_REPO: ${{ secrets.SOURCE_REPO }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: reference-apk
+          path: apk
+      - name: Boot emulator, drive the app, screenshot
+        run: |
+          set -uo pipefail
+          cmdline_bin=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin | sort -V | tail -1)
+          export PATH="$cmdline_bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
+          image='system-images;android-34;google_apis;x86_64'
+          { yes 2>/dev/null || true; } | sdkmanager --licenses >/dev/null || true
+          sdkmanager --install 'emulator' "$image"
+          echo no | avdmanager create avd --force --name ref --package "$image" --device pixel_6
+          if [ -e /dev/kvm ]; then sudo chmod a+rw /dev/kvm; accel=(); else accel=(-no-accel); fi
+          "$ANDROID_HOME/emulator/emulator" -avd ref -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect "${accel[@]}" > "$RUNNER_TEMP/emu.log" 2>&1 &
+          timeout 300 adb wait-for-device
+          for i in $(seq 1 90); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 5; done
+          adb install -r apk/*.apk
+          pkg=$(aapt2 dump packagename apk/*.apk 2>/dev/null || echo com.motionsalt.saltymotion)
+          echo "package: $pkg"
+          python3 tools/ci/ui_reference_capture.py "$RUNNER_TEMP/shots" "$pkg" || true
+          tar -czf "$RUNNER_TEMP/ui-reference.tgz" -C "$RUNNER_TEMP/shots" .
+          echo "shots: $(ls $RUNNER_TEMP/shots | wc -l)"
+      - name: Store screenshots privately
+        if: always()
+        env:
+          PRIVATE_LOG_KEY: ${{ secrets.PRIVATE_LOG_KEY }}
+        run: tools/ci/push_private.sh "ci-logs/ui-reference-$GITHUB_RUN_ID.tgz" "$RUNNER_TEMP/ui-reference.tgz"
