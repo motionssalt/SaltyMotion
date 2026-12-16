@@ -655,20 +655,20 @@
       {
         "id": "R0",
         "title": "Reset: archive attempt-1 UI, restart UI on main",
-        "status": "in_progress",
-        "notes": ""
+        "status": "done",
+        "notes": "Tag+branch attempt-1-salty-graphics-ui at 25fe826c9 pushed to private repo. Engine code (core-model, core-effects, engine-gpu, engine-media, storage) kept for now; app/ and ui-domain UI to be replaced in U3 on main."
       },
       {
         "id": "U0",
         "title": "Reset bookkeeping and rewrite_build_v2 queue",
-        "status": "in_progress",
-        "notes": ""
+        "status": "done",
+        "notes": "rewrite_build_v2 queue, prompt saved redacted (c647b48)."
       },
       {
         "id": "U1",
         "title": "AbsentMotion UI reference capture and ABSENTMOTION_UI_SPEC.md",
-        "status": "pending",
-        "notes": ""
+        "status": "in_progress",
+        "notes": "Code-based ABSENTMOTION_UI_SPEC.md pushed (private 85f797ecd). Screenshots (ui-reference.yml) and spec section 12 gaps pending."
       },
       {
         "id": "U2",
@@ -785,9 +785,15 @@
         "date": "2026-12-16",
         "decision": "Repo operations of D2 already done (public SaltyMotion is non-fork; private saltymotion-signing holds history); verify only",
         "reason": "rewrite_build B1-B8 show them done"
+      },
+      {
+        "id": "V2-4",
+        "date": "2026-12-16",
+        "decision": "U2 may start in parallel with the screenshot capture; U3 screens need the capture or the logged code-only fallback",
+        "reason": "Capture builds Skia and can take hours; the spec already fixes geometry"
       }
     ],
     "known_issues": [],
-    "last_session_note": "Session started. Next: R0 tag attempt-1-salty-graphics-ui in private repo, then U1 (reference capture)."
+    "last_session_note": "R0,U0 done. U1 spec v1 pushed; next: ui-reference.yml emulator capture (upstream Comett1225/AbsentMotion @770c98dfe, amAbi=x86_64, no releases), then spec section 12, then U2."
   }
 }

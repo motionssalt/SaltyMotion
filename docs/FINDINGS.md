@@ -553,3 +553,11 @@ Newest entries at the bottom. Never rewrite old entries; add a correcting entry 
 - Logged `SaltyRichTextControl` as row 46 (P5 addition) in `docs/rewrite/DESIGN_SYSTEM_PLAN.md` (`a1959ad`).
 - CI & release verification: `ci` run `49601766455` green, `android-tests` run `49601771177` green (10/10 instrumented tests on SwiftShader), `release` run `49603030435` published pre-release `sm-0.5.8` (universal, `arm64-v8a`, `armeabi-v7a`, R8+shrink, cert verified), and `emulator` smoke run `49604556802` passed on Android 34.
 - Note: earlier pre-release `sm-0.4.7` (run `49594378441`) had been dispatched by the prior session on `main` before merging `wip-p5`; left untouched per release policy. Starting P6 next.
+
+## 2026-12-16 — PROMPT_6 session 1: reset and AbsentMotion UI spec
+- Access: PAT works for SaltyMotion (public, non-fork), saltymotion-signing (private), salty-graphics; Comett1225/AbsentMotion API returns 403 for the token, but the code is in private branch `classic-fork-history/upstream-mirror` (5.6.0, 770c98dfe). Method: GIT_ASKPASS script reading GH_TOKEN, never in remote URLs.
+- R0 done: tag and branch `attempt-1-salty-graphics-ui` = 25fe826c9 (private). History untouched.
+- AbsentMotion UI is Compose Multiplatform in `shared/kotlin/app/absentmotion/ui/**`; panels use a 1080-px design grid (`Int.px = v/2.8125` dp, phone width 384 dp). AbsentMotion itself uses ruler spinners in Transform/Shape/Camera panels, so they are legitimate there.
+- Pre-render bar (SM) opens from the long-press menu of the Play button; sits between play bar and lower region.
+- Spec written: private `docs/ui-reference/ABSENTMOTION_UI_SPEC.md`. Gaps listed in its section 12.
+- Saved PROMPT_6 with the PAT redacted (the prompt text contains the token).
