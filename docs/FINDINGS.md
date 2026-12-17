@@ -638,3 +638,7 @@ Newest entries at the bottom. Never rewrite old entries; add a correcting entry 
 ## 2026-12-17 — Resumed U3 branch audit
 - GitHub authenticated repository reads returned HTTP 200 for all three authorized project repos. Public SaltyMotion is already a non-fork; do not repeat migration or alter Classic.
 - Private main was behind the existing Fill & Color and Export work branches. Runs 50056339852 and 50057484701 show the Export disabled-state assertion failing and then passing. Review the outstanding Fill golden separately, then run CI on their integrated revision before promoting it. The plan coverage checker passes (78 KEEP items, 16 phases).
+
+## 2026-12-17 — Export reference correction
+- The private UI reference contains `export__screen_default.png`. The old Export conformance page incorrectly treated the capture as missing and the settings-list layout as a match. The screenshot shows a centered header, estimates first, an editable filename, radio cards, and a fixed export action. Staged those changes using ui-am, without enabling the unfinished pipeline. Kept the conformance gate open.
+- Private staging `wip-u3-integration` preserves both work branches. Candidate runs: Fill 50104329105, integrated Export and Fill 50104657328. No Android SDK or KVM in this sandbox; Actions is the verification route. Do not publish an APK from staging.

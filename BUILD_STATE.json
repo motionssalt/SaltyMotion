@@ -825,6 +825,12 @@
         "date": "2026-12-17",
         "decision": "Transform panel shows Move, Rotate, Size, Pivot only. Skew has no model support and Tilt (3D) is DROP per spec; Rotate has one box (one value). Added Edits.resetProps for the More menu resets.",
         "reason": "UI authority is AbsentMotion basic mode; do not invent model fields mid-UI phase. Victor can overrule."
+      },
+      {
+        "id": "V2-U3-EXPORT-REF",
+        "date": "2026-12-17",
+        "decision": "Use the captured Export reference and keep corrected code on private staging until verified.",
+        "reason": "The prior settings-list layout and its golden disagree with the real export capture."
       }
     ],
     "known_issues": [
@@ -833,6 +839,6 @@
       "Not tested on a physical phone",
       "Transform panel has no Skew tab (no model field); Fit/Fill/Stretch/Flip buttons of the attempt-1 panel are no longer in the panel (flip and fit need an AbsentMotion home, to place in the quick tools or layer menu)"
     ],
-    "last_session_note": "Session 7: Transform and Opacity panels fully gated (golden, gesture, conformance) and merged. Next: Fill & Color panel (spec 8), Frame & Shadow, Effects panel, Add popup Media gallery, Export screen; then P3..P13."
+    "last_session_note": "U3 remains open. Private wip-u3-integration combines Fill & Color and Export, then corrects Export against the existing real capture. Retrieve candidate runs 50104329105 and 50104657328, review new Fill and Export images, update baselines and conformance, then dispatch strict CI and Android emulator verification before promoting. Remaining U3 work precedes P3."
   }
 }
