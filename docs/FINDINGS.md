@@ -618,3 +618,9 @@ Newest entries at the bottom. Never rewrite old entries; add a correcting entry 
 - Decision: New Project defaults are AbsentMotion's (1:1, 1080p, 60 fps, black), remembered in AppSettings np*. Strict CI 50042455335, release 50043462657 (sm-0.5.13).
 - Golden candidate mode runs only gallery/screen goldens; run strict ci afterwards for gesture tests. Logs/galleries land on private main.
 - Next: Transform panel (spec section 8).
+
+## 2026-12-17 (session 7): Transform panel
+- Intent: replace the attempt-1 Transform panel (SaltyNumberControl rows) with the AbsentMotion MoveTransformPanel layout from spec section 8, built from ui-am components AmValueBox, AmRulerSpinner, AmValueKeypad, AmKeyframeButton.
+- New file ui-am AmTransformPanel.kt (state hoisted); app glue in EditingPanels.kt TransformPanel keeps test tag panel_transform. Edits.resetProps added with a unit test (one undo step, drops keys).
+- Decision: no Skew tab (no model field), Tilt is DROP; Fit/Fill/Stretch/Flip removed from this panel and need an AbsentMotion location (logged in known_issues).
+- Private branch wip-u3-transform ee30a7c8f; strict ci dispatched, run 50049822684. Sandbox cannot compile; CI is the compiler.
