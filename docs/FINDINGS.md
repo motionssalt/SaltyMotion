@@ -631,3 +631,6 @@ Newest entries at the bottom. Never rewrite old entries; add a correcting entry 
 
 ## 2026-12-17 (session 7) Opacity
 - Opacity tile now opens its own panel (was routed to Transform). Blend modes do not exist in the model yet; they belong to P6, so the panel shows Normal only. CI 50051088705 green, merged to private main.
+
+## 2026-12-17 (session 7) gates
+- Golden flow worked: golden_candidates run 50052912728, images viewed, copied, strict run 50054674619 green. Overlay keypad was replaced by an in-panel keypad (the lower region is too small for an overlay). Real-gesture test caught the "120.0" keypad start; fix amKeypadText.
