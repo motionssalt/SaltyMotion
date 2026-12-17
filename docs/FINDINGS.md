@@ -600,3 +600,10 @@ Newest entries at the bottom. Never rewrite old entries; add a correcting entry 
 - Decision: unbuilt tiles (Fill & Color for non-text, Frame & Shadow, Presets, non-text Effects, Volume, Freehand, Vector) are shown in place but disabled, so positions match AbsentMotion.
 - Decision: quick tool "Move to playhead" moves the layer so its nearer edge lands on the playhead.
 - Decision: the Text add tab is gone; Text is the Add popup's rail button, as in AbsentMotion.
+
+## 2026-12-17 (session 5) results
+- Tools page and Add popup merged; strict CI 50034039332 green; release run 50034818508 published sm-0.5.11.
+- Smoke run 50035958999 failed only because release_smoke.py still used attempt-1 labels; updated, rerun 50036478489 green.
+- P0 verified and closed (evidence in BUILD_STATE queue entry).
+- Gotcha: this sandbox shell has no brace expansion; list files explicitly when copying goldens.
+- Golden flow: a test with `prepare` steps (ScreensGoldenTest) captures screens that need taps first.

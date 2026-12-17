@@ -680,13 +680,13 @@
     "id": "U3",
     "title": "App shell rebuilt to spec: Home, project settings, Editor frame, app Settings",
     "status": "in_progress",
-    "notes": "Home screen done on ui-am (CI 50006740422 green, merged). TODO: New Project sheet, project settings sheet, Editor frame, app Settings drawer/page, conformance pages. 2026-12-17: New Project sheet done (private a417ec68e, strict CI 50015621164, release sm-0.5.9, not emulator-tested). Open: saved sizes, link toggle, remember last choice, checkerboard. Next: project settings sheet, Editor frame, app Settings. Project settings sheet done (private ee486adef, strict CI 50021042570, release sm-0.5.10). Open: Version history row (P12), saved sizes, group/asset variants. Next: Editor frame, then app Settings, then conformance. 2026-12-17 session 4: Editor frame (top bar, preview, play bar, timeline region, Add button, preview-mode panel, play/copy/layer menus) rebuilt in AbsentMotion layout, merged to private main, strict CI 50030109876 green, golden + conformance page editor_frame.md. OPEN: Animate/Transition buttons, AbsentMotion Add popup and Tools page (interim chip row of old panels), Link parent, play menu Count-in/Speed/Pre-render, copy/paste menu rows, app Settings page, emulator conformance capture."
+    "notes": "Home screen done on ui-am (CI 50006740422 green, merged). TODO: New Project sheet, project settings sheet, Editor frame, app Settings drawer/page, conformance pages. 2026-12-17: New Project sheet done (private a417ec68e, strict CI 50015621164, release sm-0.5.9, not emulator-tested). Open: saved sizes, link toggle, remember last choice, checkerboard. Next: project settings sheet, Editor frame, app Settings. Project settings sheet done (private ee486adef, strict CI 50021042570, release sm-0.5.10). Open: Version history row (P12), saved sizes, group/asset variants. Next: Editor frame, then app Settings, then conformance. 2026-12-17 session 4: Editor frame (top bar, preview, play bar, timeline region, Add button, preview-mode panel, play/copy/layer menus) rebuilt in AbsentMotion layout, merged to private main, strict CI 50030109876 green, golden + conformance page editor_frame.md. OPEN: Animate/Transition buttons, AbsentMotion Add popup and Tools page (interim chip row of old panels), Link parent, play menu Count-in/Speed/Pre-render, copy/paste menu rows, app Settings page, emulator conformance capture. Session 5: Layer Tools page and Add popup done (goldens, conformance editor_tools_add.md, strict CI 50034039332, release sm-0.5.11, smoke 50036478489). OPEN: app Settings page; Animate and Transition buttons; play menu Count-in/Speed/Pre-render; copy/paste menu rows; Link to parent; Add popup tab icons, Pen Tool label and AbsentMotion-style Media gallery; timeline row header differs; New Project saved sizes/link toggle/remember choice/checkerboard; emulator side-by-side capture."
    },
    {
     "id": "P0",
     "title": "Verify repos, CI, signing, release (verify only)",
-    "status": "pending",
-    "notes": ""
+    "status": "done",
+    "notes": "Verified 2026-12-17: 11 sm-* pre-releases plus Classic present and distinct; release run 50034818508 passed certificate check and APK audit for 0.5.11; downloaded universal APK matches SHA256SUMS; versionCode base 70000000 is above Classic 61462776; emulator smoke 50036478489 passed; D8 release reference-keyflaw returns HTTP 404 and no APK is in the salty-graphics tree."
    },
    {
     "id": "P3",
@@ -815,7 +815,11 @@
     "reason": "UI authority is AbsentMotion and no built feature may become unreachable"
    }
   ],
-  "known_issues": [],
-  "last_session_note": "Tools page + Add popup on private branch wip-u3-tools (CI 50032297538). Next: confirm CI green, merge, goldens/conformance page, then app Settings."
+  "known_issues": [
+   "Add popup Media tab and the layer panels still use the attempt-1 Salty Graphics styling",
+   "Settings and Export screens still use the attempt-1 styling",
+   "Not tested on a physical phone"
+  ],
+  "last_session_note": "sm-0.5.11 published and smoke-tested. Next step: app Settings page to spec section 4 on ui-am (replace screens/SettingsScreen.kt, update release_smoke.py labels), then the Add popup Media gallery and tab icons, then the layer panels (Transform first, with value boxes and ruler per spec section 8). Then P3 verify onward."
  }
 }
