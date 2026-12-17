@@ -628,3 +628,6 @@ Newest entries at the bottom. Never rewrite old entries; add a correcting entry 
 ## 2026-12-17 (session 7) result
 - CI 50049822684 green on first run; merged to private main 387639ba5. Transform panel gate (golden, gesture test, conformance page) still open; do it with the next golden_candidates run together with the Opacity panel.
 - Sandbox facts: no Android SDK locally, so CI is the compiler; git identity must be set per clone; poll CI in separate bash calls (300 s limit).
+
+## 2026-12-17 (session 7) Opacity
+- Opacity tile now opens its own panel (was routed to Transform). Blend modes do not exist in the model yet; they belong to P6, so the panel shows Normal only. CI 50051088705 green, merged to private main.
