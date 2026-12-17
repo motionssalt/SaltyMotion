@@ -578,3 +578,8 @@ Newest entries at the bottom. Never rewrite old entries; add a correcting entry 
 - U1 closed (duplicate captures removed, see private INDEX.md). U2 closed. U3 started; no U3 code pushed yet.
 - 2026-12-17: uploads.github.com is not reachable from this sandbox (empty reply), so release assets cannot be uploaded from here. Build-report text was put in the release body of `build-report-2026-12-17-1` and in `reports/BUILD_REPORT_2026-12-17.md`. Asset uploads must be done from a GitHub Actions workflow.
 - 2026-12-17: window `Dialog` under Robolectric never goes idle; use AmOverlay-based dialogs. Guard bans literal dp (use AmDims tokens), raw Material imports (use library helpers like amIsDarkSurface). `onNodeWithTag` takes `useUnmergedTree`. Golden flow: dispatch ci.yml with golden_candidates=true, unpack ci-logs/gallery-<run>-1.tgz from the private repo, view, copy into app/src/test/goldens, rerun.
+
+## 2026-12-17 (session 3)
+- New Project sheet rebuilt on ui-am, merged (private a417ec68e), strict CI 50015621164 green, release run 50016774329 published sm-0.5.9. Not run on an emulator.
+- Decisions: ASSET tab dropped for now; frame rates/resolutions follow AbsentMotion (23.976 gone, tests updated); sheet colours from the Am palette, so the screen golden test skips the light/dark-differ check.
+- Sandbox: a bash call is killed at 300 s; trigger workflows and poll in separate calls.
