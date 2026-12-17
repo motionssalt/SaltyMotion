@@ -1,7 +1,11 @@
-# Salty Motion build checkpoint — 2026-12-17
+# Salty Motion build checkpoint, 2026-12-18
 
-U0, U1, U2 and P0 are recorded done. U3 is in progress; P3–P13 remain pending in the V2 queue.
+Done: U0, U1, U2, P0. In progress: U3 (app shell to the AbsentMotion spec). Pending: P3 to P13 (including P8b, P8c). The build is far from finished; no stable release exists.
 
-Staged Export now follows the v1 format inventory: video, quick PNG, and PNG/JPEG choices. Actual encoding remains disabled pending P11. [Production-navigation Android CI](https://github.com/motionssalt/SaltyMotion/actions/runs/50128126133) and [v1 Android CI](https://github.com/motionssalt/SaltyMotion/actions/runs/50128273527) each passed all 11 tests. The production dark capture was inspected and the light/dark Export regression goldens were reviewed. [Strict unit CI](https://github.com/motionssalt/SaltyMotion/actions/runs/50129797365) was dispatched on the reviewed baselines. The plan coverage checker passed (78 KEEP features across 16 phases).
+This session: added the Allow landscape and Tap-the-dimmed-background-to-close settings (model, persistence with a test, Settings > Editor switches, orientation lock, scrim dismissal). Strict CI run 50187121414 passed (unit tests, dependency allow-list); merged to private main. Earlier this week: New Layer Length setting and its use for new layers (CI 50179885900, 50181527117 green).
 
-The production light-theme comparison, Export detail pages and remaining Add/Media and timeline conformance are not complete. No staged source was promoted, and no APK was published. Last signed APK prerelease: [sm-0.5.13](https://github.com/motionssalt/SaltyMotion/releases/tag/sm-0.5.13). No owner testing is needed. Rotate the GitHub token shared in plaintext.
+Still open in U3: Theme color, App font, media folder rows, Export detail pages, Add/Media popup restyle, Animate/Transition buttons, light-theme conformance capture. Known issues: not tested on a physical phone; Transform panel has no Skew tab; Fit/Fill/Stretch/Flip need an AbsentMotion location.
+
+Latest signed APK pre-release: sm-0.5.13. No APK was published this session.
+
+Needs Victor: 1. Rotate the GitHub token that was pasted in plaintext in the prompt.
