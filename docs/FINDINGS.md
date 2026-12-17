@@ -587,3 +587,9 @@ Newest entries at the bottom. Never rewrite old entries; add a correcting entry 
 ## 2026-12-17 (session 3, cont.)
 - Project settings sheet on the editor gear (AbsentMotion layout), saved through ProjectRepository.updateSettings from the document, so undo/redo persist too. App settings are now reached from Home only, as in AbsentMotion. Strict CI 50021042570, release run 50021911814 = sm-0.5.10. Not run on an emulator.
 - Editor frame is next: it is the largest U3 item and replaces SaltyEditorShell plus its tests and goldens; do it in slices (top bar, play bar, timeline region, lower panels).
+
+## 2026-12-17 (session 4)
+- Editor frame rebuilt on ui-am (private branch wip-u3-editor, merged to main, strict CI 50030109876). The old SaltyEditorShell is gone from EditorScreen.
+- CI logs: job logs cannot be downloaded from this sandbox (302 to a blocked host). Read them from private main `ci-logs/<run>-1.log` instead; golden candidates are `ci-logs/gallery-<run>-1.tgz`.
+- In AbsentMotion's top bar, Gear and Export exist only with no layer selected; tests must deselect (top-bar Back) first. Two nodes share the description "Back" when a legacy panel is open, so tests use onAllNodes...[0].
+- Interim Tools row is horizontally scrollable: tests need performScrollTo before tapping a chip.
