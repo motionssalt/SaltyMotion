@@ -663,3 +663,7 @@ Newest entries at the bottom. Never rewrite old entries; add a correcting entry 
 ## 2026-12-17 — U3: Export production navigation and v1 choices
 
 U3 remains in progress. Private d1dab9dd3 drives Home → New Project → Editor → Export in MainActivity for a real system-bar capture (Android run 50128126133). Private 53a8e789a adds the named resolution to the summary and stages PNG/JPEG choices while deferring audio-only, sequence, GIF and template/bundle export per inventory A4/N; golden candidates 50128269071 and Android run 50128273527. No candidate is accepted yet. Next: inspect both Android runs and private screenshots, review the Export golden candidates then run strict CI; resolve the remaining Export, Add/Media and timeline conformance gaps before promotion.
+
+## 2026-12-17 — U3: Export production navigation and v1 choices
+
+U3 is still in progress. Both Android 14 runs (50128126133, 50128273527) passed all 11 tests. The new production dark screenshot (1080×2400) and two reviewed Export goldens from 50128269071 are in private 2d05aaa36. Strict CI 50129797365 is pending. The dark system-bar icons are legible; this is not a light-theme or visual conformance pass. Next: read strict CI, capture the production light theme against the reference, complete Export detail pages and the Add/Media and timeline checks. No promotion or APK release.
