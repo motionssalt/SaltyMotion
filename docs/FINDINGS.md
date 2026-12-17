@@ -583,3 +583,7 @@ Newest entries at the bottom. Never rewrite old entries; add a correcting entry 
 - New Project sheet rebuilt on ui-am, merged (private a417ec68e), strict CI 50015621164 green, release run 50016774329 published sm-0.5.9. Not run on an emulator.
 - Decisions: ASSET tab dropped for now; frame rates/resolutions follow AbsentMotion (23.976 gone, tests updated); sheet colours from the Am palette, so the screen golden test skips the light/dark-differ check.
 - Sandbox: a bash call is killed at 300 s; trigger workflows and poll in separate calls.
+
+## 2026-12-17 (session 3, cont.)
+- Project settings sheet on the editor gear (AbsentMotion layout), saved through ProjectRepository.updateSettings from the document, so undo/redo persist too. App settings are now reached from Home only, as in AbsentMotion. Strict CI 50021042570, release run 50021911814 = sm-0.5.10. Not run on an emulator.
+- Editor frame is next: it is the largest U3 item and replaces SaltyEditorShell plus its tests and goldens; do it in slices (top bar, play bar, timeline region, lower panels).

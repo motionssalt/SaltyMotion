@@ -680,7 +680,7 @@
         "id": "U3",
         "title": "App shell rebuilt to spec: Home, project settings, Editor frame, app Settings",
         "status": "in_progress",
-        "notes": "Home screen done on ui-am (CI 50006740422 green, merged). TODO: New Project sheet, project settings sheet, Editor frame, app Settings drawer/page, conformance pages. 2026-12-17: New Project sheet done (private a417ec68e, strict CI 50015621164, release sm-0.5.9, not emulator-tested). Open: saved sizes, link toggle, remember last choice, checkerboard. Next: project settings sheet, Editor frame, app Settings."
+        "notes": "Home screen done on ui-am (CI 50006740422 green, merged). TODO: New Project sheet, project settings sheet, Editor frame, app Settings drawer/page, conformance pages. 2026-12-17: New Project sheet done (private a417ec68e, strict CI 50015621164, release sm-0.5.9, not emulator-tested). Open: saved sizes, link toggle, remember last choice, checkerboard. Next: project settings sheet, Editor frame, app Settings. Project settings sheet done (private ee486adef, strict CI 50021042570, release sm-0.5.10). Open: Version history row (P12), saved sizes, group/asset variants. Next: Editor frame, then app Settings, then conformance."
       },
       {
         "id": "P0",
@@ -810,6 +810,6 @@
       }
     ],
     "known_issues": [],
-    "last_session_note": "New Project sheet shipped in sm-0.5.9. Next: project settings sheet."
+    "last_session_note": "Project settings sheet shipped in sm-0.5.10. Next: Editor frame (spec section 5), replacing SaltyEditorShell."
   }
 }
