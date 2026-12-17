@@ -64,8 +64,10 @@ jobs:
           if [[ "${{ inputs.maven_mirror }}" == true ]]; then
             gradle_opts+=(--init-script "$GITHUB_WORKSPACE/tools/ci/central-mirror.init.gradle")
           fi
-          timeout 1500 tools/ci/run_gradle.sh "${gradle_opts[@]}" :app:connectedDebugAndroidTest
+          test_status=0
+          timeout 1500 tools/ci/run_gradle.sh "${gradle_opts[@]}" :app:connectedDebugAndroidTest || test_status=$?
           adb exec-out run-as com.motionsalt.saltymotion cat files/u3-export-default.png > "$RUNNER_TEMP/u3-export-default.png" || rm -f "$RUNNER_TEMP/u3-export-default.png"
+          exit "$test_status"
       - name: Store log privately
         if: always()
         env:
