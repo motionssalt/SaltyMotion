@@ -15,3 +15,7 @@ The private staging branch now includes reviewed Fill & Color and Export regress
 Next: review the new emulator capture and updated Export candidates before promotion. Remaining U3 gaps include the legacy Media picker and the recorded screen, menu and timeline conformance checks. Export encoding stays disabled pending P11. No physical-device or P13 soak result is claimed.
 
 Latest signed APK prerelease: [sm-0.5.13](https://github.com/motionssalt/SaltyMotion/releases/tag/sm-0.5.13). It does not contain these staged changes. No owner testing is required to resume. Rotate the credential shared in plaintext.
+
+### Follow-up results
+
+The [baseline Android run](https://github.com/motionssalt/SaltyMotion/actions/runs/50109613118) passed all 11 instrumented tests. The [resolution candidate run](https://github.com/motionssalt/SaltyMotion/actions/runs/50109940976) passed, and the two changed Export snapshots were visually reviewed and committed. The [resolution Android run](https://github.com/motionssalt/SaltyMotion/actions/runs/50109945145) passed the emulator step but failed while storing evidence privately. The baseline strict workflow failed and log recovery did not recover the error. [Strict verification of the reviewed revision](https://github.com/motionssalt/SaltyMotion/actions/runs/50111058586) and [screenshot recovery verification](https://github.com/motionssalt/SaltyMotion/actions/runs/50111576094) are the next checks. No emulator screenshot match or signed APK release is claimed.
