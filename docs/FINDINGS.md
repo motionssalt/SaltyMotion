@@ -593,3 +593,10 @@ Newest entries at the bottom. Never rewrite old entries; add a correcting entry 
 - CI logs: job logs cannot be downloaded from this sandbox (302 to a blocked host). Read them from private main `ci-logs/<run>-1.log` instead; golden candidates are `ci-logs/gallery-<run>-1.tgz`.
 - In AbsentMotion's top bar, Gear and Export exist only with no layer selected; tests must deselect (top-bar Back) first. Two nodes share the description "Back" when a legacy panel is open, so tests use onAllNodes...[0].
 - Interim Tools row is horizontally scrollable: tests need performScrollTo before tapping a chip.
+
+## 2026-12-17 (session 5): U3 Layer Tools page and Add popup
+- Intent: replace the interim chip row and Add page with the AbsentMotion Tools page and Add popup (private branch wip-u3-tools, CI run 50032297538).
+- Decision: panels with no AbsentMotion tile (Layers, Canvas & Guides) moved to the layer menu; the curve editor is an extra "Easing" tile until Transform has its Easing button; the old Project info panel is no longer reachable (project settings covers it).
+- Decision: unbuilt tiles (Fill & Color for non-text, Frame & Shadow, Presets, non-text Effects, Volume, Freehand, Vector) are shown in place but disabled, so positions match AbsentMotion.
+- Decision: quick tool "Move to playhead" moves the layer so its nearer edge lands on the playhead.
+- Decision: the Text add tab is gone; Text is the Add popup's rail button, as in AbsentMotion.
