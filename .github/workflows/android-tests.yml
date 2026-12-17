@@ -66,7 +66,11 @@ jobs:
           fi
           test_status=0
           timeout 1500 tools/ci/run_gradle.sh "${gradle_opts[@]}" :app:connectedDebugAndroidTest || test_status=$?
-          adb exec-out run-as com.motionsalt.saltymotion cat files/u3-export-default.png > "$RUNNER_TEMP/u3-export-default.png" || rm -f "$RUNNER_TEMP/u3-export-default.png"
+          if adb pull /data/local/tmp/u3-export-default.png "$RUNNER_TEMP/u3-export-default.png" >/dev/null 2>&1; then
+            if [[ "$(xxd -p -l 8 "$RUNNER_TEMP/u3-export-default.png")" != 89504e470d0a1a0a ]]; then
+              rm -f "$RUNNER_TEMP/u3-export-default.png"
+            fi
+          fi
           exit "$test_status"
       - name: Store log privately
         if: always()
