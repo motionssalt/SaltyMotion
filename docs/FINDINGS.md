@@ -624,3 +624,7 @@ Newest entries at the bottom. Never rewrite old entries; add a correcting entry 
 - New file ui-am AmTransformPanel.kt (state hoisted); app glue in EditingPanels.kt TransformPanel keeps test tag panel_transform. Edits.resetProps added with a unit test (one undo step, drops keys).
 - Decision: no Skew tab (no model field), Tilt is DROP; Fit/Fill/Stretch/Flip removed from this panel and need an AbsentMotion location (logged in known_issues).
 - Private branch wip-u3-transform ee30a7c8f; strict ci dispatched, run 50049822684. Sandbox cannot compile; CI is the compiler.
+
+## 2026-12-17 (session 7) result
+- CI 50049822684 green on first run; merged to private main 387639ba5. Transform panel gate (golden, gesture test, conformance page) still open; do it with the next golden_candidates run together with the Opacity panel.
+- Sandbox facts: no Android SDK locally, so CI is the compiler; git identity must be set per clone; poll CI in separate bash calls (300 s limit).
