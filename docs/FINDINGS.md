@@ -671,3 +671,7 @@ U3 is still in progress. Both Android 14 runs (50128126133, 50128273527) passed 
 ## 2026-12-18 - U3: New Layer Length setting
 
 Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMotion `defaultLayerDuration`, default 2 s, choices 1-10,15,20,25,30,45,60) to AppSettings, SettingsStore (invalid values fall back to 2) and the Editor settings page; persistence test extended. CI run 50179885900 green (dispatch ci.yml with ref=wip-settings-layer-length; poll in loops under 300 s, a single bash call over 300 s is killed). Merged to private main b2eae677f. Decision: not yet applied to layer creation, because addTextLayer uses a fixed 5 s and tests cover it; wiring is the next step. Remaining U3 and all P3-P13 work is unchanged.
+
+## 2026-12-18 - U3: New Layer Length applied
+
+`addTextLayer` now uses `EditorPanelContext.defaultLayerDurationUs` (from AppSettings via EditorScreen); media layers with unknown length (images) use it too, videos keep source length. This replaces the fixed 5 s. New `NewLayerLengthTest` checks 2 s and 30 s. CI 50181527117 green. Shape layers are not yet created by any UI path, so nothing to wire there; do it when P6 adds them.
