@@ -612,3 +612,9 @@ Newest entries at the bottom. Never rewrite old entries; add a correcting entry 
 - Found private branch wip-u3-appsettings (7fb2711e7) finished but unreviewed; golden candidates from run 50038339096 reviewed here, accepted and merged (private b394df257). Strict ci dispatched on main.
 - release_smoke.py now expects "Advanced settings" and "Playback and preview".
 - Decision: no AbsentMotion capture of that page exists, so conformance is against spec section 4 (logged fallback).
+
+## 2026-12-17 — session 6 results
+- Settings page: sm-0.5.12, smoke 50042425931 passed.
+- Decision: New Project defaults are AbsentMotion's (1:1, 1080p, 60 fps, black), remembered in AppSettings np*. Strict CI 50042455335, release 50043462657 (sm-0.5.13).
+- Golden candidate mode runs only gallery/screen goldens; run strict ci afterwards for gesture tests. Logs/galleries land on private main.
+- Next: Transform panel (spec section 8).
