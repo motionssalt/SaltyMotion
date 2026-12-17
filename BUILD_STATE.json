@@ -839,6 +839,6 @@
       "Not tested on a physical phone",
       "Transform panel has no Skew tab (no model field); Fit/Fill/Stretch/Flip buttons of the attempt-1 panel are no longer in the panel (flip and fit need an AbsentMotion home, to place in the quick tools or layer menu)"
     ],
-    "last_session_note": "U3 remains open. Private wip-u3-integration combines Fill & Color and Export, then corrects Export against the existing real capture. Retrieve candidate runs 50104329105 and 50104657328, review new Fill and Export images, update baselines and conformance, then dispatch strict CI and Android emulator verification before promoting. Remaining U3 work precedes P3."
+    "last_session_note": "U3 remains open. Private wip-u3-integration includes the capture-led Export correction and a fix for the missing Fill golden test. Review candidates from run 50105280891, then commit only the Fill/Export baselines and run strict CI. Android run 50105084838 exercises Export touch input and is set up to save ci-logs/export-50105084838-1.png privately. Review that comparison; do not promote or release until verification passes."
   }
 }
