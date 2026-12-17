@@ -667,3 +667,7 @@ U3 remains in progress. Private d1dab9dd3 drives Home → New Project → Editor
 ## 2026-12-17 — U3: Export production navigation and v1 choices
 
 U3 is still in progress. Both Android 14 runs (50128126133, 50128273527) passed all 11 tests. The new production dark screenshot (1080×2400) and two reviewed Export goldens from 50128269071 are in private 2d05aaa36. Strict CI 50129797365 is pending. The dark system-bar icons are legible; this is not a light-theme or visual conformance pass. Next: read strict CI, capture the production light theme against the reference, complete Export detail pages and the Add/Media and timeline checks. No promotion or APK release.
+
+## 2026-12-18 - U3: New Layer Length setting
+
+Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMotion `defaultLayerDuration`, default 2 s, choices 1-10,15,20,25,30,45,60) to AppSettings, SettingsStore (invalid values fall back to 2) and the Editor settings page; persistence test extended. CI run 50179885900 green (dispatch ci.yml with ref=wip-settings-layer-length; poll in loops under 300 s, a single bash call over 300 s is killed). Merged to private main b2eae677f. Decision: not yet applied to layer creation, because addTextLayer uses a fixed 5 s and tests cover it; wiring is the next step. Remaining U3 and all P3-P13 work is unchanged.
