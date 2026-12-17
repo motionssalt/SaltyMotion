@@ -571,3 +571,8 @@ Newest entries at the bottom. Never rewrite old entries; add a correcting entry 
 ## 2026-12-16T02:30Z
 - Upstream onboarding starts a 16-step tutorial that covered editor captures; Back shows "Leave the tutorial?" then Leave. Script updated.
 - Decision: the AbsentMotion-styled library is a new private module `ui-am`, not a restyle of salty-graphics (keeps that app unaffected). CI ref input accepts wip branches; run 49696687716 green incl. ui-am tests.
+
+## 2026-12-17 — PROMPT_6 session 2: state check and cleanup
+- Access method that works in this sandbox: unauthenticated api.github.com is rate-limited (403, 60/h shared IP); with the PAT in an env var it returns 200 for SaltyMotion (public, fork=false), saltymotion-signing (private) and salty-graphics, all with admin/push. Git over HTTPS works using `GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader GIT_CONFIG_VALUE_0="AUTHORIZATION: basic <base64 x-access-token:PAT>"`; the token is never in a URL, file or log.
+- Latest main CI runs 49706002323 and 49706721143 are green. No emulator locally (no KVM): UI conformance captures must run on Actions.
+- U1 closed (duplicate captures removed, see private INDEX.md). U2 closed. U3 started; no U3 code pushed yet.
