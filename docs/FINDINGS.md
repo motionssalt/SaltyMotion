@@ -675,3 +675,9 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 ## 2026-12-18 - U3: New Layer Length applied
 
 `addTextLayer` now uses `EditorPanelContext.defaultLayerDurationUs` (from AppSettings via EditorScreen); media layers with unknown length (images) use it too, videos keep source length. This replaces the fixed 5 s. New `NewLayerLengthTest` checks 2 s and 30 s. CI 50181527117 green. Shape layers are not yet created by any UI path, so nothing to wire there; do it when P6 adds them.
+
+## 2026-12-18 - U3: Allow landscape and Tap-dimmed-background-closes
+- Added AppSettings.allowLandscape (default false) and scrimCloses (default true), persisted in settings.json (missing keys fall back to defaults, tested in RepositoryTest). Settings > Editor shows both as switch rows with AbsentMotion's labels.
+- Applied: SaltyMotionApp sets requestedOrientation (PORTRAIT or FULL_USER); ui-am LocalAmScrimCloses disables scrim dismissal in AmOverlay and AmDialog (dismissOnClickOutside). Popup menus are unchanged.
+- CI run 50187121414 green on wip-u3-behaviour-switches, merged to private main. Dispatch recipe: POST /actions/workflows/ci.yml/dispatches {"ref":"main","inputs":{"ref":"<branch>"}}, poll the run in loops under 300 s.
+- Still "Not available yet" in Settings: Theme color, App font, Videos/GIFs folder, Sounds folder, Backup, Language, Help. Next: Export detail pages, Add/Media popup restyle, Animate/Transition buttons, light-theme conformance capture. P3 to P13 untouched.
