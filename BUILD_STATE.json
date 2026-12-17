@@ -680,7 +680,7 @@
         "id": "U3",
         "title": "App shell rebuilt to spec: Home, project settings, Editor frame, app Settings",
         "status": "in_progress",
-        "notes": ""
+        "notes": "Home screen done on ui-am (CI 50006740422 green, merged). TODO: New Project sheet, project settings sheet, Editor frame, app Settings drawer/page, conformance pages."
       },
       {
         "id": "P0",
@@ -796,9 +796,14 @@
         "date": "2026-12-17",
         "decision": "Removed duplicate first-run reference captures; kept the 11 tutorial-free ones as conformance references.",
         "reason": "md5 showed 5+ byte-identical frames hiding behind the tutorial overlay; they would make false conformance comparisons."
+      },
+      {
+        "date": "2026-12-17",
+        "decision": "Dialogs in feature screens use in-tree AmOverlay/AmInlineDialog/AmTextInputDialog, not window Dialog.",
+        "reason": "Window Dialog hangs Compose idle under Robolectric (AppNotIdleException); architecture guard also bans raw Dialog/Popup/material imports in feature code."
       }
     ],
     "known_issues": [],
-    "last_session_note": "Session 2 (2026-12-17): verified GitHub access with PAT (public repo is already non-fork), cleaned U1 captures, marked U1 and U2 done, started U3. NEXT: in private repo build app shell on main per ABSENTMOTION_UI_SPEC sections 2-4 (Home, project settings, Editor frame, app Settings) from ui-am components; add conformance pages under docs/ui-reference/conformance/; then P0 verify, P3 onward. Shell needs GIT_CONFIG_* extraheader auth (see FINDINGS 2026-12-17)."
+    "last_session_note": "Session 2 cont.: Home rebuilt and merged (priv main). NEXT: U3 New Project sheet, project settings, Editor frame, Settings; tests must use useUnmergedTree for merged text and SetText semantics instead of performTextReplacement on am fields. CI polling: keep each bash call under 300 s."
   }
 }
