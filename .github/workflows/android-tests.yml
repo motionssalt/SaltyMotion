@@ -65,11 +65,16 @@ jobs:
             gradle_opts+=(--init-script "$GITHUB_WORKSPACE/tools/ci/central-mirror.init.gradle")
           fi
           timeout 1500 tools/ci/run_gradle.sh "${gradle_opts[@]}" :app:connectedDebugAndroidTest
+          adb exec-out run-as com.motionsalt.saltymotion cat files/u3-export-default.png > "$RUNNER_TEMP/u3-export-default.png" || rm -f "$RUNNER_TEMP/u3-export-default.png"
       - name: Store log privately
         if: always()
         env:
           PRIVATE_LOG_KEY: ${{ secrets.PRIVATE_LOG_KEY }}
         run: |
           if [ -f "$RUNNER_TEMP/gradle.log" ]; then
-            tools/ci/push_private.sh "ci-logs/android-it-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.log" "$RUNNER_TEMP/gradle.log"
+            files=("ci-logs/android-it-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.log" "$RUNNER_TEMP/gradle.log")
+            if test -s "$RUNNER_TEMP/u3-export-default.png"; then
+              files+=("ci-logs/export-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.png" "$RUNNER_TEMP/u3-export-default.png")
+            fi
+            tools/ci/push_private.sh "${files[@]}"
           fi
