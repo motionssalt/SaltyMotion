@@ -607,3 +607,8 @@ Newest entries at the bottom. Never rewrite old entries; add a correcting entry 
 - P0 verified and closed (evidence in BUILD_STATE queue entry).
 - Gotcha: this sandbox shell has no brace expansion; list files explicitly when copying goldens.
 - Golden flow: a test with `prepare` steps (ScreensGoldenTest) captures screens that need taps first.
+
+## 2026-12-17T11:15Z — session 6: app Settings page
+- Found private branch wip-u3-appsettings (7fb2711e7) finished but unreviewed; golden candidates from run 50038339096 reviewed here, accepted and merged (private b394df257). Strict ci dispatched on main.
+- release_smoke.py now expects "Advanced settings" and "Playback and preview".
+- Decision: no AbsentMotion capture of that page exists, so conformance is against spec section 4 (logged fallback).
