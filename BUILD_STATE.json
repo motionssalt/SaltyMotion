@@ -851,6 +851,6 @@
       "Not tested on a physical phone",
       "Transform panel has no Skew tab (no model field); Fit/Fill/Stretch/Flip buttons of the attempt-1 panel are no longer in the panel (flip and fit need an AbsentMotion home, to place in the quick tools or layer menu)"
     ],
-    "last_session_note": "2026-12-18: Allow landscape and scrim-closes settings added and applied (CI 50187121414 green, merged to private main). U3 still in progress. Next: Theme color, App font, folder rows, Export detail pages, Add/Media popup restyle, Animate/Transition buttons, light-theme conformance capture. P3-P13 pending. No APK release. Session ended here: resume at the U3 open list above, then P3."
+    "last_session_note": "2026-12-20: Theme color presets done (CI 50552976157 green, merged to private main). U3 still in progress. Next: App font, folder rows, Export detail pages, Add/Media popup restyle, Animate/Transition buttons, light-theme conformance capture, then P3. No APK release."
   }
 }
