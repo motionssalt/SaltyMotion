@@ -686,3 +686,6 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 - Added AppSettings.accentArgb (null or one of four presets: Blue, Green, Purple, Pink), persisted in settings.json (unknown values fall back to null, tested in RepositoryTest). New ui-am LocalAmAccent; AmTheme now applies AmAccents.apply to whatever palette it receives, so Home, Editor and Settings follow it. SaltyMotionApp provides it from settings. Settings > Customization > Theme color row replaces "Not available yet".
 - CI run 50552976157 green (dispatch ci.yml with ref=main, inputs.ref=wip-theme-color; the branch must be pushed BEFORE dispatching, else the run fails on a missing ref). Merged to private main by fast-forward.
 - Not done: custom theme JSON import, App font. Still open in U3: App font, folder rows, Export detail pages, Add/Media popup restyle, Animate/Transition buttons, light-theme conformance capture. P3 to P13 untouched. No APK release.
+
+## 2026-12-20 - Build report delivery
+- uploads.github.com is blocked from the builder sandbox (empty response), so release asset upload fails. The session report is in the body of pre-release build-report-2026-12-20-1 and in reports/BUILD_REPORT_2026-12-20.md. A workflow could upload assets from Actions if an asset is required.
