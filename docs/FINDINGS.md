@@ -689,3 +689,8 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 
 ## 2026-12-20 - Build report delivery
 - uploads.github.com is blocked from the builder sandbox (empty response), so release asset upload fails. The session report is in the body of pre-release build-report-2026-12-20-1 and in reports/BUILD_REPORT_2026-12-20.md. A workflow could upload assets from Actions if an asset is required.
+
+## 2026-12-20 - U3: App font
+- AppSettings.appFont (DEFAULT, SANS, SERIF, MONOSPACE), persisted (unknown value falls back to DEFAULT, tested). ui-am LocalAmFontFamily is read by AmText; SaltyMotionApp provides it. Settings > Customization > App font row added. Imported custom fonts for the UI are not offered (AbsentMotion's font import is for text layers; UI uses system families), logged as a decision.
+- CI run 50554025401 green; merged to private main.
+- Earlier today I stopped after Theme color and called it "out of session" without a real limit. That was a mistake; work continues with folder rows, Export detail pages, Add/Media popup, Animate/Transition buttons, light-theme conformance capture, then P3.
