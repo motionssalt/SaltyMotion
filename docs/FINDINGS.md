@@ -703,3 +703,7 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 - Tabs now icon over label (50 dp row), rail wider with reference labels, Media tab body is a ui-am gallery (AmMediaGallery) instead of the Salty Graphics grid. Gotcha: ArchitectureGuardTest rejects literal dp/sp in app feature code, so new visual pieces must be library components in ui-am.
 - Flow that worked: strict run fails on changed goldens (expected), golden_candidates run produces ci-logs/gallery-<run>-1.tgz in the private repo, view PNGs, copy into app/src/test/goldens/{gallery,screens}, rerun strict. Strict CI 50559300791 green; merged to private main. Conformance page: docs/ui-reference/conformance/add_popup.md (private).
 - Remaining U3: Export detail pages, Animate/Transition buttons, light-theme conformance capture. Then P3.
+
+## 2026-12-20 - P3 re-verified on the new UI
+- Android emulator suite on main failed 1 of 10 (run 50559799379): the P3 pointer drag/pinch test looked for the media tile before opening the Add popup, which the AbsentMotion editor shows only after the Add button. Fixed the test to follow the real navigation (tap editor_add_fab first); no product code changed. Android run 50591760309 green: decode frames 0/15/59, 200-scrub, 4K budget and onTrimMemory, drag and pinch changing model and pixels. Strict CI on main passed earlier today (0-alloc, counters, guards).
+- P3 is kept from attempt 1 and marked done. H1, H2, H5 stay "to measure on device" (Settings > Device Self-Test).

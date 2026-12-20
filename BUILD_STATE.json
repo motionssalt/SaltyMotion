@@ -691,13 +691,13 @@
       {
         "id": "P3",
         "title": "Engine core: decode, compositor, preview, memory budget, import (verify/keep or redo)",
-        "status": "in_progress",
-        "notes": ""
+        "status": "done",
+        "notes": "Kept from attempt 1; re-verified on the new UI 2026-12-20: Android run 50591760309 green (10/10), strict CI green. Gesture test fixed to open the Add popup first."
       },
       {
         "id": "P4",
         "title": "Timeline, layers, transform, keyframes, curves, markers, time remap",
-        "status": "pending",
+        "status": "in_progress",
         "notes": ""
       },
       {
@@ -870,7 +870,7 @@
       "Not tested on a physical phone",
       "Transform panel has no Skew tab (no model field); Fit/Fill/Stretch/Flip buttons of the attempt-1 panel are no longer in the panel (flip and fit need an AbsentMotion home, to place in the quick tools or layer menu)"
     ],
-    "last_session_note": "2026-12-20: Theme color, App font, folder rows, Add popup restyle done (CI green, merged). U3 in progress. Next: Animate/Transition buttons, Export detail pages, light-theme conformance capture, then P3. P3 import and P11 export must honour videoFolderUri/soundFolderUri.",
-    "current_item": "P3"
+    "last_session_note": "2026-12-20: U3 closed, P3 re-verified and done. Now P4 (timeline, layers, transform, keyframes, curve editor, markers, time remap). Check what attempt 1 left in core-model (History, keyframes, ParamEvaluator) and the AbsentMotion timeline (AmTimeline.kt) before building.",
+    "current_item": "P4"
   }
 }
