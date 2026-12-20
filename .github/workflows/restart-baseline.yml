@@ -38,7 +38,14 @@ jobs:
       - name: Install pinned Android build tools
         run: |
           set -eu
-          sdkmanager 'platform-tools' 'platforms;android-37.0' 'build-tools;37.0.0' 'cmake;3.31.6' 'ndk;30.0.16248370' > "$RUNNER_TEMP/sdk.log" 2>&1 || { echo 'Android SDK installation failed'; exit 1; }
+          sdk_dir="$RUNNER_TEMP/android-cli"
+          mkdir -p "$sdk_dir"
+          curl -fsSL --retry 3 -o "$sdk_dir/tools.zip" https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+          echo "2d2d50857e4eb553af5a6dc3ad507a17adf43d115264b1afc116f95c92e5e258  $sdk_dir/tools.zip" | sha256sum -c -
+          unzip -q "$sdk_dir/tools.zip" -d "$sdk_dir"
+          sdk="$sdk_dir/cmdline-tools/bin/sdkmanager"
+          yes | "$sdk" --sdk_root="$ANDROID_HOME" --licenses >> "$RUNNER_TEMP/sdk.log" 2>&1
+          "$sdk" --sdk_root="$ANDROID_HOME" --channel=3 'platform-tools' 'platforms;android-37.0' 'build-tools;37.0.0' 'cmake;3.31.6' 'ndk;30.0.16248370' >> "$RUNNER_TEMP/sdk.log" 2>&1 || { tail -n 15 "$RUNNER_TEMP/sdk.log"; exit 1; }
       - name: Unit tests and native release build
         run: tools/ci/restart_baseline.sh
       - name: Sign and verify APKs against Classic certificate

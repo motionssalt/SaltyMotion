@@ -820,3 +820,6 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 ## 2026-12-20 — Stage 1 native CI dispatched
 - Workflow `d1b00b6`; GitHub first returned 404 while indexing, then registered the workflow and accepted exact-source dispatch [50677580020](https://github.com/motionssalt/SaltyMotion/actions/runs/50677580020). Shell syntax, workflow YAML and Git whitespace checks passed locally; these checks do not establish Android build or runtime correctness.
 - ARM release uses upstream compatibility tier at minSdk 26 for both ABIs; the universal APK combines the same two native architectures. Exact signing certificate check must pass before upload. Upstream Foss (minSdk 33) and x86_64 options remain in source.
+
+## 2026-12-20 — Stage 1 SDK setup retry
+- Run 50677580020 checked out the pinned candidate but failed at SDK installation before tests; signing and publishing were skipped. Replaced bare runner `sdkmanager` with upstream’s checksum-pinned command-line tools, explicit SDK root and SDK preview-channel resolution. SDK-only diagnostics can be logged publicly without exposing source.
