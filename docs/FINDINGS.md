@@ -759,3 +759,4 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 - Run \`50611479917\` caught 3 expected items: \`LayerToolsModelTest\` updated to expect Effects enabled (presets still null), moved \`AmEffectParamsScaffold\` into \`ui-am\` to pass \`ArchitectureGuardTest\`, and captured updated \`screen_editor_tools_*.png\` goldens via run \`50612080754\`.
 - Strict CI run \`50612403550\` passed green (\`completed success\`). Merged \`wip-p7\` into private \`main\` (\`171a705\`).
 - Marked P7 \`done\` and P8 \`in_progress\` in \`BUILD_STATE.json\` (\`rewrite_build_v2\`).
+- Correction: initial shallow fetch gave `refusing to merge unrelated histories`; deepened fetch (`--depth 40`), merged `wip-p7` into private `main` at **`9477862`**, and pushed.
