@@ -698,7 +698,7 @@
         "id": "P4",
         "title": "Timeline, layers, transform, keyframes, curves, markers, time remap",
         "status": "in_progress",
-        "notes": "2026-12-20: engine kept from attempt 1. UI rebuild in progress: timeline bar move/trim/snap done (CI 50593128537). Open: row scroll, lift/reorder, keyframe rows, marker interactions, Layers/Markers/Speed panels, curve editor and canvas overlay on ui-am, conformance pages, acceptance tests."
+        "notes": "2026-12-20: engine kept. UI rebuild in progress: timeline bar move/trim/snap (CI 50593128537), keyframe property rows (50595996285), marker interactions (50596924925) done. Open: row scroll, lift/reorder, Layers/Markers/Speed panels, curve editor and canvas overlay on ui-am, conformance pages, acceptance tests."
       },
       {
         "id": "P5",
@@ -870,7 +870,7 @@
       "Not tested on a physical phone",
       "Transform panel has no Skew tab (no model field); Fit/Fill/Stretch/Flip buttons of the attempt-1 panel are no longer in the panel (flip and fit need an AbsentMotion home, to place in the quick tools or layer menu)"
     ],
-    "last_session_note": "2026-12-20: P3 done. P4 UI in progress: timeline bar move/trim/snap merged (CI 50593128537). Next: keyframe rows under selected layer in AmTimeline, marker flags and colour menu, then Layers panel, Markers panel, Speed panel, curve editor on ui-am (replace EditingPanels.kt Salty usage), canvas selection overlay (PreviewCanvasHost), conformance pages, P4 acceptance tests.",
+    "last_session_note": "2026-12-20: P4 UI in progress; timeline bars, keyframe rows, marker interactions merged. Next: Speed panel and Layers panel on ui-am (replace Salty usage in EditingPanels.kt), curve editor on ui-am, canvas selection overlay, conformance pages, acceptance tests, then P5 re-skin.",
     "current_item": "P4"
   }
 }
