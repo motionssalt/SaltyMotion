@@ -1017,11 +1017,12 @@
    "Preserved old private main as attempt-1-new-engine and promoted a byte-identical, parentless upstream import using an exact lease.",
    "Package the Android compatibility tier for arm64-v8a, armeabi-v7a and both in one APK; preserve upstream separate Foss and x86_64 build options. Compatibility minSdk stays 26; modern Foss is 33.",
    "Stage 2 static catalogue (tools/parity/extract_catalogue.py, private 454760b1e) derived from code; outputs in docs/parity/static. Runtime capture (emulator) still pending baseline APK.",
-   "Stage 2 capture design: label-based crawler (tools/parity/crawl.py) discovers screens depth-first through the real input path on an x86_64 foss DEBUG build (upstream debug hooks give scene loading via intent extras xml/frame/still/select/openexport/openeffects; onboarding=done skips first run); replay mode re-reaches each recorded path on other sizes/themes. Golden stills via upstream's own `still` hook (tools/parity/stills.py). Layout gate = tools/parity/layout_diff.py (8 dp / 15 percent, exceptions file). All unit-tested without an emulator."
+   "Stage 2 capture design: label-based crawler (tools/parity/crawl.py) discovers screens depth-first through the real input path on an x86_64 foss DEBUG build (upstream debug hooks give scene loading via intent extras xml/frame/still/select/openexport/openeffects; onboarding=done skips first run); replay mode re-reaches each recorded path on other sizes/themes. Golden stills via upstream's own `still` hook (tools/parity/stills.py). Layout gate = tools/parity/layout_diff.py (8 dp / 15 percent, exceptions file). All unit-tested without an emulator.",
+   "Storage permissions: compat manifest keeps upstream READ_EXTERNAL_STORAGE (maxSdk 32) and WRITE_EXTERNAL_STORAGE (maxSdk 28) only; no broad MANAGE_EXTERNAL_STORAGE. Kept for behavioural parity on Android 8-12 where SAF-only import would change behaviour; flagged in IDEAS_FOR_VICTOR for later."
   ],
   "known_issues": [
    "Baseline unit tests, signing and release not verified at checkpoint; no parity claims.",
-   "Compatibility manifests retain upstream legacy storage permissions on older Android; SAF-only release requirement not verified."
+   "Baseline CI: ncnn nested submodule fix pushed (061b4e8+1); reruns in progress."
   ],
   "last_session_note": "Session 3: baseline run 50677663330 still building at last poll. Wrote Stage 2 tooling + capture workflow. Next: dispatch stage2-capture for source 26ba92c4961394f182852f13fff47bbaecf11c4c, read results, fix crawler against real device output.",
   "baseline": {
