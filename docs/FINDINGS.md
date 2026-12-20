@@ -801,3 +801,8 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 
 ## 2026-12-20 — Fix round 1 intake
 - Authenticated GitHub metadata reads returned HTTP 200 for both repositories and HTTPS cloning succeeded. Public baseline `6def016`; private baseline `181591a`. The archived brief has its credential redacted. No host frontend changes. Starting F9.
+
+## 2026-12-20 — F9 navigation candidate
+- Static reproduction: Editor and Self-Test lacked a `BackHandler`; Settings handled only subgroup Back, so Android could finish the Activity on the root of those screens. Export and New Project already had handlers.
+- Upstream `69db0ce` EditorBody and EditorActions close preview/modal/tool state before clearing selection and then exiting the editor. The private repo already contains the reference capture and spec; no new upstream capture necessary for orientation.
+- Private candidate `fa1e6b4` adds overlay-first routing, panel subpage handling and Self-Test parent restoration, plus `SystemBackNavigationTest` through `OnBackPressedDispatcher`. Strict run `50673088367` dispatched. An earlier dispatch `50673077268` preceded the successful push and is not candidate evidence.

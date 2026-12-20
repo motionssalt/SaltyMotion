@@ -896,8 +896,8 @@
       {
         "id": "F9",
         "title": "System back navigation",
-        "status": "pending",
-        "notes": ""
+        "status": "in_progress",
+        "notes": "Editor and Self-Test had no dispatcher callback; Settings handled only subgroups. Added editor overlay-first routing and return to Advanced settings from Self-Test. Candidate fa1e6b4; strict CI 50673088367 pending."
       },
       {
         "id": "F8",
@@ -970,6 +970,6 @@
       "Retain the existing repository structure and redact credentials from the archived prompt."
     ],
     "known_issues": [],
-    "last_session_note": "GitHub metadata access verified for both repositories; beginning F9."
+    "last_session_note": "F9 candidate pushed and awaiting strict CI."
   }
 }
