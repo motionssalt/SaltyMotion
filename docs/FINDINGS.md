@@ -719,3 +719,14 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 - Markers: tap flag selects and seeks, drag moves (Edits.moveMarker, snaps to playhead/markers/layer edges), long-press a flag opens the colour menu (AmMenuPopup, nine colours, Delete marker), long-press empty ruler adds a marker at that time. DECISION: AbsentMotion's fork has no visible add-marker button in the play bar, so ruler long-press is the add path. CI 50596924925 green, merged to private main.
 - Gotcha: inside awaitEachGesture use the scope's own withTimeoutOrNull; kotlinx.coroutines.withTimeoutOrNull fails with "Restricted suspending functions".
 - Still open in P4 UI: row scroll and long-press lift/reorder, Layers/Markers/Speed panels, curve editor and canvas selection overlay on ui-am, conformance pages, acceptance tests.
+
+## 2026-12-20 - P4 UI: vertical row scroll and long-press lift/reorder
+- Added vertical row scrolling (`scrollY` clamped via `AmTimelineLayout.maxScroll`/`clampScroll`, clipping rows strictly below the ruler so `scrollY == 0` stays pixel-identical) and long-press lift/reorder (`dragMode == 6`, accent insertion indicator line, `AmTimelineLayout.reorderTargetIndex`) to `ui-am/AmTimeline.kt`, wired to `Edits.reorderLayer` in `EditorScreen.kt` (converting display top-first index to document bottom-first index).
+- Real-pointer tests added in `AmTimelineEditTest.kt` (`verticalScrollBringsLowerLayerIntoViewAndHitsCorrectly`, `longPressAndDragVerticallyReordersLayer`, `reorderTargetAndScrollClampHelpers`).
+- Strict CI run `50599182632` green; merged to private `main` (`ad4ee0f`).
+- Pitfall: do not dispatch two `ci.yml` runs concurrently or push to private `main` while `push_private.sh` runs (run `50599499772` hit a push race when saving its log).
+
+## 2026-12-20 - P4 UI: Layers, Markers, Speed, Easing, ProjectSettings panels and canvas overlays on ui-am
+- Added `AmP4Panels.kt` (`AmBadge`, `AmPanelBar`, `AmPanelActionButton`, `AmLayersPanel`, `AmMarkersPanel`, `AmSpeedPanel`, `AmEasingPanel` with 201-sample curve canvas + overshoot toggle allowing Y beyond 0..1 + numeric keypad validation + reverse curve, `AmProjectSettingsPanel`) and `AmP4Overlays.kt` (`AmCanvasGuidesOverlay`, `AmSelectionBox`, `AmTransformSelectionOverlay`, `AmPreviewFallbackBox`, `AmPreviewOverlayStack`) in `ui-am`.
+- Rewrote `EditingPanels.kt` and `PreviewCanvasHost.kt` to have zero Salty Graphics imports while preserving all existing test tags. Added `AmP4PanelsTest.kt` covering real-pointer gestures for Layers, Markers, Speed, Easing overshoot handle drag, and Transform selection overlay drag/lock.
+- First attempt (run `50599499772`) caught two Kotlin errors: `Am.OnDark` read inside `DrawScope` in `AmP4Overlays.kt` and duplicate `modifier` args on two `Row` calls in `AmP4Panels.kt`. Fixed on `wip-p4-panels` (`e25c4ea`) and re-dispatched CI.
