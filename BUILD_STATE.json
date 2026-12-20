@@ -977,7 +977,7 @@
   "restart_v1": {
     "queue": {
       "S0": "done",
-      "S1": "in_progress",
+      "S1": "done",
       "S2": "pending",
       "S3": "pending",
       "S4": {
@@ -1018,7 +1018,8 @@
       "Package the Android compatibility tier for arm64-v8a, armeabi-v7a and both in one APK; preserve upstream separate Foss and x86_64 build options. Compatibility minSdk stays 26; modern Foss is 33.",
       "Stage 2 static catalogue (tools/parity/extract_catalogue.py, private 454760b1e) derived from code; outputs in docs/parity/static. Runtime capture (emulator) still pending baseline APK.",
       "Stage 2 capture design: label-based crawler (tools/parity/crawl.py) discovers screens depth-first through the real input path on an x86_64 foss DEBUG build (upstream debug hooks give scene loading via intent extras xml/frame/still/select/openexport/openeffects; onboarding=done skips first run); replay mode re-reaches each recorded path on other sizes/themes. Golden stills via upstream's own `still` hook (tools/parity/stills.py). Layout gate = tools/parity/layout_diff.py (8 dp / 15 percent, exceptions file). All unit-tested without an emulator.",
-      "Storage permissions: compat manifest keeps upstream READ_EXTERNAL_STORAGE (maxSdk 32) and WRITE_EXTERNAL_STORAGE (maxSdk 28) only; no broad MANAGE_EXTERNAL_STORAGE. Kept for behavioural parity on Android 8-12 where SAF-only import would change behaviour; flagged in IDEAS_FOR_VICTOR for later."
+      "Storage permissions: compat manifest keeps upstream READ_EXTERNAL_STORAGE (maxSdk 32) and WRITE_EXTERNAL_STORAGE (maxSdk 28) only; no broad MANAGE_EXTERNAL_STORAGE. Kept for behavioural parity on Android 8-12 where SAF-only import would change behaviour; flagged in IDEAS_FOR_VICTOR for later.",
+      "S1 done: baseline = upstream v5.6.0 compat tier, renamed only. NOT yet verified by running on a device: Stage 2 stills/crawl are the first runtime check."
     ],
     "known_issues": [
       "Baseline unit tests, signing and release not verified at checkpoint; no parity claims.",
@@ -1031,8 +1032,17 @@
       "sdk_min": 26,
       "parity_screens_checked": 0,
       "parity_total": null,
-      "ci_status": "in_progress",
-      "first_ci_failed_stage": "Sign and verify (silent checks); fixed 9d4c9ba"
+      "ci_status": "success",
+      "first_ci_failed_stage": "Sign and verify (silent checks); fixed 9d4c9ba",
+      "release": "https://github.com/motionssalt/SaltyMotion/releases/tag/restart-0.1.6.1",
+      "version": "0.1.6.1",
+      "versionCode": 80000601,
+      "apk_sizes_mb": {
+        "universal": 82.7,
+        "arm64-v8a": 71.8,
+        "armeabi-v7a": 68.3
+      },
+      "verified": "compat JVM unit tests, 3 R8 release builds, apksigner v2/v3, cert fingerprint matches Classic key (verify_cert.sh), badging package/versionCode/minSdk 26, ABI contents per APK"
     },
     "stage2": {
       "static_catalogue": "done",

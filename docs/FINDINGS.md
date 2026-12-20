@@ -869,3 +869,6 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
   2. Compose draws controls as an unlabelled clickable `View` with a child `TextView` caption (e.g. View clickable=true text='' containing TextView 'New features'). uiautomator gives the clickable no label, so label-based selectors had nothing to match. Fix: `ui_tree.derive_labels` gives clickable/long-clickable/checkable nodes the text of up to 3 descendants (flag `derived`), regression test `test_labels.py`.
 - Golden stills: all failed with `EACCES` reading `/sdcard/Android/data/<pkg>/files/scenes/*.xml`: files pushed by the adb shell into the app's external dir are not readable by the app. Fix: inputs are copied into the app-private dir with `run-as` (debug build) and the scenes' media paths point there; stills are still written by the app to the external dir, which the shell can read.
 - Private commit fa287b8a4; re-dispatched stage2-capture as run 50696179908.
+
+## 2026-12-21T00:10Z - S1 done: baseline pre-release restart-0.1.6.1 (run 50692146276)
+- Signed universal (82.7 MB), arm64-v8a (71.8 MB), armeabi-v7a (68.3 MB) APKs + SHA256SUMS published as a pre-release; signing cert matches the Classic key; minSdk 26; versionCode 80000601. These sizes are the Stage 5 size baseline. Runtime behaviour is still unproven until Stage 2 runs on the emulator.
