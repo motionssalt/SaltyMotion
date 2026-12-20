@@ -171,7 +171,7 @@
     "release_url": "https://github.com/motionssalt/SaltyMotion/releases/tag/salty-1.0.61409275",
     "apk_url": "https://github.com/motionssalt/SaltyMotion/releases/download/salty-1.0.61409275/SaltyMotion-1.0.61409275-arm64-v8a.apk"
   },
-  "last_updated": "2026-12-20T08:53Z",
+  "last_updated": "2026-12-20",
   "last_session_note": "Round 2 complete: merged to main (271de68a8), salty-build 49007111023 & salty-sync 49007109506 & salty-sm-math 49007110992 all green, published signed release salty-1.0.61409275.",
   "round_2": {
     "status": "done",
@@ -723,13 +723,13 @@
       {
         "id": "P6",
         "title": "Shapes, vector, masks, blending, groups",
-        "status": "in_progress",
-        "notes": ""
+        "status": "done",
+        "notes": "2026-12-20: 28 blend modes (7 AbsentMotion categories) + BlendReference + GLSL ES 3.00 premultiplied helpers; ShapePrimitive + VectorPath pen-tool helpers + ShapeFill (Solid/Linear/Radial/MediaFill + gradient handles) + ShapeStroke/LayerShadow/LayerCrop/MaskEvaluator; hardened SvgImporter (warnings, translate/scale, event/data URI refusal); LayerGraph depth guard (16); AmOpacityPanel/AmP6Panels/ShapePanels; editor_tools goldens updated from run 50609699300 (Masks+Crop added). Strict CI 50610073779 green, merged to private main (d718d7e)."
       },
       {
         "id": "P7",
         "title": "Effect system and first effects",
-        "status": "pending",
+        "status": "in_progress",
         "notes": ""
       },
       {
@@ -884,7 +884,7 @@
       "Not tested on a physical phone",
       "Transform panel has no Skew tab (no model field); Fit/Fill/Stretch/Flip buttons of the attempt-1 panel are no longer in the panel (flip and fit need an AbsentMotion home, to place in the quick tools or layer menu)"
     ],
-    "last_session_note": "2026-12-20: P5 closed green (CI 50603828719, merged to private main a5ef225). P6 core models, GLSL blend library, ui-am panels, tests, and conformance doc pushed on wip-p6 (016c736).",
-    "current_item": "P6"
+    "last_session_note": "2026-12-20: P6 closed green (CI 50610073779, merged to private main d718d7e). Starting P7 effect system, JSON schema loader/validator, pass-graph executor, Motion Tile, frame-history ring buffers, generated UI, and 12 reference effects.",
+    "current_item": "P7"
   }
 }
