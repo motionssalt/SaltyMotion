@@ -747,3 +747,15 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 - Hardened P6 before merge (`bd95cb4`): premultiplied-alpha helpers in `BlendShaderLibrary.kt`, full 28-mode + zero-opacity + group-isolation tests in `BlendModeReferenceTest.kt`, `MediaFill` + gradient handle coordinates + `VectorPath` pen-tool editing helpers (`addNode`/`moveNode`/`moveHandle`/`deleteNode`) + zero-alloc mask test in `ShapeAndMaskTest.kt`, and SVG unsupported-element warnings + `translate`/`scale` + tightened `onload=`/`data:`/single-quote href rejection in `SvgImporter.kt`.
 - Strict CI run `50610073779` passed green (`completed success`). Merged `wip-p6` into private `main` (`d718d7e`).
 - Marked P6 `done` and P7 `in_progress` in `BUILD_STATE.json` (`rewrite_build_v2`).
+
+## 2026-12-20 - P7 closed green; starting P8
+- Note on previous entry: private \`main\` merge hash for P6 was \`d718d7e\`.
+- Built P7 completely on \`wip-p7\`:
+  - \`:core-model\`: \`MotionTileConfig\` (single per-layer tile), \`LayerEffectState\` (reusing zero-alloc \`AnimatableFloat\`), \`CompositionLayer.effects\` + \`motionTile\`, \`Edits\` commands for effects and Motion Tile.
+  - \`:core-effects\`: \`StrictJson.kt\` (zero-dep strict RFC-8259 parser), \`EffectPackSchema.kt\`, \`EffectDefinitionLoader.kt\` (refuses unknown fields, missing/out-of-range defaults, bad refs, >16 passes), \`EffectCpuReference.kt\` + \`CpuHistoryRing\`, \`EffectCatalog.kt\` (12 reference effects purely as JSON + GLSL ES 3.00 shaders, plus \`loadCustomEffect\`).
+  - \`:engine-gpu\`: \`EffectRuntime.kt\` (\`EffectPassPlanner\`, structural counters, 40ms/500ms budget verdict, \`FrameHistoryPlanner\`).
+  - \`:ui-am\` / \`:app\`: \`AmP7Panels.kt\` (\`AmAngleDial\`, \`AmPointPicker\`, \`AmLayerPicker\`, \`AmEffectStackPanel\`, \`AmEffectBrowserPanel\`, \`AmEffectParamsScaffold\`, \`AmMotionTilePanel\`), \`EffectPanels.kt\` (zero \`dp\`/\`sp\`/\`Color\` literals), wired into \`EditingPanels.kt\` and \`LayerToolsModel.kt\`.
+- First run \`50610982229\` passed all new unit/Robolectric tests (\`ReferenceEffectsTest\`, \`StrictJsonAndLoaderTest\`, \`EffectRuntimeTest\`, \`AmP7PanelsTest\`) and failed only on \`AmPanelBar\` visibility; exposed as public in \`4e543bd\`.
+- Run \`50611479917\` caught 3 expected items: \`LayerToolsModelTest\` updated to expect Effects enabled (presets still null), moved \`AmEffectParamsScaffold\` into \`ui-am\` to pass \`ArchitectureGuardTest\`, and captured updated \`screen_editor_tools_*.png\` goldens via run \`50612080754\`.
+- Strict CI run \`50612403550\` passed green (\`completed success\`). Merged \`wip-p7\` into private \`main\` (\`171a705\`).
+- Marked P7 \`done\` and P8 \`in_progress\` in \`BUILD_STATE.json\` (\`rewrite_build_v2\`).

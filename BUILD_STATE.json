@@ -729,13 +729,13 @@
       {
         "id": "P7",
         "title": "Effect system and first effects",
-        "status": "in_progress",
-        "notes": ""
+        "status": "done",
+        "notes": "2026-12-20: Strict zero-dep RFC-8259 JSON parser (StrictJson), full effect pack schema (EffectPackSchema), strict JSON loader/linter (EffectDefinitionLoader refusing unknown fields, missing/out-of-range defaults, bad refs, >16 passes), 12 data-driven JSON+GLSL reference effects (EffectCatalog + EffectCpuReference), MotionTileConfig & LayerEffectState in core-model with Edits commands, pass planner/budget (40ms/500ms)/history ring planner (EffectRuntime), AbsentMotion-styled generated UI (AmP7Panels + EffectPanels + Motion Tile panel, zero dp/sp in app/), LayerToolsModel Effects tile enabled, editor_tools goldens updated from run 50612080754. Strict CI 50612403550 green, merged to private main (171a705)."
       },
       {
         "id": "P8",
         "title": "The eight SM effects",
-        "status": "pending",
+        "status": "in_progress",
         "notes": ""
       },
       {
@@ -884,7 +884,7 @@
       "Not tested on a physical phone",
       "Transform panel has no Skew tab (no model field); Fit/Fill/Stretch/Flip buttons of the attempt-1 panel are no longer in the panel (flip and fit need an AbsentMotion home, to place in the quick tools or layer menu)"
     ],
-    "last_session_note": "2026-12-20: P6 closed green (CI 50610073779, merged to private main d718d7e). Starting P7 effect system, JSON schema loader/validator, pass-graph executor, Motion Tile, frame-history ring buffers, generated UI, and 12 reference effects.",
-    "current_item": "P7"
+    "last_session_note": "2026-12-20: P6 (d718d7e, CI 50610073779) and P7 (171a705, CI 50612403550) both closed green and merged to private main. Starting P8 (the eight SM effects).",
+    "current_item": "P8"
   }
 }
