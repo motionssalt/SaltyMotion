@@ -973,5 +973,48 @@
       "Verification gate: strict CI 50673088367 and remaining F9 dispatcher/emulator coverage are required before F9 can be marked done."
     ],
     "last_session_note": "F9 candidate is on private fix-round-1-f9; CI 50673088367 snapshot: in_progress/pending. Full F9 acceptance is not established, and F8 onward remain pending under the required serial gate. No new APK release."
+  },
+  "restart_v1": {
+    "queue": {
+      "S0": "in_progress",
+      "S1": "pending",
+      "S2": "pending",
+      "S3": "pending",
+      "S4": {
+        "motion_tile": "pending",
+        "sm_naming": "pending",
+        "marker_colours": "pending",
+        "pre_render": "pending",
+        "deep_glow": "pending",
+        "timeslice": "pending",
+        "rgb_split": "pending",
+        "jaws": "pending",
+        "ripple": "pending",
+        "optics_compensation": "pending",
+        "kinetic_text": "pending",
+        "text_explosion": "pending"
+      },
+      "S5": {
+        "instrumentation": "pending",
+        "gpu_decode": "pending",
+        "scrubbing": "pending",
+        "preview_pipeline": "pending",
+        "pre_render_cache": "pending",
+        "memory_budget": "pending",
+        "apk_baseline": "pending",
+        "r8": "pending",
+        "native_symbols": "pending",
+        "skia_size": "pending",
+        "abi_packaging": "pending",
+        "assets_and_dependencies": "pending"
+      },
+      "S6": "pending",
+      "S7": "pending"
+    },
+    "decisions": [
+      "Reuse the already recreated public non-fork; do not touch the host frontend in this host."
+    ],
+    "known_issues": [],
+    "last_session_note": "Restart intake; no parity or release claims yet."
   }
 }

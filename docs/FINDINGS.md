@@ -809,3 +809,6 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 
 ## 2026-12-20 — Fix round 1 checkpoint
 - Private `009df96` adds the upstream navigation comparison; candidate source remains `fa1e6b4`. Strict CI `50673088367` at checkpoint: in_progress/pending. F9 is not marked done; F8 onward were not started under the sequential gate. No APK release was requested or published.
+
+## 2026-12-20 — Prompt 8 intake
+- Authenticated GitHub metadata returned HTTP 200 for both authorized repositories and authenticated HTTPS clone succeeded. Public repo is already a non-fork; no recreation or frontend work. Older build-state sections remain historical. Next: verify Classic provenance and preserve prior private main before replacing it.
