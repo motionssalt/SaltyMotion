@@ -698,3 +698,8 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 ## 2026-12-20 - U3: folder rows
 - Settings > Projects and media: "Videos and GIFs folder" and "Sounds folder" now open the SAF folder picker (OpenDocumentTree, persistable read/write permission), stored as AppSettings.videoFolderUri / soundFolderUri (only content:// accepted, tested), with a "use the default folder" row when set. The stored folders are not yet consumed by import/export; P3 (import) and P11 (export) must read them.
 - CI run 50557068719 green, merged to private main.
+
+## 2026-12-20 - U3: Add popup restyle
+- Tabs now icon over label (50 dp row), rail wider with reference labels, Media tab body is a ui-am gallery (AmMediaGallery) instead of the Salty Graphics grid. Gotcha: ArchitectureGuardTest rejects literal dp/sp in app feature code, so new visual pieces must be library components in ui-am.
+- Flow that worked: strict run fails on changed goldens (expected), golden_candidates run produces ci-logs/gallery-<run>-1.tgz in the private repo, view PNGs, copy into app/src/test/goldens/{gallery,screens}, rerun strict. Strict CI 50559300791 green; merged to private main. Conformance page: docs/ui-reference/conformance/add_popup.md (private).
+- Remaining U3: Export detail pages, Animate/Transition buttons, light-theme conformance capture. Then P3.

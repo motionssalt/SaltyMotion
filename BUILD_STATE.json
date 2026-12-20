@@ -846,11 +846,10 @@
       }
     ],
     "known_issues": [
-      "Add popup Media tab and the layer panels still use the attempt-1 styling",
       "Export on main still uses attempt-1 styling; corrected shell and resolution picker are staged privately, with gaps documented in Export conformance.",
       "Not tested on a physical phone",
       "Transform panel has no Skew tab (no model field); Fit/Fill/Stretch/Flip buttons of the attempt-1 panel are no longer in the panel (flip and fit need an AbsentMotion home, to place in the quick tools or layer menu)"
     ],
-    "last_session_note": "2026-12-20: Theme color, App font, folder rows done (CI green, merged). U3 in progress. Next: Export detail pages, Add/Media popup restyle, Animate/Transition buttons, light-theme conformance capture, then P3. P3 import and P11 export must honour videoFolderUri/soundFolderUri."
+    "last_session_note": "2026-12-20: Theme color, App font, folder rows, Add popup restyle done (CI green, merged). U3 in progress. Next: Animate/Transition buttons, Export detail pages, light-theme conformance capture, then P3. P3 import and P11 export must honour videoFolderUri/soundFolderUri."
   }
 }
