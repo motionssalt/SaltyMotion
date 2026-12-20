@@ -1039,7 +1039,8 @@
    "behaviour_suite": "pending",
    "coverage_check": "static counts only",
    "tools_written": "ui_tree.py, crawl.py, layout_diff.py, stills.py + 13 unit tests green (private 26ba92c49)",
-   "workflow": "stage2-capture.yml written; not yet run"
+   "workflow": "stage2-capture.yml written; not yet run",
+   "capture_run": "50679348918 (dispatched 21:01Z, source 26ba92c49)"
   },
   "stage2_source_sha": "26ba92c4961394f182852f13fff47bbaecf11c4c"
  }
