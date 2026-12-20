@@ -3,6 +3,7 @@
 set -euo pipefail
 cmdline_bin=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin | sort -V | tail -1)
 export PATH="$cmdline_bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+[ -n "${GITHUB_PATH:-}" ] && echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
 export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
 image='system-images;android-34;google_apis;x86_64'
 { yes 2>/dev/null || true; } | sdkmanager --licenses >/dev/null || true
