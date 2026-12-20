@@ -171,7 +171,7 @@
     "release_url": "https://github.com/motionssalt/SaltyMotion/releases/tag/salty-1.0.61409275",
     "apk_url": "https://github.com/motionssalt/SaltyMotion/releases/download/salty-1.0.61409275/SaltyMotion-1.0.61409275-arm64-v8a.apk"
   },
-  "last_updated": "2026-12-17T23:21Z",
+  "last_updated": "2026-12-20T08:42Z",
   "last_session_note": "Round 2 complete: merged to main (271de68a8), salty-build 49007111023 & salty-sync 49007109506 & salty-sm-math 49007110992 all green, published signed release salty-1.0.61409275.",
   "round_2": {
     "status": "done",
@@ -697,13 +697,22 @@
       {
         "id": "P4",
         "title": "Timeline, layers, transform, keyframes, curves, markers, time remap",
-        "status": "in_progress",
-        "notes": "2026-12-20: engine kept. UI rebuild in progress: timeline bar move/trim/snap (CI 50593128537), keyframe property rows (50595996285), marker interactions (50596924925) done. Open: row scroll, lift/reorder, Layers/Markers/Speed panels, curve editor and canvas overlay on ui-am, conformance pages, acceptance tests."
+        "status": "done",
+        "notes": "2026-12-20: engine kept. UI rebuild in progress: timeline bar move/trim/snap (CI 50593128537), keyframe property rows (50595996285), marker interactions (50596924925) done. Open: row scroll, lift/reorder, Layers/Markers/Speed panels, curve editor and canvas overlay on ui-am, conformance pages, acceptance tests.",
+        "ci_runs": [
+          "50593128537",
+          "50595996285",
+          "50596924925",
+          "50599182632",
+          "50602101210",
+          "50602683431"
+        ],
+        "note": "Timeline bars/trim/snap, keyframe rows, markers (bulk import, isBeat, audio hooks), vertical scroll & long-press lift/reorder, Layers/Markers/Speed/Easing/ProjectSettings panels and canvas overlays all on ui-am. Conformance docs added."
       },
       {
         "id": "P5",
         "title": "Text layers and animators (4b kinetic text)",
-        "status": "pending",
+        "status": "in_progress",
         "notes": ""
       },
       {
@@ -870,7 +879,7 @@
       "Not tested on a physical phone",
       "Transform panel has no Skew tab (no model field); Fit/Fill/Stretch/Flip buttons of the attempt-1 panel are no longer in the panel (flip and fit need an AbsentMotion home, to place in the quick tools or layer menu)"
     ],
-    "last_session_note": "2026-12-20: P4 UI in progress; timeline bars, keyframe rows, marker interactions merged. Next: Speed panel and Layers panel on ui-am (replace Salty usage in EditingPanels.kt), curve editor on ui-am, canvas selection overlay, conformance pages, acceptance tests, then P5 re-skin.",
-    "current_item": "P4"
+    "last_session_note": "2026-12-20: P4 closed green (CI 50602683431, merged to private main 34ac2a6). Started P5 UI re-skin onto ui-am on wip-p5-ui (0653d8e).",
+    "current_item": "P5"
   }
 }
