@@ -165,7 +165,7 @@
   "package_id": "com.motionsalt.saltymotion",
   "emulator_smoke": "passed (run 50625764695)"
  },
- "last_updated": "2026-12-20T12:37:00Z",
+ "last_updated": "2026-12-20T21:00Z",
  "last_session_note": "Updated 2026-12-20T12:37:00Z. All rewrite_build_v2 phases (R0, U0-U3, P0, P3-P13) are done and merged to private main (883f22f). Signed pre-release sm-0.13.15 published (release.yml 50624758265) and verified end-to-end on Android 34 emulator (emulator.yml 50625764695). Build report published via build-report.yml. Only physical-device H1-H6 benchmarks and 30-min soak remain for Victor (D10).",
  "round_2": {
   "status": "done",
@@ -1016,13 +1016,14 @@
    "Pinned AbsentMotion v5.6.0 (770c98dfe), identical to the archived Classic upstream mirror. Latest upstream observed: v5.7.0 (69db0ce).",
    "Preserved old private main as attempt-1-new-engine and promoted a byte-identical, parentless upstream import using an exact lease.",
    "Package the Android compatibility tier for arm64-v8a, armeabi-v7a and both in one APK; preserve upstream separate Foss and x86_64 build options. Compatibility minSdk stays 26; modern Foss is 33.",
-   "Stage 2 static catalogue (tools/parity/extract_catalogue.py, private 454760b1e) derived from code; outputs in docs/parity/static. Runtime capture (emulator) still pending baseline APK."
+   "Stage 2 static catalogue (tools/parity/extract_catalogue.py, private 454760b1e) derived from code; outputs in docs/parity/static. Runtime capture (emulator) still pending baseline APK.",
+   "Stage 2 capture design: label-based crawler (tools/parity/crawl.py) discovers screens depth-first through the real input path on an x86_64 foss DEBUG build (upstream debug hooks give scene loading via intent extras xml/frame/still/select/openexport/openeffects; onboarding=done skips first run); replay mode re-reaches each recorded path on other sizes/themes. Golden stills via upstream's own `still` hook (tools/parity/stills.py). Layout gate = tools/parity/layout_diff.py (8 dp / 15 percent, exceptions file). All unit-tested without an emulator."
   ],
   "known_issues": [
    "Baseline unit tests, signing and release not verified at checkpoint; no parity claims.",
    "Compatibility manifests retain upstream legacy storage permissions on older Android; SAF-only release requirement not verified."
   ],
-  "last_session_note": "Session 2 (Prompt 8 resume): access verified; static catalogue extractor committed; Stage 1 CI 50677663330 still running at last poll. S2 runtime capture waits on a green baseline APK.",
+  "last_session_note": "Session 3: baseline run 50677663330 still building at last poll. Wrote Stage 2 tooling + capture workflow. Next: dispatch stage2-capture for source 26ba92c4961394f182852f13fff47bbaecf11c4c, read results, fix crawler against real device output.",
   "baseline": {
    "source": "b60dc44bf157f74443d7767b193e2ea2b5a99fed",
    "ci_url": "https://github.com/motionssalt/SaltyMotion/actions/runs/50677663330",
@@ -1034,9 +1035,12 @@
   },
   "stage2": {
    "static_catalogue": "done",
-   "runtime_capture": "pending",
+   "runtime_capture": "pending first CI run",
    "behaviour_suite": "pending",
-   "coverage_check": "static counts only"
-  }
+   "coverage_check": "static counts only",
+   "tools_written": "ui_tree.py, crawl.py, layout_diff.py, stills.py + 13 unit tests green (private 26ba92c49)",
+   "workflow": "stage2-capture.yml written; not yet run"
+  },
+  "stage2_source_sha": "26ba92c4961394f182852f13fff47bbaecf11c4c"
  }
 }

@@ -1,0 +1,141 @@
+# Stage 2 evidence: build the pinned baseline as an x86_64 debug APK, crawl every screen on an emulator and
+# record screenshots, UI-tree dumps and golden stills. Never signs, never creates a Release or tag.
+# Results are stored privately (ci-logs/) and summarised in the run log; the source never reaches the log.
+name: stage2-capture
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Exact private source commit SHA
+        required: true
+      budget_min:
+        description: Crawl time budget in minutes
+        default: '110'
+permissions:
+  contents: read
+concurrency:
+  group: stage2-capture
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 170
+    env:
+      SOURCE_REPO: ${{ secrets.SOURCE_REPO }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Restore built APK for this exact source
+        id: apk
+        uses: actions/cache@0400d5f644dc74513175e3cd8d07132dd4860809
+        with:
+          path: apk-out
+          key: fossdebug-x64-${{ inputs.ref }}
+      - name: Check out pinned private source
+        if: steps.apk.outputs.cache-hit != 'true'
+        env:
+          SOURCE_DEPLOY_KEY: ${{ secrets.SOURCE_DEPLOY_KEY }}
+          SRC_REF: ${{ inputs.ref }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$SRC_REF" =~ ^[a-f0-9]{40}$ ]]
+          tools/ci/fetch_source.sh
+          test "$(cat "$RUNNER_TEMP/source_sha")" = "$SRC_REF"
+      - name: Restore Skia x86_64 build
+        if: steps.apk.outputs.cache-hit != 'true'
+        uses: actions/cache@0400d5f644dc74513175e3cd8d07132dd4860809
+        with:
+          path: ${{ runner.temp }}/src/third_party/skia
+          key: skia-x64-m156-95ee33d7-v1
+      - name: Install pinned Android build tools
+        if: steps.apk.outputs.cache-hit != 'true'
+        run: |
+          set -eu
+          sdk_dir="$RUNNER_TEMP/android-cli"; mkdir -p "$sdk_dir"
+          curl -fsSL --retry 3 -o "$sdk_dir/tools.zip" https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+          echo "2d2d50857e4eb553af5a6dc3ad507a17adf43d115264b1afc116f95c92e5e258  $sdk_dir/tools.zip" | sha256sum -c -
+          unzip -q "$sdk_dir/tools.zip" -d "$sdk_dir"
+          sdk="$sdk_dir/cmdline-tools/bin/sdkmanager"
+          yes | "$sdk" --sdk_root="$ANDROID_HOME" --licenses >> "$RUNNER_TEMP/sdk.log" 2>&1 || true
+          "$sdk" --sdk_root="$ANDROID_HOME" --channel=3 'platform-tools' 'platforms;android-37.0' 'build-tools;37.0.0' 'cmake;3.31.6' 'ndk;30.0.16248370' >> "$RUNNER_TEMP/sdk.log" 2>&1 || { tail -n 15 "$RUNNER_TEMP/sdk.log"; exit 1; }
+      - name: Build foss debug APK for x86_64
+        if: steps.apk.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/src"
+          export ANDROID_NDK="$ANDROID_HOME/ndk/30.0.16248370"
+          export PATH="$ANDROID_HOME/cmake/3.31.6/bin:$PATH"
+          rm -rf third_party/whisper.cpp/{models,examples,bindings} third_party/ncnn/{examples,benchmark,python,images}
+          log="$RUNNER_TEMP/stage2-build.log"
+          { tools/build_skia.sh x64 && ./gradlew --no-daemon --console=plain -PamAbi=x86_64 -PtoolVerificationOff=true :app:assembleFossDebug; } > "$log" 2>&1 \
+            || { echo 'FAILED: build (private log)'; tail -n 25 "$log" | grep -Ev '^\s*(at |/)' | cut -c1-200 || true; exit 1; }
+          mkdir -p "$GITHUB_WORKSPACE/apk-out"
+          cp android/build/outputs/apk/foss/debug/*.apk "$GITHUB_WORKSPACE/apk-out/base.apk"
+          echo "OK: built $(du -h "$GITHUB_WORKSPACE/apk-out/base.apk" | cut -f1)"
+      - name: Store build log privately
+        if: always() && steps.apk.outputs.cache-hit != 'true'
+        env:
+          PRIVATE_LOG_KEY: ${{ secrets.PRIVATE_LOG_KEY }}
+        run: |
+          [[ -f "$RUNNER_TEMP/stage2-build.log" ]] && tools/ci/push_private.sh "ci-logs/stage2-build-$GITHUB_RUN_ID.log" "$RUNNER_TEMP/stage2-build.log" || true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: baseline-x64-debug
+          path: apk-out/base.apk
+          retention-days: 3
+
+  discover:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 175
+    env:
+      SOURCE_REPO: ${{ secrets.SOURCE_REPO }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: baseline-x64-debug
+          path: apk
+      - name: Check out pinned private source (tests and tools only are used)
+        env:
+          SOURCE_DEPLOY_KEY: ${{ secrets.SOURCE_DEPLOY_KEY }}
+          SRC_REF: ${{ inputs.ref }}
+          GH_TOKEN: ${{ github.token }}
+        run: tools/ci/fetch_source.sh
+      - name: Parity tool unit tests
+        run: python3 -m unittest discover -s "$RUNNER_TEMP/src/tools/parity/tests" -v 2>&1 | tail -n 25
+      - name: Boot emulator
+        run: tools/ci/boot_emulator.sh
+      - name: Install, seed scenes, capture golden stills, crawl every screen
+        run: |
+          set -uo pipefail
+          src="$RUNNER_TEMP/src"; out="$RUNNER_TEMP/parity"; mkdir -p "$out"
+          adb install -r apk/base.apk
+          adb shell pm grant com.motionsalt.saltymotion android.permission.POST_NOTIFICATIONS || true
+          adb shell monkey -p com.motionsalt.saltymotion -c android.intent.category.LAUNCHER 1 >/dev/null; sleep 8; adb shell am force-stop com.motionsalt.saltymotion
+          python3 "$src/tools/parity/stills.py" push "$src/testdata"
+          python3 "$src/tools/parity/stills.py" capture "$out/stills" || echo "stills: none captured"
+          python3 "$src/tools/parity/crawl.py" discover --out "$out/discover" --size 360x800 --theme dark --budget-min "${{ inputs.budget_min }}" || true
+          adb logcat -d -s AndroidRuntime:E AMTest:E > "$out/logcat-errors.txt" || true
+          tar -czf "$RUNNER_TEMP/stage2-discover.tgz" -C "$out" .
+          python3 - <<'PY'
+          import json, os
+          p = os.path.join(os.environ["RUNNER_TEMP"], "parity", "discover", "catalogue.json")
+          if os.path.exists(p):
+              c = json.load(open(p))
+              print(f'states={len(c["states"])} external={len(c["external"])} failures={len(c["failures"])} complete={c["complete"]}')
+              for r in sorted({s["root"] for s in c["states"]}): print(" ", r, sum(1 for s in c["states"] if s["root"] == r))
+          else: print("no catalogue produced")
+          PY
+      - name: Store results privately
+        if: always()
+        env:
+          PRIVATE_LOG_KEY: ${{ secrets.PRIVATE_LOG_KEY }}
+        run: tools/ci/push_private.sh "ci-logs/stage2-discover-$GITHUB_RUN_ID.tgz" "$RUNNER_TEMP/stage2-discover.tgz"
