@@ -171,7 +171,7 @@
     "release_url": "https://github.com/motionssalt/SaltyMotion/releases/tag/salty-1.0.61409275",
     "apk_url": "https://github.com/motionssalt/SaltyMotion/releases/download/salty-1.0.61409275/SaltyMotion-1.0.61409275-arm64-v8a.apk"
   },
-  "last_updated": "2026-12-20T08:42Z",
+  "last_updated": "2026-12-20T08:53Z",
   "last_session_note": "Round 2 complete: merged to main (271de68a8), salty-build 49007111023 & salty-sync 49007109506 & salty-sm-math 49007110992 all green, published signed release salty-1.0.61409275.",
   "round_2": {
     "status": "done",
@@ -712,13 +712,18 @@
       {
         "id": "P5",
         "title": "Text layers and animators (4b kinetic text)",
-        "status": "in_progress",
-        "notes": ""
+        "status": "done",
+        "notes": "",
+        "ci_runs": [
+          "50603215902",
+          "50603828719"
+        ],
+        "note": "TextEditor, FontBrowser, ColorPicker, and TextFX panels (including overshoot curve editor reusing AmInteractiveCurveCanvas) re-skinned onto ui-am/AmP5Panels.kt. Zero Salty Graphics/Material/literal dp/sp/Color in TextPanels.kt. P5 conformance docs added. All 68 tests green."
       },
       {
         "id": "P6",
         "title": "Shapes, vector, masks, blending, groups",
-        "status": "pending",
+        "status": "in_progress",
         "notes": ""
       },
       {
@@ -879,7 +884,7 @@
       "Not tested on a physical phone",
       "Transform panel has no Skew tab (no model field); Fit/Fill/Stretch/Flip buttons of the attempt-1 panel are no longer in the panel (flip and fit need an AbsentMotion home, to place in the quick tools or layer menu)"
     ],
-    "last_session_note": "2026-12-20: P4 closed green (CI 50602683431, merged to private main 34ac2a6). Started P5 UI re-skin onto ui-am on wip-p5-ui (0653d8e).",
-    "current_item": "P5"
+    "last_session_note": "2026-12-20: P5 closed green (CI 50603828719, merged to private main a5ef225). P6 core models, GLSL blend library, ui-am panels, tests, and conformance doc pushed on wip-p6 (016c736).",
+    "current_item": "P6"
   }
 }
