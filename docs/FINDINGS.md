@@ -694,3 +694,7 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 - AppSettings.appFont (DEFAULT, SANS, SERIF, MONOSPACE), persisted (unknown value falls back to DEFAULT, tested). ui-am LocalAmFontFamily is read by AmText; SaltyMotionApp provides it. Settings > Customization > App font row added. Imported custom fonts for the UI are not offered (AbsentMotion's font import is for text layers; UI uses system families), logged as a decision.
 - CI run 50554025401 green; merged to private main.
 - Earlier today I stopped after Theme color and called it "out of session" without a real limit. That was a mistake; work continues with folder rows, Export detail pages, Add/Media popup, Animate/Transition buttons, light-theme conformance capture, then P3.
+
+## 2026-12-20 - U3: folder rows
+- Settings > Projects and media: "Videos and GIFs folder" and "Sounds folder" now open the SAF folder picker (OpenDocumentTree, persistable read/write permission), stored as AppSettings.videoFolderUri / soundFolderUri (only content:// accepted, tested), with a "use the default folder" row when set. The stored folders are not yet consumed by import/export; P3 (import) and P11 (export) must read them.
+- CI run 50557068719 green, merged to private main.
