@@ -969,7 +969,9 @@
     "decisions": [
       "Retain the existing repository structure and redact credentials from the archived prompt."
     ],
-    "known_issues": [],
-    "last_session_note": "F9 candidate pushed and awaiting strict CI."
+    "known_issues": [
+      "Verification gate: strict CI 50673088367 and remaining F9 dispatcher/emulator coverage are required before F9 can be marked done."
+    ],
+    "last_session_note": "F9 candidate is on private fix-round-1-f9; CI 50673088367 snapshot: in_progress/pending. Full F9 acceptance is not established, and F8 onward remain pending under the required serial gate. No new APK release."
   }
 }

@@ -806,3 +806,6 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 - Static reproduction: Editor and Self-Test lacked a `BackHandler`; Settings handled only subgroup Back, so Android could finish the Activity on the root of those screens. Export and New Project already had handlers.
 - Upstream `69db0ce` EditorBody and EditorActions close preview/modal/tool state before clearing selection and then exiting the editor. The private repo already contains the reference capture and spec; no new upstream capture necessary for orientation.
 - Private candidate `fa1e6b4` adds overlay-first routing, panel subpage handling and Self-Test parent restoration, plus `SystemBackNavigationTest` through `OnBackPressedDispatcher`. Strict run `50673088367` dispatched. An earlier dispatch `50673077268` preceded the successful push and is not candidate evidence.
+
+## 2026-12-20 — Fix round 1 checkpoint
+- Private `009df96` adds the upstream navigation comparison; candidate source remains `fa1e6b4`. Strict CI `50673088367` at checkpoint: in_progress/pending. F9 is not marked done; F8 onward were not started under the sequential gate. No APK release was requested or published.
