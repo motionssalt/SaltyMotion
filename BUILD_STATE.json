@@ -741,13 +741,13 @@
       {
         "id": "P8b",
         "title": "Effect batch 1",
-        "status": "in_progress",
-        "notes": ""
+        "status": "done",
+        "notes": "2026-12-20: 53 P1 effects added (color 31, blur 11, key 6, opacity 5) in P8bEffectsCatalog.kt with SharedShaderIncludes.kt (GLSL ES 3.00) and pure-Kotlin CPU reference math; strict JSON lint, identity-at-defaults, determinism, active-pixel-change, and no-own-tile-toggle verified for all 53 in P8bEffectsTest.kt. Total catalog: 73 effects. Strict CI 50614031985 green on first run, merged to private main (f85c2e7)."
       },
       {
         "id": "P8c",
         "title": "Effect batch 2 and transitions",
-        "status": "pending",
+        "status": "in_progress",
         "notes": ""
       },
       {
@@ -884,7 +884,7 @@
       "Not tested on a physical phone",
       "Transform panel has no Skew tab (no model field); Fit/Fill/Stretch/Flip buttons of the attempt-1 panel are no longer in the panel (flip and fit need an AbsentMotion home, to place in the quick tools or layer menu)"
     ],
-    "last_session_note": "2026-12-20: P6 (d718d7e), P7 (9477862), and P8 (2007866, CI 50613430304) all closed green on private main. Starting P8b (53 P1 effects: color, blur, key, opacity).",
-    "current_item": "P8b"
+    "last_session_note": "2026-12-20: P6 (d718d7e), P7 (9477862), P8 (2007866), and P8b (f85c2e7, CI 50614031985) closed green. Starting P8c (41 P1 effects + 7 transition presets).",
+    "current_item": "P8c"
   }
 }

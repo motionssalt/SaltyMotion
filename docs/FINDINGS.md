@@ -768,3 +768,8 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 - Strict CI run \`50613430304\` passed green (\`completed success\`). Merged \`wip-p8\` into private \`main\` (\`8a965ab\`).
 - Marked P8 \`done\` and P8b \`in_progress\` in \`BUILD_STATE.json\`.
 - Correction: re-synced onto `origin/main` (`fb346ce`) and merged `wip-p8` at **`2007866`**.
+
+## 2026-12-20 - P8b closed green; starting P8c
+- Added \`SharedShaderIncludes.kt\` and \`P8bEffectsCatalog.kt\` (53 P1 effects: color 31, blur 11, key 6, opacity 5) wired into \`EffectCatalog.all\` (73 total) and \`EffectCpuReference\`.
+- Strict CI run \`50614031985\` passed green on the very first attempt (\`completed success\`). Merged \`wip-p8b\` into private \`main\` (\`f85c2e7\`).
+- Marked P8b \`done\` and P8c \`in_progress\` in \`BUILD_STATE.json\`.
