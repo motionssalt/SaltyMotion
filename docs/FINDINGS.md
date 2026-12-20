@@ -760,3 +760,10 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 - Strict CI run \`50612403550\` passed green (\`completed success\`). Merged \`wip-p7\` into private \`main\` (\`171a705\`).
 - Marked P7 \`done\` and P8 \`in_progress\` in \`BUILD_STATE.json\` (\`rewrite_build_v2\`).
 - Correction: initial shallow fetch gave `refusing to merge unrelated histories`; deepened fetch (`--depth 40`), merged `wip-p7` into private `main` at **`9477862`**, and pushed.
+
+## 2026-12-20 - P8 closed green; starting P8b
+- Built all 8 SM effects in \`SmEffectsCatalog.kt\` integrated into \`EffectCatalog.all\` (20 total effects) and \`EffectCpuReference\`, with \`LEGACY_ID_MAP\` mapping all 8 fork IDs.
+- All EC section 4 lessons and Prompt 6 section 4b rules verified by named tests in \`SmEffectsTest.kt\`: identity at defaults, no own tile toggle, Deep Glow 3x3 halo, RGB Split centered single Time Offset + exact zero-offset current frame, Ripple exact zero identity + sine-free hash determinism, Jaws full coverage at 100, Optics reverse distortion, Timeslice history ring + fallback, Kinetic Text elastic (t=0.15 peak > 1.3) & back-bezier overshoot + exact time-shifted delay + linear/rest identity, Text Explosion determinism & rest at 0.
+- First run \`50613180321\` compiled cleanly and passed 13/15 tests; updated 2 test fixtures (\`3aafbb6\`: 3x3 dot for Deep Glow halo, t=0.15 elastic peak).
+- Strict CI run \`50613430304\` passed green (\`completed success\`). Merged \`wip-p8\` into private \`main\` (\`8a965ab\`).
+- Marked P8 \`done\` and P8b \`in_progress\` in \`BUILD_STATE.json\`.
