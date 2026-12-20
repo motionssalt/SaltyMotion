@@ -851,3 +851,6 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 ## 2026-12-20T21:20Z - CI log loss root cause and fix
 - Private `main` (upstream import) has `*.log` in .gitignore. `push_private.sh` ran `git add` on `ci-logs/*.log` inside a `{ } || {}` group where `set -e` is ignored, so add failed, commit failed, `git push` was a no-op and the script still printed OK. Every log push since the import (baseline run 50677663330, fetch-log 50680116580) stored nothing. Fix: `git add -f`, explicit `|| exit 1` everywhere, fail if nothing is staged. `.tgz` and `releases/` paths were never affected.
 - Job logs cannot be downloaded from the sandbox (redirect to blob.core.windows.net is blocked); use fetch-log.yml after this fix.
+
+## 2026-12-20T21:40Z - Baseline failure root cause (run 50681260055, log now stored privately)
+- Compat JVM unit tests, Skia arm64 and Skia armv7 all passed. `:app:configureCMakeRelWithDebInfo[arm64-v8a]` failed in ncnn's CMake: "The submodules were not downloaded" (ncnn has a nested glslang submodule; `fetch_source.sh` initialised only top-level submodules). Fix: `submodule update --init --depth 1 --recursive`. Same step affects stage2-capture.
