@@ -747,14 +747,14 @@
       {
         "id": "P8c",
         "title": "Effect batch 2 and transitions",
-        "status": "in_progress",
-        "notes": ""
+        "status": "done",
+        "notes": "Strict CI run 50614538299 completed success on wip-p8c @ cf26172 (41 P1 effects + 7 transition presets; total catalog 114 effects). Merged to private main @ 5fc4f2c."
       },
       {
         "id": "P9",
         "title": "Pre-render and disk cache",
-        "status": "pending",
-        "notes": ""
+        "status": "in_progress",
+        "notes": "Implementing P9-P13 on wip-p9..wip-p13 branches and verifying on GitHub Actions."
       },
       {
         "id": "P10",
@@ -884,7 +884,7 @@
       "Not tested on a physical phone",
       "Transform panel has no Skew tab (no model field); Fit/Fill/Stretch/Flip buttons of the attempt-1 panel are no longer in the panel (flip and fit need an AbsentMotion home, to place in the quick tools or layer menu)"
     ],
-    "last_session_note": "2026-12-20: P6 (d718d7e), P7 (9477862), P8 (2007866), and P8b (f85c2e7, CI 50614031985) closed green. Starting P8c (41 P1 effects + 7 transition presets).",
+    "last_session_note": "Updated 2026-12-20T11:42:25Z. P8c done (CI 50614538299, private main 5fc4f2c). Now pushing and CI-verifying P9 through P13.",
     "current_item": "P8c"
   }
 }

@@ -773,3 +773,7 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 - Added \`SharedShaderIncludes.kt\` and \`P8bEffectsCatalog.kt\` (53 P1 effects: color 31, blur 11, key 6, opacity 5) wired into \`EffectCatalog.all\` (73 total) and \`EffectCpuReference\`.
 - Strict CI run \`50614031985\` passed green on the very first attempt (\`completed success\`). Merged \`wip-p8b\` into private \`main\` (\`f85c2e7\`).
 - Marked P8b \`done\` and P8c \`in_progress\` in \`BUILD_STATE.json\`.
+
+## 2026-12-20T11:42:25Z — P8c done (CI 50614538299, private main `5fc4f2c`)
+- Strict CI run `50614538299` on `wip-p8c` (`cf26172`) finished `completed success` (41 P1 effects + 7 transition presets; catalog total 114).
+- Merged cleanly into private `main` at `5fc4f2c`. Note: container restarted earlier, wiping `/tmp/sm_work`; re-cloned from GitHub and proceeding cleanly with P9-P13 pushed immediately to private origin.
