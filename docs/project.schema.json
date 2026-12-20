@@ -1,0 +1,317 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://motionssalt.github.io/SaltyMotion/project.schema.json",
+  "title": "Salty Motion Project (v1)",
+  "type": "object",
+  "required": [
+    "format",
+    "schema",
+    "minReader",
+    "id",
+    "title",
+    "canvas",
+    "duration",
+    "tracks"
+  ],
+  "properties": {
+    "format": {
+      "const": "salty-motion-project"
+    },
+    "schema": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "minReader": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "appVersion": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "created": {
+      "type": "integer"
+    },
+    "modified": {
+      "type": "integer"
+    },
+    "duration": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "playhead": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "styleTags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "string"
+    },
+    "canvas": {
+      "type": "object",
+      "required": [
+        "width",
+        "height",
+        "fps"
+      ],
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 16
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 16
+        },
+        "fps": {
+          "type": "object",
+          "required": [
+            "num",
+            "den"
+          ],
+          "properties": {
+            "num": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "den": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "background": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{8}$"
+        }
+      }
+    },
+    "media": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "uri",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "image",
+              "video",
+              "audio",
+              "gif"
+            ]
+          },
+          "uri": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "mime": {
+            "type": "string"
+          },
+          "width": {
+            "type": "integer"
+          },
+          "height": {
+            "type": "integer"
+          },
+          "durationMs": {
+            "type": "integer"
+          },
+          "sizeBytes": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "tracks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "name",
+          "start",
+          "end"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "media",
+              "shape",
+              "text",
+              "audio",
+              "null_obj",
+              "group",
+              "precomp"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "start": {
+            "type": "integer"
+          },
+          "end": {
+            "type": "integer"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "locked": {
+            "type": "boolean"
+          },
+          "mediaId": {
+            "type": "string"
+          },
+          "sourceIn": {
+            "type": "integer"
+          },
+          "sourceOut": {
+            "type": "integer"
+          },
+          "parentId": {
+            "type": "string"
+          },
+          "labelColor": {
+            "type": "integer"
+          },
+          "transform": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "scaleX": {
+                "type": "number"
+              },
+              "scaleY": {
+                "type": "number"
+              },
+              "rotation": {
+                "type": "number"
+              },
+              "opacity": {
+                "type": "number"
+              },
+              "pivotX": {
+                "type": "number"
+              },
+              "pivotY": {
+                "type": "number"
+              }
+            }
+          },
+          "motionTile": {
+            "type": "object",
+            "properties": {
+              "enabled": {
+                "type": "boolean"
+              },
+              "widthScale": {
+                "type": "number"
+              },
+              "heightScale": {
+                "type": "number"
+              },
+              "offsetX": {
+                "type": "number"
+              },
+              "offsetY": {
+                "type": "number"
+              },
+              "mirror": {
+                "type": "boolean"
+              }
+            }
+          },
+          "effects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "effectId"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "effectId": {
+                  "type": "string"
+                },
+                "enabled": {
+                  "type": "boolean"
+                },
+                "params": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          },
+          "x": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "markers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "t"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "t": {
+            "type": "integer"
+          },
+          "label": {
+            "type": "string"
+          },
+          "colorIndex": {
+            "type": "integer"
+          },
+          "beat": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "x": {
+      "type": "object"
+    }
+  }
+}
