@@ -798,3 +798,6 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 - **`emulator.yml` run `50625764695`** on `sm-0.13.15` universal APK passed **`completed success`**:
   `Home -> New project -> CREATE PROJECT -> Editor -> Export (Resolution + Codec) -> Back -> Exit -> Settings -> force-stop -> relaunch -> project survives process restart`.
 - All `rewrite_build_v2` phases (`R0`, `U0`-`U3`, `P0`, `P3`-`P13`) are `done`. Kept as pre-release per D10 pending physical-device H1-H6 self-test & 30-minute soak by Victor.
+
+## 2026-12-20 — Fix round 1 intake
+- Authenticated GitHub metadata reads returned HTTP 200 for both repositories and HTTPS cloning succeeded. Public baseline `6def016`; private baseline `181591a`. The archived brief has its credential redacted. No host frontend changes. Starting F9.
