@@ -777,3 +777,14 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 ## 2026-12-20T11:42:25Z — P8c done (CI 50614538299, private main `5fc4f2c`)
 - Strict CI run `50614538299` on `wip-p8c` (`cf26172`) finished `completed success` (41 P1 effects + 7 transition presets; catalog total 114).
 - Merged cleanly into private `main` at `5fc4f2c`. Note: container restarted earlier, wiping `/tmp/sm_work`; re-cloned from GitHub and proceeding cleanly with P9-P13 pushed immediately to private origin.
+
+## 2026-12-20 - P9 through P13 closed green; merged to private main (`7410fd0`)
+- Strict CI run **`50622465058`** (`golden_candidates=false`) on `wip-p13` (`dcab977`) finished **`completed success`** across all modules (`:core-model`, `:core-effects`, `:engine-gpu`, `:engine-media`, `:storage`, `:ui-am`, `:app`), including unit tests, Robolectric Compose tests, `ArchitectureGuardTest`, dependency allow-list, and golden tests.
+- Merged cleanly into private `main` at **`7410fd0`** (`motionssalt/saltymotion-signing`).
+- Key fixes during P9–P13 verification:
+  - Removed duplicate `AmLevelMeter` from `AmP10Panels.kt` (`1447a1c`), reusing `AmEditorChrome.kt`'s.
+  - Set `themed = false` on `ScreensGoldenTest.exportScreen` (`bb67d5e`) to match the dark-only AbsentMotion editor surface and refreshed `screen_export_{dark,light}.png` from golden run `50621473540` (`02a2c7c`).
+  - Scrolled `export_res_720p`..`export_start` into view in `AmP11PanelsTest` and split `AmP13PanelsTest` into separate full-screen `setContent` tests (`dcab977`) because both panels use `Modifier.fillMaxSize()`.
+- Public schema and agent docs (`docs/PROJECT_SCHEMA.md`, `docs/project.schema.json`, `docs/AGENT_GUIDE.md`) pushed at `f922cc5` (exact catalog counts: 114 non-text effects, 7 transition presets, 12 text effects, 16 `SMCMDLOG1` commands).
+- `version.properties` bumped to `phase=13`; triggering `release.yml` on `main` for signed pre-release `sm-0.13.<n>`.
+- Honest device status: all H1–H6 hardware measurements and the 30-minute soak remain `to measure on device` (D10: keep release as pre-release until Victor runs the built-in Device Self-Test on real hardware).

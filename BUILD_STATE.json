@@ -154,7 +154,10 @@
     },
     "Deep Glow weak on phone: fixed with glow gain 3 and larger default radius rather than changing sigma mapping (keeps bounds code untouched)."
   ],
-  "known_issues": [],
+  "known_issues": [
+    "Physical-device tests (H1-H6 benchmarks, 30-minute thermal/memory soak, real MediaCodec hardware encoder export, real AudioTrack A/V drift) have not yet been run on a phone; keep release marked pre-release per D10.",
+    "Transform panel has no Skew tab (no model field); Fit/Fill/Stretch/Flip buttons of the attempt-1 panel still need an AbsentMotion home if requested later."
+  ],
   "deployment": {
     "urls": [
       "https://github.com/motionssalt/SaltyMotion/actions/runs/49007111023",
@@ -171,8 +174,8 @@
     "release_url": "https://github.com/motionssalt/SaltyMotion/releases/tag/salty-1.0.61409275",
     "apk_url": "https://github.com/motionssalt/SaltyMotion/releases/download/salty-1.0.61409275/SaltyMotion-1.0.61409275-arm64-v8a.apk"
   },
-  "last_updated": "2026-12-20",
-  "last_session_note": "Round 2 complete: merged to main (271de68a8), salty-build 49007111023 & salty-sync 49007109506 & salty-sm-math 49007110992 all green, published signed release salty-1.0.61409275.",
+  "last_updated": "2026-12-20T12:08:40Z",
+  "last_session_note": "Updated 2026-12-20T12:08:40Z. All rewrite_build_v2 queue phases (R0, U0-U3, P0, P3-P13) are done and merged to private main (7410fd0). Strict CI 50622465058 passed green across all modules, unit/Robolectric tests, architecture guard, dependency allow-list, and goldens. Triggering release.yml for signed pre-release sm-0.13.<n>, optional emulator smoke test, and final BUILD_REPORT.md.",
   "round_2": {
     "status": "done",
     "current_item": "Q12",
@@ -753,32 +756,32 @@
       {
         "id": "P9",
         "title": "Pre-render and disk cache",
-        "status": "in_progress",
-        "notes": "Implementing P9-P13 on wip-p9..wip-p13 branches and verifying on GitHub Actions."
+        "status": "done",
+        "notes": "2026-12-20: Pre-render and disk cache merged into private main (7410fd0, strict CI 50622465058 green). Added PreRenderCache.kt (SegmentStatus, PreRenderRange, PreRenderBudgetPolicy free-space reserve & 'fits ~Xs' readout, SegmentHash FNV-1a dirty tracking using real fields pivotX/pivotY/mirror/params, EncoderGopPolicy H3 all-intra/1s fallback, PreRenderFrameCounters, PreRenderIndex atomic journal + crash recovery + orphan cleanup, PreRenderAwareFramePlanner mutually exclusive Live/Cached), PreRenderSegmentStore.kt (atomic .tmp->rename->journal), AmP9Panels.kt (AmRangeBar), PreRenderPanels.kt (zero literals), PreRenderCacheTest.kt, AmP9PanelsTest.kt, and conformance/prerender_bar.md. Physical-device H3 all-intra honoured/GOP timing remains 'to measure on device'."
       },
       {
         "id": "P10",
         "title": "Audio",
-        "status": "pending",
-        "notes": ""
+        "status": "done",
+        "notes": "2026-12-20: Audio merged into private main (7410fd0, strict CI 50622465058 green). Added AudioModel.kt (AudioClipSettings, AudioMixClip, MixedAudioBuffer, 48 kHz AudioOfflineMixer with linear resampler + soft-clipping guard + PCM16 conversion, AudioSyncClock drift correction, EnergyBeatDetector : AudioBeatAnalyzer verified at 100/120/140 BPM), AudioEngine.kt (low-latency AudioTrack + audio-master clock), AmP10Panels.kt (AmWaveform, AmAudioPanel; reused existing AmLevelMeter from AmEditorChrome.kt), AudioPanels.kt (zero literals), AudioModelTest.kt, AmP10PanelsTest.kt, and conformance/audio_panel.md. Physical-device audio-video drift remains 'to measure on device'."
       },
       {
         "id": "P11",
         "title": "Export",
-        "status": "pending",
-        "notes": ""
+        "status": "done",
+        "notes": "2026-12-20: Export & headless CLI merged into private main (7410fd0, strict CI 50622465058 green). Added ExportModel.kt (ExportCodec, ExportResolution 2160p..180p, StillFormat, ExportErrorKind with allowsSoftwareFallback=false, ExportConfig proportional even scaling & size estimate, ExportJobPhase with ETA), HeadlessRenderCli.kt (pure-JVM CPU renderer sharing EffectCpuReference + ParamEvaluator.evaluate, PPM P6 writer, CLI entry point), ExportSession.kt (HardwareEncoderSessionFactory refusing software-only codecs, ThermalMonitor via PowerManager, StillFrameExporter), AmP11Panels.kt (AmExportScreen), ExportScreen.kt rewritten to use AmExportScreen, ExportModelTest.kt, HeadlessRenderCliTest.kt, AmP11PanelsTest.kt (scrolled offscreen controls into view before click), goldens screen_export_{dark,light}.png updated from run 50621473540 (themed=false matching dark AbsentMotion editor surface), and conformance/export_screen.md. Hardware encoder export speed/thermals remain 'to measure on device'."
       },
       {
         "id": "P12",
         "title": "Save/load, recovery, relink, import, undo tree",
-        "status": "pending",
-        "notes": ""
+        "status": "done",
+        "notes": "2026-12-20: Save/load, recovery, relink, import, undo tree merged into private main (7410fd0, strict CI 50622465058 green). Added CommandLog.kt (CommandRecord, CommandReplayEngine with 16 named replayable commands through Edits/History, SMCMDLOG1 serialize/parse), ProjectFormatCodec.kt (v1 open JSON format preserving unknown fields in x bags and styleTags/notes, ProjectMigrator v0->v1, AtomicProjectStore temp + .bak + recovery/autosave.json, MediaRelinkMatcher SHA-256 prefix + size/name), AmP12Panels.kt (AmHistoryTreePanel, AmRecoveryBanner, AmRelinkScreen), CommandLogTest.kt, ProjectFormatCodecTest.kt, AmP12PanelsTest.kt. Public docs/PROJECT_SCHEMA.md, docs/project.schema.json, and docs/AGENT_GUIDE.md pushed to SaltyMotion (f922cc5)."
       },
       {
         "id": "P13",
         "title": "Hardening and first stable release",
-        "status": "pending",
-        "notes": ""
+        "status": "done",
+        "notes": "2026-12-20: Hardening & pre-release prep merged into private main (7410fd0, strict CI 50622465058 green). Added HardeningModel.kt (MemoryPressurePolicy, ThermalBackoffPolicy, LocalCrashLogStore rotated/size-bounded local logs, SelfTestReportFormatter parseable KEY=VALUE report covering H1..H6), AmP13Panels.kt (AmLogViewerPanel, AmAboutPanel), HardeningModelTest.kt, AmP13PanelsTest.kt (split into separate full-screen panel tests). Bumped version.properties to phase=13 (next release tag sm-0.13.<n>). Keeping as pre-release per D10 until 30-minute physical-device soak & H1..H6 hardware self-tests are run by Victor."
       }
     ],
     "decisions": [
@@ -880,11 +883,11 @@
       }
     ],
     "known_issues": [
-      "Export on main still uses attempt-1 styling; corrected shell and resolution picker are staged privately, with gaps documented in Export conformance.",
-      "Not tested on a physical phone",
-      "Transform panel has no Skew tab (no model field); Fit/Fill/Stretch/Flip buttons of the attempt-1 panel are no longer in the panel (flip and fit need an AbsentMotion home, to place in the quick tools or layer menu)"
+      "Physical-device tests (H1-H6 benchmarks, 30-minute thermal/memory soak, real MediaCodec hardware encoder export, real AudioTrack A/V drift) have not yet been run on a phone; keep release marked pre-release per D10.",
+      "Transform panel has no Skew tab (no model field); Fit/Fill/Stretch/Flip buttons of the attempt-1 panel still need an AbsentMotion home if requested later."
     ],
-    "last_session_note": "Updated 2026-12-20T11:42:25Z. P8c done (CI 50614538299, private main 5fc4f2c). Now pushing and CI-verifying P9 through P13.",
-    "current_item": "P8c"
+    "last_session_note": "Updated 2026-12-20T12:08:40Z. All rewrite_build_v2 queue phases (R0, U0-U3, P0, P3-P13) are done and merged to private main (7410fd0). Strict CI 50622465058 passed green across all modules, unit/Robolectric tests, architecture guard, dependency allow-list, and goldens. Triggering release.yml for signed pre-release sm-0.13.<n>, optional emulator smoke test, and final BUILD_REPORT.md.",
+    "current_item": "P13",
+    "last_updated": "2026-12-20T12:08:40Z"
   }
 }
