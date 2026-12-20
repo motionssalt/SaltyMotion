@@ -862,3 +862,10 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 
 ## 2026-12-20T23:05Z - Baseline signing failure root cause (run 50688248723)
 - All builds passed again; the signing step's own check was wrong: aapt2 badging prints `minSdkVersion:'26'` (there is no `sdkVersion:'26'` line). Package line was correct (versionCode 80000501, versionName 0.1.5.1). Fixed the check; re-dispatching. Lesson: unsigned APKs are not kept between steps of a failed run, so a late-step bug costs a full ~35 min rebuild.
+
+## 2026-12-21T00:00Z - Stage 2 first real device output (run 50688281296, emulator API 34)
+- Crawl result: only 12 states, all under `home`, 13 failures ("cannot return"). Causes found from the saved dumps:
+  1. Upstream shows a "What's new in 5.6" sheet over home on first launch after install (button "Continue"); `onboarding=done` does not suppress it, so the crawler explored the sheet's accordions. Fix: `AdbDevice.dismiss_whats_new()` taps Continue after every launch.
+  2. Compose draws controls as an unlabelled clickable `View` with a child `TextView` caption (e.g. View clickable=true text='' containing TextView 'New features'). uiautomator gives the clickable no label, so label-based selectors had nothing to match. Fix: `ui_tree.derive_labels` gives clickable/long-clickable/checkable nodes the text of up to 3 descendants (flag `derived`), regression test `test_labels.py`.
+- Golden stills: all failed with `EACCES` reading `/sdcard/Android/data/<pkg>/files/scenes/*.xml`: files pushed by the adb shell into the app's external dir are not readable by the app. Fix: inputs are copied into the app-private dir with `run-as` (debug build) and the scenes' media paths point there; stills are still written by the app to the external dir, which the shell can read.
+- Private commit fa287b8a4; re-dispatched stage2-capture as run 50696179908.

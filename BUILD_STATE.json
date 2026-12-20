@@ -1024,10 +1024,10 @@
       "Baseline unit tests, signing and release not verified at checkpoint; no parity claims.",
       "Baseline CI: ncnn nested submodule fix pushed (061b4e8+1); reruns in progress."
     ],
-    "last_session_note": "Session 4: fixed two CI failures (silent signing-step checks; adb not on PATH). Dispatched baseline run 50688248723 (source b60dc44bf) and stage2-capture run 50688281296 (source 26ba92c49). Next: read results via fetch-log, fix crawler against real device output, publish baseline pre-release.",
+    "last_session_note": "Session 4b: baseline run 50692146276 (signing check fixed) in progress. Stage2 run 1 read: crawler blind (unlabelled clickables, What's-new sheet) and stills EACCES; fixed in private fa287b8a4; run 50696179908 in progress. Next: read both, then behaviour suite.",
     "baseline": {
       "source": "b60dc44bf157f74443d7767b193e2ea2b5a99fed",
-      "ci_url": "https://github.com/motionssalt/SaltyMotion/actions/runs/50688248723",
+      "ci_url": "https://github.com/motionssalt/SaltyMotion/actions/runs/50692146276",
       "sdk_min": 26,
       "parity_screens_checked": 0,
       "parity_total": null,
@@ -1041,7 +1041,7 @@
       "coverage_check": "static counts only",
       "tools_written": "ui_tree.py, crawl.py, layout_diff.py, stills.py + 13 unit tests green (private 26ba92c49)",
       "workflow": "stage2-capture.yml written; not yet run",
-      "capture_run": "50688281296"
+      "capture_run": "50696179908 (after crawler fixes, source fa287b8a4); first run 50688281296 found 12 states only"
     },
     "stage2_source_sha": "26ba92c4961394f182852f13fff47bbaecf11c4c"
   }
