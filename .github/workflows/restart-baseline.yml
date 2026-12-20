@@ -76,7 +76,7 @@ jobs:
             if ! grep -qF "$want" <<< "$badging"; then
               echo "CHECK FAILED ($abi): package line"; grep -m1 '^package:' <<< "$badging" || echo '(no package line)'; echo "wanted: $want"; tail -n 5 "$RUNNER_TEMP/sign.log"; exit 1
             fi
-            if ! grep -qx "sdkVersion:'26'" <<< "$badging"; then
+            if ! grep -qx "minSdkVersion:'26'" <<< "$badging"; then
               echo "CHECK FAILED ($abi): sdkVersion"; grep -m2 -i 'sdkVersion' <<< "$badging" || true; exit 1
             fi
             case "$abi" in
