@@ -767,3 +767,4 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 - First run \`50613180321\` compiled cleanly and passed 13/15 tests; updated 2 test fixtures (\`3aafbb6\`: 3x3 dot for Deep Glow halo, t=0.15 elastic peak).
 - Strict CI run \`50613430304\` passed green (\`completed success\`). Merged \`wip-p8\` into private \`main\` (\`8a965ab\`).
 - Marked P8 \`done\` and P8b \`in_progress\` in \`BUILD_STATE.json\`.
+- Correction: re-synced onto `origin/main` (`fb346ce`) and merged `wip-p8` at **`2007866`**.

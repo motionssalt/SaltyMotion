@@ -736,7 +736,7 @@
         "id": "P8",
         "title": "The eight SM effects",
         "status": "done",
-        "notes": "2026-12-20: All 8 SM effects added as strict JSON + GLSL ES 3.00 + CPU reference (SmEffectsCatalog.kt): Deep Glow (multi-octave f16), Timeslice (8-frame history ring), RGB Split (single centered Time Offset + channel order, exact zero-offset current frame), Jaws (closing bars + triangle teeth + softness), Ripple (4 waveforms, wide waveWidth, Speed independent of width, sine-free hash, exact zero identity), Optics Compensation (forward atan / reverse tan), Kinetic Text (4b unclamped overshoot + time-shifted delay + zero-change defaults), Text Explosion (mulberry32 seeded + rest at 0). Legacy ID mapping documented. Strict CI 50613430304 green, merged to private main (8a965ab)."
+        "notes": "2026-12-20: All 8 SM effects added as strict JSON + GLSL ES 3.00 + CPU reference (SmEffectsCatalog.kt): Deep Glow (multi-octave f16), Timeslice (8-frame history ring), RGB Split (single centered Time Offset + channel order, exact zero-offset current frame), Jaws (closing bars + triangle teeth + softness), Ripple (4 waveforms, wide waveWidth, Speed independent of width, sine-free hash, exact zero identity), Optics Compensation (forward atan / reverse tan), Kinetic Text (4b unclamped overshoot + time-shifted delay + zero-change defaults), Text Explosion (mulberry32 seeded + rest at 0). Legacy ID mapping documented. Strict CI 50613430304 green, merged to private main (2007866)."
       },
       {
         "id": "P8b",
@@ -884,7 +884,7 @@
       "Not tested on a physical phone",
       "Transform panel has no Skew tab (no model field); Fit/Fill/Stretch/Flip buttons of the attempt-1 panel are no longer in the panel (flip and fit need an AbsentMotion home, to place in the quick tools or layer menu)"
     ],
-    "last_session_note": "2026-12-20: P6 (d718d7e), P7 (9477862), and P8 (8a965ab, CI 50613430304) all closed green on private main. Starting P8b (53 P1 effects: color, blur, key, opacity).",
+    "last_session_note": "2026-12-20: P6 (d718d7e), P7 (9477862), and P8 (2007866, CI 50613430304) all closed green on private main. Starting P8b (53 P1 effects: color, blur, key, opacity).",
     "current_item": "P8b"
   }
 }
