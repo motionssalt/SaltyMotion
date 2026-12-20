@@ -816,3 +816,7 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 ## 2026-12-20 — Faithful-port Stage 0 complete
 - Private `attempt-1-new-engine` verified at `a77c9d2`; frozen Classic refs were not changed. Private `main` was replaced using an exact lease with parentless import `25b6a63`; its tree matched the public `v5.6.0` tag and Classic mirror (`770c98dfe`). Newest observed upstream tag is `v5.7.0` (`69db0ce`); not used.
 - Private Stage 1 branding and Android packaging candidate pushed at `b60dc44`. No tests or releases claimed yet.
+
+## 2026-12-20 — Stage 1 native CI dispatched
+- Workflow `d1b00b6`; GitHub first returned 404 while indexing, then registered the workflow and accepted exact-source dispatch [50677580020](https://github.com/motionssalt/SaltyMotion/actions/runs/50677580020). Shell syntax, workflow YAML and Git whitespace checks passed locally; these checks do not establish Android build or runtime correctness.
+- ARM release uses upstream compatibility tier at minSdk 26 for both ABIs; the universal APK combines the same two native architectures. Exact signing certificate check must pass before upload. Upstream Foss (minSdk 33) and x86_64 options remain in source.

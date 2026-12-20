@@ -1014,9 +1014,17 @@
     "decisions": [
       "Reuse the already recreated public non-fork; do not touch the host frontend in this host.",
       "Pinned AbsentMotion v5.6.0 (770c98dfe), identical to the archived Classic upstream mirror. Latest upstream observed: v5.7.0 (69db0ce).",
-      "Preserved old private main as attempt-1-new-engine and promoted a byte-identical, parentless upstream import using an exact lease."
+      "Preserved old private main as attempt-1-new-engine and promoted a byte-identical, parentless upstream import using an exact lease.",
+      "Package the Android compatibility tier for arm64-v8a, armeabi-v7a and both in one APK; preserve upstream separate Foss and x86_64 build options. Compatibility minSdk stays 26; modern Foss is 33."
     ],
     "known_issues": [],
-    "last_session_note": "Restart intake; no parity or release claims yet."
+    "last_session_note": "Restart intake; no parity or release claims yet.",
+    "baseline": {
+      "source": "b60dc44bf157f74443d7767b193e2ea2b5a99fed",
+      "ci_url": "https://github.com/motionssalt/SaltyMotion/actions/runs/50677580020",
+      "sdk_min": 26,
+      "parity_screens_checked": 0,
+      "parity_total": null
+    }
   }
 }
