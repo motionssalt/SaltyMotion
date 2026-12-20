@@ -1,0 +1,8 @@
+# Salty Motion faithful-port checkpoint — 2026-12-20
+
+- **S0 — done.** Archived the prior private main under `attempt-1-new-engine` and verified the frozen Classic refs were untouched. The new private history starts with an exact tree import of AbsentMotion v5.6.0, which matches the Classic upstream mirror.
+- **S1 — in progress.** Candidate `b60dc44` preserves the pinned engine, effect assets and test fixtures and adds Salty Motion branding and Android package/release configuration. The first CI attempt stopped at SDK install before tests. Its [replacement run](https://github.com/motionssalt/SaltyMotion/actions/runs/50677663330) passed SDK setup; overall status at report time: **in_progress**. Android unit tests, signing and release behavior are not claimed verified in this report.
+- **S2–S7 — not started.** Screen parity: **0 checked; total not yet catalogued**. No layout, gesture, behavior, performance or size improvements have been verified.
+- **Known issues:** Android tests and the three-APK release are pending CI. The port currently retains upstream compatibility-tier legacy storage permissions on older Android releases; do not treat the Storage Access Framework-only requirement as verified. No new APK was published at this checkpoint.
+- **Most recent previously published APK pre-release:** [0.13.15](https://github.com/motionssalt/SaltyMotion/releases/tag/sm-0.13.15), from the previous implementation, not this port.
+- **Owner action:** no input or testing is needed for the current CI run. Rotate the GitHub token that was supplied in the uploaded brief; the repository copy has the credential removed.

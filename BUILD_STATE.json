@@ -1017,14 +1017,19 @@
       "Preserved old private main as attempt-1-new-engine and promoted a byte-identical, parentless upstream import using an exact lease.",
       "Package the Android compatibility tier for arm64-v8a, armeabi-v7a and both in one APK; preserve upstream separate Foss and x86_64 build options. Compatibility minSdk stays 26; modern Foss is 33."
     ],
-    "known_issues": [],
-    "last_session_note": "Restart intake; no parity or release claims yet.",
+    "known_issues": [
+      "Baseline unit tests, signing and release not verified at checkpoint; no parity claims.",
+      "Compatibility manifests retain upstream legacy storage permissions on older Android; SAF-only release requirement not verified."
+    ],
+    "last_session_note": "Stage 0 verified; Stage 1 pinned candidate running in GitHub Actions. Resume from baseline verification; S2-S7 gated.",
     "baseline": {
       "source": "b60dc44bf157f74443d7767b193e2ea2b5a99fed",
-      "ci_url": "https://github.com/motionssalt/SaltyMotion/actions/runs/50677580020",
+      "ci_url": "https://github.com/motionssalt/SaltyMotion/actions/runs/50677663330",
       "sdk_min": 26,
       "parity_screens_checked": 0,
-      "parity_total": null
+      "parity_total": null,
+      "ci_status": "in_progress",
+      "first_ci_failed_stage": "Android SDK installation"
     }
   }
 }

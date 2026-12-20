@@ -823,3 +823,7 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 
 ## 2026-12-20 — Stage 1 SDK setup retry
 - Run 50677580020 checked out the pinned candidate but failed at SDK installation before tests; signing and publishing were skipped. Replaced bare runner `sdkmanager` with upstream’s checksum-pinned command-line tools, explicit SDK root and SDK preview-channel resolution. SDK-only diagnostics can be logged publicly without exposing source.
+
+## 2026-12-20 — Faithful-port checkpoint
+- [Retry 50677663330](https://github.com/motionssalt/SaltyMotion/actions/runs/50677663330) passed source checkout and SDK setup. Overall status at report: `in_progress`; no CI pass, signed release or parity result claimed. Source diff verified unchanged engine, effect assets, third-party gitlinks, upstream tools, license and test fixtures; four modified/added Android XML resources parsed.
+- Remaining release-rule gap: upstream compatibility manifests still request legacy storage permissions on older Android. SAF-only handling must be checked against parity before calling S1 complete.
