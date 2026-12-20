@@ -812,3 +812,7 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 
 ## 2026-12-20 — Prompt 8 intake
 - Authenticated GitHub metadata returned HTTP 200 for both authorized repositories and authenticated HTTPS clone succeeded. Public repo is already a non-fork; no recreation or frontend work. Older build-state sections remain historical. Next: verify Classic provenance and preserve prior private main before replacing it.
+
+## 2026-12-20 — Faithful-port Stage 0 complete
+- Private `attempt-1-new-engine` verified at `a77c9d2`; frozen Classic refs were not changed. Private `main` was replaced using an exact lease with parentless import `25b6a63`; its tree matched the public `v5.6.0` tag and Classic mirror (`770c98dfe`). Newest observed upstream tag is `v5.7.0` (`69db0ce`); not used.
+- Private Stage 1 branding and Android packaging candidate pushed at `b60dc44`. No tests or releases claimed yet.

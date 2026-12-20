@@ -976,8 +976,8 @@
   },
   "restart_v1": {
     "queue": {
-      "S0": "in_progress",
-      "S1": "pending",
+      "S0": "done",
+      "S1": "in_progress",
       "S2": "pending",
       "S3": "pending",
       "S4": {
@@ -1012,7 +1012,9 @@
       "S7": "pending"
     },
     "decisions": [
-      "Reuse the already recreated public non-fork; do not touch the host frontend in this host."
+      "Reuse the already recreated public non-fork; do not touch the host frontend in this host.",
+      "Pinned AbsentMotion v5.6.0 (770c98dfe), identical to the archived Classic upstream mirror. Latest upstream observed: v5.7.0 (69db0ce).",
+      "Preserved old private main as attempt-1-new-engine and promoted a byte-identical, parentless upstream import using an exact lease."
     ],
     "known_issues": [],
     "last_session_note": "Restart intake; no parity or release claims yet."
