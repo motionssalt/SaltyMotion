@@ -42,7 +42,18 @@ def locate(label, *, desc=False):
                 if point is not None:
                     return point
         time.sleep(.5)
-    raise RuntimeError(f'Did not find expected UI control: {label}')
+    seen = []
+    try:
+        xml = adb('exec-out', 'cat', '/data/local/tmp/sm-smoke.xml')
+        for node in ET.fromstring(xml).iter('node'):
+            if node.get('package') == PACKAGE:
+                t = node.get('text') or ''
+                cd = node.get('content-desc') or ''
+                if t or cd:
+                    seen.append(f'{t!r}/{cd!r}@{node.get("bounds")}')
+    except Exception:
+        pass
+    raise RuntimeError(f'Did not find expected UI control: {label} (seen={seen[:20]})')
 
 
 def tap(label, *, desc=False):
@@ -58,12 +69,16 @@ def run(apk):
     print('Signed APK installed', flush=True)
     adb('shell', 'am', 'start', '-W', '-n', f'{PACKAGE}/.MainActivity')
     tap('New project', desc=True)
+    print('Tapped New project', flush=True)
     tap('CREATE PROJECT')
     locate('New Project 1')
     tap('Export', desc=True)
+    print('Opened Export', flush=True)
     locate('Resolution')
     locate('Codec (Hardware Only)')
+    print('Verified Export controls', flush=True)
     tap('Back', desc=True)
+    print('Tapped Back from Export', flush=True)
     locate('Export', desc=True)
     tap('Exit to project list', desc=True)
     locate('New Project 1')
