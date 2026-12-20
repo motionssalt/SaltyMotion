@@ -788,3 +788,13 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 - Public schema and agent docs (`docs/PROJECT_SCHEMA.md`, `docs/project.schema.json`, `docs/AGENT_GUIDE.md`) pushed at `f922cc5` (exact catalog counts: 114 non-text effects, 7 transition presets, 12 text effects, 16 `SMCMDLOG1` commands).
 - `version.properties` bumped to `phase=13`; triggering `release.yml` on `main` for signed pre-release `sm-0.13.<n>`.
 - Honest device status: all H1–H6 hardware measurements and the 30-minute soak remain `to measure on device` (D10: keep release as pre-release until Victor runs the built-in Device Self-Test on real hardware).
+
+## 2026-12-20 - Signed release `sm-0.13.15` & emulator smoke verification (`50625764695`)
+- First release `sm-0.13.14` (`release.yml` **`50623159115`**, private `main` `7410fd0`) built, signed, audited, and published green.
+- Running `emulator.yml` on `sm-0.13.14` (`50623999917`, `50624372571`) caught two real issues:
+  1. `tools/ci/release_smoke.py` still looked for attempt-1 label `Pipeline` instead of AbsentMotion `Resolution` / `Codec (Hardware Only)` (updated in `a36794f`, diagnostics added in `9eb3200`).
+  2. `ExportScreen.kt` lacked `.systemBarsPadding()` and `BackHandler` under `MainActivity.enableEdgeToEdge()`, placing the `AmPanelBar` Back button under the Android status bar on real devices/emulators (fixed in private `main` **`883f22f`**).
+- Rebuilt and published signed pre-release **`sm-0.13.15`** (`release.yml` **`50624758265`**, all steps green, `SHA256SUMS.txt` + cert + APK audit verified).
+- **`emulator.yml` run `50625764695`** on `sm-0.13.15` universal APK passed **`completed success`**:
+  `Home -> New project -> CREATE PROJECT -> Editor -> Export (Resolution + Codec) -> Back -> Exit -> Settings -> force-stop -> relaunch -> project survives process restart`.
+- All `rewrite_build_v2` phases (`R0`, `U0`-`U3`, `P0`, `P3`-`P13`) are `done`. Kept as pre-release per D10 pending physical-device H1-H6 self-test & 30-minute soak by Victor.

@@ -2,8 +2,8 @@
   "project": "SaltyMotion",
   "repo": "motionssalt/SaltyMotion",
   "goal": "Personal mod of AbsentMotion: rebrand, CI/signing, upstream sync, SM Deep Glow, Motion Tile foundation, Marker colours, Pre-render, SM Timeslice/RGB Split/Jaws/Ripple/Optics/Kinetic Text/Text Explosion",
-  "status": "done",
-  "current_phase": "Q12",
+  "status": "completed_prerelease_pending_device_soak",
+  "current_phase": "P13",
   "phases": [
     {
       "id": "F0",
@@ -159,23 +159,14 @@
     "Transform panel has no Skew tab (no model field); Fit/Fill/Stretch/Flip buttons of the attempt-1 panel still need an AbsentMotion home if requested later."
   ],
   "deployment": {
-    "urls": [
-      "https://github.com/motionssalt/SaltyMotion/actions/runs/49007111023",
-      "https://github.com/motionssalt/SaltyMotion/actions/runs/49007110992",
-      "https://github.com/motionssalt/SaltyMotion/actions/runs/49007109506"
-    ],
-    "release_tag": "salty-1.0.61409275",
-    "secrets_expected": [
-      "SALTY_KEYSTORE_B64",
-      "SALTY_KEYSTORE_PASSWORD",
-      "SALTY_KEY_ALIAS",
-      "SALTY_KEY_PASSWORD"
-    ],
-    "release_url": "https://github.com/motionssalt/SaltyMotion/releases/tag/salty-1.0.61409275",
-    "apk_url": "https://github.com/motionssalt/SaltyMotion/releases/download/salty-1.0.61409275/SaltyMotion-1.0.61409275-arm64-v8a.apk"
+    "latest_prerelease": "sm-0.13.15",
+    "url": "https://github.com/motionssalt/SaltyMotion/releases/tag/sm-0.13.15",
+    "signing_cert_sha256": "9d:c5:78:45:bf:8d:c0:51:8b:b8:e4:35:ac:54:b9:a6:21:e6:59:72:3a:a1:d4:d6:71:b3:33:b3:e9:cf:a7:30",
+    "package_id": "com.motionsalt.saltymotion",
+    "emulator_smoke": "passed (run 50625764695)"
   },
-  "last_updated": "2026-12-20T12:08:40Z",
-  "last_session_note": "Updated 2026-12-20T12:08:40Z. All rewrite_build_v2 queue phases (R0, U0-U3, P0, P3-P13) are done and merged to private main (7410fd0). Strict CI 50622465058 passed green across all modules, unit/Robolectric tests, architecture guard, dependency allow-list, and goldens. Triggering release.yml for signed pre-release sm-0.13.<n>, optional emulator smoke test, and final BUILD_REPORT.md.",
+  "last_updated": "2026-12-20T12:37:00Z",
+  "last_session_note": "Updated 2026-12-20T12:37:00Z. All rewrite_build_v2 phases (R0, U0-U3, P0, P3-P13) are done and merged to private main (883f22f). Signed pre-release sm-0.13.15 published (release.yml 50624758265) and verified end-to-end on Android 34 emulator (emulator.yml 50625764695). Build report published via build-report.yml. Only physical-device H1-H6 benchmarks and 30-min soak remain for Victor (D10).",
   "round_2": {
     "status": "done",
     "current_item": "Q12",
@@ -781,7 +772,7 @@
         "id": "P13",
         "title": "Hardening and first stable release",
         "status": "done",
-        "notes": "2026-12-20: Hardening & pre-release prep merged into private main (7410fd0, strict CI 50622465058 green). Added HardeningModel.kt (MemoryPressurePolicy, ThermalBackoffPolicy, LocalCrashLogStore rotated/size-bounded local logs, SelfTestReportFormatter parseable KEY=VALUE report covering H1..H6), AmP13Panels.kt (AmLogViewerPanel, AmAboutPanel), HardeningModelTest.kt, AmP13PanelsTest.kt (split into separate full-screen panel tests). Bumped version.properties to phase=13 (next release tag sm-0.13.<n>). Keeping as pre-release per D10 until 30-minute physical-device soak & H1..H6 hardware self-tests are run by Victor."
+        "notes": "2026-12-20: Hardening & pre-release prep merged into private main (7410fd0, strict CI 50622465058 green). Added HardeningModel.kt (MemoryPressurePolicy, ThermalBackoffPolicy, LocalCrashLogStore rotated/size-bounded local logs, SelfTestReportFormatter parseable KEY=VALUE report covering H1..H6), AmP13Panels.kt (AmLogViewerPanel, AmAboutPanel), HardeningModelTest.kt, AmP13PanelsTest.kt (split into separate full-screen panel tests). Bumped version.properties to phase=13 (next release tag sm-0.13.<n>). Keeping as pre-release per D10 until 30-minute physical-device soak & H1..H6 hardware self-tests are run by Victor. Emulator smoke test on sm-0.13.14 caught missing systemBarsPadding() on ExportScreen under enableEdgeToEdge(); fixed in 883f22f (added systemBarsPadding + BackHandler). Rebuilt and published sm-0.13.15 (release.yml 50624758265); emulator.yml 50625764695 passed end-to-end."
       }
     ],
     "decisions": [
@@ -886,8 +877,18 @@
       "Physical-device tests (H1-H6 benchmarks, 30-minute thermal/memory soak, real MediaCodec hardware encoder export, real AudioTrack A/V drift) have not yet been run on a phone; keep release marked pre-release per D10.",
       "Transform panel has no Skew tab (no model field); Fit/Fill/Stretch/Flip buttons of the attempt-1 panel still need an AbsentMotion home if requested later."
     ],
-    "last_session_note": "Updated 2026-12-20T12:08:40Z. All rewrite_build_v2 queue phases (R0, U0-U3, P0, P3-P13) are done and merged to private main (7410fd0). Strict CI 50622465058 passed green across all modules, unit/Robolectric tests, architecture guard, dependency allow-list, and goldens. Triggering release.yml for signed pre-release sm-0.13.<n>, optional emulator smoke test, and final BUILD_REPORT.md.",
-    "current_item": "P13",
-    "last_updated": "2026-12-20T12:08:40Z"
+    "last_session_note": "Updated 2026-12-20T12:37:00Z. All rewrite_build_v2 phases (R0, U0-U3, P0, P3-P13) are done and merged to private main (883f22f). Signed pre-release sm-0.13.15 published (release.yml 50624758265) and verified end-to-end on Android 34 emulator (emulator.yml 50625764695). Build report published via build-report.yml. Only physical-device H1-H6 benchmarks and 30-min soak remain for Victor (D10).",
+    "current_item": "DONE",
+    "last_updated": "2026-12-20T12:37:00Z",
+    "latest_release": {
+      "tag": "sm-0.13.15",
+      "url": "https://github.com/motionssalt/SaltyMotion/releases/tag/sm-0.13.15",
+      "prerelease": true,
+      "source_sha": "883f22f6812be3627fafeb8520278948ff297418",
+      "release_run": "50624758265",
+      "emulator_smoke_run": "50625764695",
+      "previous_release_tag": "sm-0.13.14",
+      "previous_release_run": "50623159115"
+    }
   }
 }
