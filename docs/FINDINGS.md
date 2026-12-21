@@ -984,3 +984,15 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 - **Stage 3 Commit 3 (`4e96415`)**: Wired `SmTheme` (`MaterialExpressiveTheme` + `MotionScheme.expressive()` + `SmShapes` + `smTypography`) into `UiFont.kt` (the single root `MaterialTheme` host in the app), updated `AppDialog.kt` to `SmShapes.dialog` (28 dp vs 26 dp, within 8 dp gate), and added a debug-only `sm_gallery` intent hook in `TestHooks.kt` + `MainActivity.kt` for `SmComponentGallery`. Dispatched `kotlin-check` run `50794029729`.
 - **Stage 5 asset audit**: `shared/assets/effects/thumb/` holds `547` unique stems (`19.46 MB` `.webp` + `5.25 MB` `.avif` = `24.71 MB` uncompressed; animated `192x192` WebP thumbnails up to `389 KiB` each), making thumbnail optimization the single lowest-risk multi-MB APK size lever.
 - **Stage 6 cross-check**: Verified all 8 SM effect JSONs from `origin/classic-fork-history/main` pass `effect_def.validate_effect(..., require_sm_prefix=True)` with zero errors.
+
+## 2026-12-21T13:47Z — Verified Stage 3 emulator run 50794534959, fixed bookmark flow & grammar, added restart-release.yml
+- **All prior active CI runs succeeded:**
+  - `50794029729` (`kotlin-check`): SUCCESS (Stage 3 Commit 3 `SmTheme` wired, 0 errors/warnings).
+  - `50792636794` (`stage2-flows` goldens): SUCCESS — **29/29 stills OK**, including **all 4 `media-f*` video stills (~263–271 KB each, unique hashes)** and **all 4 `media_images-f*` (~252 KB each)**. The `file://` fix completely resolved video decode goldens on the emulator!
+  - `50792868267` (`stage2-flows`): **8/10 new flows OK** (`edit_trim_start`, `undo_trim_start`, `edit_trim_end`, `undo_trim_end`, `panel_graph`, `panel_pen`, `panel_media_picker`, `panel_brush`). Only `edit_bookmark`/`undo_bookmark` failed because `long_ruler` long-pressed the ruler; source inspection (`Timeline.kt:1357,1404`) showed `Hit.Readout` tap toggles bookmarks. Fixed `flows.py` to use `tap_readout` at (180 dp, 514 dp).
+  - `50794534959` (`stage2-capture` on Stage 3 `4e96415`): SUCCESS, **0 bytes logcat errors**, **29/29 stills BYTE-FOR-BYTE IDENTICAL (0 diffs)** vs baseline `50792636794`.
+  - `layout_diff.py` baseline vs Stage 3 `50794534959`: **7/7 matched non-popup screens PASS** (6 with 0 diffs; `s0004` with only the 2 intentional `AbsentMotion -> Salty Motion` exceptions in `docs/parity/exceptions.json`). `s0006` showed the live update-available popup (`Salty Motion 5.7.1 is available`).
+- Fixed 2 grammar occurrences of `"an Salty Motion"` -> `"a Salty Motion"` in `shared/res/values/strings.xml` (lines 384, 497).
+- Private commit: `881fd96defded0250a4f6ef07a956e67b961d924`.
+- Added `tools/ci/restart_release.sh` and `.github/workflows/restart-release.yml` for phase-versioned signed checkpoint pre-releases (`versionCode = 80000000 + phase*10000 + run*100 + attempt`, strictly increasing).
+- Fetched `origin/classic-fork-history/main` into local working clone to begin Stage 4 (all 12 SM additions).
