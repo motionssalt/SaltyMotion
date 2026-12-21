@@ -54,10 +54,12 @@ jobs:
           python3 "$RUNNER_TEMP/src/tools/parity/stills.py" push "$RUNNER_TEMP/src/testdata" || true
 
           dump_ui() {
+            rm -f /tmp/ui.xml
+            adb shell rm -f /sdcard/ui.xml >/dev/null 2>&1 || true
             adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
             adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1 || true
           }
-          tap_any() {
+          tap_exact() {
             dump_ui
             python3 - "$@" <<'PY'
           import re, subprocess, sys, xml.etree.ElementTree as ET
@@ -67,20 +69,18 @@ jobs:
           except Exception:
               sys.exit(1)
           nodes = list(tree.iter("node"))
-          for exact in (True, False):
-              for want in wants:
-                  for n in nodes:
-                      txt = (n.attrib.get("text") or "").strip().lower()
-                      desc = (n.attrib.get("content-desc") or "").strip().lower()
-                      hit = (want == txt or want == desc) if exact else (len(want) >= 4 and (want in txt or want in desc))
-                      if hit:
-                          m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", n.attrib.get("bounds", ""))
-                          if m:
-                              x = (int(m.group(1)) + int(m.group(3))) // 2
-                              y = (int(m.group(2)) + int(m.group(4))) // 2
-                              print(f"TAP '{want}' (matched '{txt or desc}') at {x},{y}")
-                              subprocess.check_call(["adb", "shell", "input", "tap", str(x), str(y)])
-                              sys.exit(0)
+          for want in wants:
+              for n in nodes:
+                  txt = (n.attrib.get("text") or "").strip().lower()
+                  desc = (n.attrib.get("content-desc") or "").strip().lower()
+                  if want == txt or want == desc:
+                      m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", n.attrib.get("bounds", ""))
+                      if m:
+                          x = (int(m.group(1)) + int(m.group(3))) // 2
+                          y = (int(m.group(2)) + int(m.group(4))) // 2
+                          print(f"TAP '{want}' at {x},{y}")
+                          subprocess.check_call(["adb", "shell", "input", "tap", str(x), str(y)])
+                          sys.exit(0)
           print(f"MISS {wants}")
           sys.exit(1)
           PY
@@ -103,9 +103,9 @@ jobs:
           PY
           }
           dismiss_dev_dialog() {
-            for i in 1 2 3; do
+            for i in 1 2 3 4; do
               if has_text "Developer build"; then
-                tap_any "OK" || true
+                tap_exact "OK" || true
                 sleep 2
               else
                 break
@@ -133,56 +133,58 @@ jobs:
               b = n.attrib.get("bounds", "")
               if t or d:
                   vals.append(f"{t or d} {b}")
-          print("UI:", " | ".join(vals[:25]))
+          print("UI:", " | ".join(vals[:30]))
           PY
           }
 
-          # 1. Fresh launch -> dismiss Developer build modal -> capture Language + Look onboarding
+          # 1. Fresh launch -> wait for Developer build dialog -> dismiss -> capture Language + Look + Home
           adb shell am start -n "$pkg/app.absentmotion.MainActivity" >/dev/null
-          sleep 6
+          sleep 10
           dismiss_dev_dialog
           shot "01a_onboarding_language"
-          if tap_any "Continue"; then
-            sleep 2
+          if tap_exact "Continue"; then
+            sleep 3
             shot "01b_onboarding_look"
           fi
           for step in 1 2 3 4; do
-            if tap_any "Continue" "Next" "Get started" "Start" "Skip" "Done"; then
-              sleep 2
+            dismiss_dev_dialog
+            if tap_exact "Continue" "Next" "Get started" "Start" "Skip" "Done"; then
+              sleep 3
+            elif has_text "Your projects"; then
+              break
             else
               break
             fi
           done
           sleep 2
-          dismiss_dev_dialog
-          tap_any "Later" "Not now" "Got it" "Close" || true
+          tap_exact "Later" "Not now" "Got it" "Close" || true
           sleep 2
           dump_labels
           shot "02_home"
 
           # 2. Templates tab
-          if tap_any "Templates"; then
+          if tap_exact "Templates"; then
             sleep 2
             shot "03_templates"
           fi
 
-          # 3. Back to Projects, open Settings -> About -> What's new in this build
-          tap_any "Projects" || true
+          # 3. Projects tab -> Settings -> About -> What's new in this build
+          tap_exact "Projects" || true
           sleep 1
           dump_labels
-          if tap_any "Settings"; then
+          if tap_exact "Settings"; then
             sleep 2
             dump_labels
             shot "04_settings"
             adb shell input swipe 540 1900 540 500 400
             sleep 1
-            if tap_any "About"; then
+            if tap_exact "About"; then
               sleep 2
               dump_labels
               shot "05_about"
               adb shell input swipe 540 1800 540 600 400
               sleep 1
-              if tap_any "What's new in this build"; then
+              if tap_exact "What's new in this build"; then
                 sleep 2
                 shot "06_whats_new"
                 adb shell input keyevent 4
@@ -195,43 +197,42 @@ jobs:
             sleep 1
           fi
 
-          # 4. Create/open project -> Editor -> Add popup
+          # 4. Open seeded Shapes project (or tap + FAB) -> Editor -> Add popup
           adb shell am force-stop "$pkg"
           sleep 1
           adb shell am start -n "$pkg/app.absentmotion.MainActivity" >/dev/null
-          sleep 5
+          sleep 8
           dismiss_dev_dialog
-          tap_any "Later" "Not now" "Got it" "Close" || true
+          tap_exact "Later" "Not now" "Got it" "Close" || true
           sleep 1
           dump_labels
-          if tap_any "Shapes" "Create project" "Create" "Add" "New project"; then
-            sleep 3
-            if has_text "Create Project"; then
-              shot "07a_new_project_sheet"
-              tap_any "Create Project" || true
-              sleep 4
-            elif has_text "Create"; then
-              tap_any "Create" || true
-              sleep 4
-            fi
+          if tap_exact "Shapes"; then
+            sleep 4
             dump_labels
             shot "07_editor"
-            if tap_any "Add layer" "Add"; then
+            if tap_exact "Add layer" "Add"; then
+              sleep 2
+              shot "08_add_popup"
+            fi
+          elif tap_exact "Create project" "Create" "New project"; then
+            sleep 3
+            shot "07a_new_project_sheet"
+            tap_exact "Create Project" "Create" || true
+            sleep 4
+            shot "07_editor"
+            if tap_exact "Add layer" "Add"; then
               sleep 2
               shot "08_add_popup"
             fi
           fi
 
-          # 5. Launch Component Gallery via debug TestHooks (and dismiss dev dialog!)
+          # 5. Component Gallery
           adb shell am force-stop "$pkg"
           sleep 1
           adb shell am start -n "$pkg/app.absentmotion.MainActivity" --ez sm_gallery true >/dev/null
-          sleep 5
+          sleep 7
           dismiss_dev_dialog
           shot "09_gallery"
-          adb shell input swipe 540 1900 540 500 400
-          sleep 2
-          shot "10_gallery_scrolled"
 
           ls -la "$out"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
