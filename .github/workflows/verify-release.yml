@@ -1,0 +1,62 @@
+name: verify-release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to verify with apksigner and zipalign
+        required: true
+        default: restart-0.7.3.1
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Install Android build-tools 34.0.0 and 37.0.0
+        run: |
+          set -eu
+          sdk_dir="$RUNNER_TEMP/android-cli"
+          mkdir -p "$sdk_dir"
+          curl -fsSL --retry 3 -o "$sdk_dir/tools.zip" https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+          echo "2d2d50857e4eb553af5a6dc3ad507a17adf43d115264b1afc116f95c92e5e258  $sdk_dir/tools.zip" | sha256sum -c -
+          unzip -q "$sdk_dir/tools.zip" -d "$sdk_dir"
+          sdk="$sdk_dir/cmdline-tools/bin/sdkmanager"
+          yes | "$sdk" --sdk_root="$ANDROID_HOME" --licenses >/dev/null 2>&1
+          "$sdk" --sdk_root="$ANDROID_HOME" --channel=3 'build-tools;34.0.0' 'build-tools;37.0.0' >/dev/null 2>&1
+
+      - name: Download release assets and verify signatures
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/rel"
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/rel"
+          cd "$RUNNER_TEMP/rel"
+          echo "=== SHA256SUMS ==="
+          sha256sum -c SHA256SUMS.txt
+          for apk in *.apk; do
+            echo ""
+            echo "========================================"
+            echo "FILE: $apk ($(stat -c%s "$apk") bytes)"
+            for bt in 34.0.0 37.0.0; do
+              echo "--- apksigner $bt (minSdk=26) ---"
+              "$ANDROID_HOME/build-tools/$bt/apksigner" verify --verbose --print-certs --min-sdk-version 26 "$apk" 2>&1 | sed 's/^/  /'
+              echo "--- zipalign -c 4 ($bt) ---"
+              if "$ANDROID_HOME/build-tools/$bt/zipalign" -c 4 "$apk" >/dev/null 2>&1; then
+                echo "  zipalign 4: OK"
+              else
+                echo "  zipalign 4: FAIL"
+              fi
+              echo "--- zipalign -c -P 16 4 ($bt) ---"
+              if "$ANDROID_HOME/build-tools/$bt/zipalign" -c -P 16 4 "$apk" >/dev/null 2>&1; then
+                echo "  zipalign 16k: OK"
+              else
+                echo "  zipalign 16k: FAIL"
+              fi
+            done
+          done
