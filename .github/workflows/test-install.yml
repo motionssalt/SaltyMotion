@@ -51,7 +51,13 @@ jobs:
             echo "$out" | grep -q "Success"
           }
 
+          abis="$(adb shell getprop ro.product.cpu.abilist | tr -d '\r')"
+          echo "Emulator ABIs: $abis"
           for f in "$RUNNER_TEMP/apks/target/"*.apk; do
+            if [[ "$f" == *armeabi-v7a.apk ]] && [[ "$abis" != *armeabi-v7a* ]]; then
+              echo "SKIP $(basename "$f") (emulator lacks armeabi-v7a ABI)"
+              continue
+            fi
             check_install "FRESH INSTALL: $(basename "$f")" -r --no-incremental "$f"
             adb shell dumpsys package com.motionsalt.saltymotion | grep -E "versionCode|versionName|primaryCpuAbi|signatures" | head -n 8 || true
             adb uninstall com.motionsalt.saltymotion >/dev/null
