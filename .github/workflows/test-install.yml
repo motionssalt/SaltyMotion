@@ -16,8 +16,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - name: Check out repo
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
 
@@ -32,47 +31,45 @@ jobs:
           gh release download restart-0.3.1.1 --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/apks/s3"
           gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/apks/target"
           (cd "$RUNNER_TEMP/apks/target" && sha256sum -c SHA256SUMS.txt)
+          ls -la "$RUNNER_TEMP/apks/target"
 
-      - name: Enable KVM and run adb install tests
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 34
-          arch: x86_64
-          target: default
-          disable-animations: true
-          script: |
-            set -uo pipefail
-            echo "=== Emulator Android version ==="
-            adb shell getprop ro.build.version.release
-            adb shell getprop ro.build.version.sdk
+      - name: Boot emulator
+        run: tools/ci/boot_emulator.sh
 
-            echo "=== TEST 1: Fresh install 0.7.3.1-universal ==="
-            adb install --no-incremental "$RUNNER_TEMP/apks/target/"*-universal.apk 2>&1 || true
-            adb shell pm path com.motionsalt.saltymotion || true
-            adb uninstall com.motionsalt.saltymotion || true
+      - name: Test real PackageManager install and upgrade
+        run: |
+          set -uo pipefail
+          echo "=== Emulator Android version ==="
+          adb shell getprop ro.build.version.release
+          adb shell getprop ro.build.version.sdk
 
-            echo "=== TEST 2: Fresh install 0.7.3.1-arm64-v8a ==="
-            adb install --no-incremental "$RUNNER_TEMP/apks/target/"*-arm64-v8a.apk 2>&1 || true
-            adb shell pm path com.motionsalt.saltymotion || true
-            adb uninstall com.motionsalt.saltymotion || true
+          for f in "$RUNNER_TEMP/apks/target/"*.apk; do
+            echo ""
+            echo "=== TEST FRESH INSTALL: $(basename "$f") ==="
+            adb install -r --no-incremental "$f" 2>&1 || true
+            adb shell dumpsys package com.motionsalt.saltymotion | grep -E "versionCode|versionName|primaryCpuAbi|signatures" | head -n 8 || true
+            adb uninstall com.motionsalt.saltymotion 2>&1 || true
+          done
 
-            echo "=== TEST 3: Install 0.1.6.1-universal then upgrade to 0.7.3.1-universal ==="
-            adb install --no-incremental "$RUNNER_TEMP/apks/base/"*-universal.apk 2>&1 || true
-            adb install -r --no-incremental "$RUNNER_TEMP/apks/target/"*-universal.apk 2>&1 || true
-            adb shell dumpsys package com.motionsalt.saltymotion | grep -E "versionCode|versionName|signatures" | head -n 10 || true
-            adb uninstall com.motionsalt.saltymotion || true
+          echo ""
+          echo "=== TEST UPGRADE 0.1.6.1 -> 0.7.3.1 (arm64-v8a) ==="
+          adb install --no-incremental "$RUNNER_TEMP/apks/base/"*-arm64-v8a.apk 2>&1 || true
+          adb install -r --no-incremental "$RUNNER_TEMP/apks/target/"*-arm64-v8a.apk 2>&1 || true
+          adb uninstall com.motionsalt.saltymotion 2>&1 || true
 
-            echo "=== TEST 4: Install 0.1.6.1-arm64-v8a then upgrade to 0.7.3.1-arm64-v8a ==="
-            adb install --no-incremental "$RUNNER_TEMP/apks/base/"*-arm64-v8a.apk 2>&1 || true
-            adb install -r --no-incremental "$RUNNER_TEMP/apks/target/"*-arm64-v8a.apk 2>&1 || true
-            adb shell dumpsys package com.motionsalt.saltymotion | grep -E "versionCode|versionName|signatures" | head -n 10 || true
-            adb uninstall com.motionsalt.saltymotion || true
+          echo ""
+          echo "=== TEST UPGRADE 0.1.6.1 -> 0.7.3.1 (universal) ==="
+          adb install --no-incremental "$RUNNER_TEMP/apks/base/"*-universal.apk 2>&1 || true
+          adb install -r --no-incremental "$RUNNER_TEMP/apks/target/"*-universal.apk 2>&1 || true
+          adb uninstall com.motionsalt.saltymotion 2>&1 || true
 
-            echo "=== TEST 5: Streaming/incremental install check (no --no-incremental) ==="
-            adb install "$RUNNER_TEMP/apks/target/"*-universal.apk 2>&1 || true
-            adb uninstall com.motionsalt.saltymotion || true
-            adb install "$RUNNER_TEMP/apks/target/"*-arm64-v8a.apk 2>&1 || true
-            adb uninstall com.motionsalt.saltymotion || true
+          echo ""
+          echo "=== TEST STREAMING INSTALL (default adb install, no --no-incremental) ==="
+          adb install "$RUNNER_TEMP/apks/target/"*-universal.apk 2>&1 || true
+          adb uninstall com.motionsalt.saltymotion 2>&1 || true
+          adb install "$RUNNER_TEMP/apks/target/"*-arm64-v8a.apk 2>&1 || true
+          adb uninstall com.motionsalt.saltymotion 2>&1 || true
 
-            echo "=== Recent PackageManager logcat ==="
-            adb logcat -d -s PackageManager:E PackageParser:E ApkVerifier:E PackageInstaller:E 2>&1 | tail -n 40 || true
+          echo ""
+          echo "=== Logcat errors ==="
+          adb logcat -d -s PackageManager:E PackageParser:E ApkVerifier:E PackageInstaller:E 2>&1 | tail -n 50 || true
