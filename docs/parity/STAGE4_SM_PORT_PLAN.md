@@ -24,3 +24,7 @@ Every addition MUST leave existing Stage 2 baseline golden outputs unchanged.
 
 ## Note on Launcher Icon Assets
 `classic-fork-history/main` also holds Victor's `branding/salty-icon-color.png`, `branding/salty-icon-mono.jpg`, and `android/src/main/res/mipmap-*/ic_launcher*.png` (keep reusing those in Salty Motion).
+
+## Verified C++ & Kotlin Directories in `classic-fork-history/main`
+- `shared/cpp/salty/`: `deep_glow.{h,cpp}`, `effect_input.h`, `frame_history.{h,cpp}`, `sm_effects.{h,cpp}`, `sm_math.h`, `sm_ripple.h`, `sm_textanim.h`
+- `shared/kotlin/app/absentmotion/salty/`: `MarkerColors.kt`, `PreRenderBarState.kt`, `PreRenderPlay.kt`, `PreviewRange.kt`, `SaltyBuild.kt`, `TextEffectMigration.kt`, `TextSeed.kt`
