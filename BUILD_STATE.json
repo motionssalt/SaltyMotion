@@ -1195,5 +1195,22 @@
     "commit_3_smtheme_root_sha": "4e9641509520418739c220f68c81a1c17d128f69",
     "commit_3_kotlin_check_run": 50794029729
   },
-  "active_ci_runs": {}
+  "active_ci_runs": {},
+  "latest_release": "restart-0.8.6.2",
+  "last_install_fix": {
+    "tag": "restart-0.8.6.2",
+    "url": "https://github.com/motionssalt/SaltyMotion/releases/tag/restart-0.8.6.2",
+    "run_id": 50922710128,
+    "arm64_sha256": "a665736bff3108e4f6bae046d5c7a50e9aa3a6cfa58b89bca61b4323215df422",
+    "arm64_v2only_sha256": "cb6b5fc4141261c2c308282ff5882700341226e7ba1e7ce98d5b9b47eb745a12",
+    "universal_sha256": "0d000672ae0d96f887ea2268b681acfb66b591e5ce8145d00f4b31efd3331a6e",
+    "universal_v2only_sha256": "9a613bffd461d671264bdfd4ac86c34a2c3f822430b2c32cc6b921ea0b8056aa",
+    "verified_emulators": [
+      "API 34",
+      "API 35 (4KB)",
+      "API 35 (16KB PAGE_SIZE=16384)",
+      "API 36"
+    ],
+    "workflow_fix": "Matched build-tools 37.0.0 for both zipalign and apksigner in restart-release.yml and repack-fix-release.yml"
+  }
 }

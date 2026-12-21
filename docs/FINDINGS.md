@@ -1142,3 +1142,22 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
   - Fresh installs (`arm64-v8a`, `universal`), upgrades `0.1.6.1 -> 0.8.6.1` (`arm64-v8a`, `universal`), upgrades `0.7.3.2 -> 0.8.6.1` (`arm64-v8a`, `universal`), streaming installs (`universal`, `arm64-v8a`), and smoke launch ALL returned **`Success`** (`versionCode=80080601 minSdk=26 targetSdk=37 versionName=0.8.6.1 signatures=v3:[e353a3f5]`).
   - `armeabi-v7a` skipped only on the x86_64/arm64-only emulator (still built, signed, and published).
 - Marked **`S3` = `done`** and **`S7` = `done`** in `BUILD_STATE.json` and publishing final progress report **`report-2026-12-21-s12`**.
+
+## 2026-12-21T23:18Z — Deep forensic check on Victor's `INSTALL_PARSE_FAILED_NO_CERTIFICATES` (v3 SHA-512) on `0.8.6.1` + published `restart-0.8.6.2`
+- **Reported error (InstallerX Revived, `0.7.3.1 (80070301)` -> `0.8.6.1 (80080601)`):**
+  `Install Failure 4#-103 [INSTALL_PARSE_FAILED_NO_CERTIFICATES: Failed to collect certificates from /data/app/vmdl253521488.tmp/base.apk using APK Signature Scheme v3: SHA-512 digest of contents did not verify]`
+- **Forensic verification of published `restart-0.8.6.1` (and `0.1.6.1`, `0.7.3.1`, `0.7.3.2`, `sm-0.13.15`):**
+  - All 3 `0.8.6.1` APKs match `SHA256SUMS.txt` byte-for-byte; `SaltyMotion-0.8.6.1-arm64-v8a.apk.zip` passes `testzip()` and extracts to exact SHA-256.
+  - Pure-Python ZIP/Signing-Block parser: `0` LFH gaps, `0` trailing bytes, single EOCD, `0` non-zero extra bytes on `0.8.6.1`, all stored entries 4-byte aligned, `VERITY_PADDING` (`0x42726577`) all zeros, `APK_SIG_V2` (`0x7109871a`) and `APK_SIG_V3` (`0xf05368c0`) chunked SHA-512 digests match 100%, `0x0104` (`RSA_PKCS1_V1_5_SHA512`) RSA-4096 signatures pass `openssl dgst -sha512 -verify` (`Verified OK`), `cert_pubkey == signer_pubkey`, cert SHA-256 `9dc57845bf8dc0518bb8e435ac54b9a621e659723aa1d4d671b333b3e9cfa730` matches `0.1.6.1` & `0.7.3.1`.
+  - v1 JAR signature on `0.8.6.1`: `1858/1858` `MANIFEST.MF` SHA-256 entries match, `SALTYMOT.SF` manifest digest matches, `openssl smime -verify` passes.
+  - `verify-release` (`50920547925`) & `diag-install` (`50921693200`, `50921697054`): `apksigner` **34.0.0, 35.0.0, 36.1.0, and 37.0.0** all report `Verifies` (`v1: true` at `minSdk=21`, `v2: true`, `v3: true`, `zipalign 4` and `16k`: OK).
+  - Real emulator upgrades `0.7.3.1 -> 0.8.6.1` (`no-incremental`, `streaming`, and `pm install-create/write/commit` universal) all returned **`Success`** on **Android 14 (API 34)**, **Android 15 (API 35)**, and **Android 16 (API 36)**.
+  - Checked `wxxsfxyzm/InstallerX-Revived`: `LightweightApkSignatureReader.kt` deliberately skips content digest checks (error originates inside Android `PackageManager` verifying `/data/app/vmdl.../base.apk`). Notably, `0.7.3.1` previously failed with the exact same error on Victor's phone before later succeeding (and is currently installed).
+- **Concrete toolchain fix & new release `restart-0.8.6.2` (`repack-fix-release` run `50922710128`, commit `baec417`):**
+  - Found and fixed a build-tools version mismatch in `restart-release.yml` and `repack-fix-release.yml` (previously `build-tools;37.0.0` `zipalign` + `build-tools;34.0.0` `apksigner`; now matching **`build-tools;37.0.0`** for both).
+  - Stripped old JAR signature files, re-aligned (16 KB), and re-signed `0.8.6.1` cleanly with `build-tools;37.0.0`, publishing **`restart-0.8.6.2`** (`https://github.com/motionssalt/SaltyMotion/releases/tag/restart-0.8.6.2`) with:
+    - Standard `v1+v2+v3` APKs (`arm64-v8a` `a665736b...`, `armeabi-v7a` `ac7f6275...`, `universal` `0d000672...`)
+    - Fallback **`-v2only`** APKs (no `v3` block, same Classic key: `arm64-v8a-v2only` `cb6b5fc4...`, `universal-v2only` `9a613bff...`) in case a device-side `v3`/hook/installer bug is rejecting `v3`
+    - CRC-32 checked `.apk.zip` wrappers for every APK
+  - Verified on **Android 15 (SDK 35, `PAGE_SIZE: 16384`)** emulator: `0.7.3.1 -> arm64 v1+v2+v3`, `0.7.3.1 -> arm64 v2only`, `0.7.3.1 -> universal v1+v2+v3`, `0.7.3.1 -> universal v2only`, `0.1.6.1 -> arm64 v1+v2+v3`, and smoke launch all returned **`Success`**.
+  - Independently re-downloaded `restart-0.8.6.2` `arm64-v8a.apk` and `arm64-v8a-v2only.apk` and verified SHA-256, `testzip()`, signing block IDs (`v2+v3` vs `v2` only), and chunked SHA-512 digests.
