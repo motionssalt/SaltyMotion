@@ -10,6 +10,9 @@ on:
       max_raw_material:
         description: Max allowed raw material3 widget refs outside ui/sm and ui/theme
         default: '306'
+      run_unit_tests:
+        description: Run :app:testCompatDebugUnitTest after compile
+        default: 'false'
 permissions:
   contents: read
 jobs:
@@ -69,6 +72,15 @@ jobs:
           ./gradlew --no-daemon --console=plain -PamAbi=x86_64 -PtoolVerificationOff=true :app:compileFossDebugKotlin > "$log" 2>&1 \
             || { echo 'FAILED: compileFossDebugKotlin (private log)'; grep -E '^e: |FAILED|error:' "$log" | head -n 40 | cut -c1-200 || true; exit 1; }
           echo "OK: compileFossDebugKotlin passed with 0 errors and 0 warnings"
+      - name: Run Compat JVM unit tests
+        if: inputs.run_unit_tests == 'true'
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/src"
+          log="$RUNNER_TEMP/unit-tests.log"
+          ./gradlew --no-daemon --console=plain :app:testCompatDebugUnitTest > "$log" 2>&1 \
+            || { echo 'FAILED: testCompatDebugUnitTest'; grep -E 'FAILED|AssertionError|ComparisonFailure|Exception|Error|expected:|but was:|e: ' "$log" | head -n 60 | cut -c1-220 || true; tail -n 30 "$log" | cut -c1-220 || true; exit 1; }
+          echo "OK: testCompatDebugUnitTest passed"
       - name: Store log privately
         if: always()
         env:

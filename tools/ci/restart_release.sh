@@ -10,7 +10,7 @@ log="$RUNNER_TEMP/restart.log"
 step() {
   local label=$1; shift
   printf '\n== %s ==\n' "$label" >> "$log"
-  if "$@" >> "$log" 2>&1; then printf 'OK: %s\n' "$label"; else printf 'FAILED: %s (private log)\n' "$label"; return 1; fi
+  if "$@" >> "$log" 2>&1; then printf 'OK: %s\n' "$label"; else printf 'FAILED: %s (private log)\n' "$label"; tail -n 40 "$log" | grep -E 'FAILED|AssertionError|ComparisonFailure|Exception|error:|e: |expected:|but was:' | head -n 30 | cut -c1-200 || true; return 1; fi
 }
 opts=(--no-daemon --console=plain "-PsaltyVersionCode=$code" "-PsaltyVersionName=$version")
 mkdir -p "$RUNNER_TEMP/unsigned"
