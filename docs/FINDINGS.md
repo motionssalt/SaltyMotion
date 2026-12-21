@@ -945,3 +945,11 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
   - `SmComponentGallery.kt`: debug-only gallery showing tokens and every component in interactive + disabled states.
 - All `material3:1.4.0` parameter names and defaults were verified directly against `material3-android-1.4.0.aar` bytecode before pushing.
 - Not yet compiled in Gradle (no Java/Android SDK in this host sandbox); will be compile-verified in the next CI checkpoint run. Zero existing screens modified yet, so Stage 2 baseline parity is untouched.
+
+## 2026-12-21T11:29Z - Stage 5 baseline APK size breakdown (MEASURED from release restart-0.1.6.1)
+- Added `tools/parity/apk_size_report.py` (+ unit test, private commit `554c328`). 52 parity unit tests pass (1 skipped).
+- Downloaded the 3 baseline APKs from `restart-0.1.6.1` and generated `docs/performance/APK_SIZE_BREAKDOWN.md` + `apk_size_baseline.json`:
+  - `universal`: **82.74 MB** (78.91 MiB) — `assets` **41.75 MB (50.5%)**, `lib/arm64-v8a` **14.40 MB (17.4%)**, `lib/armeabi-v7a` **10.95 MB (13.2%)**, `dex` **8.62 MB (10.4%)**, `resources.arsc` **6.21 MB (7.5%)**.
+  - `arm64-v8a`: **71.79 MB** (68.47 MiB); `armeabi-v7a`: **68.34 MB** (65.17 MiB).
+  - **Key finding (contradicts prior assumption):** `assets/` is over half the APK, NOT the native engine! `assets/effects` alone is **23.91 MB** (811 files), `assets/langpacks` **5.76 MB**, `assets/fonts` **4.34 MB**, `assets/help` **3.06 MB**, `assets/emoji` **2.63 MB**. `libamengine.so` is only **8.41 MB** compressed (arm64-v8a) / **7.68 MB** (armeabi-v7a).
+  - Stage 5 size work should therefore target `assets/effects`, `assets/help`, `assets/fonts`, and `resources.arsc` alongside native stripping and R8 checks.

@@ -1,0 +1,1005 @@
+{
+  "apks": [
+    {
+      "file": "SaltyMotion-0.1.6.1-universal.apk",
+      "apk_bytes": 82741697,
+      "buckets": {
+        "assets": {
+          "compressed": 41753720,
+          "uncompressed": 50237448,
+          "count": 1405
+        },
+        "lib/arm64-v8a": {
+          "compressed": 14404339,
+          "uncompressed": 35864408,
+          "count": 13
+        },
+        "lib/armeabi-v7a": {
+          "compressed": 10946005,
+          "uncompressed": 24832916,
+          "count": 11
+        },
+        "dex": {
+          "compressed": 8621958,
+          "uncompressed": 20380972,
+          "count": 2
+        },
+        "resources.arsc": {
+          "compressed": 6211384,
+          "uncompressed": 6211384,
+          "count": 1
+        },
+        "res": {
+          "compressed": 496549,
+          "uncompressed": 546165,
+          "count": 293
+        },
+        "META-INF": {
+          "compressed": 19139,
+          "uncompressed": 52633,
+          "count": 83
+        },
+        "other": {
+          "compressed": 17937,
+          "uncompressed": 77407,
+          "count": 10
+        }
+      },
+      "asset_dirs": {
+        "assets/effects": {
+          "compressed": 23909829,
+          "uncompressed": 24777024,
+          "count": 811
+        },
+        "assets/langpacks": {
+          "compressed": 5762983,
+          "uncompressed": 5762323,
+          "count": 25
+        },
+        "assets/fonts": {
+          "compressed": 4338528,
+          "uncompressed": 9096642,
+          "count": 125
+        },
+        "assets/help": {
+          "compressed": 3060592,
+          "uncompressed": 3890648,
+          "count": 360
+        },
+        "assets/emoji": {
+          "compressed": 2632088,
+          "uncompressed": 3915157,
+          "count": 3
+        },
+        "assets/tracking": {
+          "compressed": 1243593,
+          "uncompressed": 1373764,
+          "count": 2
+        },
+        "assets/faces": {
+          "compressed": 202604,
+          "uncompressed": 232589,
+          "count": 1
+        },
+        "assets/motions": {
+          "compressed": 146200,
+          "uncompressed": 146200,
+          "count": 11
+        },
+        "assets/(root)": {
+          "compressed": 120715,
+          "uncompressed": 544104,
+          "count": 3
+        },
+        "assets/tutorial": {
+          "compressed": 100258,
+          "uncompressed": 100258,
+          "count": 3
+        },
+        "assets/whats-new": {
+          "compressed": 69142,
+          "uncompressed": 165814,
+          "count": 27
+        },
+        "assets/presets": {
+          "compressed": 63972,
+          "uncompressed": 63972,
+          "count": 4
+        },
+        "assets/effect-packs": {
+          "compressed": 45940,
+          "uncompressed": 45940,
+          "count": 2
+        },
+        "assets/community": {
+          "compressed": 41300,
+          "uncompressed": 101010,
+          "count": 25
+        },
+        "assets/dexopt": {
+          "compressed": 13011,
+          "uncompressed": 13011,
+          "count": 2
+        },
+        "assets/downloader": {
+          "compressed": 2965,
+          "uncompressed": 8992,
+          "count": 1
+        }
+      },
+      "native_libs": [
+        {
+          "name": "lib/arm64-v8a/libamengine.so",
+          "compressed": 8406852,
+          "uncompressed": 21129384
+        },
+        {
+          "name": "lib/armeabi-v7a/libamengine.so",
+          "compressed": 7678798,
+          "uncompressed": 17496828
+        },
+        {
+          "name": "lib/arm64-v8a/libabsent_ai.so",
+          "compressed": 1716359,
+          "uncompressed": 5294704
+        },
+        {
+          "name": "lib/arm64-v8a/libamffamp.so",
+          "compressed": 1602148,
+          "uncompressed": 3365912
+        },
+        {
+          "name": "lib/armeabi-v7a/libabsent_ai.so",
+          "compressed": 1497778,
+          "uncompressed": 4030020
+        },
+        {
+          "name": "lib/arm64-v8a/libwhisper_jni.so",
+          "compressed": 688333,
+          "uncompressed": 1600968
+        },
+        {
+          "name": "lib/arm64-v8a/libwhisper_jni_i8.so",
+          "compressed": 685339,
+          "uncompressed": 1596456
+        },
+        {
+          "name": "lib/arm64-v8a/libwhisper_jni_fast.so",
+          "compressed": 684564,
+          "uncompressed": 1593720
+        },
+        {
+          "name": "lib/armeabi-v7a/libwhisper_jni.so",
+          "compressed": 601051,
+          "uncompressed": 1183764
+        },
+        {
+          "name": "lib/armeabi-v7a/libwhisper_jni_fast.so",
+          "compressed": 601019,
+          "uncompressed": 1183780
+        },
+        {
+          "name": "lib/arm64-v8a/libamtool.so",
+          "compressed": 442715,
+          "uncompressed": 913312
+        },
+        {
+          "name": "lib/armeabi-v7a/libamtool.so",
+          "compressed": 417774,
+          "uncompressed": 672880
+        },
+        {
+          "name": "lib/arm64-v8a/libmp3lame.so",
+          "compressed": 119230,
+          "uncompressed": 226272
+        },
+        {
+          "name": "lib/armeabi-v7a/libmp3lame.so",
+          "compressed": 102274,
+          "uncompressed": 172164
+        },
+        {
+          "name": "lib/arm64-v8a/liblame_jni.so",
+          "compressed": 33589,
+          "uncompressed": 88056
+        },
+        {
+          "name": "lib/armeabi-v7a/liblame_jni.so",
+          "compressed": 24230,
+          "uncompressed": 52380
+        },
+        {
+          "name": "lib/arm64-v8a/libimage_processing_util_jni.so",
+          "compressed": 15588,
+          "uncompressed": 32528
+        },
+        {
+          "name": "lib/armeabi-v7a/libimage_processing_util_jni.so",
+          "compressed": 14296,
+          "uncompressed": 24448
+        },
+        {
+          "name": "lib/arm64-v8a/libandroidx.graphics.path.so",
+          "compressed": 4386,
+          "uncompressed": 10096
+        },
+        {
+          "name": "lib/armeabi-v7a/libandroidx.graphics.path.so",
+          "compressed": 4064,
+          "uncompressed": 7252
+        },
+        {
+          "name": "lib/arm64-v8a/libampy.so",
+          "compressed": 3477,
+          "uncompressed": 8104
+        },
+        {
+          "name": "lib/armeabi-v7a/libampy.so",
+          "compressed": 3115,
+          "uncompressed": 5940
+        },
+        {
+          "name": "lib/arm64-v8a/libsurface_util_jni.so",
+          "compressed": 1759,
+          "uncompressed": 4896
+        },
+        {
+          "name": "lib/armeabi-v7a/libsurface_util_jni.so",
+          "compressed": 1606,
+          "uncompressed": 3460
+        }
+      ],
+      "top_entries": [
+        {
+          "name": "lib/arm64-v8a/libamengine.so",
+          "compressed": 8406852,
+          "uncompressed": 21129384
+        },
+        {
+          "name": "lib/armeabi-v7a/libamengine.so",
+          "compressed": 7678798,
+          "uncompressed": 17496828
+        },
+        {
+          "name": "resources.arsc",
+          "compressed": 6211384,
+          "uncompressed": 6211384
+        },
+        {
+          "name": "classes2.dex",
+          "compressed": 4841950,
+          "uncompressed": 11444324
+        },
+        {
+          "name": "classes.dex",
+          "compressed": 3780008,
+          "uncompressed": 8936648
+        },
+        {
+          "name": "assets/emoji/NotoColorEmoji.ttf",
+          "compressed": 1814857,
+          "uncompressed": 3038756
+        },
+        {
+          "name": "lib/arm64-v8a/libabsent_ai.so",
+          "compressed": 1716359,
+          "uncompressed": 5294704
+        },
+        {
+          "name": "lib/arm64-v8a/libamffamp.so",
+          "compressed": 1602148,
+          "uncompressed": 3365912
+        },
+        {
+          "name": "lib/armeabi-v7a/libabsent_ai.so",
+          "compressed": 1497778,
+          "uncompressed": 4030020
+        },
+        {
+          "name": "assets/effects/grunge-grain6.png",
+          "compressed": 908826,
+          "uncompressed": 908826
+        },
+        {
+          "name": "assets/effects/grunge-grain5.png",
+          "compressed": 868856,
+          "uncompressed": 868856
+        },
+        {
+          "name": "assets/effects/grunge-grain3.png",
+          "compressed": 867996,
+          "uncompressed": 867996
+        },
+        {
+          "name": "assets/effects/grunge-grain2.png",
+          "compressed": 859206,
+          "uncompressed": 859206
+        },
+        {
+          "name": "assets/effects/grunge-grain1.png",
+          "compressed": 844843,
+          "uncompressed": 844843
+        },
+        {
+          "name": "assets/effects/grunge-grain4.png",
+          "compressed": 839692,
+          "uncompressed": 839692
+        },
+        {
+          "name": "assets/emoji/NotoColorEmojiFlags.ttf",
+          "compressed": 815335,
+          "uncompressed": 872100
+        },
+        {
+          "name": "assets/effects/bumpmap2-alight-canvas-b.png",
+          "compressed": 750166,
+          "uncompressed": 750166
+        },
+        {
+          "name": "assets/effects/bumpmap2-alight-canvas-a.png",
+          "compressed": 747984,
+          "uncompressed": 747984
+        },
+        {
+          "name": "assets/tracking/nanotrack_backbone_sim.onnx",
+          "compressed": 710874,
+          "uncompressed": 784523
+        },
+        {
+          "name": "lib/arm64-v8a/libwhisper_jni.so",
+          "compressed": 688333,
+          "uncompressed": 1600968
+        },
+        {
+          "name": "lib/arm64-v8a/libwhisper_jni_i8.so",
+          "compressed": 685339,
+          "uncompressed": 1596456
+        },
+        {
+          "name": "lib/arm64-v8a/libwhisper_jni_fast.so",
+          "compressed": 684564,
+          "uncompressed": 1593720
+        },
+        {
+          "name": "lib/armeabi-v7a/libwhisper_jni.so",
+          "compressed": 601051,
+          "uncompressed": 1183764
+        },
+        {
+          "name": "lib/armeabi-v7a/libwhisper_jni_fast.so",
+          "compressed": 601019,
+          "uncompressed": 1183780
+        },
+        {
+          "name": "assets/tracking/nanotrack_head_sim.onnx",
+          "compressed": 532719,
+          "uncompressed": 589241
+        }
+      ]
+    },
+    {
+      "file": "SaltyMotion-0.1.6.1-arm64-v8a.apk",
+      "apk_bytes": 71792209,
+      "buckets": {
+        "assets": {
+          "compressed": 41753720,
+          "uncompressed": 50237448,
+          "count": 1405
+        },
+        "lib/arm64-v8a": {
+          "compressed": 14404339,
+          "uncompressed": 35864408,
+          "count": 13
+        },
+        "dex": {
+          "compressed": 8621958,
+          "uncompressed": 20380972,
+          "count": 2
+        },
+        "resources.arsc": {
+          "compressed": 6211384,
+          "uncompressed": 6211384,
+          "count": 1
+        },
+        "res": {
+          "compressed": 496549,
+          "uncompressed": 546165,
+          "count": 293
+        },
+        "META-INF": {
+          "compressed": 19139,
+          "uncompressed": 52633,
+          "count": 83
+        },
+        "other": {
+          "compressed": 17937,
+          "uncompressed": 77407,
+          "count": 10
+        }
+      },
+      "asset_dirs": {
+        "assets/effects": {
+          "compressed": 23909829,
+          "uncompressed": 24777024,
+          "count": 811
+        },
+        "assets/langpacks": {
+          "compressed": 5762983,
+          "uncompressed": 5762323,
+          "count": 25
+        },
+        "assets/fonts": {
+          "compressed": 4338528,
+          "uncompressed": 9096642,
+          "count": 125
+        },
+        "assets/help": {
+          "compressed": 3060592,
+          "uncompressed": 3890648,
+          "count": 360
+        },
+        "assets/emoji": {
+          "compressed": 2632088,
+          "uncompressed": 3915157,
+          "count": 3
+        },
+        "assets/tracking": {
+          "compressed": 1243593,
+          "uncompressed": 1373764,
+          "count": 2
+        },
+        "assets/faces": {
+          "compressed": 202604,
+          "uncompressed": 232589,
+          "count": 1
+        },
+        "assets/motions": {
+          "compressed": 146200,
+          "uncompressed": 146200,
+          "count": 11
+        },
+        "assets/(root)": {
+          "compressed": 120715,
+          "uncompressed": 544104,
+          "count": 3
+        },
+        "assets/tutorial": {
+          "compressed": 100258,
+          "uncompressed": 100258,
+          "count": 3
+        },
+        "assets/whats-new": {
+          "compressed": 69142,
+          "uncompressed": 165814,
+          "count": 27
+        },
+        "assets/presets": {
+          "compressed": 63972,
+          "uncompressed": 63972,
+          "count": 4
+        },
+        "assets/effect-packs": {
+          "compressed": 45940,
+          "uncompressed": 45940,
+          "count": 2
+        },
+        "assets/community": {
+          "compressed": 41300,
+          "uncompressed": 101010,
+          "count": 25
+        },
+        "assets/dexopt": {
+          "compressed": 13011,
+          "uncompressed": 13011,
+          "count": 2
+        },
+        "assets/downloader": {
+          "compressed": 2965,
+          "uncompressed": 8992,
+          "count": 1
+        }
+      },
+      "native_libs": [
+        {
+          "name": "lib/arm64-v8a/libamengine.so",
+          "compressed": 8406852,
+          "uncompressed": 21129384
+        },
+        {
+          "name": "lib/arm64-v8a/libabsent_ai.so",
+          "compressed": 1716359,
+          "uncompressed": 5294704
+        },
+        {
+          "name": "lib/arm64-v8a/libamffamp.so",
+          "compressed": 1602148,
+          "uncompressed": 3365912
+        },
+        {
+          "name": "lib/arm64-v8a/libwhisper_jni.so",
+          "compressed": 688333,
+          "uncompressed": 1600968
+        },
+        {
+          "name": "lib/arm64-v8a/libwhisper_jni_i8.so",
+          "compressed": 685339,
+          "uncompressed": 1596456
+        },
+        {
+          "name": "lib/arm64-v8a/libwhisper_jni_fast.so",
+          "compressed": 684564,
+          "uncompressed": 1593720
+        },
+        {
+          "name": "lib/arm64-v8a/libamtool.so",
+          "compressed": 442715,
+          "uncompressed": 913312
+        },
+        {
+          "name": "lib/arm64-v8a/libmp3lame.so",
+          "compressed": 119230,
+          "uncompressed": 226272
+        },
+        {
+          "name": "lib/arm64-v8a/liblame_jni.so",
+          "compressed": 33589,
+          "uncompressed": 88056
+        },
+        {
+          "name": "lib/arm64-v8a/libimage_processing_util_jni.so",
+          "compressed": 15588,
+          "uncompressed": 32528
+        },
+        {
+          "name": "lib/arm64-v8a/libandroidx.graphics.path.so",
+          "compressed": 4386,
+          "uncompressed": 10096
+        },
+        {
+          "name": "lib/arm64-v8a/libampy.so",
+          "compressed": 3477,
+          "uncompressed": 8104
+        },
+        {
+          "name": "lib/arm64-v8a/libsurface_util_jni.so",
+          "compressed": 1759,
+          "uncompressed": 4896
+        }
+      ],
+      "top_entries": [
+        {
+          "name": "lib/arm64-v8a/libamengine.so",
+          "compressed": 8406852,
+          "uncompressed": 21129384
+        },
+        {
+          "name": "resources.arsc",
+          "compressed": 6211384,
+          "uncompressed": 6211384
+        },
+        {
+          "name": "classes2.dex",
+          "compressed": 4841950,
+          "uncompressed": 11444324
+        },
+        {
+          "name": "classes.dex",
+          "compressed": 3780008,
+          "uncompressed": 8936648
+        },
+        {
+          "name": "assets/emoji/NotoColorEmoji.ttf",
+          "compressed": 1814857,
+          "uncompressed": 3038756
+        },
+        {
+          "name": "lib/arm64-v8a/libabsent_ai.so",
+          "compressed": 1716359,
+          "uncompressed": 5294704
+        },
+        {
+          "name": "lib/arm64-v8a/libamffamp.so",
+          "compressed": 1602148,
+          "uncompressed": 3365912
+        },
+        {
+          "name": "assets/effects/grunge-grain6.png",
+          "compressed": 908826,
+          "uncompressed": 908826
+        },
+        {
+          "name": "assets/effects/grunge-grain5.png",
+          "compressed": 868856,
+          "uncompressed": 868856
+        },
+        {
+          "name": "assets/effects/grunge-grain3.png",
+          "compressed": 867996,
+          "uncompressed": 867996
+        },
+        {
+          "name": "assets/effects/grunge-grain2.png",
+          "compressed": 859206,
+          "uncompressed": 859206
+        },
+        {
+          "name": "assets/effects/grunge-grain1.png",
+          "compressed": 844843,
+          "uncompressed": 844843
+        },
+        {
+          "name": "assets/effects/grunge-grain4.png",
+          "compressed": 839692,
+          "uncompressed": 839692
+        },
+        {
+          "name": "assets/emoji/NotoColorEmojiFlags.ttf",
+          "compressed": 815335,
+          "uncompressed": 872100
+        },
+        {
+          "name": "assets/effects/bumpmap2-alight-canvas-b.png",
+          "compressed": 750166,
+          "uncompressed": 750166
+        },
+        {
+          "name": "assets/effects/bumpmap2-alight-canvas-a.png",
+          "compressed": 747984,
+          "uncompressed": 747984
+        },
+        {
+          "name": "assets/tracking/nanotrack_backbone_sim.onnx",
+          "compressed": 710874,
+          "uncompressed": 784523
+        },
+        {
+          "name": "lib/arm64-v8a/libwhisper_jni.so",
+          "compressed": 688333,
+          "uncompressed": 1600968
+        },
+        {
+          "name": "lib/arm64-v8a/libwhisper_jni_i8.so",
+          "compressed": 685339,
+          "uncompressed": 1596456
+        },
+        {
+          "name": "lib/arm64-v8a/libwhisper_jni_fast.so",
+          "compressed": 684564,
+          "uncompressed": 1593720
+        },
+        {
+          "name": "assets/tracking/nanotrack_head_sim.onnx",
+          "compressed": 532719,
+          "uncompressed": 589241
+        },
+        {
+          "name": "assets/effects/bumpmap2-canvas.png",
+          "compressed": 505809,
+          "uncompressed": 505809
+        },
+        {
+          "name": "assets/effects/grunge-grain11.png",
+          "compressed": 463788,
+          "uncompressed": 463788
+        },
+        {
+          "name": "lib/arm64-v8a/libamtool.so",
+          "compressed": 442715,
+          "uncompressed": 913312
+        },
+        {
+          "name": "assets/effects/bumpmap2-leather.png",
+          "compressed": 429188,
+          "uncompressed": 429188
+        }
+      ]
+    },
+    {
+      "file": "SaltyMotion-0.1.6.1-armeabi-v7a.apk",
+      "apk_bytes": 68335054,
+      "buckets": {
+        "assets": {
+          "compressed": 41753719,
+          "uncompressed": 50237447,
+          "count": 1405
+        },
+        "lib/armeabi-v7a": {
+          "compressed": 10946005,
+          "uncompressed": 24832916,
+          "count": 11
+        },
+        "dex": {
+          "compressed": 8621960,
+          "uncompressed": 20380980,
+          "count": 2
+        },
+        "resources.arsc": {
+          "compressed": 6211384,
+          "uncompressed": 6211384,
+          "count": 1
+        },
+        "res": {
+          "compressed": 496549,
+          "uncompressed": 546165,
+          "count": 293
+        },
+        "META-INF": {
+          "compressed": 19139,
+          "uncompressed": 52633,
+          "count": 83
+        },
+        "other": {
+          "compressed": 17935,
+          "uncompressed": 77411,
+          "count": 10
+        }
+      },
+      "asset_dirs": {
+        "assets/effects": {
+          "compressed": 23909829,
+          "uncompressed": 24777024,
+          "count": 811
+        },
+        "assets/langpacks": {
+          "compressed": 5762983,
+          "uncompressed": 5762323,
+          "count": 25
+        },
+        "assets/fonts": {
+          "compressed": 4338528,
+          "uncompressed": 9096642,
+          "count": 125
+        },
+        "assets/help": {
+          "compressed": 3060592,
+          "uncompressed": 3890648,
+          "count": 360
+        },
+        "assets/emoji": {
+          "compressed": 2632088,
+          "uncompressed": 3915157,
+          "count": 3
+        },
+        "assets/tracking": {
+          "compressed": 1243593,
+          "uncompressed": 1373764,
+          "count": 2
+        },
+        "assets/faces": {
+          "compressed": 202604,
+          "uncompressed": 232589,
+          "count": 1
+        },
+        "assets/motions": {
+          "compressed": 146200,
+          "uncompressed": 146200,
+          "count": 11
+        },
+        "assets/(root)": {
+          "compressed": 120715,
+          "uncompressed": 544104,
+          "count": 3
+        },
+        "assets/tutorial": {
+          "compressed": 100258,
+          "uncompressed": 100258,
+          "count": 3
+        },
+        "assets/whats-new": {
+          "compressed": 69142,
+          "uncompressed": 165814,
+          "count": 27
+        },
+        "assets/presets": {
+          "compressed": 63972,
+          "uncompressed": 63972,
+          "count": 4
+        },
+        "assets/effect-packs": {
+          "compressed": 45940,
+          "uncompressed": 45940,
+          "count": 2
+        },
+        "assets/community": {
+          "compressed": 41300,
+          "uncompressed": 101010,
+          "count": 25
+        },
+        "assets/dexopt": {
+          "compressed": 13010,
+          "uncompressed": 13010,
+          "count": 2
+        },
+        "assets/downloader": {
+          "compressed": 2965,
+          "uncompressed": 8992,
+          "count": 1
+        }
+      },
+      "native_libs": [
+        {
+          "name": "lib/armeabi-v7a/libamengine.so",
+          "compressed": 7678798,
+          "uncompressed": 17496828
+        },
+        {
+          "name": "lib/armeabi-v7a/libabsent_ai.so",
+          "compressed": 1497778,
+          "uncompressed": 4030020
+        },
+        {
+          "name": "lib/armeabi-v7a/libwhisper_jni.so",
+          "compressed": 601051,
+          "uncompressed": 1183764
+        },
+        {
+          "name": "lib/armeabi-v7a/libwhisper_jni_fast.so",
+          "compressed": 601019,
+          "uncompressed": 1183780
+        },
+        {
+          "name": "lib/armeabi-v7a/libamtool.so",
+          "compressed": 417774,
+          "uncompressed": 672880
+        },
+        {
+          "name": "lib/armeabi-v7a/libmp3lame.so",
+          "compressed": 102274,
+          "uncompressed": 172164
+        },
+        {
+          "name": "lib/armeabi-v7a/liblame_jni.so",
+          "compressed": 24230,
+          "uncompressed": 52380
+        },
+        {
+          "name": "lib/armeabi-v7a/libimage_processing_util_jni.so",
+          "compressed": 14296,
+          "uncompressed": 24448
+        },
+        {
+          "name": "lib/armeabi-v7a/libandroidx.graphics.path.so",
+          "compressed": 4064,
+          "uncompressed": 7252
+        },
+        {
+          "name": "lib/armeabi-v7a/libampy.so",
+          "compressed": 3115,
+          "uncompressed": 5940
+        },
+        {
+          "name": "lib/armeabi-v7a/libsurface_util_jni.so",
+          "compressed": 1606,
+          "uncompressed": 3460
+        }
+      ],
+      "top_entries": [
+        {
+          "name": "lib/armeabi-v7a/libamengine.so",
+          "compressed": 7678798,
+          "uncompressed": 17496828
+        },
+        {
+          "name": "resources.arsc",
+          "compressed": 6211384,
+          "uncompressed": 6211384
+        },
+        {
+          "name": "classes2.dex",
+          "compressed": 4841952,
+          "uncompressed": 11444332
+        },
+        {
+          "name": "classes.dex",
+          "compressed": 3780008,
+          "uncompressed": 8936648
+        },
+        {
+          "name": "assets/emoji/NotoColorEmoji.ttf",
+          "compressed": 1814857,
+          "uncompressed": 3038756
+        },
+        {
+          "name": "lib/armeabi-v7a/libabsent_ai.so",
+          "compressed": 1497778,
+          "uncompressed": 4030020
+        },
+        {
+          "name": "assets/effects/grunge-grain6.png",
+          "compressed": 908826,
+          "uncompressed": 908826
+        },
+        {
+          "name": "assets/effects/grunge-grain5.png",
+          "compressed": 868856,
+          "uncompressed": 868856
+        },
+        {
+          "name": "assets/effects/grunge-grain3.png",
+          "compressed": 867996,
+          "uncompressed": 867996
+        },
+        {
+          "name": "assets/effects/grunge-grain2.png",
+          "compressed": 859206,
+          "uncompressed": 859206
+        },
+        {
+          "name": "assets/effects/grunge-grain1.png",
+          "compressed": 844843,
+          "uncompressed": 844843
+        },
+        {
+          "name": "assets/effects/grunge-grain4.png",
+          "compressed": 839692,
+          "uncompressed": 839692
+        },
+        {
+          "name": "assets/emoji/NotoColorEmojiFlags.ttf",
+          "compressed": 815335,
+          "uncompressed": 872100
+        },
+        {
+          "name": "assets/effects/bumpmap2-alight-canvas-b.png",
+          "compressed": 750166,
+          "uncompressed": 750166
+        },
+        {
+          "name": "assets/effects/bumpmap2-alight-canvas-a.png",
+          "compressed": 747984,
+          "uncompressed": 747984
+        },
+        {
+          "name": "assets/tracking/nanotrack_backbone_sim.onnx",
+          "compressed": 710874,
+          "uncompressed": 784523
+        },
+        {
+          "name": "lib/armeabi-v7a/libwhisper_jni.so",
+          "compressed": 601051,
+          "uncompressed": 1183764
+        },
+        {
+          "name": "lib/armeabi-v7a/libwhisper_jni_fast.so",
+          "compressed": 601019,
+          "uncompressed": 1183780
+        },
+        {
+          "name": "assets/tracking/nanotrack_head_sim.onnx",
+          "compressed": 532719,
+          "uncompressed": 589241
+        },
+        {
+          "name": "assets/effects/bumpmap2-canvas.png",
+          "compressed": 505809,
+          "uncompressed": 505809
+        },
+        {
+          "name": "assets/effects/grunge-grain11.png",
+          "compressed": 463788,
+          "uncompressed": 463788
+        },
+        {
+          "name": "assets/effects/bumpmap2-leather.png",
+          "compressed": 429188,
+          "uncompressed": 429188
+        },
+        {
+          "name": "lib/armeabi-v7a/libamtool.so",
+          "compressed": 417774,
+          "uncompressed": 672880
+        },
+        {
+          "name": "assets/effects/bumpmap2-earth.png",
+          "compressed": 395786,
+          "uncompressed": 395786
+        },
+        {
+          "name": "assets/effects/bumpmap2-stucco.png",
+          "compressed": 349347,
+          "uncompressed": 349347
+        }
+      ]
+    }
+  ]
+}
