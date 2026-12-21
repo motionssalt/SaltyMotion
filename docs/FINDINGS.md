@@ -1161,3 +1161,9 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
     - CRC-32 checked `.apk.zip` wrappers for every APK
   - Verified on **Android 15 (SDK 35, `PAGE_SIZE: 16384`)** emulator: `0.7.3.1 -> arm64 v1+v2+v3`, `0.7.3.1 -> arm64 v2only`, `0.7.3.1 -> universal v1+v2+v3`, `0.7.3.1 -> universal v2only`, `0.1.6.1 -> arm64 v1+v2+v3`, and smoke launch all returned **`Success`**.
   - Independently re-downloaded `restart-0.8.6.2` `arm64-v8a.apk` and `arm64-v8a-v2only.apk` and verified SHA-256, `testzip()`, signing block IDs (`v2+v3` vs `v2` only), and chunked SHA-512 digests.
+
+## 2026-12-22 chunk 1 / B0
+- Access: git over HTTPS with GIT_ASKPASS from env; REST with bearer header. All four repos read 200.
+- Upstream newest stable v5.7.1 = 50f3bc2891d17558e65302ba3047d06d3c3c5c92. Previous ports used v5.6.0.
+- Release key cert SHA-256 9dc57845bf8dc0518bb8e435ac54b9a621e659723aa1d4d671b333b3e9cfa730 (tools/ci/verify_cert.sh). Highest versionCode released: 80080601.
+- Private branches archived; new line is `chunk1-baseline` (Gradle module :app lives in android/, sources in shared/kotlin).
