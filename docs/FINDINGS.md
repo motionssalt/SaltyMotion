@@ -932,3 +932,16 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
   - **screens covered:** see report (majority covered; gaps are mostly tools/export/settings/camera/community/draw/tutorial/ai/model sub-screens).
   - **visible branding audit** saved to `docs/parity/BRANDING_AUDIT.md`: **73 `strings.xml` entries** + **16 UI Kotlin literal lines** (excluding Apache-2.0 attribution, package names, and upstream URLs).
 - Confirmed `classic-fork-history/upstream-mirror...classic-fork-history/main` compare works via GitHub API and contains all Victor SM feature code and unit tests (`SaltyDeepGlowTest`, `SaltyNamingRuleTest`, `SmHistoryTest`, `TextEffectsTest`, `SaltyMarkerColorTest`, `PreRenderBarStateTest`, `SaltyPreRenderCacheTest`, `SaltyPreRenderFlowTest`, `SaltyPreviewRangeTest`, `TextEffectMigrationTest`) plus Victor's launcher icon assets in `branding/` and `mipmap-*`.
+
+## 2026-12-21T11:28Z - Parallel lane: Stage 3 Material 3 Expressive component library (additive, zero screen changes yet)
+- Added `shared/kotlin/app/absentmotion/ui/sm/` (private commit `17639e4`):
+  - `SmTokens.kt`: `SmSpacing`, `SmShapes`, `SmMotion` (real `MotionScheme.expressive()` spring specs), `Palette.toSmColorScheme()`, `smTypography()`, `SmTheme` (real `MaterialExpressiveTheme` from `material3:1.4.0`).
+  - `SmText.kt`: drop-in `SmText` (String & AnnotatedString), `SmLocalTextStyle`, `SmLocalContentColor`.
+  - `SmIcon.kt`: drop-in `SmIcon` (ImageVector, Painter, ImageBitmap).
+  - `SmButtons.kt`: `SmButton`, `SmTonalButton`, `SmTextButton`, `SmIconButton`, `SmButtonDefaults` (Expressive pill shapes + spring press scale).
+  - `SmControls.kt`: `SmSwitch`, `SmCheckbox`, `SmRadioButton`, `SmOutlinedTextField` + defaults.
+  - `SmProgress.kt`: `SmLinearProgress`, `SmCircularProgress` (determinate lambda + indeterminate overloads, round caps).
+  - `SmContainers.kt`: `SmSurface`, `SmDivider`, `SmDropdownMenu`, `SmDropdownMenuItem`, `SmMenuDefaults`, `SmModalNavigationDrawer`, `SmModalDrawerSheet` (fixed nullable `drawerState` overload after checking `NavigationDrawerKt.class`).
+  - `SmComponentGallery.kt`: debug-only gallery showing tokens and every component in interactive + disabled states.
+- All `material3:1.4.0` parameter names and defaults were verified directly against `material3-android-1.4.0.aar` bytecode before pushing.
+- Not yet compiled in Gradle (no Java/Android SDK in this host sandbox); will be compile-verified in the next CI checkpoint run. Zero existing screens modified yet, so Stage 2 baseline parity is untouched.
