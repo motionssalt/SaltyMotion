@@ -1020,3 +1020,16 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
   - `kotlin-check` `50815447277` caught 1 positional-arg mismatch (`EngineThread.kt:913`), fixed in `88c9cdd`.
   - **`kotlin-check` `50816805097` (`88c9cdd`, `max_raw_material=0`): SUCCESS (0 errors, 0 warnings, allWarningsAsErrors=true)!**
   - `restart-release` `50814599083` (Stage 3 checkpoint `0.3.1.1`) still building; queuing `restart-release` `phase=7` on `88c9cdd` next.
+
+## 2026-12-21T14:21Z — Stage 3 checkpoint `restart-0.3.1.1` PUBLISHED; `88c9cdd` x86_64 NDK+Skia compiled GREEN
+- **`restart-release.yml` run `50814599083` (`phase=3`, `ref=881fd96`): SUCCESS!**
+  - Release: `https://github.com/motionssalt/SaltyMotion/releases/tag/restart-0.3.1.1`
+  - Universal: `82,791,051` bytes (`82.79 MB`, +49 KB vs baseline `82.74 MB`)
+  - `arm64-v8a`: `71,841,563` bytes (`71.84 MB`, +49 KB vs baseline `71.79 MB`)
+  - `armeabi-v7a`: `68,384,408` bytes (`68.38 MB`, +49 KB vs baseline `68.34 MB`)
+  - Verified: parity tests, raw-material=0, effect_def, compat JVM unit tests, Skia arm64/armv7, 3 R8 release APKs, apksigner v2/v3, Classic cert fingerprint (`verify_cert.sh`), badging `minSdk=26`, ABI split lists, private R8 mappings archived.
+- **Stage 7 release `50817533228` (`phase=7`, `ref=88c9cdd`)** automatically started building after `50814599083`.
+- **`stage2-capture` `50817773360` (`88c9cdd` x86_64 debug)**: step 8 (**NDK + Skia + all Stage 4 C++ + Kotlin**) **PASSED**! Emulator capture now running.
+- **`stage2-flows` `50819516918` (`6ce3f2d` tools on cached `88c9cdd` APK)**: running `edit_bookmark undo_bookmark effect_browser edit_trim_start undo_trim_start panel_graph` on emulator.
+- **Local C++ test fix (`6ce3f2d`):** Running `tools/salty/sm_ripple_text_test.cpp` caught that `UnitLocalT` dropped its `progress01 <= 0 / >= 1` boundary guard, which would shift staggered letters to `-1.0`/`+2.0` at static `Progress=0`/`1`. Fixed `UnitLocalT` to preserve overshoot outside `0..1` while clamping stagger inside `0..1`, and synced `sm_ripple_text_test.cpp` with Prompt 8 §7 defaults (`height=0, perpHeight=0, outerSoftness=60, insideSoftness=60`). Verified all 3 CPU C++ suites pass (`sm_math_test`, `sm_ripple_text_test`, `sm_prompt8_fixes_test`).
+- Corrected `BUILD_STATE.json` `material3_version` to actual `1.5.0` (verified in `android/build.gradle.kts:236`).

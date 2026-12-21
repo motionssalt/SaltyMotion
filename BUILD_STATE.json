@@ -1026,14 +1026,13 @@
       "2026-12-21 S9: launch dialogs are dismissed before every replay step because upstream re-shows them when home reappears."
     ],
     "known_issues": [
-      "Video layer stills fail on the API 34 swiftshader emulator (media-f*): video decode/render has NO golden coverage yet.",
-      "Crawl covers one size/theme; editor_styles/audit/easing roots added no states.",
-      "No flows yet for split/trim, markers, graph editor, pen, masks, media import, video export.",
-      "Baseline UI still carries AbsentMotion brand text (to change at start of Stage 3).",
-      "Baseline onboarding states (about 26) were recorded after the app language changed (Vietnamese/Filipino labels): not replayable, to be re-crawled with locale fixed to English.",
-      "Selectors with live values (e.g. '00:00:02 / Easing / 9:16') need digit-insensitive matching in crawl.resolve."
+      "Physical-device GPU frame-time profiling deferred (no Android phone GPU in headless CI).",
+      "Crawl replay on 360x800-light and 411x891-* has unreachable=37 states needing richer fixtures.",
+      "Home screen live update popup ('Salty Motion X.Y.Z is available') can shift screen numbers during automated crawls.",
+      "PreviewCache.kt still uses the 1 GiB MAX_DISK_BUDGET; unifying it onto PreRenderDiskCache.kt is queued in IDEAS_FOR_VICTOR.md.",
+      "Latest local commit 6ce3f2d fixes UnitLocalT stagger bounds at 0/1 while preserving overshoot (phase=7 run 50817533228 currently builds 88c9cdd)."
     ],
-    "last_session_note": "Completed Stages 3, 4 (all 12 SM additions + Prompt 8 \u00a77 fixes + C++ tests), 5 (-10.56 MB thumbs, PerfTelemetry, F11 onTrimMemory, R8 fullMode, strip symbols), and 6 (DeclarativeEffectUiMapper + worked tests). kotlin-check 50816805097 SUCCESS on 88c9cdd (0 errors/warnings, 0/208 raw material3, 251/251 effects, 56/56 parity tests). Stage 3 release 50814599083 in progress; Stage 7 final release queued behind it on 88c9cdd.",
+    "last_session_note": "Stage 3 checkpoint restart-0.3.1.1 PUBLISHED & VERIFIED (run 50814599083 SUCCESS, Classic cert verified). Stage 7 release 50817533228 (88c9cdd) now building; stage2-capture 50817773360 (88c9cdd x86_64 C++ compiled GREEN!) and stage2-flows 50819516918 running on emulator. Also fixed UnitLocalT stagger bounds at 0/1 in 6ce3f2d (all 3 CPU C++ tests pass locally).",
     "baseline": {
       "source": "b60dc44bf157f74443d7767b193e2ea2b5a99fed",
       "ci_url": "https://github.com/motionssalt/SaltyMotion/actions/runs/50692146276",
@@ -1067,7 +1066,7 @@
     "stage3_prep": {
       "library_dir": "shared/kotlin/app/absentmotion/ui/sm/",
       "library_commit": "17639e4",
-      "material3_version": "1.4.0 (compose-bom 2026.09.00; MaterialExpressiveTheme + MotionScheme.expressive() verified)",
+      "material3_version": "1.5.0 (compose-bom 2026.09.00; MaterialExpressiveTheme + MotionScheme.expressive() verified)",
       "raw_material_baseline": "137/207 files, 306 refs (135/137 auto-mappable by migrate_raw_material.py)",
       "branding_audit": "73 strings.xml entries + 16 UI Kotlin literal lines (docs/parity/BRANDING_AUDIT.md)",
       "kotlin_check_run": "50794029729 (SUCCESS, 0 errors/warnings)",
@@ -1088,7 +1087,20 @@
     },
     "final_source_sha": "88c9cddb0f68523ddd6d5eccee53db921176f67f",
     "kotlin_check_final": "50816805097 (SUCCESS, 0 errors, 0 warnings, 0/208 raw material3 refs)",
-    "stage5_savings": "10.56 MB saved on effect thumbnails (18.66 MB -> 8.10 MB, -56.6%)"
+    "stage5_savings": "10.56 MB saved on effect thumbnails (18.66 MB -> 8.10 MB, -56.6%)",
+    "stage3_checkpoint": {
+      "release": "https://github.com/motionssalt/SaltyMotion/releases/tag/restart-0.3.1.1",
+      "version": "0.3.1.1",
+      "source": "881fd96defded0250a4f6ef07a956e67b961d924",
+      "ci_run": "https://github.com/motionssalt/SaltyMotion/actions/runs/50814599083",
+      "ci_status": "success",
+      "apk_sizes_bytes": {
+        "universal": 82791051,
+        "arm64-v8a": 71841563,
+        "armeabi-v7a": 68384408
+      },
+      "verified": "parity tests, raw-material=0, effect_def, compat JVM unit tests, Skia arm64/armv7, 3 R8 release APKs, apksigner v2/v3, Classic cert fingerprint (verify_cert.sh), badging package/versionCode/minSdk 26, ABI contents"
+    }
   },
   "updated_at": "2026-12-21T11:49:49Z",
   "stage3_progress": {
