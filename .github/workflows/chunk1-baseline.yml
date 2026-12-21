@@ -83,6 +83,7 @@ jobs:
           tools/ci/verify_cert.sh "$RUNNER_TEMP"/dist/*.apk
           (cd "$RUNNER_TEMP/dist" && sha256sum *.apk > SHA256SUMS.txt && ls -l)
       - name: Keep logs and mappings privately
+        continue-on-error: true
         if: always()
         env:
           PRIVATE_LOG_KEY: ${{ secrets.PRIVATE_LOG_KEY }}

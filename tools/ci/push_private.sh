@@ -10,7 +10,7 @@ trap 'rm -rf "$key" "$dir"' EXIT
 printf '%s\n' "$PRIVATE_LOG_KEY" > "$key"
 export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o UserKnownHostsFile=$hosts"
 {
-  git clone -q --depth 1 --filter=blob:none --no-checkout "git@github.com:$SOURCE_REPO.git" "$dir" || exit 1
+  git clone -q --depth 1 --filter=blob:none --no-checkout -b "${PRIVATE_BRANCH:-main}" "git@github.com:$SOURCE_REPO.git" "$dir" || exit 1
   git -C "$dir" sparse-checkout set --no-cone /ci-logs/ /releases/ /runs/ /goldens/ /gallery/ || exit 1
   git -C "$dir" checkout -q "${PRIVATE_BRANCH:-main}" || exit 1
   while [ $# -ge 2 ]; do
