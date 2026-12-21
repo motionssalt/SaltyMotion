@@ -126,6 +126,7 @@ jobs:
           adb shell monkey -p com.motionsalt.saltymotion -c android.intent.category.LAUNCHER 1 >/dev/null; sleep 8; adb shell am force-stop com.motionsalt.saltymotion
           python3 "$src/tools/parity/stills.py" push "$src/testdata"
           python3 "$src/tools/parity/stills.py" capture "$out/stills" || echo "stills: none captured"
+          python3 "$src/tools/parity/behaviour.py" capture "$out/behaviour" || echo "behaviour: capture incomplete"
           python3 "$src/tools/parity/crawl.py" discover --out "$out/discover" --size 360x800 --theme dark --budget-min "${{ inputs.budget_min }}" || true
           adb logcat -d -s AndroidRuntime:E AMTest:E > "$out/logcat-errors.txt" || true
           tar -czf "$RUNNER_TEMP/stage2-discover.tgz" -C "$out" .
