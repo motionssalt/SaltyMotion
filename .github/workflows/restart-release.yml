@@ -18,7 +18,7 @@ on:
         required: false
         default: 'Salty Motion checkpoint pre-release (signed with stable key, R8 minified, universal + per-ABI).'
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: restart-release
 jobs:
@@ -26,8 +26,6 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 115
-    permissions:
-      contents: write
     env:
       SOURCE_REPO: ${{ secrets.SOURCE_REPO }}
       SM_PHASE: ${{ inputs.phase }}
@@ -122,6 +120,11 @@ jobs:
           if [[ -f "$dir/compatRelease/mapping.txt" ]]; then out+=("$prefix/compat-mapping.txt" "$dir/compatRelease/mapping.txt"); fi
           if [[ -f "$dir/compat32Release/mapping.txt" ]]; then out+=("$prefix/compat32-mapping.txt" "$dir/compat32Release/mapping.txt"); fi
           if (( ${#out[@]} )); then tools/ci/push_private.sh "${out[@]}"; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: signed-release-apks
+          path: ${{ runner.temp }}/dist
+          retention-days: 7
       - name: Publish uniquely versioned pre-release
         env:
           GH_TOKEN: ${{ github.token }}
