@@ -908,3 +908,6 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 - Fix (private 7d0510aae): `crawl.is_startup_step` marks taps on What's-new accordions and Not now/Continue/OK as optional; `reach()` tries them once and skips them when absent; real navigation steps still fail with retries. Two new unit tests; 41 tests green. States whose only content is the dialog itself (s0003) are expected to stay mismatched and are not app screens.
 - Also: `tools/parity/**/__pycache__` was tracked in private git and made stash/pull fail; untracked and ignored.
 - Re-dispatched replay for 360x800-light, 411x891-dark, 411x891-light against ref 7d0510aae with the cached APK of fa287b8a4.
+
+## 2026-12-21T11:20Z - Session 9: split flow result (run 50781891021)
+- `edit_split`/`undo_split` (tap "Split" with the playhead at 0) both failed the `changed` invariant: the project is unchanged, so the invariant did its job and caught a no-op. Split needs the playhead moved inside the layer first; flow removed from the suite (private commit after 7d0510aae) until a playhead-move step exists. Replays 50781751707, 50781763887, 50781775780 still running at this note.
