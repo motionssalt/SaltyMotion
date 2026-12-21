@@ -1075,3 +1075,12 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 - **Private repo parity tests re-run locally:** 56 tests in `0.051s`, `OK (skipped=1)`.
 - **All workflows confirmed manual-only (`workflow_dispatch`):** docs-only pushes do not trigger APK builds.
 - **Stage 7 (`S7`) marked `done` in `BUILD_STATE.json`.** Publishing final progress report pre-release next.
+
+## 2026-12-21T15:55Z — Investigated Victor's `INSTALL_PARSE_FAILED_NO_CERTIFICATES` (v3 SHA-512 digest) screenshot on `restart-0.7.3.1`
+
+- Screenshot error: `Failed to collect certificates from /data/app/vmdl63217656.tmp/base.apk using APK Signature Scheme v3: SHA-512 digest of contents did not verify` (upgrading `0.1.6.1 (80000601)` -> `0.7.3.1 (80070301)` via InstallerX Revived).
+- Verified ALL THREE published `restart-0.7.3.1` APKs directly from GitHub Releases:
+  1. GitHub Release API `digest` == `SHA256SUMS.txt` == independently downloaded SHA-256 for all 3 APKs.
+  2. Independent Python APK Sig v2 & v3 parser + `openssl dgst -sha512 -verify`: chunked SHA-512 matches and RSA-4096 signatures verify OK on all 3 APKs; certificate SHA-256 `9dc57845bf8dc0518bb8e435ac54b9a621e659723aa1d4d671b333b3e9cfa730` matches `0.1.6.1` byte-for-byte; `zip testzip()` is `None`; all stored entries 4-byte aligned and all `.so` files 16 KB aligned; single EOCD, no ZIP64, all-zero padding gap.
+  3. Added `.github/workflows/verify-release.yml` and ran `50839504037` on `restart-0.7.3.1`: **SUCCESS**. Both `apksigner` **34.0.0** and **37.0.0** (`--min-sdk-version 26`) report **`Verifies`** (`v2: true`, `v3: true`, Classic cert match) and `zipalign -c 4` OK (plus `zipalign -c -P 16 4` OK on 37.0.0; 34.0.0 predates the `-P 16` flag).
+- **Root cause:** The APKs on GitHub Releases are completely valid and signed with the exact same key and structure as `0.1.6.1`. The APK file handed to InstallerX Revived on the phone was corrupted or truncated in transit (e.g. mobile/VPN download interruption or browser/installer cache). Fix for Victor: delete the downloaded APK, re-download fresh (try temporarily disabling VPN or using `universal`/`arm64-v8a`), verify its SHA-256 matches `SHA256SUMS.txt`, and install again (or test the standard Android Package Installer).
