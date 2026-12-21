@@ -1,1058 +1,1061 @@
 {
-  "project": "SaltyMotion",
-  "repo": "motionssalt/SaltyMotion",
-  "goal": "Personal mod of AbsentMotion: rebrand, CI/signing, upstream sync, SM Deep Glow, Motion Tile foundation, Marker colours, Pre-render, SM Timeslice/RGB Split/Jaws/Ripple/Optics/Kinetic Text/Text Explosion",
-  "status": "completed_prerelease_pending_device_soak",
-  "current_phase": "P13",
-  "phases": [
-    {
-      "id": "F0",
-      "name": "Fork, repo and bookkeeping",
-      "status": "done",
-      "notes": "fork motionssalt/SaltyMotion, private signing repo, real Victor icon images committed to branding/, host-frontend/ created"
-    },
-    {
-      "id": "F1",
-      "name": "Discovery map of the codebase",
-      "status": "done",
-      "notes": "docs/ARCHITECTURE.md and docs/FINDINGS.md complete with verified paths, F16 saveLayer feasibility, and effect registration rules"
-    },
-    {
-      "id": "F2",
-      "name": "Identity and branding",
-      "status": "done",
-      "notes": "adaptive+monochrome+legacy+fastlane icons generated, About/Home/Settings/updater/NOTICE updated; awaiting CI APK manifest+resource verification"
-    },
-    {
-      "id": "F3",
-      "name": "CI, signing and releases",
-      "status": "done",
-      "notes": "fixed third_party/FFamp submodule URL in salty-build.yml; running CI build & release"
-    },
-    {
-      "id": "F4",
-      "name": "Upstream sync workflow",
-      "status": "done",
-      "notes": "salty-sync.yml + docs/UPSTREAM_SYNC.md verified via workflow_dispatch (run 48956835601 succeeded, detected v5.6.0)"
-    },
-    {
-      "id": "F5",
-      "name": "Built-in Deep Glow effect",
-      "status": "done",
-      "notes": "Implemented shared/cpp/salty/deep_glow.{h,cpp}, wired effects.cpp w/ kF16ColorType, saltydeepglow.json (22 params, 4 presets), 25 locales, EffectPackTest+SaltyDeepGlowTest, tools/salty/deep_glow_test.cpp CPU reference + golden still CI job"
-    },
-    {
-      "id": "F6",
-      "name": "Verification, release and report",
-      "status": "done",
-      "notes": ""
-    }
-  ],
+ "project": "SaltyMotion",
+ "repo": "motionssalt/SaltyMotion",
+ "goal": "Personal mod of AbsentMotion: rebrand, CI/signing, upstream sync, SM Deep Glow, Motion Tile foundation, Marker colours, Pre-render, SM Timeslice/RGB Split/Jaws/Ripple/Optics/Kinetic Text/Text Explosion",
+ "status": "completed_prerelease_pending_device_soak",
+ "current_phase": "P13",
+ "phases": [
+  {
+   "id": "F0",
+   "name": "Fork, repo and bookkeeping",
+   "status": "done",
+   "notes": "fork motionssalt/SaltyMotion, private signing repo, real Victor icon images committed to branding/, host-frontend/ created"
+  },
+  {
+   "id": "F1",
+   "name": "Discovery map of the codebase",
+   "status": "done",
+   "notes": "docs/ARCHITECTURE.md and docs/FINDINGS.md complete with verified paths, F16 saveLayer feasibility, and effect registration rules"
+  },
+  {
+   "id": "F2",
+   "name": "Identity and branding",
+   "status": "done",
+   "notes": "adaptive+monochrome+legacy+fastlane icons generated, About/Home/Settings/updater/NOTICE updated; awaiting CI APK manifest+resource verification"
+  },
+  {
+   "id": "F3",
+   "name": "CI, signing and releases",
+   "status": "done",
+   "notes": "fixed third_party/FFamp submodule URL in salty-build.yml; running CI build & release"
+  },
+  {
+   "id": "F4",
+   "name": "Upstream sync workflow",
+   "status": "done",
+   "notes": "salty-sync.yml + docs/UPSTREAM_SYNC.md verified via workflow_dispatch (run 48956835601 succeeded, detected v5.6.0)"
+  },
+  {
+   "id": "F5",
+   "name": "Built-in Deep Glow effect",
+   "status": "done",
+   "notes": "Implemented shared/cpp/salty/deep_glow.{h,cpp}, wired effects.cpp w/ kF16ColorType, saltydeepglow.json (22 params, 4 presets), 25 locales, EffectPackTest+SaltyDeepGlowTest, tools/salty/deep_glow_test.cpp CPU reference + golden still CI job"
+  },
+  {
+   "id": "F6",
+   "name": "Verification, release and report",
+   "status": "done",
+   "notes": ""
+  }
+ ],
+ "queue": [
+  {
+   "id": "F0",
+   "title": "Fork, repo and bookkeeping",
+   "status": "done",
+   "notes": "fork motionssalt/SaltyMotion, private signing repo, real Victor icon images committed to branding/, host-frontend/ created"
+  },
+  {
+   "id": "F1",
+   "title": "Discovery map of the codebase",
+   "status": "done",
+   "notes": "docs/ARCHITECTURE.md and docs/FINDINGS.md complete with verified paths, F16 saveLayer feasibility, and effect registration rules"
+  },
+  {
+   "id": "F2",
+   "title": "Identity and branding",
+   "status": "done",
+   "notes": "adaptive+monochrome+legacy+fastlane icons generated, About/Home/Settings/updater/NOTICE updated; awaiting CI APK manifest+resource verification"
+  },
+  {
+   "id": "F3",
+   "title": "CI, signing and releases",
+   "status": "done",
+   "notes": "fixed third_party/FFamp submodule URL in salty-build.yml; running CI build & release"
+  },
+  {
+   "id": "F4",
+   "title": "Upstream sync workflow",
+   "status": "done",
+   "notes": "salty-sync.yml + docs/UPSTREAM_SYNC.md verified via workflow_dispatch (run 48956835601 succeeded, detected v5.6.0)"
+  },
+  {
+   "id": "F5",
+   "title": "Built-in Deep Glow effect",
+   "status": "done",
+   "notes": "Implemented shared/cpp/salty/deep_glow.{h,cpp}, wired effects.cpp w/ kF16ColorType, saltydeepglow.json (22 params, 4 presets), 25 locales, EffectPackTest+SaltyDeepGlowTest, tools/salty/deep_glow_test.cpp CPU reference + golden still CI job"
+  },
+  {
+   "id": "F6",
+   "title": "Verification, release and report",
+   "status": "done",
+   "notes": ""
+  }
+ ],
+ "completed": [
+  "F0",
+  "F1",
+  "F4"
+ ],
+ "next_steps": [
+  "Review newest CI run: verify explicit F16 raster goldens and neutral zero radius, then verify signed APK metadata and release.",
+  "Verify second release certificate/version continuity and Android Vulkan behavior."
+ ],
+ "decisions": [
+  {
+   "id": "D1",
+   "decision": "Real Victor icon images arrived and were committed to branding/; adaptive/monochrome/legacy/fastlane icons generated from them.",
+   "reason": "Prompt F0 & F2."
+  },
+  {
+   "id": "D2",
+   "decision": "Git auth via GIT_ASKPASS reading the GH_TOKEN env var; token never written to disk, remote URL or logs.",
+   "reason": "Prompt section 11."
+  },
+  {
+   "id": "D3",
+   "decision": "Release flavour foss, arm64-v8a only. No armeabi-v7a/x86_64 APKs: foss has no 32-bit/x86 Skia build (those are separate compat32/x86_64 jobs upstream, each another long Skia build).",
+   "reason": "Prompt asks to publish per-ABI only where native code is present."
+  },
+  {
+   "id": "D4",
+   "decision": "Tags are salty-<versionName> (not v*) so upstream's build.yml (tags v*) never triggers. version.properties is overwritten at build time only, never committed.",
+   "reason": "Avoid upstream merge conflicts on version.properties."
+  },
+  {
+   "id": "D5",
+   "decision": "Upstream already has a Deep Glow (key deepglow). Salty's is a NEW built-in key saltydeepglow named Deep Glow; upstream untouched.",
+   "reason": "Tests and Alight import reference absent.deepglow."
+  },
+  {
+   "id": "D6",
+   "decision": "F16 via SkCanvas::SaveLayerRec kF16ColorType on the layer carrying Deep Glow (filter intermediates follow the layer colour type, verified in Skia source).",
+   "reason": "Only way to get F16 intermediates in the existing filter pipeline."
+  },
+  {
+   "id": "D7",
+   "decision": "Remap third_party/FFamp submodule URL in CI workflow instead of editing .gitmodules.",
+   "reason": "Avoids upstream merge conflicts on .gitmodules while resolving relative ../FFamp.git to Comett1225/FFamp.git."
+  },
+  {
+   "id": "D8",
+   "decision": "Foss flavour minSdk = 33 (Android 13+) kept from upstream.",
+   "reason": "Upstream foss targets Android 13+ Vulkan 1.1 and scoped media permissions; matches Victor's modern 64-bit phone requirement."
+  },
+  {
+   "id": "D9",
+   "decision": "Renamed upstream deepglow English display name to 'Deep Glow (Classic)' with deepglowclassic.html help page so Salty built-in saltydeepglow can take 'Deep Glow' cleanly.",
+   "reason": "tools/effect_lint.py forbids duplicate English effect names, and EffectSearchTest requires searching English name to rank that key first across all 25 locales."
+  },
+  {
+   "id": "D10",
+   "decision": "Compute build version in CI after :app:testFossDebugUnitTest and skip Build Skia when exact Skia cache hits.",
+   "reason": "EffectPackTest:183 asserts version.properties equals releases.json.last() during tests, and re-running build_skia.sh rewrites args.gn forcing a 1916-file rebuild."
+  },
+  "Deep Glow weak on phone: fixed with glow gain 3 and larger default radius rather than changing sigma mapping (keeps bounds code untouched)."
+ ],
+ "known_issues": [
+  "Physical-device tests (H1-H6 benchmarks, 30-minute thermal/memory soak, real MediaCodec hardware encoder export, real AudioTrack A/V drift) have not yet been run on a phone; keep release marked pre-release per D10.",
+  "Transform panel has no Skew tab (no model field); Fit/Fill/Stretch/Flip buttons of the attempt-1 panel still need an AbsentMotion home if requested later."
+ ],
+ "deployment": {
+  "latest_prerelease": "sm-0.13.15",
+  "url": "https://github.com/motionssalt/SaltyMotion/releases/tag/sm-0.13.15",
+  "signing_cert_sha256": "9d:c5:78:45:bf:8d:c0:51:8b:b8:e4:35:ac:54:b9:a6:21:e6:59:72:3a:a1:d4:d6:71:b3:33:b3:e9:cf:a7:30",
+  "package_id": "com.motionsalt.saltymotion",
+  "emulator_smoke": "passed (run 50625764695)"
+ },
+ "last_updated": "2026-12-21T01:40:06.213119Z",
+ "last_session_note": "Updated 2026-12-20T12:37:00Z. All rewrite_build_v2 phases (R0, U0-U3, P0, P3-P13) are done and merged to private main (883f22f). Signed pre-release sm-0.13.15 published (release.yml 50624758265) and verified end-to-end on Android 34 emulator (emulator.yml 50625764695). Build report published via build-report.yml. Only physical-device H1-H6 benchmarks and 30-min soak remain for Victor (D10).",
+ "round_2": {
+  "status": "done",
+  "current_item": "Q12",
   "queue": [
-    {
-      "id": "F0",
-      "title": "Fork, repo and bookkeeping",
-      "status": "done",
-      "notes": "fork motionssalt/SaltyMotion, private signing repo, real Victor icon images committed to branding/, host-frontend/ created"
-    },
-    {
-      "id": "F1",
-      "title": "Discovery map of the codebase",
-      "status": "done",
-      "notes": "docs/ARCHITECTURE.md and docs/FINDINGS.md complete with verified paths, F16 saveLayer feasibility, and effect registration rules"
-    },
-    {
-      "id": "F2",
-      "title": "Identity and branding",
-      "status": "done",
-      "notes": "adaptive+monochrome+legacy+fastlane icons generated, About/Home/Settings/updater/NOTICE updated; awaiting CI APK manifest+resource verification"
-    },
-    {
-      "id": "F3",
-      "title": "CI, signing and releases",
-      "status": "done",
-      "notes": "fixed third_party/FFamp submodule URL in salty-build.yml; running CI build & release"
-    },
-    {
-      "id": "F4",
-      "title": "Upstream sync workflow",
-      "status": "done",
-      "notes": "salty-sync.yml + docs/UPSTREAM_SYNC.md verified via workflow_dispatch (run 48956835601 succeeded, detected v5.6.0)"
-    },
-    {
-      "id": "F5",
-      "title": "Built-in Deep Glow effect",
-      "status": "done",
-      "notes": "Implemented shared/cpp/salty/deep_glow.{h,cpp}, wired effects.cpp w/ kF16ColorType, saltydeepglow.json (22 params, 4 presets), 25 locales, EffectPackTest+SaltyDeepGlowTest, tools/salty/deep_glow_test.cpp CPU reference + golden still CI job"
-    },
-    {
-      "id": "F6",
-      "title": "Verification, release and report",
-      "status": "done",
-      "notes": ""
-    }
-  ],
-  "completed": [
-    "F0",
-    "F1",
-    "F4"
-  ],
-  "next_steps": [
-    "Review newest CI run: verify explicit F16 raster goldens and neutral zero radius, then verify signed APK metadata and release.",
-    "Verify second release certificate/version continuity and Android Vulkan behavior."
+   {
+    "id": "Q0",
+    "title": "Orientation",
+    "status": "done",
+    "notes": "Verified CI, signing (SHA256 9D:C5:78:45...), and upstream sync; mapped all touchpoints."
+   },
+   {
+    "id": "Q1",
+    "title": "Motion Tile foundation for built-in effects",
+    "status": "done",
+    "notes": "EffectInput helper wires ordered Motion Tile sampling across all SM effects; tested with production absent.tiles + Deep Glow & sm_engine_test."
+   },
+   {
+    "id": "Q2",
+    "title": "\"SM\" naming rule (rename Deep Glow)",
+    "status": "done",
+    "notes": "Deep Glow renamed to 'SM Deep Glow' with stable ID absent.saltydeepglow; SaltyNamingRuleTest & SaltyDeepGlowTest pass across all 25 locales."
+   },
+   {
+    "id": "Q3",
+    "title": "Marker colours",
+    "status": "done",
+    "notes": "MarkerColor palette (Default + 8 distinct ARGBs), XML smColor persistence with safe unknown-attr round-trip, colored flags & playhead, MarkerMenuState gesture/menu tests."
+   },
+   {
+    "id": "Q4",
+    "title": "Pre-render (with persistent cache)",
+    "status": "done",
+    "notes": "Play hold menu -> Play/Pre-render, PreRenderChrome dismissal, In/Out/Full/Go In/Go Out/Loop/Clear/X bar, capacity readout, timeline span highlight, persistent explicitSpan dirty-frame invalidation + LRU eviction + composition reset tests."
+   },
+   {
+    "id": "Q5",
+    "title": "SM Timeslice (modelled on Sapphire S_TimeSlice)",
+    "status": "done",
+    "notes": "SM Timeslice wired via shared FrameHistory + PictureLru; per-slice masks, Interp Frames, Reverse, Curve, Mix, editor-only Show Slice guide, Motion Tile; verified by sm_engine_test."
+   },
+   {
+    "id": "Q6",
+    "title": "SM RGB Split",
+    "status": "done",
+    "notes": "SM RGB Split wired with X/Y & per-channel Time Offsets (reusing FrameHistory), bit-exact at zero offset, premultiplied alpha safety, Link Offsets, Angle+Distance, Time Offset Step, Mix, Motion Tile; verified by sm_engine_test."
+   },
+   {
+    "id": "Q7",
+    "title": "SM Jaws",
+    "status": "done",
+    "notes": "SM Jaws wired with Completion 0-100% (100% opaque coverage at all angles), Direction, Bar Height, Center, Color, Opacity, Softness, Teeth/Size/Width, Motion Tile; verified by sm_engine_test."
+   },
+   {
+    "id": "Q8",
+    "title": "SM Ripple",
+    "status": "done",
+    "notes": "SM Ripple wired with sine-free Hoskins chaos noise, Wave Distortion=0 & Chaos Blend=0 defaults, Phase+Speed, 4 waveforms, Specular crest light, draggable Center + editor-only radius rings, 5 presets, Motion Tile; verified by sm_engine_test."
+   },
+   {
+    "id": "Q9",
+    "title": "SM Optics Compensation",
+    "status": "done",
+    "notes": "SM Optics Compensation wired with FOV 0-175 default 65, exact forward/inverse Reverse Lens Distortion, H/V/D orientation, draggable View Center (scale 1), Resize No/2X/3X/4X bounds, 3 presets, Motion Tile; verified by sm_engine_test."
+   },
+   {
+    "id": "Q10",
+    "title": "SM Kinetic Text (text animator)",
+    "status": "done",
+    "notes": "SM Kinetic Text wired in text.cpp with SkM44 3D perspective, single Progress 0-100%, Delay 0-90%, Chars/Words/Lines, 4 Orders + Seed + New Seed button, Animate In/Out, 13 curves + Custom Bezier, Pos/Scale/Rot/Tracking/Opacity/Skew/Blur; 100% Animate In == plain text & goldens verified."
+   },
+   {
+    "id": "Q11",
+    "title": "SM Text Explosion",
+    "status": "done",
+    "notes": "SM Text Explosion wired in text.cpp with Progress 0-100%, Based On, 13 curves + Custom Bezier, Seed (default 42) + New Seed button, Hybrid/Radial/Wiggly, Distance/Z/Rot/Scale/Gravity/Opacity, Randomize Text floor(t*28); 0% == plain text & goldens verified."
+   },
+   {
+    "id": "Q12",
+    "title": "Verification, release and documentation",
+    "status": "done",
+    "notes": "Merged round-2-effects into main, verified salty-sm-math/salty-verify/salty-build/salty-sync (dry_run=true) green, updated ARCHITECTURE/MOD_TOUCHPOINTS/CHANGELOG/FINDINGS, and published signed release salty-1.0.61409275 (https://github.com/motionssalt/SaltyMotion/releases/download/salty-1.0.61409275/SaltyMotion-1.0.61409275-arm64-v8a.apk)."
+   }
   ],
   "decisions": [
-    {
-      "id": "D1",
-      "decision": "Real Victor icon images arrived and were committed to branding/; adaptive/monochrome/legacy/fastlane icons generated from them.",
-      "reason": "Prompt F0 & F2."
-    },
-    {
-      "id": "D2",
-      "decision": "Git auth via GIT_ASKPASS reading the GH_TOKEN env var; token never written to disk, remote URL or logs.",
-      "reason": "Prompt section 11."
-    },
-    {
-      "id": "D3",
-      "decision": "Release flavour foss, arm64-v8a only. No armeabi-v7a/x86_64 APKs: foss has no 32-bit/x86 Skia build (those are separate compat32/x86_64 jobs upstream, each another long Skia build).",
-      "reason": "Prompt asks to publish per-ABI only where native code is present."
-    },
-    {
-      "id": "D4",
-      "decision": "Tags are salty-<versionName> (not v*) so upstream's build.yml (tags v*) never triggers. version.properties is overwritten at build time only, never committed.",
-      "reason": "Avoid upstream merge conflicts on version.properties."
-    },
-    {
-      "id": "D5",
-      "decision": "Upstream already has a Deep Glow (key deepglow). Salty's is a NEW built-in key saltydeepglow named Deep Glow; upstream untouched.",
-      "reason": "Tests and Alight import reference absent.deepglow."
-    },
-    {
-      "id": "D6",
-      "decision": "F16 via SkCanvas::SaveLayerRec kF16ColorType on the layer carrying Deep Glow (filter intermediates follow the layer colour type, verified in Skia source).",
-      "reason": "Only way to get F16 intermediates in the existing filter pipeline."
-    },
-    {
-      "id": "D7",
-      "decision": "Remap third_party/FFamp submodule URL in CI workflow instead of editing .gitmodules.",
-      "reason": "Avoids upstream merge conflicts on .gitmodules while resolving relative ../FFamp.git to Comett1225/FFamp.git."
-    },
-    {
-      "id": "D8",
-      "decision": "Foss flavour minSdk = 33 (Android 13+) kept from upstream.",
-      "reason": "Upstream foss targets Android 13+ Vulkan 1.1 and scoped media permissions; matches Victor's modern 64-bit phone requirement."
-    },
-    {
-      "id": "D9",
-      "decision": "Renamed upstream deepglow English display name to 'Deep Glow (Classic)' with deepglowclassic.html help page so Salty built-in saltydeepglow can take 'Deep Glow' cleanly.",
-      "reason": "tools/effect_lint.py forbids duplicate English effect names, and EffectSearchTest requires searching English name to rank that key first across all 25 locales."
-    },
-    {
-      "id": "D10",
-      "decision": "Compute build version in CI after :app:testFossDebugUnitTest and skip Build Skia when exact Skia cache hits.",
-      "reason": "EffectPackTest:183 asserts version.properties equals releases.json.last() during tests, and re-running build_skia.sh rewrites args.gn forcing a 1916-file rebuild."
-    },
-    "Deep Glow weak on phone: fixed with glow gain 3 and larger default radius rather than changing sigma mapping (keeps bounds code untouched)."
+   "Stage work on round-2, leaving main and automatic release publication untouched until verification passes.",
+   "Commit only a credential-redacted copy of the brief.",
+   "Store a namespaced optional smColor enum attribute per bookmark and omit it for the theme default; the original readers use t and ignore/preserve unknown attributes.",
+   "Extend the existing PreviewCache/RenderPreview code for Q4 rather than creating a duplicate cache.",
+   "Use least-recently-used eviction outside the active pre-render span. On memory exhaustion, play only the contiguous cached prefix and report its actual limits to avoid silent gaps.",
+   "Session 7: single line of work is branch round-2-effects (superset of round-2 + main merge). Merge to main only after CI green; main triggers release builds.",
+   "Frame history reuses chain(before=k) over a recorded stripped-layer source at t'; particle emitters and scene-level echo/trails are not part of historical samples (documented limitation).",
+   "Added Q10/Q11 New Seed button in EffectSettings.kt via TextSeed.kt, enabled follow() dirty-frame pruning for explicitSpan even with backgroundPreview off, and added BUILD_STATE.json to salty-build.yml paths-ignore."
+  ],
+  "known_issues": [],
+  "last_session_note": "Round 2 complete: merged to main (271de68a8), salty-build 49007111023 & salty-sync 49007109506 & salty-sm-math 49007110992 all green, published signed release salty-1.0.61409275.",
+  "verification": {
+   "assertion_fixes": "https://github.com/motionssalt/SaltyMotion/actions/runs/48984549625",
+   "wide_and_lru": "https://github.com/motionssalt/SaltyMotion/actions/runs/48984662551"
+  },
+  "release": {
+   "tag": "salty-1.0.61409275",
+   "version_name": "1.0.61409275",
+   "version_code": 61409275,
+   "release_url": "https://github.com/motionssalt/SaltyMotion/releases/tag/salty-1.0.61409275",
+   "apk_url": "https://github.com/motionssalt/SaltyMotion/releases/download/salty-1.0.61409275/SaltyMotion-1.0.61409275-arm64-v8a.apk",
+   "cert_sha256": "9D:C5:78:45:BF:8D:C0:51:8B:B8:E4:35:AC:54:B9:A6:21:E6:59:72:3A:A1:D4:D6:71:B3:33:B3:E9:CF:A7:30",
+   "build_run": "https://github.com/motionssalt/SaltyMotion/actions/runs/49007111023",
+   "sync_run": "https://github.com/motionssalt/SaltyMotion/actions/runs/49007109506",
+   "sm_math_run": "https://github.com/motionssalt/SaltyMotion/actions/runs/49007110992"
+  }
+ },
+ "round_3": {
+  "status": "complete",
+  "current_item": null,
+  "queue": [
+   {
+    "id": "F1",
+    "title": "SM Kinetic Text: no default effect",
+    "status": "done",
+    "notes": "Defaults are all zero/no change (Scale Change, Opacity Change, Progress 0, Delay 0). Verified: headless text test renders pixel-identical plain text at Progress 0/50/100 both directions, one non-zero start value (Position Y 100) animates, Kotlin+native migration tests; CI run 49019249626 green. ROOT CAUSE: the round-2 catalog defaults were a non-zero START state (posY 40, opacity 0, scale <100) with Progress 0 + Animate In, so the effect hid the text until Progress was dragged."
+   },
+   {
+    "id": "F2",
+    "title": "Remove built-in curves from Kinetic Text and Text Explosion",
+    "status": "done",
+    "notes": "Per-unit curve dropdown and Custom Bezier removed from both effects; Kinetic localT=clamp((p-offset)/max(0.1,1-stagger)) and amount=localT; Explosion local progress linear. Old curve/bez params ignored (engine and Kotlin migration). Tests: linear equivalence (posX 50@100 == 100@50 == 200@25), old-curve-ignored, migration; CI green. ROOT CAUSE: an easing curve was applied per unit on top of the curve Victor keyframes on Progress."
+   },
+   {
+    "id": "F3",
+    "title": "SM Text Explosion: no default effect",
+    "status": "done",
+    "notes": "Explosion defaults: Progress 0, Distance/Z Scatter/3D Rotation Scatter/Gravity/Randomize Text = 0, Scale Change 0, Opacity Change 0, Seed 42, Vector Mode Hybrid. Verified pixel-identical plain text at Progress 0/50/100, Distance alone explodes, old projects migrate (Scene.parseForEngine returns the migrated XML). ROOT CAUSE: non-zero strength defaults (distance 340, zScatter 420, ...) and Randomize Text 55 changed the text on apply; also Scene.parseForEngine returned the original XML when only the text migration changed the tree."
+   },
+   {
+    "id": "F4",
+    "title": "SM Timeslice does not work",
+    "status": "done",
+    "notes": "Timeslice reads other frames through the engine frame-history facility; VIDEO layers now get time-addressable frames: host (VideoLibrary.trail + model/SmHistory.kt historyFrames) decodes the needed frames into the per-layer past-frame store under tag HISTORY_TAG_BASE+frame and the engine looks them up by absolute frame number. Verified: end-to-end sm_history_test in salty-verify (moving square, slices differ, Frame Offset shifts, Interp blends), SmHistoryTest. ROOT CAUSE: a video layer only has its CURRENT frame published by the host, so recording the layer at frame f drew the current frame for every slice; round-2 tests used a synthetic FrameHistory and never went through EffectRuntime::draw. CI green: salty-build 49032167196, salty-verify 49032169846."
+   },
+   {
+    "id": "F5",
+    "title": "SM RGB Split: single Time Offset + Channel Order",
+    "status": "done",
+    "notes": "RGB Split: single Time Offset (frames, fractional ok) spread evenly around the current frame + Channel Order (RGB,RBG,GRB,GBR,BRG,BGR; first letter earliest). Zero offsets equal input exactly. Old per-channel time params ignored (logged). Verified: engine tests for several orders, negative reverses, zero exact, SmHistoryTest channelTimes. ROOT CAUSE: same as F4 (no past frames for video layers). CI green: salty-build 49032167196, salty-verify 49032169846."
+   },
+   {
+    "id": "F6",
+    "title": "Pre-render: live range highlight",
+    "status": "done",
+    "notes": "Timeline highlights In..playhead live (PreviewRange.live, PreRenderBar.highlight), both directions; Out first works too; crossing swaps the ends (decision). Verified: SaltyPreviewRangeTest highlight tests frame by frame. ROOT CAUSE: the timeline drew the range only when both ends were set. CI green: salty-build 49032167196, salty-verify 49032169846."
+   },
+   {
+    "id": "F7",
+    "title": "Pre-render: Play does nothing",
+    "status": "done",
+    "notes": "Play renders the range into the cache with progress then plays and loops; empty/incomplete range shows \"Set In and Out first\". Verified: SaltyPreRenderFlowTest (playAction, render loop hit/miss counters through real FrameStore + frameStep: first play renders all, second renders nothing). ROOT CAUSE: EngineThread.exportSession called PreviewCache.trim(BACKGROUND) unconditionally; the cache renders through that same session so it cancelled its own job before frame 1 (fixed with cachePass). CI green: salty-build 49032167196, salty-verify 49032169846."
+   },
+   {
+    "id": "F8",
+    "title": "Pre-render: Clear does nothing",
+    "status": "done",
+    "notes": "Clear = PreviewCache.remove() + stop playback; range kept (decision); fits readout = capacity - cached frames. Verified: SaltyPreRenderFlowTest clear test (cache empty, readout grows, next Play renders every frame). ROOT CAUSE: nothing was ever cached (F7), and the readout was static. CI green: salty-build 49032167196, salty-verify 49032169846."
+   },
+   {
+    "id": "F9",
+    "title": "Marker colours: long-press does nothing",
+    "status": "done",
+    "notes": "Hold on the marker button (playhead pill) opens the colour list; pick creates a marker there in that colour or recolours an existing one (title says which); ruler marker long-press unchanged; tap still default colour. Verified: SaltyMarkerColorTest, SaltyPreRenderFlowTest (markerHold used by the real gesture handler). ROOT CAUSE: Hit.Readout was never holdable in timelineGestures so the hold became a tap. CI green: salty-build 49032167196, salty-verify 49032169846."
+   },
+   {
+    "id": "F10",
+    "title": "Verification and release",
+    "status": "done",
+    "notes": "Full suite and CI green on main (salty-build 49074655410: verify-engine, apk unit tests, publish). Release tag salty-1.0.61452655 (arm64-v8a APK + SHA256SUMS) https://github.com/motionssalt/SaltyMotion/releases/tag/salty-1.0.61452655; earlier releases untouched, same keystore/applicationId. Docs updated. Upstream sync workflow last ran green 2026-12-12T17:59Z."
+   }
+  ],
+  "decisions": [
+   "Branch policy: every push to main publishes a release, so F4..F10 work lives on branch round3-work and is merged to main only when salty-verify and salty-build(release=false) are green. Reason: avoid publishing broken APKs.",
+   "F6: crossing In/Out swaps the two ends (highlight follows the playhead). F8: Clear keeps the In/Out range. F9: button long-press recolours an existing marker at the playhead else creates one; menu title says which.",
+   "Gesture tests: the repo has no Android UI-test harness (no Robolectric/instrumented, pc Compose tests need the native desktop build). Handlers call pure decision functions (markerHold, frameStep, playAction) which are tested with the real FrameStore; device-level finger dispatch is on the phone checklist.",
+   "Merge to main publishes the F10 release; BUILD_STATE/docs-only pushes do not rebuild.",
+   "Release assets: the build only supports one ABI per build (arm64-v8a default, x86_64 optional; armeabi-v7a only in the compat flavour), exactly as every earlier release. Published arm64-v8a only (Victor installs on a phone). Universal/multi-ABI APKs would need a multi-ABI native build; left out of scope."
   ],
   "known_issues": [
-    "Physical-device tests (H1-H6 benchmarks, 30-minute thermal/memory soak, real MediaCodec hardware encoder export, real AudioTrack A/V drift) have not yet been run on a phone; keep release marked pre-release per D10.",
-    "Transform panel has no Skew tab (no model field); Fit/Fill/Stretch/Flip buttons of the attempt-1 panel still need an AbsentMotion home if requested later."
+   "No on-device finger-dispatch test exists in CI (see decisions).",
+   "Release has arm64-v8a APK only, no universal/armeabi-v7a/x86_64 assets."
   ],
-  "deployment": {
-    "latest_prerelease": "sm-0.13.15",
-    "url": "https://github.com/motionssalt/SaltyMotion/releases/tag/sm-0.13.15",
-    "signing_cert_sha256": "9d:c5:78:45:bf:8d:c0:51:8b:b8:e4:35:ac:54:b9:a6:21:e6:59:72:3a:a1:d4:d6:71:b3:33:b3:e9:cf:a7:30",
-    "package_id": "com.motionsalt.saltymotion",
-    "emulator_smoke": "passed (run 50625764695)"
-  },
-  "last_updated": "2026-12-20T22:30Z",
-  "last_session_note": "Updated 2026-12-20T12:37:00Z. All rewrite_build_v2 phases (R0, U0-U3, P0, P3-P13) are done and merged to private main (883f22f). Signed pre-release sm-0.13.15 published (release.yml 50624758265) and verified end-to-end on Android 34 emulator (emulator.yml 50625764695). Build report published via build-report.yml. Only physical-device H1-H6 benchmarks and 30-min soak remain for Victor (D10).",
-  "round_2": {
+  "last_session_note": "Round 3 complete; released salty-1.0.61452655."
+ },
+ "rewrite_mapping": {
+  "status": "complete",
+  "current_item": "done",
+  "queue": [
+   {
+    "id": "M0",
+    "title": "Orientation and ground truth",
     "status": "done",
-    "current_item": "Q12",
-    "queue": [
-      {
-        "id": "Q0",
-        "title": "Orientation",
-        "status": "done",
-        "notes": "Verified CI, signing (SHA256 9D:C5:78:45...), and upstream sync; mapped all touchpoints."
-      },
-      {
-        "id": "Q1",
-        "title": "Motion Tile foundation for built-in effects",
-        "status": "done",
-        "notes": "EffectInput helper wires ordered Motion Tile sampling across all SM effects; tested with production absent.tiles + Deep Glow & sm_engine_test."
-      },
-      {
-        "id": "Q2",
-        "title": "\"SM\" naming rule (rename Deep Glow)",
-        "status": "done",
-        "notes": "Deep Glow renamed to 'SM Deep Glow' with stable ID absent.saltydeepglow; SaltyNamingRuleTest & SaltyDeepGlowTest pass across all 25 locales."
-      },
-      {
-        "id": "Q3",
-        "title": "Marker colours",
-        "status": "done",
-        "notes": "MarkerColor palette (Default + 8 distinct ARGBs), XML smColor persistence with safe unknown-attr round-trip, colored flags & playhead, MarkerMenuState gesture/menu tests."
-      },
-      {
-        "id": "Q4",
-        "title": "Pre-render (with persistent cache)",
-        "status": "done",
-        "notes": "Play hold menu -> Play/Pre-render, PreRenderChrome dismissal, In/Out/Full/Go In/Go Out/Loop/Clear/X bar, capacity readout, timeline span highlight, persistent explicitSpan dirty-frame invalidation + LRU eviction + composition reset tests."
-      },
-      {
-        "id": "Q5",
-        "title": "SM Timeslice (modelled on Sapphire S_TimeSlice)",
-        "status": "done",
-        "notes": "SM Timeslice wired via shared FrameHistory + PictureLru; per-slice masks, Interp Frames, Reverse, Curve, Mix, editor-only Show Slice guide, Motion Tile; verified by sm_engine_test."
-      },
-      {
-        "id": "Q6",
-        "title": "SM RGB Split",
-        "status": "done",
-        "notes": "SM RGB Split wired with X/Y & per-channel Time Offsets (reusing FrameHistory), bit-exact at zero offset, premultiplied alpha safety, Link Offsets, Angle+Distance, Time Offset Step, Mix, Motion Tile; verified by sm_engine_test."
-      },
-      {
-        "id": "Q7",
-        "title": "SM Jaws",
-        "status": "done",
-        "notes": "SM Jaws wired with Completion 0-100% (100% opaque coverage at all angles), Direction, Bar Height, Center, Color, Opacity, Softness, Teeth/Size/Width, Motion Tile; verified by sm_engine_test."
-      },
-      {
-        "id": "Q8",
-        "title": "SM Ripple",
-        "status": "done",
-        "notes": "SM Ripple wired with sine-free Hoskins chaos noise, Wave Distortion=0 & Chaos Blend=0 defaults, Phase+Speed, 4 waveforms, Specular crest light, draggable Center + editor-only radius rings, 5 presets, Motion Tile; verified by sm_engine_test."
-      },
-      {
-        "id": "Q9",
-        "title": "SM Optics Compensation",
-        "status": "done",
-        "notes": "SM Optics Compensation wired with FOV 0-175 default 65, exact forward/inverse Reverse Lens Distortion, H/V/D orientation, draggable View Center (scale 1), Resize No/2X/3X/4X bounds, 3 presets, Motion Tile; verified by sm_engine_test."
-      },
-      {
-        "id": "Q10",
-        "title": "SM Kinetic Text (text animator)",
-        "status": "done",
-        "notes": "SM Kinetic Text wired in text.cpp with SkM44 3D perspective, single Progress 0-100%, Delay 0-90%, Chars/Words/Lines, 4 Orders + Seed + New Seed button, Animate In/Out, 13 curves + Custom Bezier, Pos/Scale/Rot/Tracking/Opacity/Skew/Blur; 100% Animate In == plain text & goldens verified."
-      },
-      {
-        "id": "Q11",
-        "title": "SM Text Explosion",
-        "status": "done",
-        "notes": "SM Text Explosion wired in text.cpp with Progress 0-100%, Based On, 13 curves + Custom Bezier, Seed (default 42) + New Seed button, Hybrid/Radial/Wiggly, Distance/Z/Rot/Scale/Gravity/Opacity, Randomize Text floor(t*28); 0% == plain text & goldens verified."
-      },
-      {
-        "id": "Q12",
-        "title": "Verification, release and documentation",
-        "status": "done",
-        "notes": "Merged round-2-effects into main, verified salty-sm-math/salty-verify/salty-build/salty-sync (dry_run=true) green, updated ARCHITECTURE/MOD_TOUCHPOINTS/CHANGELOG/FINDINGS, and published signed release salty-1.0.61409275 (https://github.com/motionssalt/SaltyMotion/releases/download/salty-1.0.61409275/SaltyMotion-1.0.61409275-arm64-v8a.apk)."
-      }
-    ],
-    "decisions": [
-      "Stage work on round-2, leaving main and automatic release publication untouched until verification passes.",
-      "Commit only a credential-redacted copy of the brief.",
-      "Store a namespaced optional smColor enum attribute per bookmark and omit it for the theme default; the original readers use t and ignore/preserve unknown attributes.",
-      "Extend the existing PreviewCache/RenderPreview code for Q4 rather than creating a duplicate cache.",
-      "Use least-recently-used eviction outside the active pre-render span. On memory exhaustion, play only the contiguous cached prefix and report its actual limits to avoid silent gaps.",
-      "Session 7: single line of work is branch round-2-effects (superset of round-2 + main merge). Merge to main only after CI green; main triggers release builds.",
-      "Frame history reuses chain(before=k) over a recorded stripped-layer source at t'; particle emitters and scene-level echo/trails are not part of historical samples (documented limitation).",
-      "Added Q10/Q11 New Seed button in EffectSettings.kt via TextSeed.kt, enabled follow() dirty-frame pruning for explicitSpan even with backgroundPreview off, and added BUILD_STATE.json to salty-build.yml paths-ignore."
-    ],
-    "known_issues": [],
-    "last_session_note": "Round 2 complete: merged to main (271de68a8), salty-build 49007111023 & salty-sync 49007109506 & salty-sm-math 49007110992 all green, published signed release salty-1.0.61409275.",
-    "verification": {
-      "assertion_fixes": "https://github.com/motionssalt/SaltyMotion/actions/runs/48984549625",
-      "wide_and_lru": "https://github.com/motionssalt/SaltyMotion/actions/runs/48984662551"
-    },
-    "release": {
-      "tag": "salty-1.0.61409275",
-      "version_name": "1.0.61409275",
-      "version_code": 61409275,
-      "release_url": "https://github.com/motionssalt/SaltyMotion/releases/tag/salty-1.0.61409275",
-      "apk_url": "https://github.com/motionssalt/SaltyMotion/releases/download/salty-1.0.61409275/SaltyMotion-1.0.61409275-arm64-v8a.apk",
-      "cert_sha256": "9D:C5:78:45:BF:8D:C0:51:8B:B8:E4:35:AC:54:B9:A6:21:E6:59:72:3A:A1:D4:D6:71:B3:33:B3:E9:CF:A7:30",
-      "build_run": "https://github.com/motionssalt/SaltyMotion/actions/runs/49007111023",
-      "sync_run": "https://github.com/motionssalt/SaltyMotion/actions/runs/49007109506",
-      "sm_math_run": "https://github.com/motionssalt/SaltyMotion/actions/runs/49007110992"
-    }
-  },
-  "round_3": {
-    "status": "complete",
-    "current_item": null,
-    "queue": [
-      {
-        "id": "F1",
-        "title": "SM Kinetic Text: no default effect",
-        "status": "done",
-        "notes": "Defaults are all zero/no change (Scale Change, Opacity Change, Progress 0, Delay 0). Verified: headless text test renders pixel-identical plain text at Progress 0/50/100 both directions, one non-zero start value (Position Y 100) animates, Kotlin+native migration tests; CI run 49019249626 green. ROOT CAUSE: the round-2 catalog defaults were a non-zero START state (posY 40, opacity 0, scale <100) with Progress 0 + Animate In, so the effect hid the text until Progress was dragged."
-      },
-      {
-        "id": "F2",
-        "title": "Remove built-in curves from Kinetic Text and Text Explosion",
-        "status": "done",
-        "notes": "Per-unit curve dropdown and Custom Bezier removed from both effects; Kinetic localT=clamp((p-offset)/max(0.1,1-stagger)) and amount=localT; Explosion local progress linear. Old curve/bez params ignored (engine and Kotlin migration). Tests: linear equivalence (posX 50@100 == 100@50 == 200@25), old-curve-ignored, migration; CI green. ROOT CAUSE: an easing curve was applied per unit on top of the curve Victor keyframes on Progress."
-      },
-      {
-        "id": "F3",
-        "title": "SM Text Explosion: no default effect",
-        "status": "done",
-        "notes": "Explosion defaults: Progress 0, Distance/Z Scatter/3D Rotation Scatter/Gravity/Randomize Text = 0, Scale Change 0, Opacity Change 0, Seed 42, Vector Mode Hybrid. Verified pixel-identical plain text at Progress 0/50/100, Distance alone explodes, old projects migrate (Scene.parseForEngine returns the migrated XML). ROOT CAUSE: non-zero strength defaults (distance 340, zScatter 420, ...) and Randomize Text 55 changed the text on apply; also Scene.parseForEngine returned the original XML when only the text migration changed the tree."
-      },
-      {
-        "id": "F4",
-        "title": "SM Timeslice does not work",
-        "status": "done",
-        "notes": "Timeslice reads other frames through the engine frame-history facility; VIDEO layers now get time-addressable frames: host (VideoLibrary.trail + model/SmHistory.kt historyFrames) decodes the needed frames into the per-layer past-frame store under tag HISTORY_TAG_BASE+frame and the engine looks them up by absolute frame number. Verified: end-to-end sm_history_test in salty-verify (moving square, slices differ, Frame Offset shifts, Interp blends), SmHistoryTest. ROOT CAUSE: a video layer only has its CURRENT frame published by the host, so recording the layer at frame f drew the current frame for every slice; round-2 tests used a synthetic FrameHistory and never went through EffectRuntime::draw. CI green: salty-build 49032167196, salty-verify 49032169846."
-      },
-      {
-        "id": "F5",
-        "title": "SM RGB Split: single Time Offset + Channel Order",
-        "status": "done",
-        "notes": "RGB Split: single Time Offset (frames, fractional ok) spread evenly around the current frame + Channel Order (RGB,RBG,GRB,GBR,BRG,BGR; first letter earliest). Zero offsets equal input exactly. Old per-channel time params ignored (logged). Verified: engine tests for several orders, negative reverses, zero exact, SmHistoryTest channelTimes. ROOT CAUSE: same as F4 (no past frames for video layers). CI green: salty-build 49032167196, salty-verify 49032169846."
-      },
-      {
-        "id": "F6",
-        "title": "Pre-render: live range highlight",
-        "status": "done",
-        "notes": "Timeline highlights In..playhead live (PreviewRange.live, PreRenderBar.highlight), both directions; Out first works too; crossing swaps the ends (decision). Verified: SaltyPreviewRangeTest highlight tests frame by frame. ROOT CAUSE: the timeline drew the range only when both ends were set. CI green: salty-build 49032167196, salty-verify 49032169846."
-      },
-      {
-        "id": "F7",
-        "title": "Pre-render: Play does nothing",
-        "status": "done",
-        "notes": "Play renders the range into the cache with progress then plays and loops; empty/incomplete range shows \"Set In and Out first\". Verified: SaltyPreRenderFlowTest (playAction, render loop hit/miss counters through real FrameStore + frameStep: first play renders all, second renders nothing). ROOT CAUSE: EngineThread.exportSession called PreviewCache.trim(BACKGROUND) unconditionally; the cache renders through that same session so it cancelled its own job before frame 1 (fixed with cachePass). CI green: salty-build 49032167196, salty-verify 49032169846."
-      },
-      {
-        "id": "F8",
-        "title": "Pre-render: Clear does nothing",
-        "status": "done",
-        "notes": "Clear = PreviewCache.remove() + stop playback; range kept (decision); fits readout = capacity - cached frames. Verified: SaltyPreRenderFlowTest clear test (cache empty, readout grows, next Play renders every frame). ROOT CAUSE: nothing was ever cached (F7), and the readout was static. CI green: salty-build 49032167196, salty-verify 49032169846."
-      },
-      {
-        "id": "F9",
-        "title": "Marker colours: long-press does nothing",
-        "status": "done",
-        "notes": "Hold on the marker button (playhead pill) opens the colour list; pick creates a marker there in that colour or recolours an existing one (title says which); ruler marker long-press unchanged; tap still default colour. Verified: SaltyMarkerColorTest, SaltyPreRenderFlowTest (markerHold used by the real gesture handler). ROOT CAUSE: Hit.Readout was never holdable in timelineGestures so the hold became a tap. CI green: salty-build 49032167196, salty-verify 49032169846."
-      },
-      {
-        "id": "F10",
-        "title": "Verification and release",
-        "status": "done",
-        "notes": "Full suite and CI green on main (salty-build 49074655410: verify-engine, apk unit tests, publish). Release tag salty-1.0.61452655 (arm64-v8a APK + SHA256SUMS) https://github.com/motionssalt/SaltyMotion/releases/tag/salty-1.0.61452655; earlier releases untouched, same keystore/applicationId. Docs updated. Upstream sync workflow last ran green 2026-12-12T17:59Z."
-      }
-    ],
-    "decisions": [
-      "Branch policy: every push to main publishes a release, so F4..F10 work lives on branch round3-work and is merged to main only when salty-verify and salty-build(release=false) are green. Reason: avoid publishing broken APKs.",
-      "F6: crossing In/Out swaps the two ends (highlight follows the playhead). F8: Clear keeps the In/Out range. F9: button long-press recolours an existing marker at the playhead else creates one; menu title says which.",
-      "Gesture tests: the repo has no Android UI-test harness (no Robolectric/instrumented, pc Compose tests need the native desktop build). Handlers call pure decision functions (markerHold, frameStep, playAction) which are tested with the real FrameStore; device-level finger dispatch is on the phone checklist.",
-      "Merge to main publishes the F10 release; BUILD_STATE/docs-only pushes do not rebuild.",
-      "Release assets: the build only supports one ABI per build (arm64-v8a default, x86_64 optional; armeabi-v7a only in the compat flavour), exactly as every earlier release. Published arm64-v8a only (Victor installs on a phone). Universal/multi-ABI APKs would need a multi-ABI native build; left out of scope."
-    ],
-    "known_issues": [
-      "No on-device finger-dispatch test exists in CI (see decisions).",
-      "Release has arm64-v8a APK only, no universal/armeabi-v7a/x86_64 assets."
-    ],
-    "last_session_note": "Round 3 complete; released salty-1.0.61452655."
-  },
-  "rewrite_mapping": {
-    "status": "complete",
-    "current_item": "done",
-    "queue": [
-      {
-        "id": "M0",
-        "title": "Orientation and ground truth",
-        "status": "done",
-        "notes": "README.md written: layout table (verified wc -l), build versions, dependency + licence tables, upstream vs Salty split (126 SALTY markers / 45 files), glossary, doc index. CI paths-ignore already present (verified in salty-build.yml); no workflow edit needed."
-      },
-      {
-        "id": "M1",
-        "title": "Feature inventory",
-        "status": "done",
-        "notes": "FEATURE_INVENTORY.md: areas A-P, every EditorPanel, LAYER_TAGS, effect categories with counts, 28 blends, home tools, export kinds, settings groups, Salty additions; each row has code ref + KEEP/LATER/DROP + reason. Verified by reading Scene.kt, EditorState.kt, ToolsTab.kt, ExportOptions.kt, BlendingPanel.kt, Motions.kt, effect JSON counts."
-      },
-      {
-        "id": "M2",
-        "title": "Architecture as-is",
-        "status": "done",
-        "notes": "ARCHITECTURE_AS_IS.md written: structure, 2 Mermaid diagrams, 49 JNI functions grouped, threading table, undo (linear, MAX_UNDO 200), persistence (atomic temp+rename), export; claims cite paths, verified by reading EngineThread.kt, engine.cpp, VideoDecoder.kt, VideoLibrary.kt, EditorState.kt, SceneFile.kt, ProjectStore.kt"
-      },
-      {
-        "id": "M3",
-        "title": "Performance and stability investigation",
-        "status": "done",
-        "notes": "PERFORMANCE_FINDINGS.md: 19 findings (labelled CODE/MEASURED/HYPOTHESIS) + non-findings, memory model, 24 design rules; CI micro-benchmark run 49088078287 (reports/rewrite-bench-49088078287.md); no GPU/phone numbers claimed"
-      },
-      {
-        "id": "M4",
-        "title": "Project file format",
-        "status": "done",
-        "notes": "PROJECT_FORMAT.md: old schema documented from ProjectStore.kt, Scene.kt, Keyframes.kt, fixtures testdata/scenes/*.xml and testdata/alight/effects-fixture.xml; Salty changes (smColor, sm effect ids, text migration); new field-level spec B1-B7; import options C0-C2 with cost"
-      },
-      {
-        "id": "M5",
-        "title": "Effects and shader catalogue",
-        "status": "done",
-        "notes": "EFFECTS_CATALOG.md: 251 effects generated from JSON (params/defaults/ranges/language/inputs/port/cost), 28 blends, transitions note, 8 SM effect algorithms from sm_math.h etc., lessons, GLSL ES 3.0 definition format with 2 worked examples"
-      },
-      {
-        "id": "M6",
-        "title": "Salty Graphics library study",
-        "status": "done",
-        "notes": "SALTY_GRAPHICS_LIBRARY_STUDY.md: verified stack (Kotlin 2.0.21, AGP 8.7.2, Compose BOM 2024.11, M3 1.3.1, minSdk 26), module graph, tokens, full component catalogue with API shapes + extraction table (A/B/C/N), registry/scaffold, effect control engine gaps, bottom-panel rule, .sg format, ForgeBuild-style release, 12 problems to avoid, Keyflaw notes usage. KEY FINDING: GLRenderEngine unused, compositing is CPU Canvas/Bitmap."
-      },
-      {
-        "id": "M7",
-        "title": "Design system and screen plan",
-        "status": "done",
-        "notes": "DESIGN_SYSTEM_PLAN.md: 12 standing rules with guard tests, 8 screens, editor frame regions, 25 panels with component lists, 45-row component table (19 NEW, 11 E-adapt, 15 E) with phase, parameter-type->control map."
-      },
-      {
-        "id": "M8",
-        "title": "Target architecture",
-        "status": "done",
-        "notes": "TARGET_ARCHITECTURE.md: budgets, GLES 3.0 chosen (Vulkan/Skia/Canvas rejected), Kotlin+GLES (C++ gated by benchmarks), MediaCodec->SurfaceTexture, compositor/render graph, effect runtime, pre-render as hardware-encoded 2 s segments with single FramePlanner, scrubbing, text/vector, keyframes, branched history with structural sharing, audio, export (foreground service), threading/memory budget, crash safety, 9 modules, dependency policy, test strategy (emulator+SwiftShader goldens), R8 code protection with honest limits, hypotheses table."
-      },
-      {
-        "id": "M9",
-        "title": "Repos, privacy, build/release plan",
-        "status": "done",
-        "notes": "REPOS_AND_RELEASES_PLAN.md: verified by API that SaltyMotion is a GitHub fork (cannot be made private, GitHub docs), 4 fork CI facts (median 14.7 min, 83.4 MB APK), token capability probe; options (a) private SaltyMotion rejected, (b) public front + private vault in saltymotion-signing via deploy key recommended, (c) 5 alternatives; leak-path table, minute-budget table, applicationId com.motionsalt.saltymotion.v2, reuse keystore, tags sm-0.N, universal APK, classic branch, salty-graphics submodule; Victor steps V1-V8 and flags 1-9."
-      },
-      {
-        "id": "M10",
-        "title": "Phased build roadmap",
-        "status": "done",
-        "notes": "BUILD_PLAN.md: standing rules, phase template, 16 phases (P0-P13 with P8 split into P8/P8b/P8c), coverage table of 78 ids (73 KEEP rows + J, K.mech, K.p1, K.p1b, K.trans) each in exactly one phase, real-path tests per phase, effort ~34 sessions. Verified by tools/rewrite/check_build_plan.py (OK)."
-      },
-      {
-        "id": "M11",
-        "title": "Risks, decisions, summary",
-        "status": "done",
-        "notes": "RISKS_AND_DECISIONS.md (recommendation, 17 risks, effort per phase ~34 sessions, 12 assumptions, 10 Victor decisions D1-D10 with recommendations), LICENSES_AND_ATTRIBUTION.md (reimplement/reuse per area, GPL-history rule, reuse register), README index updated with all 13 documents."
-      }
-    ],
-    "decisions": [
-      "Benchmark workflow commits results to reports/ because the Actions log download redirects to a host not reachable from the sandbox; reports/** is in the APK build paths-ignore.",
-      "Pre-render disk-file growth (F8) and animated-text re-serialisation (F9) are code-reading findings, not measured.",
-      "M6: Salty Graphics engine is not reusable as a video engine (CPU Bitmap/Canvas compositing; GLRenderEngine has no callers); only its UI library, history tree and effect-definition ideas transfer. Reason: verified by grep and reading LayerCompositor.kt.",
-      "M6: Keyflaw material used only from written notes in salty-graphics docs; I did not read or decompile any Keyflaw APK. Reason: task rule. Flagged the public reference-keyflaw pre-release as a risk for Victor to decide.",
-      "M8: OpenGL ES 3.0 + Kotlin (no NDK in v1); pre-render cache = hardware-encoded video segments (not JPEG/ETC2) because it removes GPU read-back and bounds disk use per file. Reason: M3 findings F1,F7,F8 and size arithmetic in TARGET_ARCHITECTURE section 6.",
-      "M9: SaltyMotion is a GitHub fork, so it cannot be made private (GitHub docs: visibility of a fork cannot be changed; API fork=true). Chosen layout: public SaltyMotion = build/release front, private source in existing saltymotion-signing via read-only deploy key, public runner = free minutes. Reason: only layout that meets R1-R4 without a new repo.",
-      "M9: applicationId com.motionsalt.saltymotion.v2 (side-by-side with the fork), same keystore/certificate, Kotlin namespace unchanged. Reason: Victor keeps a working editor and can compare smoothness; same key keeps the option to take over the old id later.",
-      "M9: v1 ships one universal APK because the engine has no native code (M8); ABI splits only if NDK code is ever added.",
-      "M9: shared UI library via git submodule of salty-graphics (modules ui-core, ui-scaffold, history); effect model stays private (departure from M6 which listed it as shared). Reason: Victor wants the new app's source private.",
-      "M9: private repo has Actions disabled; all CI runs in the public front so no private minutes are used; build logs/mapping.txt are routed to the private repo, never public artifacts.",
-      "M10: P8 split into P8/P8b/P8c (94 non-text P1 effects cannot fit one session); undo history tree UI in P12 while the command/history core lives in :core-model from P4; A9 (About + crash logs) in P13; C6 owned by P12 (P4 only ships plain undo/redo buttons as an engineering tool). Reason: one owner phase per KEEP id."
-    ],
-    "known_issues": [],
-    "last_session_note": "Phase 1 mapping complete (M0-M11 done, all documents indexed). Next: Victor answers D1-D10, then Phase 2 prompts are written from BUILD_PLAN.md."
-  },
-  "rewrite_build": {
+    "notes": "README.md written: layout table (verified wc -l), build versions, dependency + licence tables, upstream vs Salty split (126 SALTY markers / 45 files), glossary, doc index. CI paths-ignore already present (verified in salty-build.yml); no workflow edit needed."
+   },
+   {
+    "id": "M1",
+    "title": "Feature inventory",
+    "status": "done",
+    "notes": "FEATURE_INVENTORY.md: areas A-P, every EditorPanel, LAYER_TAGS, effect categories with counts, 28 blends, home tools, export kinds, settings groups, Salty additions; each row has code ref + KEEP/LATER/DROP + reason. Verified by reading Scene.kt, EditorState.kt, ToolsTab.kt, ExportOptions.kt, BlendingPanel.kt, Motions.kt, effect JSON counts."
+   },
+   {
+    "id": "M2",
+    "title": "Architecture as-is",
+    "status": "done",
+    "notes": "ARCHITECTURE_AS_IS.md written: structure, 2 Mermaid diagrams, 49 JNI functions grouped, threading table, undo (linear, MAX_UNDO 200), persistence (atomic temp+rename), export; claims cite paths, verified by reading EngineThread.kt, engine.cpp, VideoDecoder.kt, VideoLibrary.kt, EditorState.kt, SceneFile.kt, ProjectStore.kt"
+   },
+   {
+    "id": "M3",
+    "title": "Performance and stability investigation",
+    "status": "done",
+    "notes": "PERFORMANCE_FINDINGS.md: 19 findings (labelled CODE/MEASURED/HYPOTHESIS) + non-findings, memory model, 24 design rules; CI micro-benchmark run 49088078287 (reports/rewrite-bench-49088078287.md); no GPU/phone numbers claimed"
+   },
+   {
+    "id": "M4",
+    "title": "Project file format",
+    "status": "done",
+    "notes": "PROJECT_FORMAT.md: old schema documented from ProjectStore.kt, Scene.kt, Keyframes.kt, fixtures testdata/scenes/*.xml and testdata/alight/effects-fixture.xml; Salty changes (smColor, sm effect ids, text migration); new field-level spec B1-B7; import options C0-C2 with cost"
+   },
+   {
+    "id": "M5",
+    "title": "Effects and shader catalogue",
+    "status": "done",
+    "notes": "EFFECTS_CATALOG.md: 251 effects generated from JSON (params/defaults/ranges/language/inputs/port/cost), 28 blends, transitions note, 8 SM effect algorithms from sm_math.h etc., lessons, GLSL ES 3.0 definition format with 2 worked examples"
+   },
+   {
+    "id": "M6",
+    "title": "Salty Graphics library study",
+    "status": "done",
+    "notes": "SALTY_GRAPHICS_LIBRARY_STUDY.md: verified stack (Kotlin 2.0.21, AGP 8.7.2, Compose BOM 2024.11, M3 1.3.1, minSdk 26), module graph, tokens, full component catalogue with API shapes + extraction table (A/B/C/N), registry/scaffold, effect control engine gaps, bottom-panel rule, .sg format, ForgeBuild-style release, 12 problems to avoid, Keyflaw notes usage. KEY FINDING: GLRenderEngine unused, compositing is CPU Canvas/Bitmap."
+   },
+   {
+    "id": "M7",
+    "title": "Design system and screen plan",
+    "status": "done",
+    "notes": "DESIGN_SYSTEM_PLAN.md: 12 standing rules with guard tests, 8 screens, editor frame regions, 25 panels with component lists, 45-row component table (19 NEW, 11 E-adapt, 15 E) with phase, parameter-type->control map."
+   },
+   {
+    "id": "M8",
+    "title": "Target architecture",
+    "status": "done",
+    "notes": "TARGET_ARCHITECTURE.md: budgets, GLES 3.0 chosen (Vulkan/Skia/Canvas rejected), Kotlin+GLES (C++ gated by benchmarks), MediaCodec->SurfaceTexture, compositor/render graph, effect runtime, pre-render as hardware-encoded 2 s segments with single FramePlanner, scrubbing, text/vector, keyframes, branched history with structural sharing, audio, export (foreground service), threading/memory budget, crash safety, 9 modules, dependency policy, test strategy (emulator+SwiftShader goldens), R8 code protection with honest limits, hypotheses table."
+   },
+   {
+    "id": "M9",
+    "title": "Repos, privacy, build/release plan",
+    "status": "done",
+    "notes": "REPOS_AND_RELEASES_PLAN.md: verified by API that SaltyMotion is a GitHub fork (cannot be made private, GitHub docs), 4 fork CI facts (median 14.7 min, 83.4 MB APK), token capability probe; options (a) private SaltyMotion rejected, (b) public front + private vault in saltymotion-signing via deploy key recommended, (c) 5 alternatives; leak-path table, minute-budget table, applicationId com.motionsalt.saltymotion.v2, reuse keystore, tags sm-0.N, universal APK, classic branch, salty-graphics submodule; Victor steps V1-V8 and flags 1-9."
+   },
+   {
+    "id": "M10",
+    "title": "Phased build roadmap",
+    "status": "done",
+    "notes": "BUILD_PLAN.md: standing rules, phase template, 16 phases (P0-P13 with P8 split into P8/P8b/P8c), coverage table of 78 ids (73 KEEP rows + J, K.mech, K.p1, K.p1b, K.trans) each in exactly one phase, real-path tests per phase, effort ~34 sessions. Verified by tools/rewrite/check_build_plan.py (OK)."
+   },
+   {
+    "id": "M11",
+    "title": "Risks, decisions, summary",
+    "status": "done",
+    "notes": "RISKS_AND_DECISIONS.md (recommendation, 17 risks, effort per phase ~34 sessions, 12 assumptions, 10 Victor decisions D1-D10 with recommendations), LICENSES_AND_ATTRIBUTION.md (reimplement/reuse per area, GPL-history rule, reuse register), README index updated with all 13 documents."
+   }
+  ],
+  "decisions": [
+   "Benchmark workflow commits results to reports/ because the Actions log download redirects to a host not reachable from the sandbox; reports/** is in the APK build paths-ignore.",
+   "Pre-render disk-file growth (F8) and animated-text re-serialisation (F9) are code-reading findings, not measured.",
+   "M6: Salty Graphics engine is not reusable as a video engine (CPU Bitmap/Canvas compositing; GLRenderEngine has no callers); only its UI library, history tree and effect-definition ideas transfer. Reason: verified by grep and reading LayerCompositor.kt.",
+   "M6: Keyflaw material used only from written notes in salty-graphics docs; I did not read or decompile any Keyflaw APK. Reason: task rule. Flagged the public reference-keyflaw pre-release as a risk for Victor to decide.",
+   "M8: OpenGL ES 3.0 + Kotlin (no NDK in v1); pre-render cache = hardware-encoded video segments (not JPEG/ETC2) because it removes GPU read-back and bounds disk use per file. Reason: M3 findings F1,F7,F8 and size arithmetic in TARGET_ARCHITECTURE section 6.",
+   "M9: SaltyMotion is a GitHub fork, so it cannot be made private (GitHub docs: visibility of a fork cannot be changed; API fork=true). Chosen layout: public SaltyMotion = build/release front, private source in existing saltymotion-signing via read-only deploy key, public runner = free minutes. Reason: only layout that meets R1-R4 without a new repo.",
+   "M9: applicationId com.motionsalt.saltymotion.v2 (side-by-side with the fork), same keystore/certificate, Kotlin namespace unchanged. Reason: Victor keeps a working editor and can compare smoothness; same key keeps the option to take over the old id later.",
+   "M9: v1 ships one universal APK because the engine has no native code (M8); ABI splits only if NDK code is ever added.",
+   "M9: shared UI library via git submodule of salty-graphics (modules ui-core, ui-scaffold, history); effect model stays private (departure from M6 which listed it as shared). Reason: Victor wants the new app's source private.",
+   "M9: private repo has Actions disabled; all CI runs in the public front so no private minutes are used; build logs/mapping.txt are routed to the private repo, never public artifacts.",
+   "M10: P8 split into P8/P8b/P8c (94 non-text P1 effects cannot fit one session); undo history tree UI in P12 while the command/history core lives in :core-model from P4; A9 (About + crash logs) in P13; C6 owned by P12 (P4 only ships plain undo/redo buttons as an engineering tool). Reason: one owner phase per KEEP id."
+  ],
+  "known_issues": [],
+  "last_session_note": "Phase 1 mapping complete (M0-M11 done, all documents indexed). Next: Victor answers D1-D10, then Phase 2 prompts are written from BUILD_PLAN.md."
+ },
+ "rewrite_build": {
+  "status": "in_progress",
+  "current_item": "P5",
+  "queue": [
+   {
+    "id": "P0",
+    "title": "Repo layout, CI skeleton, signed obfuscated release",
+    "status": "done",
+    "notes": "Public non-fork SaltyMotion + private source. sm-0.0.1..0.0.3 pre-releases (universal, arm64-v8a, armeabi-v7a; R8+shrink; cert = fork's). Verified: audit on published files, two releases distinct and first untouched, failed build leaks no source in public log, fork preserved (77 refs, 15 checksums), Classic APK republished."
+   },
+   {
+    "id": "P1",
+    "title": "Component library and scaffold",
+    "status": "done",
+    "notes": "Strict Motion 49160492221 passed 60 reviewed baselines, 9 pointer gestures and guards. 68 baselines currently reviewed on WIP. Graphics 49161272193: 484 passed, one failed after extraction changed the thumbnail slot test tag; compatibility restored on the candidate. Graphics full rerun 49166816151 green: 485 passed, 0 failed, debug APK built; Motion fixed-panel golden candidate rerun 49166818034 (prior run cancelled). FINAL: Graphics main ff to 84bd9fb (run 49166816151 green, 485 tests). Four tool-picker baselines reviewed and committed; strict Motion run 49173147231 green on WIP and 49173513966 green on merged private main (e2ebff60c)."
+   },
+   {
+    "id": "P2",
+    "title": "App shell and screens",
+    "status": "done",
+    "notes": "Strict CI 49469851095 passed (gestures, recreation, 5 screen goldens, fixed panel, unit tests, guards). Signed release 49477116520 published sm-0.2.4 (universal, arm64-v8a, armeabi-v7a, R8+shrink, cert verified). Emulator smoke 49481111408 passed on Android 34 after pinning ANDROID_HOME PATH and ANDROID_AVD_HOME: Home -> New -> Editor -> Export -> Home -> Settings + process-restart persistence verified on real signed universal APK."
+   },
+   {
+    "id": "P3",
+    "title": "Engine core: decode, compositor, preview, memory budget, import",
+    "status": "done",
+    "notes": "P3 complete. salty-graphics 9c15afd merged DS rows 30/34/35 (SaltyTransportBar, SaltyTransformSelectionOverlay, SaltyCanvasGuidesOverlay, SaltySnappingGuidesOverlay, SaltyAngleReadoutPill) + LIBRARY_API.md. Engine & app implemented (:core-model MemoryBudget/RenderPlan/RenderStats/Transform2D; :engine-gpu GpuDevice/ProgramCache/TargetPool/TexturePool/RenderGraphExecutor; :engine-media HardwareCodecSelector/DecoderPool/MediaProbe/SafMediaSource/ImageTextureLoader/GifDecoder/ProxyGenerator/AudioPeaksExtractor/ScrubController; :ui-domain PreviewSession/SelfTestRunner; :app PreviewCanvasHost/SelfTestScreen). Fixes: Surface-mode Codec2 bufferInfo.size==0 frame acceptance & bounded 400ms frame-notify wait in DecoderPool/ProxyGenerator, nullable EGL handles for Robolectric, ThreadMXBean warmup in 0-alloc test, USE_CENTRAL_MIRROR + curl retry-max-time in android-tests/run_gradle.sh. Verified: ci 49503644522 green (all unit/Robolectric/golden/guard/0-alloc tests), android-tests 49502436330 green (4/4 SwiftShader instrumented tests: hardware video decode 0/15/59, 200 scrubs, 4K budget+onTrimMemory, pointer drag+pinch), release 49504321618 published sm-0.3.5 (universal, arm64-v8a, armeabi-v7a, R8+shrink), emulator 49504341730 smoke green on Android 34. Hypotheses H1, H2, H5 recorded to verify on physical device via Settings -> Device Self-Test."
+   },
+   {
+    "id": "P4",
+    "title": "Timeline, layers, transform, keyframes, curves, markers, time remap",
+    "status": "done",
+    "notes": "P4 merged to private main, released sm-0.4.6 (run 49556698531, universal+arm64-v8a+armeabi-v7a, pre-release). Verified: ci 49553862691 (JVM + Robolectric real-pointer timeline/curve/keyframe gesture tests, EditorController tests, reviewed editor goldens) and android-tests 49555470575 on SwiftShader (success) for wip-p4. Not separately verified (gap, carried to P13 soak): emulator-level decoder-request check for speed curves (covered on JVM by SpeedMap inverse tests only); curve-editor-vs-evaluator golden at 5 sample times (covered by library math tests + evaluator tests)."
+   },
+   {
+    "id": "P5",
+    "title": "Text layers and animators",
+    "status": "done",
+    "notes": "P5 complete on main (25fe826c9), released sm-0.5.8 (run 49603030435, universal+arm64-v8a+armeabi-v7a, R8+shrink, cert verified). Verified: ci 49601766455 green (core-model TextAnimator/TextLayer/TextUnitSplitter, core-effects TextEffectCatalog+Evaluator, engine-gpu TextAtlas+FontValidator, app P5TextUiRealPathTest IME/corrupt font/overshoot UI, reviewed editor goldens, ArchitectureGuardTest); android-tests 49601771177 green on SwiftShader (P5TextLayoutInstrumentedTest BiDi/fallback/tracking, P5TextGpuInstrumentedTest all 9 text effects at progress 0/0.5/1 determinism+identity, spec 4b overshoot/bounce/elastic/linear/delay/rest in GPU pixels, 3D perspective rotY+posZ, multiscript Latin/Arabic/CJK, 0-alloc steady state, 200-char 5-font MemoryBudget+trim recovery); emulator 49604556802 smoke passed on Android 34 for signed sm-0.5.8 universal APK. salty-graphics 33d760b promoted SaltyFontSelectionPage (DS row 38) and added SaltyRichTextControl (DS row 46); logged in DESIGN_SYSTEM_PLAN.md."
+   },
+   {
+    "id": "P6",
+    "title": "Shapes, vector, masks, blending, groups",
     "status": "in_progress",
-    "current_item": "P5",
-    "queue": [
-      {
-        "id": "P0",
-        "title": "Repo layout, CI skeleton, signed obfuscated release",
-        "status": "done",
-        "notes": "Public non-fork SaltyMotion + private source. sm-0.0.1..0.0.3 pre-releases (universal, arm64-v8a, armeabi-v7a; R8+shrink; cert = fork's). Verified: audit on published files, two releases distinct and first untouched, failed build leaks no source in public log, fork preserved (77 refs, 15 checksums), Classic APK republished."
-      },
-      {
-        "id": "P1",
-        "title": "Component library and scaffold",
-        "status": "done",
-        "notes": "Strict Motion 49160492221 passed 60 reviewed baselines, 9 pointer gestures and guards. 68 baselines currently reviewed on WIP. Graphics 49161272193: 484 passed, one failed after extraction changed the thumbnail slot test tag; compatibility restored on the candidate. Graphics full rerun 49166816151 green: 485 passed, 0 failed, debug APK built; Motion fixed-panel golden candidate rerun 49166818034 (prior run cancelled). FINAL: Graphics main ff to 84bd9fb (run 49166816151 green, 485 tests). Four tool-picker baselines reviewed and committed; strict Motion run 49173147231 green on WIP and 49173513966 green on merged private main (e2ebff60c)."
-      },
-      {
-        "id": "P2",
-        "title": "App shell and screens",
-        "status": "done",
-        "notes": "Strict CI 49469851095 passed (gestures, recreation, 5 screen goldens, fixed panel, unit tests, guards). Signed release 49477116520 published sm-0.2.4 (universal, arm64-v8a, armeabi-v7a, R8+shrink, cert verified). Emulator smoke 49481111408 passed on Android 34 after pinning ANDROID_HOME PATH and ANDROID_AVD_HOME: Home -> New -> Editor -> Export -> Home -> Settings + process-restart persistence verified on real signed universal APK."
-      },
-      {
-        "id": "P3",
-        "title": "Engine core: decode, compositor, preview, memory budget, import",
-        "status": "done",
-        "notes": "P3 complete. salty-graphics 9c15afd merged DS rows 30/34/35 (SaltyTransportBar, SaltyTransformSelectionOverlay, SaltyCanvasGuidesOverlay, SaltySnappingGuidesOverlay, SaltyAngleReadoutPill) + LIBRARY_API.md. Engine & app implemented (:core-model MemoryBudget/RenderPlan/RenderStats/Transform2D; :engine-gpu GpuDevice/ProgramCache/TargetPool/TexturePool/RenderGraphExecutor; :engine-media HardwareCodecSelector/DecoderPool/MediaProbe/SafMediaSource/ImageTextureLoader/GifDecoder/ProxyGenerator/AudioPeaksExtractor/ScrubController; :ui-domain PreviewSession/SelfTestRunner; :app PreviewCanvasHost/SelfTestScreen). Fixes: Surface-mode Codec2 bufferInfo.size==0 frame acceptance & bounded 400ms frame-notify wait in DecoderPool/ProxyGenerator, nullable EGL handles for Robolectric, ThreadMXBean warmup in 0-alloc test, USE_CENTRAL_MIRROR + curl retry-max-time in android-tests/run_gradle.sh. Verified: ci 49503644522 green (all unit/Robolectric/golden/guard/0-alloc tests), android-tests 49502436330 green (4/4 SwiftShader instrumented tests: hardware video decode 0/15/59, 200 scrubs, 4K budget+onTrimMemory, pointer drag+pinch), release 49504321618 published sm-0.3.5 (universal, arm64-v8a, armeabi-v7a, R8+shrink), emulator 49504341730 smoke green on Android 34. Hypotheses H1, H2, H5 recorded to verify on physical device via Settings -> Device Self-Test."
-      },
-      {
-        "id": "P4",
-        "title": "Timeline, layers, transform, keyframes, curves, markers, time remap",
-        "status": "done",
-        "notes": "P4 merged to private main, released sm-0.4.6 (run 49556698531, universal+arm64-v8a+armeabi-v7a, pre-release). Verified: ci 49553862691 (JVM + Robolectric real-pointer timeline/curve/keyframe gesture tests, EditorController tests, reviewed editor goldens) and android-tests 49555470575 on SwiftShader (success) for wip-p4. Not separately verified (gap, carried to P13 soak): emulator-level decoder-request check for speed curves (covered on JVM by SpeedMap inverse tests only); curve-editor-vs-evaluator golden at 5 sample times (covered by library math tests + evaluator tests)."
-      },
-      {
-        "id": "P5",
-        "title": "Text layers and animators",
-        "status": "done",
-        "notes": "P5 complete on main (25fe826c9), released sm-0.5.8 (run 49603030435, universal+arm64-v8a+armeabi-v7a, R8+shrink, cert verified). Verified: ci 49601766455 green (core-model TextAnimator/TextLayer/TextUnitSplitter, core-effects TextEffectCatalog+Evaluator, engine-gpu TextAtlas+FontValidator, app P5TextUiRealPathTest IME/corrupt font/overshoot UI, reviewed editor goldens, ArchitectureGuardTest); android-tests 49601771177 green on SwiftShader (P5TextLayoutInstrumentedTest BiDi/fallback/tracking, P5TextGpuInstrumentedTest all 9 text effects at progress 0/0.5/1 determinism+identity, spec 4b overshoot/bounce/elastic/linear/delay/rest in GPU pixels, 3D perspective rotY+posZ, multiscript Latin/Arabic/CJK, 0-alloc steady state, 200-char 5-font MemoryBudget+trim recovery); emulator 49604556802 smoke passed on Android 34 for signed sm-0.5.8 universal APK. salty-graphics 33d760b promoted SaltyFontSelectionPage (DS row 38) and added SaltyRichTextControl (DS row 46); logged in DESIGN_SYSTEM_PLAN.md."
-      },
-      {
-        "id": "P6",
-        "title": "Shapes, vector, masks, blending, groups",
-        "status": "in_progress",
-        "notes": "Starting P6: shapes, vector paths & pen tool, SVG import, fills (solid/gradient/media), strokes/shadows/crop, masks & mattes, groups & precompose, 28 blend modes."
-      },
-      {
-        "id": "P7",
-        "title": "Effect system and first effects",
-        "status": "pending",
-        "notes": ""
-      },
-      {
-        "id": "P8",
-        "title": "The eight SM effects",
-        "status": "pending",
-        "notes": ""
-      },
-      {
-        "id": "P8b",
-        "title": "Effect batch 1",
-        "status": "pending",
-        "notes": ""
-      },
-      {
-        "id": "P8c",
-        "title": "Effect batch 2 and transitions",
-        "status": "pending",
-        "notes": ""
-      },
-      {
-        "id": "P9",
-        "title": "Pre-render and disk cache",
-        "status": "pending",
-        "notes": ""
-      },
-      {
-        "id": "P10",
-        "title": "Audio",
-        "status": "pending",
-        "notes": ""
-      },
-      {
-        "id": "P11",
-        "title": "Export",
-        "status": "pending",
-        "notes": ""
-      },
-      {
-        "id": "P12",
-        "title": "Save/load, recovery, relink, import, undo tree",
-        "status": "pending",
-        "notes": ""
-      },
-      {
-        "id": "P13",
-        "title": "Hardening and first stable release",
-        "status": "pending",
-        "notes": ""
-      }
+    "notes": "Starting P6: shapes, vector paths & pen tool, SVG import, fills (solid/gradient/media), strokes/shadows/crop, masks & mattes, groups & precompose, 28 blend modes."
+   },
+   {
+    "id": "P7",
+    "title": "Effect system and first effects",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "P8",
+    "title": "The eight SM effects",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "P8b",
+    "title": "Effect batch 1",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "P8c",
+    "title": "Effect batch 2 and transitions",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "P9",
+    "title": "Pre-render and disk cache",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "P10",
+    "title": "Audio",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "P11",
+    "title": "Export",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "P12",
+    "title": "Save/load, recovery, relink, import, undo tree",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "P13",
+    "title": "Hardening and first stable release",
+    "status": "pending",
+    "notes": ""
+   }
+  ],
+  "decisions": [
+   {
+    "id": "B1",
+    "date": "2026-12-13",
+    "decision": "applicationId stays com.motionsalt.saltymotion; versionCode base above all fork releases",
+    "reason": "Explicit owner order (PROMPT_5 D1), overrides REPOS_AND_RELEASES_PLAN 6.1"
+   },
+   {
+    "id": "B2",
+    "date": "2026-12-13",
+    "decision": "Delete and recreate motionssalt/SaltyMotion as a non-fork after verified preservation into saltymotion-signing",
+    "reason": "PROMPT_5 D2"
+   },
+   {
+    "id": "B3",
+    "date": "2026-12-13",
+    "decision": "D2 executed as rename fork -> create fresh SaltyMotion -> verify access -> delete old",
+    "reason": "A selected-repositories token might not reach a recreated repo; this order is reversible until the last step"
+   },
+   {
+    "id": "B4",
+    "date": "2026-12-13",
+    "decision": "Fork APKs and history bundle archived as files on branch classic-archive-assets of the private repo, not as release assets",
+    "reason": "uploads.github.com is not reachable from the sandbox; brief allows an archive; CI can read it with the deploy key"
+   },
+   {
+    "id": "B5",
+    "date": "2026-12-13",
+    "decision": "versionName 0.<phase>.<build>, tag sm-<versionName>, versionCode 70000000+build*10+abi (0 universal,1 v7a,2 arm64)",
+    "reason": "Brief section 6; above fork versionCode 61462776; universal + per-ABI APKs required by the brief (plan said universal only)"
+   },
+   {
+    "id": "B6",
+    "date": "2026-12-13",
+    "decision": "APKs are signed by apksigner in the workflow after Gradle, not by Gradle",
+    "reason": "Keystore never exists while build scripts run"
+   },
+   {
+    "id": "B7",
+    "date": "2026-12-13",
+    "decision": "'Build on every source push' is done by the builder dispatching release.yml after a push; no push triggers",
+    "reason": "Actions are disabled in the private repo (no private minutes); plan 5.1"
+   },
+   {
+    "id": "B8",
+    "date": "2026-12-13",
+    "decision": "Deleted reference-keyflaw release and tag in salty-graphics",
+    "reason": "PROMPT_5 D8; newer than the older 'never delete' note in salty-graphics docs/FIX_ROUND_3_PROMPT.md"
+   },
+   {
+    "id": "P4-1",
+    "decision": "Keyframe times are layer-local (0 = layer start): moving a layer moves its keys, trimming the in-point shifts them by -delta.",
+    "reason": "Matches After-Effects-style behaviour and makes move/trim/split exact without rewriting keys."
+   },
+   {
+    "id": "P4-2",
+    "decision": "Speed edits do not retime keyframes; only the stretch command does (D10).",
+    "reason": "Animation of transforms is independent of the video content speed."
+   },
+   {
+    "id": "P4-3",
+    "decision": "Split keeps the whole keyframe tracks on both halves (right half shifted), instead of cutting curved segments.",
+    "reason": "Exact for every easing; cutting a bezier/elastic segment would change its shape."
+   },
+   {
+    "id": "P4-4",
+    "decision": "fps change snaps layer in/out, keyframes (as composition times), markers, playhead and duration to the nearest frame of the new rate, halves up, minimum one frame; no rescaling because times are microseconds.",
+    "reason": "Defined rounding rule required by A3."
+   },
+   {
+    "id": "P4-5",
+    "decision": "Bezier easing is solved by Newton with bisection fallback and no 64-entry table (zero allocation, no per-segment memory).",
+    "reason": "Table adds memory per segment and no measurable accuracy gain; accuracy tested to 1e-3 against an independent reference."
+   },
+   {
+    "id": "P4-6",
+    "decision": "Easing output and keyframed values are never clamped; only the segment time window is clamped. Speed values are limited to 0.1..10 because that is the speed parameter's own legal range.",
+    "reason": "Spec section 4b (elastic/back/bounce overshoot must reach the effect untouched)."
+   },
+   {
+    "id": "P5-1",
+    "decision": "Store rich text as canonical non-overlapping UTF-16 style overrides and shape whole BiDi paragraphs with StaticLayout.",
+    "reason": "Style edits retain neighbouring spans; whole-paragraph shaping preserves shaping context instead of drawing isolated code units."
+   }
+  ],
+  "known_issues": [
+   "P0: app not yet installed on a physical phone; install-over-Classic relies on same applicationId, same certificate, higher versionCode (all verified from the APKs)."
+  ],
+  "last_session_note": "P5 done and released (sm-0.5.8, emulator smoke 49604556802 green). Starting P6: add DS rows 33/35/36 to salty-graphics libs/ui-core first, then build P6 models, GPU renderer, SVG importer, 28 blend modes + CPU reference, masks/groups/precomps, and real-path tests."
+ },
+ "rewrite_build_v2": {
+  "status": "in_progress",
+  "started": "2026-12-16T01:11Z",
+  "prompt": "docs/prompts/PROMPT_6_new_app_rebuild_absentmotion_ui.md",
+  "history_section": "rewrite_build (attempt 1, Salty-Graphics-style UI; P0-P5 engine work done there)",
+  "queue": [
+   {
+    "id": "R0",
+    "title": "Reset: archive attempt-1 UI, restart UI on main",
+    "status": "done",
+    "notes": "Tag+branch attempt-1-salty-graphics-ui at 25fe826c9 pushed to private repo. Engine code (core-model, core-effects, engine-gpu, engine-media, storage) kept for now; app/ and ui-domain UI to be replaced in U3 on main."
+   },
+   {
+    "id": "U0",
+    "title": "Reset bookkeeping and rewrite_build_v2 queue",
+    "status": "done",
+    "notes": "rewrite_build_v2 queue, prompt saved redacted (c647b48)."
+   },
+   {
+    "id": "U1",
+    "title": "AbsentMotion UI reference capture and ABSENTMOTION_UI_SPEC.md",
+    "status": "done",
+    "notes": "Spec sections 0-15 written from upstream 5.6.0 code; 11 tutorial-free emulator captures (run 49700159071) plus onboarding frames kept in private docs/ui-reference/absentmotion; duplicate/tutorial-covered captures removed 2026-12-17 (md5 check). Secondary screens (settings pages, effect browser, text editor, easing panel) are code-spec only: logged fallback."
+   },
+   {
+    "id": "U2",
+    "title": "Component library re-skinned to AbsentMotion look and behaviour + debug gallery",
+    "status": "done",
+    "notes": "Private module ui-am (tokens, primitives, editor chrome, timeline, icons, home components, tool controls) with 44 gallery goldens and gesture tests; ci runs 49706002323 and 49706721143 green on main. Missing controls are added to ui-am as U3 needs them, never hacked into screens."
+   },
+   {
+    "id": "U3",
+    "title": "App shell rebuilt to spec: Home, project settings, Editor frame, app Settings",
+    "status": "done",
+    "notes": "Home screen done on ui-am (CI 50006740422 green, merged). TODO: New Project sheet, project settings sheet, Editor frame, app Settings drawer/page, conformance pages. 2026-12-17: New Project sheet done (private a417ec68e, strict CI 50015621164, release sm-0.5.9, not emulator-tested). Open: saved sizes, link toggle, remember last choice, checkerboard. Next: project settings sheet, Editor frame, app Settings. Project settings sheet done (private ee486adef, strict CI 50021042570, release sm-0.5.10). Open: Version history row (P12), saved sizes, group/asset variants. Next: Editor frame, then app Settings, then conformance. 2026-12-17 session 4: Editor frame (top bar, preview, play bar, timeline region, Add button, preview-mode panel, play/copy/layer menus) rebuilt in AbsentMotion layout, merged to private main, strict CI 50030109876 green, golden + conformance page editor_frame.md. OPEN: Animate/Transition buttons, AbsentMotion Add popup and Tools page (interim chip row of old panels), Link parent, play menu Count-in/Speed/Pre-render, copy/paste menu rows, app Settings page, emulator conformance capture. Session 5: Layer Tools page and Add popup done (goldens, conformance editor_tools_add.md, strict CI 50034039332, release sm-0.5.11, smoke 50036478489). OPEN: app Settings page; Animate and Transition buttons; play menu Count-in/Speed/Pre-render; copy/paste menu rows; Link to parent; Add popup tab icons, Pen Tool label and AbsentMotion-style Media gallery; timeline row header differs; New Project saved sizes/link toggle/remember choice/checkerboard; emulator side-by-side capture. Session 6: app Settings page on ui-am (private b394df257, CI 50039811736, sm-0.5.12, smoke 50042425931 passed). New Project uses AbsentMotion defaults and remembers last choice (private 7f5a83237, strict CI 50042455335, release 50043462657 = sm-0.5.13). Session 7: Transform panel rebuilt to spec section 8 as AmTransformPanel (ui-am) plus app glue: tabs Move/Rotate/Size/Pivot, value boxes, ruler spinners, link button on Size, keyframe diamond, More menu (Reset Location/Rotation/Scale/Pivot/Transform, Copy/Paste Transform). Private branch wip-u3-transform ee30a7c8f, CI run 50049822684 GREEN, merged to private main 387639ba5 (EditingLogicTest resetProps passed). Gallery golden, gesture test and conformance page for the Transform panel are still TODO. Opacity panel (AmOpacityPanel, own panel id opacity, blend list shows Normal until P6) merged to private main, CI 50051088705 green. Goldens/gesture tests/conformance pages for Transform and Opacity still TODO. Transform and Opacity panels now have gallery goldens (reviewed), real-gesture tests (tabs, ruler drag, link, double-tap reset, keypad refusal) and conformance pages; CI 50054674619 green, merged. Gesture test found a keypad bug (opened on \"120.0\"), fixed with amKeypadText. 2026-12-17 checkpoint: Fill & Color and capture-led Export staged privately; reviewed candidates from 50105280891. Repaired Android media gesture navigation, baseline strict 50109608712 / Android 50109613118. Visible export resolution layout refined separately: candidates 50109940976 / Android 50109945145. Not promoted. Follow-up: U3 remains in progress. Recovered logs for strict 50111058586 (Export navigation test still looked for Back instead of Close) and Android 50111576094 (Export capture test failed; stored file was not PNG). Fixed the stale real tap and replaced the capture pipe with shell screencap plus nonempty-file check at private staging 997bb6bf4. Strict 50123415491 covers the navigation fix; Android 50123540297 covers the final capture implementation. Verify both; inspect the private same-state PNG against the AbsentMotion reference, then address the documented Export, Media/Add and other U3 gaps before marking U3 done. No promotion or APK release. Results: U3 remains open, not blocked on owner input. Strict CI 50123415491 passed, including the corrected Export close gesture. Android 50123540297 passed all 11 tests and produced a valid 1080x2400 PNG. Visual comparison with AbsentMotion is committed privately at 8b15f30 on wip-u3-ci-gates; it is not a conformance pass. Next: reconcile Export card ordering and missing footer/format states with the inventory, capture through full app navigation to check system bars, and finish Media/Add and timeline conformance. Do not promote or release while those gates remain open. P3\u2013P13 pending under V2. U3 remains in progress. Private d1dab9dd3 drives Home \u2192 New Project \u2192 Editor \u2192 Export in MainActivity for a real system-bar capture (Android run 50128126133). Private 53a8e789a adds the named resolution to the summary and stages PNG/JPEG choices while deferring audio-only, sequence, GIF and template/bundle export per inventory A4/N; golden candidates 50128269071 and Android run 50128273527. No candidate is accepted yet. Next: inspect both Android runs and private screenshots, review the Export golden candidates then run strict CI; resolve the remaining Export, Add/Media and timeline conformance gaps before promotion. U3 is still in progress. Both Android 14 runs (50128126133, 50128273527) passed all 11 tests. The new production dark screenshot (1080\u00d72400) and two reviewed Export goldens from 50128269071 are in private 2d05aaa36. Strict CI 50129797365 is pending. The dark system-bar icons are legible; this is not a light-theme or visual conformance pass. Next: read strict CI, capture the production light theme against the reference, complete Export detail pages and the Add/Media and timeline checks. No promotion or APK release. 2026-12-18: New Layer Length setting (defaultLayerDurationS, default 2 s, choices 1-10/15/20/25/30/45/60) added to model, settings.json and Editor settings page; CI 50179885900 green; merged to private main (merge commit, branch tip b2eae677f). NOT yet consumed by Add-popup layer creation (text layers still use 5 s, media uses source length). 2026-12-18: New Layer Length now applied to new text layers and to image/zero-length media layers (video keeps source length); unit test NewLayerLengthTest; CI 50181527117 green, merged to private main. 2026-12-18: Allow landscape and Tap-dimmed-background settings done (CI 50187121414). | 2026-12-20 CLOSED: Home, New Project, project settings, Editor frame, Settings (Theme color, App font, folder rows added), Add popup restyle all built to spec with goldens and gesture tests. Deferred with reasons (decisions below): Animate button to P8c, Transition button to P8c, Export detail pages to P11, light-theme conformance capture to P13 sweep."
+   },
+   {
+    "id": "P0",
+    "title": "Verify repos, CI, signing, release (verify only)",
+    "status": "done",
+    "notes": "Verified 2026-12-17: 11 sm-* pre-releases plus Classic present and distinct; release run 50034818508 passed certificate check and APK audit for 0.5.11; downloaded universal APK matches SHA256SUMS; versionCode base 70000000 is above Classic 61462776; emulator smoke 50036478489 passed; D8 release reference-keyflaw returns HTTP 404 and no APK is in the salty-graphics tree."
+   },
+   {
+    "id": "P3",
+    "title": "Engine core: decode, compositor, preview, memory budget, import (verify/keep or redo)",
+    "status": "done",
+    "notes": "Kept from attempt 1; re-verified on the new UI 2026-12-20: Android run 50591760309 green (10/10), strict CI green. Gesture test fixed to open the Add popup first."
+   },
+   {
+    "id": "P4",
+    "title": "Timeline, layers, transform, keyframes, curves, markers, time remap",
+    "status": "done",
+    "notes": "2026-12-20: engine kept. UI rebuild in progress: timeline bar move/trim/snap (CI 50593128537), keyframe property rows (50595996285), marker interactions (50596924925) done. Open: row scroll, lift/reorder, Layers/Markers/Speed panels, curve editor and canvas overlay on ui-am, conformance pages, acceptance tests.",
+    "ci_runs": [
+     "50593128537",
+     "50595996285",
+     "50596924925",
+     "50599182632",
+     "50602101210",
+     "50602683431"
     ],
-    "decisions": [
-      {
-        "id": "B1",
-        "date": "2026-12-13",
-        "decision": "applicationId stays com.motionsalt.saltymotion; versionCode base above all fork releases",
-        "reason": "Explicit owner order (PROMPT_5 D1), overrides REPOS_AND_RELEASES_PLAN 6.1"
-      },
-      {
-        "id": "B2",
-        "date": "2026-12-13",
-        "decision": "Delete and recreate motionssalt/SaltyMotion as a non-fork after verified preservation into saltymotion-signing",
-        "reason": "PROMPT_5 D2"
-      },
-      {
-        "id": "B3",
-        "date": "2026-12-13",
-        "decision": "D2 executed as rename fork -> create fresh SaltyMotion -> verify access -> delete old",
-        "reason": "A selected-repositories token might not reach a recreated repo; this order is reversible until the last step"
-      },
-      {
-        "id": "B4",
-        "date": "2026-12-13",
-        "decision": "Fork APKs and history bundle archived as files on branch classic-archive-assets of the private repo, not as release assets",
-        "reason": "uploads.github.com is not reachable from the sandbox; brief allows an archive; CI can read it with the deploy key"
-      },
-      {
-        "id": "B5",
-        "date": "2026-12-13",
-        "decision": "versionName 0.<phase>.<build>, tag sm-<versionName>, versionCode 70000000+build*10+abi (0 universal,1 v7a,2 arm64)",
-        "reason": "Brief section 6; above fork versionCode 61462776; universal + per-ABI APKs required by the brief (plan said universal only)"
-      },
-      {
-        "id": "B6",
-        "date": "2026-12-13",
-        "decision": "APKs are signed by apksigner in the workflow after Gradle, not by Gradle",
-        "reason": "Keystore never exists while build scripts run"
-      },
-      {
-        "id": "B7",
-        "date": "2026-12-13",
-        "decision": "'Build on every source push' is done by the builder dispatching release.yml after a push; no push triggers",
-        "reason": "Actions are disabled in the private repo (no private minutes); plan 5.1"
-      },
-      {
-        "id": "B8",
-        "date": "2026-12-13",
-        "decision": "Deleted reference-keyflaw release and tag in salty-graphics",
-        "reason": "PROMPT_5 D8; newer than the older 'never delete' note in salty-graphics docs/FIX_ROUND_3_PROMPT.md"
-      },
-      {
-        "id": "P4-1",
-        "decision": "Keyframe times are layer-local (0 = layer start): moving a layer moves its keys, trimming the in-point shifts them by -delta.",
-        "reason": "Matches After-Effects-style behaviour and makes move/trim/split exact without rewriting keys."
-      },
-      {
-        "id": "P4-2",
-        "decision": "Speed edits do not retime keyframes; only the stretch command does (D10).",
-        "reason": "Animation of transforms is independent of the video content speed."
-      },
-      {
-        "id": "P4-3",
-        "decision": "Split keeps the whole keyframe tracks on both halves (right half shifted), instead of cutting curved segments.",
-        "reason": "Exact for every easing; cutting a bezier/elastic segment would change its shape."
-      },
-      {
-        "id": "P4-4",
-        "decision": "fps change snaps layer in/out, keyframes (as composition times), markers, playhead and duration to the nearest frame of the new rate, halves up, minimum one frame; no rescaling because times are microseconds.",
-        "reason": "Defined rounding rule required by A3."
-      },
-      {
-        "id": "P4-5",
-        "decision": "Bezier easing is solved by Newton with bisection fallback and no 64-entry table (zero allocation, no per-segment memory).",
-        "reason": "Table adds memory per segment and no measurable accuracy gain; accuracy tested to 1e-3 against an independent reference."
-      },
-      {
-        "id": "P4-6",
-        "decision": "Easing output and keyframed values are never clamped; only the segment time window is clamped. Speed values are limited to 0.1..10 because that is the speed parameter's own legal range.",
-        "reason": "Spec section 4b (elastic/back/bounce overshoot must reach the effect untouched)."
-      },
-      {
-        "id": "P5-1",
-        "decision": "Store rich text as canonical non-overlapping UTF-16 style overrides and shape whole BiDi paragraphs with StaticLayout.",
-        "reason": "Style edits retain neighbouring spans; whole-paragraph shaping preserves shaping context instead of drawing isolated code units."
-      }
+    "note": "Timeline bars/trim/snap, keyframe rows, markers (bulk import, isBeat, audio hooks), vertical scroll & long-press lift/reorder, Layers/Markers/Speed/Easing/ProjectSettings panels and canvas overlays all on ui-am. Conformance docs added."
+   },
+   {
+    "id": "P5",
+    "title": "Text layers and animators (4b kinetic text)",
+    "status": "done",
+    "notes": "",
+    "ci_runs": [
+     "50603215902",
+     "50603828719"
     ],
-    "known_issues": [
-      "P0: app not yet installed on a physical phone; install-over-Classic relies on same applicationId, same certificate, higher versionCode (all verified from the APKs)."
-    ],
-    "last_session_note": "P5 done and released (sm-0.5.8, emulator smoke 49604556802 green). Starting P6: add DS rows 33/35/36 to salty-graphics libs/ui-core first, then build P6 models, GPU renderer, SVG importer, 28 blend modes + CPU reference, masks/groups/precomps, and real-path tests."
-  },
-  "rewrite_build_v2": {
-    "status": "in_progress",
-    "started": "2026-12-16T01:11Z",
-    "prompt": "docs/prompts/PROMPT_6_new_app_rebuild_absentmotion_ui.md",
-    "history_section": "rewrite_build (attempt 1, Salty-Graphics-style UI; P0-P5 engine work done there)",
-    "queue": [
-      {
-        "id": "R0",
-        "title": "Reset: archive attempt-1 UI, restart UI on main",
-        "status": "done",
-        "notes": "Tag+branch attempt-1-salty-graphics-ui at 25fe826c9 pushed to private repo. Engine code (core-model, core-effects, engine-gpu, engine-media, storage) kept for now; app/ and ui-domain UI to be replaced in U3 on main."
-      },
-      {
-        "id": "U0",
-        "title": "Reset bookkeeping and rewrite_build_v2 queue",
-        "status": "done",
-        "notes": "rewrite_build_v2 queue, prompt saved redacted (c647b48)."
-      },
-      {
-        "id": "U1",
-        "title": "AbsentMotion UI reference capture and ABSENTMOTION_UI_SPEC.md",
-        "status": "done",
-        "notes": "Spec sections 0-15 written from upstream 5.6.0 code; 11 tutorial-free emulator captures (run 49700159071) plus onboarding frames kept in private docs/ui-reference/absentmotion; duplicate/tutorial-covered captures removed 2026-12-17 (md5 check). Secondary screens (settings pages, effect browser, text editor, easing panel) are code-spec only: logged fallback."
-      },
-      {
-        "id": "U2",
-        "title": "Component library re-skinned to AbsentMotion look and behaviour + debug gallery",
-        "status": "done",
-        "notes": "Private module ui-am (tokens, primitives, editor chrome, timeline, icons, home components, tool controls) with 44 gallery goldens and gesture tests; ci runs 49706002323 and 49706721143 green on main. Missing controls are added to ui-am as U3 needs them, never hacked into screens."
-      },
-      {
-        "id": "U3",
-        "title": "App shell rebuilt to spec: Home, project settings, Editor frame, app Settings",
-        "status": "done",
-        "notes": "Home screen done on ui-am (CI 50006740422 green, merged). TODO: New Project sheet, project settings sheet, Editor frame, app Settings drawer/page, conformance pages. 2026-12-17: New Project sheet done (private a417ec68e, strict CI 50015621164, release sm-0.5.9, not emulator-tested). Open: saved sizes, link toggle, remember last choice, checkerboard. Next: project settings sheet, Editor frame, app Settings. Project settings sheet done (private ee486adef, strict CI 50021042570, release sm-0.5.10). Open: Version history row (P12), saved sizes, group/asset variants. Next: Editor frame, then app Settings, then conformance. 2026-12-17 session 4: Editor frame (top bar, preview, play bar, timeline region, Add button, preview-mode panel, play/copy/layer menus) rebuilt in AbsentMotion layout, merged to private main, strict CI 50030109876 green, golden + conformance page editor_frame.md. OPEN: Animate/Transition buttons, AbsentMotion Add popup and Tools page (interim chip row of old panels), Link parent, play menu Count-in/Speed/Pre-render, copy/paste menu rows, app Settings page, emulator conformance capture. Session 5: Layer Tools page and Add popup done (goldens, conformance editor_tools_add.md, strict CI 50034039332, release sm-0.5.11, smoke 50036478489). OPEN: app Settings page; Animate and Transition buttons; play menu Count-in/Speed/Pre-render; copy/paste menu rows; Link to parent; Add popup tab icons, Pen Tool label and AbsentMotion-style Media gallery; timeline row header differs; New Project saved sizes/link toggle/remember choice/checkerboard; emulator side-by-side capture. Session 6: app Settings page on ui-am (private b394df257, CI 50039811736, sm-0.5.12, smoke 50042425931 passed). New Project uses AbsentMotion defaults and remembers last choice (private 7f5a83237, strict CI 50042455335, release 50043462657 = sm-0.5.13). Session 7: Transform panel rebuilt to spec section 8 as AmTransformPanel (ui-am) plus app glue: tabs Move/Rotate/Size/Pivot, value boxes, ruler spinners, link button on Size, keyframe diamond, More menu (Reset Location/Rotation/Scale/Pivot/Transform, Copy/Paste Transform). Private branch wip-u3-transform ee30a7c8f, CI run 50049822684 GREEN, merged to private main 387639ba5 (EditingLogicTest resetProps passed). Gallery golden, gesture test and conformance page for the Transform panel are still TODO. Opacity panel (AmOpacityPanel, own panel id opacity, blend list shows Normal until P6) merged to private main, CI 50051088705 green. Goldens/gesture tests/conformance pages for Transform and Opacity still TODO. Transform and Opacity panels now have gallery goldens (reviewed), real-gesture tests (tabs, ruler drag, link, double-tap reset, keypad refusal) and conformance pages; CI 50054674619 green, merged. Gesture test found a keypad bug (opened on \"120.0\"), fixed with amKeypadText. 2026-12-17 checkpoint: Fill & Color and capture-led Export staged privately; reviewed candidates from 50105280891. Repaired Android media gesture navigation, baseline strict 50109608712 / Android 50109613118. Visible export resolution layout refined separately: candidates 50109940976 / Android 50109945145. Not promoted. Follow-up: U3 remains in progress. Recovered logs for strict 50111058586 (Export navigation test still looked for Back instead of Close) and Android 50111576094 (Export capture test failed; stored file was not PNG). Fixed the stale real tap and replaced the capture pipe with shell screencap plus nonempty-file check at private staging 997bb6bf4. Strict 50123415491 covers the navigation fix; Android 50123540297 covers the final capture implementation. Verify both; inspect the private same-state PNG against the AbsentMotion reference, then address the documented Export, Media/Add and other U3 gaps before marking U3 done. No promotion or APK release. Results: U3 remains open, not blocked on owner input. Strict CI 50123415491 passed, including the corrected Export close gesture. Android 50123540297 passed all 11 tests and produced a valid 1080x2400 PNG. Visual comparison with AbsentMotion is committed privately at 8b15f30 on wip-u3-ci-gates; it is not a conformance pass. Next: reconcile Export card ordering and missing footer/format states with the inventory, capture through full app navigation to check system bars, and finish Media/Add and timeline conformance. Do not promote or release while those gates remain open. P3\u2013P13 pending under V2. U3 remains in progress. Private d1dab9dd3 drives Home \u2192 New Project \u2192 Editor \u2192 Export in MainActivity for a real system-bar capture (Android run 50128126133). Private 53a8e789a adds the named resolution to the summary and stages PNG/JPEG choices while deferring audio-only, sequence, GIF and template/bundle export per inventory A4/N; golden candidates 50128269071 and Android run 50128273527. No candidate is accepted yet. Next: inspect both Android runs and private screenshots, review the Export golden candidates then run strict CI; resolve the remaining Export, Add/Media and timeline conformance gaps before promotion. U3 is still in progress. Both Android 14 runs (50128126133, 50128273527) passed all 11 tests. The new production dark screenshot (1080\u00d72400) and two reviewed Export goldens from 50128269071 are in private 2d05aaa36. Strict CI 50129797365 is pending. The dark system-bar icons are legible; this is not a light-theme or visual conformance pass. Next: read strict CI, capture the production light theme against the reference, complete Export detail pages and the Add/Media and timeline checks. No promotion or APK release. 2026-12-18: New Layer Length setting (defaultLayerDurationS, default 2 s, choices 1-10/15/20/25/30/45/60) added to model, settings.json and Editor settings page; CI 50179885900 green; merged to private main (merge commit, branch tip b2eae677f). NOT yet consumed by Add-popup layer creation (text layers still use 5 s, media uses source length). 2026-12-18: New Layer Length now applied to new text layers and to image/zero-length media layers (video keeps source length); unit test NewLayerLengthTest; CI 50181527117 green, merged to private main. 2026-12-18: Allow landscape and Tap-dimmed-background settings done (CI 50187121414). | 2026-12-20 CLOSED: Home, New Project, project settings, Editor frame, Settings (Theme color, App font, folder rows added), Add popup restyle all built to spec with goldens and gesture tests. Deferred with reasons (decisions below): Animate button to P8c, Transition button to P8c, Export detail pages to P11, light-theme conformance capture to P13 sweep."
-      },
-      {
-        "id": "P0",
-        "title": "Verify repos, CI, signing, release (verify only)",
-        "status": "done",
-        "notes": "Verified 2026-12-17: 11 sm-* pre-releases plus Classic present and distinct; release run 50034818508 passed certificate check and APK audit for 0.5.11; downloaded universal APK matches SHA256SUMS; versionCode base 70000000 is above Classic 61462776; emulator smoke 50036478489 passed; D8 release reference-keyflaw returns HTTP 404 and no APK is in the salty-graphics tree."
-      },
-      {
-        "id": "P3",
-        "title": "Engine core: decode, compositor, preview, memory budget, import (verify/keep or redo)",
-        "status": "done",
-        "notes": "Kept from attempt 1; re-verified on the new UI 2026-12-20: Android run 50591760309 green (10/10), strict CI green. Gesture test fixed to open the Add popup first."
-      },
-      {
-        "id": "P4",
-        "title": "Timeline, layers, transform, keyframes, curves, markers, time remap",
-        "status": "done",
-        "notes": "2026-12-20: engine kept. UI rebuild in progress: timeline bar move/trim/snap (CI 50593128537), keyframe property rows (50595996285), marker interactions (50596924925) done. Open: row scroll, lift/reorder, Layers/Markers/Speed panels, curve editor and canvas overlay on ui-am, conformance pages, acceptance tests.",
-        "ci_runs": [
-          "50593128537",
-          "50595996285",
-          "50596924925",
-          "50599182632",
-          "50602101210",
-          "50602683431"
-        ],
-        "note": "Timeline bars/trim/snap, keyframe rows, markers (bulk import, isBeat, audio hooks), vertical scroll & long-press lift/reorder, Layers/Markers/Speed/Easing/ProjectSettings panels and canvas overlays all on ui-am. Conformance docs added."
-      },
-      {
-        "id": "P5",
-        "title": "Text layers and animators (4b kinetic text)",
-        "status": "done",
-        "notes": "",
-        "ci_runs": [
-          "50603215902",
-          "50603828719"
-        ],
-        "note": "TextEditor, FontBrowser, ColorPicker, and TextFX panels (including overshoot curve editor reusing AmInteractiveCurveCanvas) re-skinned onto ui-am/AmP5Panels.kt. Zero Salty Graphics/Material/literal dp/sp/Color in TextPanels.kt. P5 conformance docs added. All 68 tests green."
-      },
-      {
-        "id": "P6",
-        "title": "Shapes, vector, masks, blending, groups",
-        "status": "done",
-        "notes": "2026-12-20: 28 blend modes (7 AbsentMotion categories) + BlendReference + GLSL ES 3.00 premultiplied helpers; ShapePrimitive + VectorPath pen-tool helpers + ShapeFill (Solid/Linear/Radial/MediaFill + gradient handles) + ShapeStroke/LayerShadow/LayerCrop/MaskEvaluator; hardened SvgImporter (warnings, translate/scale, event/data URI refusal); LayerGraph depth guard (16); AmOpacityPanel/AmP6Panels/ShapePanels; editor_tools goldens updated from run 50609699300 (Masks+Crop added). Strict CI 50610073779 green, merged to private main (d718d7e)."
-      },
-      {
-        "id": "P7",
-        "title": "Effect system and first effects",
-        "status": "done",
-        "notes": "2026-12-20: Strict zero-dep RFC-8259 JSON parser (StrictJson), full effect pack schema (EffectPackSchema), strict JSON loader/linter (EffectDefinitionLoader refusing unknown fields, missing/out-of-range defaults, bad refs, >16 passes), 12 data-driven JSON+GLSL reference effects (EffectCatalog + EffectCpuReference), MotionTileConfig & LayerEffectState in core-model with Edits commands, pass planner/budget (40ms/500ms)/history ring planner (EffectRuntime), AbsentMotion-styled generated UI (AmP7Panels + EffectPanels + Motion Tile panel, zero dp/sp in app/), LayerToolsModel Effects tile enabled, editor_tools goldens updated from run 50612080754. Strict CI 50612403550 green, merged to private main (9477862)."
-      },
-      {
-        "id": "P8",
-        "title": "The eight SM effects",
-        "status": "done",
-        "notes": "2026-12-20: All 8 SM effects added as strict JSON + GLSL ES 3.00 + CPU reference (SmEffectsCatalog.kt): Deep Glow (multi-octave f16), Timeslice (8-frame history ring), RGB Split (single centered Time Offset + channel order, exact zero-offset current frame), Jaws (closing bars + triangle teeth + softness), Ripple (4 waveforms, wide waveWidth, Speed independent of width, sine-free hash, exact zero identity), Optics Compensation (forward atan / reverse tan), Kinetic Text (4b unclamped overshoot + time-shifted delay + zero-change defaults), Text Explosion (mulberry32 seeded + rest at 0). Legacy ID mapping documented. Strict CI 50613430304 green, merged to private main (2007866)."
-      },
-      {
-        "id": "P8b",
-        "title": "Effect batch 1",
-        "status": "done",
-        "notes": "2026-12-20: 53 P1 effects added (color 31, blur 11, key 6, opacity 5) in P8bEffectsCatalog.kt with SharedShaderIncludes.kt (GLSL ES 3.00) and pure-Kotlin CPU reference math; strict JSON lint, identity-at-defaults, determinism, active-pixel-change, and no-own-tile-toggle verified for all 53 in P8bEffectsTest.kt. Total catalog: 73 effects. Strict CI 50614031985 green on first run, merged to private main (f85c2e7)."
-      },
-      {
-        "id": "P8c",
-        "title": "Effect batch 2 and transitions",
-        "status": "done",
-        "notes": "Strict CI run 50614538299 completed success on wip-p8c @ cf26172 (41 P1 effects + 7 transition presets; total catalog 114 effects). Merged to private main @ 5fc4f2c."
-      },
-      {
-        "id": "P9",
-        "title": "Pre-render and disk cache",
-        "status": "done",
-        "notes": "2026-12-20: Pre-render and disk cache merged into private main (7410fd0, strict CI 50622465058 green). Added PreRenderCache.kt (SegmentStatus, PreRenderRange, PreRenderBudgetPolicy free-space reserve & 'fits ~Xs' readout, SegmentHash FNV-1a dirty tracking using real fields pivotX/pivotY/mirror/params, EncoderGopPolicy H3 all-intra/1s fallback, PreRenderFrameCounters, PreRenderIndex atomic journal + crash recovery + orphan cleanup, PreRenderAwareFramePlanner mutually exclusive Live/Cached), PreRenderSegmentStore.kt (atomic .tmp->rename->journal), AmP9Panels.kt (AmRangeBar), PreRenderPanels.kt (zero literals), PreRenderCacheTest.kt, AmP9PanelsTest.kt, and conformance/prerender_bar.md. Physical-device H3 all-intra honoured/GOP timing remains 'to measure on device'."
-      },
-      {
-        "id": "P10",
-        "title": "Audio",
-        "status": "done",
-        "notes": "2026-12-20: Audio merged into private main (7410fd0, strict CI 50622465058 green). Added AudioModel.kt (AudioClipSettings, AudioMixClip, MixedAudioBuffer, 48 kHz AudioOfflineMixer with linear resampler + soft-clipping guard + PCM16 conversion, AudioSyncClock drift correction, EnergyBeatDetector : AudioBeatAnalyzer verified at 100/120/140 BPM), AudioEngine.kt (low-latency AudioTrack + audio-master clock), AmP10Panels.kt (AmWaveform, AmAudioPanel; reused existing AmLevelMeter from AmEditorChrome.kt), AudioPanels.kt (zero literals), AudioModelTest.kt, AmP10PanelsTest.kt, and conformance/audio_panel.md. Physical-device audio-video drift remains 'to measure on device'."
-      },
-      {
-        "id": "P11",
-        "title": "Export",
-        "status": "done",
-        "notes": "2026-12-20: Export & headless CLI merged into private main (7410fd0, strict CI 50622465058 green). Added ExportModel.kt (ExportCodec, ExportResolution 2160p..180p, StillFormat, ExportErrorKind with allowsSoftwareFallback=false, ExportConfig proportional even scaling & size estimate, ExportJobPhase with ETA), HeadlessRenderCli.kt (pure-JVM CPU renderer sharing EffectCpuReference + ParamEvaluator.evaluate, PPM P6 writer, CLI entry point), ExportSession.kt (HardwareEncoderSessionFactory refusing software-only codecs, ThermalMonitor via PowerManager, StillFrameExporter), AmP11Panels.kt (AmExportScreen), ExportScreen.kt rewritten to use AmExportScreen, ExportModelTest.kt, HeadlessRenderCliTest.kt, AmP11PanelsTest.kt (scrolled offscreen controls into view before click), goldens screen_export_{dark,light}.png updated from run 50621473540 (themed=false matching dark AbsentMotion editor surface), and conformance/export_screen.md. Hardware encoder export speed/thermals remain 'to measure on device'."
-      },
-      {
-        "id": "P12",
-        "title": "Save/load, recovery, relink, import, undo tree",
-        "status": "done",
-        "notes": "2026-12-20: Save/load, recovery, relink, import, undo tree merged into private main (7410fd0, strict CI 50622465058 green). Added CommandLog.kt (CommandRecord, CommandReplayEngine with 16 named replayable commands through Edits/History, SMCMDLOG1 serialize/parse), ProjectFormatCodec.kt (v1 open JSON format preserving unknown fields in x bags and styleTags/notes, ProjectMigrator v0->v1, AtomicProjectStore temp + .bak + recovery/autosave.json, MediaRelinkMatcher SHA-256 prefix + size/name), AmP12Panels.kt (AmHistoryTreePanel, AmRecoveryBanner, AmRelinkScreen), CommandLogTest.kt, ProjectFormatCodecTest.kt, AmP12PanelsTest.kt. Public docs/PROJECT_SCHEMA.md, docs/project.schema.json, and docs/AGENT_GUIDE.md pushed to SaltyMotion (f922cc5)."
-      },
-      {
-        "id": "P13",
-        "title": "Hardening and first stable release",
-        "status": "done",
-        "notes": "2026-12-20: Hardening & pre-release prep merged into private main (7410fd0, strict CI 50622465058 green). Added HardeningModel.kt (MemoryPressurePolicy, ThermalBackoffPolicy, LocalCrashLogStore rotated/size-bounded local logs, SelfTestReportFormatter parseable KEY=VALUE report covering H1..H6), AmP13Panels.kt (AmLogViewerPanel, AmAboutPanel), HardeningModelTest.kt, AmP13PanelsTest.kt (split into separate full-screen panel tests). Bumped version.properties to phase=13 (next release tag sm-0.13.<n>). Keeping as pre-release per D10 until 30-minute physical-device soak & H1..H6 hardware self-tests are run by Victor. Emulator smoke test on sm-0.13.14 caught missing systemBarsPadding() on ExportScreen under enableEdgeToEdge(); fixed in 883f22f (added systemBarsPadding + BackHandler). Rebuilt and published sm-0.13.15 (release.yml 50624758265); emulator.yml 50625764695 passed end-to-end."
-      }
-    ],
-    "decisions": [
-      {
-        "id": "V2-1",
-        "date": "2026-12-16",
-        "decision": "UI authority is AbsentMotion (PROMPT_6 section 3b); attempt-1 UI is archived and redone",
-        "reason": "Owner order after attempt 1 produced a non-editor UI"
-      },
-      {
-        "id": "V2-2",
-        "date": "2026-12-16",
-        "decision": "Saved PROMPT_6 with the PAT redacted",
-        "reason": "Public repo must never contain the token"
-      },
-      {
-        "id": "V2-3",
-        "date": "2026-12-16",
-        "decision": "Repo operations of D2 already done (public SaltyMotion is non-fork; private saltymotion-signing holds history); verify only",
-        "reason": "rewrite_build B1-B8 show them done"
-      },
-      {
-        "id": "V2-4",
-        "date": "2026-12-16",
-        "decision": "U2 may start in parallel with the screenshot capture; U3 screens need the capture or the logged code-only fallback",
-        "reason": "Capture builds Skia and can take hours; the spec already fixes geometry"
-      },
-      {
-        "date": "2026-12-17",
-        "decision": "Removed duplicate first-run reference captures; kept the 11 tutorial-free ones as conformance references.",
-        "reason": "md5 showed 5+ byte-identical frames hiding behind the tutorial overlay; they would make false conformance comparisons."
-      },
-      {
-        "date": "2026-12-17",
-        "decision": "Dialogs in feature screens use in-tree AmOverlay/AmInlineDialog/AmTextInputDialog, not window Dialog.",
-        "reason": "Window Dialog hangs Compose idle under Robolectric (AppNotIdleException); architecture guard also bans raw Dialog/Popup/material imports in feature code."
-      },
-      {
-        "id": "V2-U3-NP",
-        "date": "2026-12-17",
-        "decision": "ASSET tab dropped for now; fps and resolutions follow AbsentMotion lists (no 23.976); sheet uses Am palette",
-        "reason": "UI authority is AbsentMotion; assets revisit in P12"
-      },
-      {
-        "id": "V2-U3-TOOLS",
-        "date": "2026-12-17",
-        "decision": "Tools page and Add popup: unbuilt tiles shown disabled in their AbsentMotion places; Layers and Canvas & Guides moved to layer menu; Easing is an interim extra tile; Text add tab replaced by rail button",
-        "reason": "UI authority is AbsentMotion and no built feature may become unreachable"
-      },
-      {
-        "id": "V2-U3-NPDEF",
-        "date": "2026-12-17",
-        "decision": "New Project defaults changed to 1:1/1080p/60fps/black and remembered in AppSettings np* fields",
-        "reason": "UI spec section 13 (AbsentMotion np.* settings)"
-      },
-      {
-        "id": "V2-U3-XFORM",
-        "date": "2026-12-17",
-        "decision": "Transform panel shows Move, Rotate, Size, Pivot only. Skew has no model support and Tilt (3D) is DROP per spec; Rotate has one box (one value). Added Edits.resetProps for the More menu resets.",
-        "reason": "UI authority is AbsentMotion basic mode; do not invent model fields mid-UI phase. Victor can overrule."
-      },
-      {
-        "id": "V2-U3-EXPORT-REF",
-        "date": "2026-12-17",
-        "decision": "Use the captured Export reference and keep corrected code on private staging until verified.",
-        "reason": "The prior settings-list layout and its golden disagree with the real export capture."
-      },
-      {
-        "id": "V2-U3-EXPORT-RESOLUTION",
-        "date": "2026-12-17",
-        "decision": "Use the upstream single-line, 44 dp dropdown and resolution labels; retain the project short-side cap until P11 can validate encoder capabilities.",
-        "reason": "The capture and upstream source show a down chevron and one label, not a Settings title/value pair; early UI should not offer unverified upscaling."
-      },
-      {
-        "id": "V2-U3-CI-CAPTURE",
-        "date": "2026-12-17",
-        "decision": "Capture the Export window with Android shell screencap from instrumentation; check file and PNG header before using it as evidence.",
-        "reason": "The APK is uninstalled before host-side run-as; piping bitmap bytes through the shell file descriptor failed, and a plain-text diagnostic was previously mistaken for an image."
-      },
-      {
-        "date": "2026-12-20",
-        "decision": "Animate and Transition buttons are built in P8c with the animation presets and transitions they open",
-        "reason": "They open features that do not exist yet; a dead control is worse than an absent one"
-      },
-      {
-        "date": "2026-12-20",
-        "decision": "Export detail pages (format cards, estimates, template actions) move to P11",
-        "reason": "They need the real encoder capability checks"
-      },
-      {
-        "date": "2026-12-20",
-        "decision": "Light-theme conformance capture moves to the P13 conformance sweep",
-        "reason": "Needs an emulator capture run across all screens at once; JVM goldens already cover both themes"
-      },
-      {
-        "date": "2026-12-20",
-        "decision": "App font offers system families only (Default, Sans serif, Serif, Monospace)",
-        "reason": "Font import in AbsentMotion is for text layers"
-      }
-    ],
-    "known_issues": [
-      "Physical-device tests (H1-H6 benchmarks, 30-minute thermal/memory soak, real MediaCodec hardware encoder export, real AudioTrack A/V drift) have not yet been run on a phone; keep release marked pre-release per D10.",
-      "Transform panel has no Skew tab (no model field); Fit/Fill/Stretch/Flip buttons of the attempt-1 panel still need an AbsentMotion home if requested later."
-    ],
-    "last_session_note": "Updated 2026-12-20T12:37:00Z. All rewrite_build_v2 phases (R0, U0-U3, P0, P3-P13) are done and merged to private main (883f22f). Signed pre-release sm-0.13.15 published (release.yml 50624758265) and verified end-to-end on Android 34 emulator (emulator.yml 50625764695). Build report published via build-report.yml. Only physical-device H1-H6 benchmarks and 30-min soak remain for Victor (D10).",
-    "current_item": "DONE",
-    "last_updated": "2026-12-20T12:37:00Z",
-    "latest_release": {
-      "tag": "sm-0.13.15",
-      "url": "https://github.com/motionssalt/SaltyMotion/releases/tag/sm-0.13.15",
-      "prerelease": true,
-      "source_sha": "883f22f6812be3627fafeb8520278948ff297418",
-      "release_run": "50624758265",
-      "emulator_smoke_run": "50625764695",
-      "previous_release_tag": "sm-0.13.14",
-      "previous_release_run": "50623159115"
-    }
-  },
-  "fix_round_1": {
-    "queue": [
-      {
-        "id": "F9",
-        "title": "System back navigation",
-        "status": "in_progress",
-        "notes": "Editor and Self-Test had no dispatcher callback; Settings handled only subgroups. Added editor overlay-first routing and return to Advanced settings from Self-Test. Candidate fa1e6b4; strict CI 50673088367 pending."
-      },
-      {
-        "id": "F8",
-        "title": "Centered timeline playhead",
-        "status": "pending",
-        "notes": ""
-      },
-      {
-        "id": "F10",
-        "title": "Timeline panel dismissal",
-        "status": "pending",
-        "notes": ""
-      },
-      {
-        "id": "F11",
-        "title": "Device media browser",
-        "status": "pending",
-        "notes": ""
-      },
-      {
-        "id": "F12",
-        "title": "Import routes",
-        "status": "pending",
-        "notes": ""
-      },
-      {
-        "id": "F13",
-        "title": "Vector pen tool",
-        "status": "pending",
-        "notes": ""
-      },
-      {
-        "id": "F1",
-        "title": "Kinetic Text overshoot",
-        "status": "pending",
-        "notes": ""
-      },
-      {
-        "id": "F2",
-        "title": "Ripple softness",
-        "status": "pending",
-        "notes": ""
-      },
-      {
-        "id": "F3",
-        "title": "Ripple end identity",
-        "status": "pending",
-        "notes": ""
-      },
-      {
-        "id": "F4",
-        "title": "Ripple width and travel speed",
-        "status": "pending",
-        "notes": ""
-      },
-      {
-        "id": "F5",
-        "title": "Exclusive pre-render preview source",
-        "status": "pending",
-        "notes": ""
-      },
-      {
-        "id": "F6",
-        "title": "Full-quality disk pre-render",
-        "status": "pending",
-        "notes": ""
-      }
-    ],
-    "decisions": [
-      "Retain the existing repository structure and redact credentials from the archived prompt."
-    ],
-    "known_issues": [
-      "Verification gate: strict CI 50673088367 and remaining F9 dispatcher/emulator coverage are required before F9 can be marked done."
-    ],
-    "last_session_note": "F9 candidate is on private fix-round-1-f9; CI 50673088367 snapshot: in_progress/pending. Full F9 acceptance is not established, and F8 onward remain pending under the required serial gate. No new APK release."
-  },
-  "restart_v1": {
-    "queue": {
-      "S0": "done",
-      "S1": "done",
-      "S2": "pending",
-      "S3": "pending",
-      "S4": {
-        "motion_tile": "pending",
-        "sm_naming": "pending",
-        "marker_colours": "pending",
-        "pre_render": "pending",
-        "deep_glow": "pending",
-        "timeslice": "pending",
-        "rgb_split": "pending",
-        "jaws": "pending",
-        "ripple": "pending",
-        "optics_compensation": "pending",
-        "kinetic_text": "pending",
-        "text_explosion": "pending"
-      },
-      "S5": {
-        "instrumentation": "pending",
-        "gpu_decode": "pending",
-        "scrubbing": "pending",
-        "preview_pipeline": "pending",
-        "pre_render_cache": "pending",
-        "memory_budget": "pending",
-        "apk_baseline": "pending",
-        "r8": "pending",
-        "native_symbols": "pending",
-        "skia_size": "pending",
-        "abi_packaging": "pending",
-        "assets_and_dependencies": "pending"
-      },
-      "S6": "pending",
-      "S7": "pending"
-    },
-    "decisions": [
-      "Reuse the already recreated public non-fork; do not touch the host frontend in this host.",
-      "Pinned AbsentMotion v5.6.0 (770c98dfe), identical to the archived Classic upstream mirror. Latest upstream observed: v5.7.0 (69db0ce).",
-      "Preserved old private main as attempt-1-new-engine and promoted a byte-identical, parentless upstream import using an exact lease.",
-      "Package the Android compatibility tier for arm64-v8a, armeabi-v7a and both in one APK; preserve upstream separate Foss and x86_64 build options. Compatibility minSdk stays 26; modern Foss is 33.",
-      "Stage 2 static catalogue (tools/parity/extract_catalogue.py, private 454760b1e) derived from code; outputs in docs/parity/static. Runtime capture (emulator) still pending baseline APK.",
-      "Stage 2 capture design: label-based crawler (tools/parity/crawl.py) discovers screens depth-first through the real input path on an x86_64 foss DEBUG build (upstream debug hooks give scene loading via intent extras xml/frame/still/select/openexport/openeffects; onboarding=done skips first run); replay mode re-reaches each recorded path on other sizes/themes. Golden stills via upstream's own `still` hook (tools/parity/stills.py). Layout gate = tools/parity/layout_diff.py (8 dp / 15 percent, exceptions file). All unit-tested without an emulator.",
-      "Storage permissions: compat manifest keeps upstream READ_EXTERNAL_STORAGE (maxSdk 32) and WRITE_EXTERNAL_STORAGE (maxSdk 28) only; no broad MANAGE_EXTERNAL_STORAGE. Kept for behavioural parity on Android 8-12 where SAF-only import would change behaviour; flagged in IDEAS_FOR_VICTOR for later.",
-      "S1 done: baseline = upstream v5.6.0 compat tier, renamed only. NOT yet verified by running on a device: Stage 2 stills/crawl are the first runtime check."
-    ],
-    "known_issues": [
-      "Baseline unit tests, signing and release not verified at checkpoint; no parity claims.",
-      "Baseline CI: ncnn nested submodule fix pushed (061b4e8+1); reruns in progress."
-    ],
-    "last_session_note": "Session 4b: baseline run 50692146276 (signing check fixed) in progress. Stage2 run 1 read: crawler blind (unlabelled clickables, What's-new sheet) and stills EACCES; fixed in private fa287b8a4; run 50696179908 in progress. Next: read both, then behaviour suite.",
-    "baseline": {
-      "source": "b60dc44bf157f74443d7767b193e2ea2b5a99fed",
-      "ci_url": "https://github.com/motionssalt/SaltyMotion/actions/runs/50692146276",
-      "sdk_min": 26,
-      "parity_screens_checked": 0,
-      "parity_total": null,
-      "ci_status": "success",
-      "first_ci_failed_stage": "Sign and verify (silent checks); fixed 9d4c9ba",
-      "release": "https://github.com/motionssalt/SaltyMotion/releases/tag/restart-0.1.6.1",
-      "version": "0.1.6.1",
-      "versionCode": 80000601,
-      "apk_sizes_mb": {
-        "universal": 82.7,
-        "arm64-v8a": 71.8,
-        "armeabi-v7a": 68.3
-      },
-      "verified": "compat JVM unit tests, 3 R8 release builds, apksigner v2/v3, cert fingerprint matches Classic key (verify_cert.sh), badging package/versionCode/minSdk 26, ABI contents per APK"
-    },
-    "stage2": {
-      "static_catalogue": "done",
-      "runtime_capture": "pending first CI run",
-      "behaviour_suite": "pending",
-      "coverage_check": "static counts only",
-      "tools_written": "ui_tree.py, crawl.py, layout_diff.py, stills.py + 13 unit tests green (private 26ba92c49)",
-      "workflow": "stage2-capture.yml written; not yet run",
-      "capture_run": "50696179908 (after crawler fixes, source fa287b8a4); first run 50688281296 found 12 states only"
-    },
-    "stage2_source_sha": "26ba92c4961394f182852f13fff47bbaecf11c4c"
+    "note": "TextEditor, FontBrowser, ColorPicker, and TextFX panels (including overshoot curve editor reusing AmInteractiveCurveCanvas) re-skinned onto ui-am/AmP5Panels.kt. Zero Salty Graphics/Material/literal dp/sp/Color in TextPanels.kt. P5 conformance docs added. All 68 tests green."
+   },
+   {
+    "id": "P6",
+    "title": "Shapes, vector, masks, blending, groups",
+    "status": "done",
+    "notes": "2026-12-20: 28 blend modes (7 AbsentMotion categories) + BlendReference + GLSL ES 3.00 premultiplied helpers; ShapePrimitive + VectorPath pen-tool helpers + ShapeFill (Solid/Linear/Radial/MediaFill + gradient handles) + ShapeStroke/LayerShadow/LayerCrop/MaskEvaluator; hardened SvgImporter (warnings, translate/scale, event/data URI refusal); LayerGraph depth guard (16); AmOpacityPanel/AmP6Panels/ShapePanels; editor_tools goldens updated from run 50609699300 (Masks+Crop added). Strict CI 50610073779 green, merged to private main (d718d7e)."
+   },
+   {
+    "id": "P7",
+    "title": "Effect system and first effects",
+    "status": "done",
+    "notes": "2026-12-20: Strict zero-dep RFC-8259 JSON parser (StrictJson), full effect pack schema (EffectPackSchema), strict JSON loader/linter (EffectDefinitionLoader refusing unknown fields, missing/out-of-range defaults, bad refs, >16 passes), 12 data-driven JSON+GLSL reference effects (EffectCatalog + EffectCpuReference), MotionTileConfig & LayerEffectState in core-model with Edits commands, pass planner/budget (40ms/500ms)/history ring planner (EffectRuntime), AbsentMotion-styled generated UI (AmP7Panels + EffectPanels + Motion Tile panel, zero dp/sp in app/), LayerToolsModel Effects tile enabled, editor_tools goldens updated from run 50612080754. Strict CI 50612403550 green, merged to private main (9477862)."
+   },
+   {
+    "id": "P8",
+    "title": "The eight SM effects",
+    "status": "done",
+    "notes": "2026-12-20: All 8 SM effects added as strict JSON + GLSL ES 3.00 + CPU reference (SmEffectsCatalog.kt): Deep Glow (multi-octave f16), Timeslice (8-frame history ring), RGB Split (single centered Time Offset + channel order, exact zero-offset current frame), Jaws (closing bars + triangle teeth + softness), Ripple (4 waveforms, wide waveWidth, Speed independent of width, sine-free hash, exact zero identity), Optics Compensation (forward atan / reverse tan), Kinetic Text (4b unclamped overshoot + time-shifted delay + zero-change defaults), Text Explosion (mulberry32 seeded + rest at 0). Legacy ID mapping documented. Strict CI 50613430304 green, merged to private main (2007866)."
+   },
+   {
+    "id": "P8b",
+    "title": "Effect batch 1",
+    "status": "done",
+    "notes": "2026-12-20: 53 P1 effects added (color 31, blur 11, key 6, opacity 5) in P8bEffectsCatalog.kt with SharedShaderIncludes.kt (GLSL ES 3.00) and pure-Kotlin CPU reference math; strict JSON lint, identity-at-defaults, determinism, active-pixel-change, and no-own-tile-toggle verified for all 53 in P8bEffectsTest.kt. Total catalog: 73 effects. Strict CI 50614031985 green on first run, merged to private main (f85c2e7)."
+   },
+   {
+    "id": "P8c",
+    "title": "Effect batch 2 and transitions",
+    "status": "done",
+    "notes": "Strict CI run 50614538299 completed success on wip-p8c @ cf26172 (41 P1 effects + 7 transition presets; total catalog 114 effects). Merged to private main @ 5fc4f2c."
+   },
+   {
+    "id": "P9",
+    "title": "Pre-render and disk cache",
+    "status": "done",
+    "notes": "2026-12-20: Pre-render and disk cache merged into private main (7410fd0, strict CI 50622465058 green). Added PreRenderCache.kt (SegmentStatus, PreRenderRange, PreRenderBudgetPolicy free-space reserve & 'fits ~Xs' readout, SegmentHash FNV-1a dirty tracking using real fields pivotX/pivotY/mirror/params, EncoderGopPolicy H3 all-intra/1s fallback, PreRenderFrameCounters, PreRenderIndex atomic journal + crash recovery + orphan cleanup, PreRenderAwareFramePlanner mutually exclusive Live/Cached), PreRenderSegmentStore.kt (atomic .tmp->rename->journal), AmP9Panels.kt (AmRangeBar), PreRenderPanels.kt (zero literals), PreRenderCacheTest.kt, AmP9PanelsTest.kt, and conformance/prerender_bar.md. Physical-device H3 all-intra honoured/GOP timing remains 'to measure on device'."
+   },
+   {
+    "id": "P10",
+    "title": "Audio",
+    "status": "done",
+    "notes": "2026-12-20: Audio merged into private main (7410fd0, strict CI 50622465058 green). Added AudioModel.kt (AudioClipSettings, AudioMixClip, MixedAudioBuffer, 48 kHz AudioOfflineMixer with linear resampler + soft-clipping guard + PCM16 conversion, AudioSyncClock drift correction, EnergyBeatDetector : AudioBeatAnalyzer verified at 100/120/140 BPM), AudioEngine.kt (low-latency AudioTrack + audio-master clock), AmP10Panels.kt (AmWaveform, AmAudioPanel; reused existing AmLevelMeter from AmEditorChrome.kt), AudioPanels.kt (zero literals), AudioModelTest.kt, AmP10PanelsTest.kt, and conformance/audio_panel.md. Physical-device audio-video drift remains 'to measure on device'."
+   },
+   {
+    "id": "P11",
+    "title": "Export",
+    "status": "done",
+    "notes": "2026-12-20: Export & headless CLI merged into private main (7410fd0, strict CI 50622465058 green). Added ExportModel.kt (ExportCodec, ExportResolution 2160p..180p, StillFormat, ExportErrorKind with allowsSoftwareFallback=false, ExportConfig proportional even scaling & size estimate, ExportJobPhase with ETA), HeadlessRenderCli.kt (pure-JVM CPU renderer sharing EffectCpuReference + ParamEvaluator.evaluate, PPM P6 writer, CLI entry point), ExportSession.kt (HardwareEncoderSessionFactory refusing software-only codecs, ThermalMonitor via PowerManager, StillFrameExporter), AmP11Panels.kt (AmExportScreen), ExportScreen.kt rewritten to use AmExportScreen, ExportModelTest.kt, HeadlessRenderCliTest.kt, AmP11PanelsTest.kt (scrolled offscreen controls into view before click), goldens screen_export_{dark,light}.png updated from run 50621473540 (themed=false matching dark AbsentMotion editor surface), and conformance/export_screen.md. Hardware encoder export speed/thermals remain 'to measure on device'."
+   },
+   {
+    "id": "P12",
+    "title": "Save/load, recovery, relink, import, undo tree",
+    "status": "done",
+    "notes": "2026-12-20: Save/load, recovery, relink, import, undo tree merged into private main (7410fd0, strict CI 50622465058 green). Added CommandLog.kt (CommandRecord, CommandReplayEngine with 16 named replayable commands through Edits/History, SMCMDLOG1 serialize/parse), ProjectFormatCodec.kt (v1 open JSON format preserving unknown fields in x bags and styleTags/notes, ProjectMigrator v0->v1, AtomicProjectStore temp + .bak + recovery/autosave.json, MediaRelinkMatcher SHA-256 prefix + size/name), AmP12Panels.kt (AmHistoryTreePanel, AmRecoveryBanner, AmRelinkScreen), CommandLogTest.kt, ProjectFormatCodecTest.kt, AmP12PanelsTest.kt. Public docs/PROJECT_SCHEMA.md, docs/project.schema.json, and docs/AGENT_GUIDE.md pushed to SaltyMotion (f922cc5)."
+   },
+   {
+    "id": "P13",
+    "title": "Hardening and first stable release",
+    "status": "done",
+    "notes": "2026-12-20: Hardening & pre-release prep merged into private main (7410fd0, strict CI 50622465058 green). Added HardeningModel.kt (MemoryPressurePolicy, ThermalBackoffPolicy, LocalCrashLogStore rotated/size-bounded local logs, SelfTestReportFormatter parseable KEY=VALUE report covering H1..H6), AmP13Panels.kt (AmLogViewerPanel, AmAboutPanel), HardeningModelTest.kt, AmP13PanelsTest.kt (split into separate full-screen panel tests). Bumped version.properties to phase=13 (next release tag sm-0.13.<n>). Keeping as pre-release per D10 until 30-minute physical-device soak & H1..H6 hardware self-tests are run by Victor. Emulator smoke test on sm-0.13.14 caught missing systemBarsPadding() on ExportScreen under enableEdgeToEdge(); fixed in 883f22f (added systemBarsPadding + BackHandler). Rebuilt and published sm-0.13.15 (release.yml 50624758265); emulator.yml 50625764695 passed end-to-end."
+   }
+  ],
+  "decisions": [
+   {
+    "id": "V2-1",
+    "date": "2026-12-16",
+    "decision": "UI authority is AbsentMotion (PROMPT_6 section 3b); attempt-1 UI is archived and redone",
+    "reason": "Owner order after attempt 1 produced a non-editor UI"
+   },
+   {
+    "id": "V2-2",
+    "date": "2026-12-16",
+    "decision": "Saved PROMPT_6 with the PAT redacted",
+    "reason": "Public repo must never contain the token"
+   },
+   {
+    "id": "V2-3",
+    "date": "2026-12-16",
+    "decision": "Repo operations of D2 already done (public SaltyMotion is non-fork; private saltymotion-signing holds history); verify only",
+    "reason": "rewrite_build B1-B8 show them done"
+   },
+   {
+    "id": "V2-4",
+    "date": "2026-12-16",
+    "decision": "U2 may start in parallel with the screenshot capture; U3 screens need the capture or the logged code-only fallback",
+    "reason": "Capture builds Skia and can take hours; the spec already fixes geometry"
+   },
+   {
+    "date": "2026-12-17",
+    "decision": "Removed duplicate first-run reference captures; kept the 11 tutorial-free ones as conformance references.",
+    "reason": "md5 showed 5+ byte-identical frames hiding behind the tutorial overlay; they would make false conformance comparisons."
+   },
+   {
+    "date": "2026-12-17",
+    "decision": "Dialogs in feature screens use in-tree AmOverlay/AmInlineDialog/AmTextInputDialog, not window Dialog.",
+    "reason": "Window Dialog hangs Compose idle under Robolectric (AppNotIdleException); architecture guard also bans raw Dialog/Popup/material imports in feature code."
+   },
+   {
+    "id": "V2-U3-NP",
+    "date": "2026-12-17",
+    "decision": "ASSET tab dropped for now; fps and resolutions follow AbsentMotion lists (no 23.976); sheet uses Am palette",
+    "reason": "UI authority is AbsentMotion; assets revisit in P12"
+   },
+   {
+    "id": "V2-U3-TOOLS",
+    "date": "2026-12-17",
+    "decision": "Tools page and Add popup: unbuilt tiles shown disabled in their AbsentMotion places; Layers and Canvas & Guides moved to layer menu; Easing is an interim extra tile; Text add tab replaced by rail button",
+    "reason": "UI authority is AbsentMotion and no built feature may become unreachable"
+   },
+   {
+    "id": "V2-U3-NPDEF",
+    "date": "2026-12-17",
+    "decision": "New Project defaults changed to 1:1/1080p/60fps/black and remembered in AppSettings np* fields",
+    "reason": "UI spec section 13 (AbsentMotion np.* settings)"
+   },
+   {
+    "id": "V2-U3-XFORM",
+    "date": "2026-12-17",
+    "decision": "Transform panel shows Move, Rotate, Size, Pivot only. Skew has no model support and Tilt (3D) is DROP per spec; Rotate has one box (one value). Added Edits.resetProps for the More menu resets.",
+    "reason": "UI authority is AbsentMotion basic mode; do not invent model fields mid-UI phase. Victor can overrule."
+   },
+   {
+    "id": "V2-U3-EXPORT-REF",
+    "date": "2026-12-17",
+    "decision": "Use the captured Export reference and keep corrected code on private staging until verified.",
+    "reason": "The prior settings-list layout and its golden disagree with the real export capture."
+   },
+   {
+    "id": "V2-U3-EXPORT-RESOLUTION",
+    "date": "2026-12-17",
+    "decision": "Use the upstream single-line, 44 dp dropdown and resolution labels; retain the project short-side cap until P11 can validate encoder capabilities.",
+    "reason": "The capture and upstream source show a down chevron and one label, not a Settings title/value pair; early UI should not offer unverified upscaling."
+   },
+   {
+    "id": "V2-U3-CI-CAPTURE",
+    "date": "2026-12-17",
+    "decision": "Capture the Export window with Android shell screencap from instrumentation; check file and PNG header before using it as evidence.",
+    "reason": "The APK is uninstalled before host-side run-as; piping bitmap bytes through the shell file descriptor failed, and a plain-text diagnostic was previously mistaken for an image."
+   },
+   {
+    "date": "2026-12-20",
+    "decision": "Animate and Transition buttons are built in P8c with the animation presets and transitions they open",
+    "reason": "They open features that do not exist yet; a dead control is worse than an absent one"
+   },
+   {
+    "date": "2026-12-20",
+    "decision": "Export detail pages (format cards, estimates, template actions) move to P11",
+    "reason": "They need the real encoder capability checks"
+   },
+   {
+    "date": "2026-12-20",
+    "decision": "Light-theme conformance capture moves to the P13 conformance sweep",
+    "reason": "Needs an emulator capture run across all screens at once; JVM goldens already cover both themes"
+   },
+   {
+    "date": "2026-12-20",
+    "decision": "App font offers system families only (Default, Sans serif, Serif, Monospace)",
+    "reason": "Font import in AbsentMotion is for text layers"
+   }
+  ],
+  "known_issues": [
+   "Physical-device tests (H1-H6 benchmarks, 30-minute thermal/memory soak, real MediaCodec hardware encoder export, real AudioTrack A/V drift) have not yet been run on a phone; keep release marked pre-release per D10.",
+   "Transform panel has no Skew tab (no model field); Fit/Fill/Stretch/Flip buttons of the attempt-1 panel still need an AbsentMotion home if requested later."
+  ],
+  "last_session_note": "Updated 2026-12-20T12:37:00Z. All rewrite_build_v2 phases (R0, U0-U3, P0, P3-P13) are done and merged to private main (883f22f). Signed pre-release sm-0.13.15 published (release.yml 50624758265) and verified end-to-end on Android 34 emulator (emulator.yml 50625764695). Build report published via build-report.yml. Only physical-device H1-H6 benchmarks and 30-min soak remain for Victor (D10).",
+  "current_item": "DONE",
+  "last_updated": "2026-12-20T12:37:00Z",
+  "latest_release": {
+   "tag": "sm-0.13.15",
+   "url": "https://github.com/motionssalt/SaltyMotion/releases/tag/sm-0.13.15",
+   "prerelease": true,
+   "source_sha": "883f22f6812be3627fafeb8520278948ff297418",
+   "release_run": "50624758265",
+   "emulator_smoke_run": "50625764695",
+   "previous_release_tag": "sm-0.13.14",
+   "previous_release_run": "50623159115"
   }
+ },
+ "fix_round_1": {
+  "queue": [
+   {
+    "id": "F9",
+    "title": "System back navigation",
+    "status": "in_progress",
+    "notes": "Editor and Self-Test had no dispatcher callback; Settings handled only subgroups. Added editor overlay-first routing and return to Advanced settings from Self-Test. Candidate fa1e6b4; strict CI 50673088367 pending."
+   },
+   {
+    "id": "F8",
+    "title": "Centered timeline playhead",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "F10",
+    "title": "Timeline panel dismissal",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "F11",
+    "title": "Device media browser",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "F12",
+    "title": "Import routes",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "F13",
+    "title": "Vector pen tool",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "F1",
+    "title": "Kinetic Text overshoot",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "F2",
+    "title": "Ripple softness",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "F3",
+    "title": "Ripple end identity",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "F4",
+    "title": "Ripple width and travel speed",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "F5",
+    "title": "Exclusive pre-render preview source",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "F6",
+    "title": "Full-quality disk pre-render",
+    "status": "pending",
+    "notes": ""
+   }
+  ],
+  "decisions": [
+   "Retain the existing repository structure and redact credentials from the archived prompt."
+  ],
+  "known_issues": [
+   "Verification gate: strict CI 50673088367 and remaining F9 dispatcher/emulator coverage are required before F9 can be marked done."
+  ],
+  "last_session_note": "F9 candidate is on private fix-round-1-f9; CI 50673088367 snapshot: in_progress/pending. Full F9 acceptance is not established, and F8 onward remain pending under the required serial gate. No new APK release."
+ },
+ "restart_v1": {
+  "queue": {
+   "S0": "done",
+   "S1": "done",
+   "S2": "in_progress",
+   "S3": "pending",
+   "S4": {
+    "motion_tile": "pending",
+    "sm_naming": "pending",
+    "marker_colours": "pending",
+    "pre_render": "pending",
+    "deep_glow": "pending",
+    "timeslice": "pending",
+    "rgb_split": "pending",
+    "jaws": "pending",
+    "ripple": "pending",
+    "optics_compensation": "pending",
+    "kinetic_text": "pending",
+    "text_explosion": "pending"
+   },
+   "S5": {
+    "instrumentation": "pending",
+    "gpu_decode": "pending",
+    "scrubbing": "pending",
+    "preview_pipeline": "pending",
+    "pre_render_cache": "pending",
+    "memory_budget": "pending",
+    "apk_baseline": "pending",
+    "r8": "pending",
+    "native_symbols": "pending",
+    "skia_size": "pending",
+    "abi_packaging": "pending",
+    "assets_and_dependencies": "pending"
+   },
+   "S6": "pending",
+   "S7": "pending"
+  },
+  "decisions": [
+   "Reuse the already recreated public non-fork; do not touch the host frontend in this host.",
+   "Pinned AbsentMotion v5.6.0 (770c98dfe), identical to the archived Classic upstream mirror. Latest upstream observed: v5.7.0 (69db0ce).",
+   "Preserved old private main as attempt-1-new-engine and promoted a byte-identical, parentless upstream import using an exact lease.",
+   "Package the Android compatibility tier for arm64-v8a, armeabi-v7a and both in one APK; preserve upstream separate Foss and x86_64 build options. Compatibility minSdk stays 26; modern Foss is 33.",
+   "Stage 2 static catalogue (tools/parity/extract_catalogue.py, private 454760b1e) derived from code; outputs in docs/parity/static. Runtime capture (emulator) still pending baseline APK.",
+   "Stage 2 capture design: label-based crawler (tools/parity/crawl.py) discovers screens depth-first through the real input path on an x86_64 foss DEBUG build (upstream debug hooks give scene loading via intent extras xml/frame/still/select/openexport/openeffects; onboarding=done skips first run); replay mode re-reaches each recorded path on other sizes/themes. Golden stills via upstream's own `still` hook (tools/parity/stills.py). Layout gate = tools/parity/layout_diff.py (8 dp / 15 percent, exceptions file). All unit-tested without an emulator.",
+   "Storage permissions: compat manifest keeps upstream READ_EXTERNAL_STORAGE (maxSdk 32) and WRITE_EXTERNAL_STORAGE (maxSdk 28) only; no broad MANAGE_EXTERNAL_STORAGE. Kept for behavioural parity on Android 8-12 where SAF-only import would change behaviour; flagged in IDEAS_FOR_VICTOR for later.",
+   "S1 done: baseline = upstream v5.6.0 compat tier, renamed only. NOT yet verified by running on a device: Stage 2 stills/crawl are the first runtime check.",
+   "2026-12-21: visible AbsentMotion branding in baseline UI is renamed as a separate listed commit at the start of Stage 3 (not before the baseline capture completes); logged as a brand-text exception in layout_diff."
+  ],
+  "known_issues": [
+   "Baseline runtime behaviour proven only by 20/24 golden stills so far; no interactive flows yet.",
+   "media-f* stills fail (scene not pushed).",
+   "Baseline UI still carries AbsentMotion brand text (see FINDINGS 2026-12-21T01:50Z)."
+  ],
+  "last_session_note": "Session 5: read run 50696179908 (28 states, home only). Fixed crawler (dialogs, scene path, root order, per-root budget). Re-dispatched stage2-capture with the cached APK. Next: read the new run, fix media stills, write the behaviour flow suite and CATALOGUE.md.",
+  "baseline": {
+   "source": "b60dc44bf157f74443d7767b193e2ea2b5a99fed",
+   "ci_url": "https://github.com/motionssalt/SaltyMotion/actions/runs/50692146276",
+   "sdk_min": 26,
+   "parity_screens_checked": 0,
+   "parity_total": null,
+   "ci_status": "success",
+   "first_ci_failed_stage": "Sign and verify (silent checks); fixed 9d4c9ba",
+   "release": "https://github.com/motionssalt/SaltyMotion/releases/tag/restart-0.1.6.1",
+   "version": "0.1.6.1",
+   "versionCode": 80000601,
+   "apk_sizes_mb": {
+    "universal": 82.7,
+    "arm64-v8a": 71.8,
+    "armeabi-v7a": 68.3
+   },
+   "verified": "compat JVM unit tests, 3 R8 release builds, apksigner v2/v3, cert fingerprint matches Classic key (verify_cert.sh), badging package/versionCode/minSdk 26, ABI contents per APK"
+  },
+  "stage2": {
+   "static_catalogue": "done",
+   "runtime_capture": "run 50696179908 read: 28 states, editor not explored; crawler fixed (private 1d789c561); re-run dispatched",
+   "behaviour_suite": "stills only so far; interactive flows not written",
+   "coverage_check": "static counts only",
+   "tools_written": "ui_tree.py, crawl.py, layout_diff.py, stills.py + 13 unit tests green (private 26ba92c49)",
+   "workflow": "stage2-capture.yml written; not yet run",
+   "capture_run": "50696179908 (after crawler fixes, source fa287b8a4); first run 50688281296 found 12 states only",
+   "golden_stills": "20/24 ok, media scene failing (unresolved)"
+  },
+  "stage2_source_sha": "26ba92c4961394f182852f13fff47bbaecf11c4c"
+ }
 }
