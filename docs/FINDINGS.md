@@ -959,3 +959,13 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 - Added `docs/EXTENDING.md` covering adding a control (`ui/sm/`), adding a declarative effect (validated example), and adding a panel/screen.
 - Parity unit tests: **54 run, OK** (1 skipped: static data lives in public repo).
 - Also inspected `shared/assets/effects/` on disk: `.webp` = 327 files / 19.51 MB, `.png` = 16 files / 9.40 MB, `.json` = 271 files / 6.90 MB, `.avif` = 222 files / 5.25 MB. Biggest Stage 5 APK size wins are in these images/thumbnails.
+
+## 2026-12-21T11:30Z - Stage 3 migration helper + Stage 5 baseline code verification
+- Re-verified Stage 5 performance findings directly in baseline v5.6.0:
+  - F1: `EngineImpl::copyFrame` at `shared/cpp/engine.cpp:1009`, `fGraphite->submit(SyncToCpu::kYes)` at `:1056`.
+  - F7: `PreviewCache.kt:550` compresses frames via `Bitmap.CompressFormat.JPEG` / `PNG`.
+  - F11: `MainActivity.kt:1094` ignores `onTrimMemory(level)` below `TRIM_RUNNING_LOW = 10`.
+  - F12: `EngineImpl::waitGpu()` at `shared/cpp/engine.cpp:1438`.
+  - F16: `kMaxPipelineBytes = 32u << 20` at `shared/cpp/engine.cpp:104`, `syncPipelineData` at `:1490`.
+- Added `tools/parity/migrate_raw_material.py` (+ unit test, private commit `0cdf190`). Dry-run over all UI files: **135/137 files** map 1:1 to `app.absentmotion.ui.sm.*` with zero warnings. Remaining 2 files are `FontBrowser.kt` (`*` wildcard import) and FQN references. Not applied yet so Stage 2 baseline stays untouched.
+- Parity unit tests: **55 run, OK** (1 skipped: static data lives in public repo).
