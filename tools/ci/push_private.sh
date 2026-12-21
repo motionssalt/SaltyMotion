@@ -22,9 +22,9 @@ export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o UserKnownHostsFile=
   if git -C "$dir" diff --cached --quiet; then echo "nothing staged" >&2; exit 1; fi
   git -C "$dir" -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "ci: outputs of run ${GITHUB_RUN_ID}" || exit 1
   pushed=0
-  for i in 1 2 3 4; do
+  for i in 1 2 3 4 5 6 7 8; do
     if git -C "$dir" push -q origin main; then pushed=1; break; fi
-    sleep $((i * 5)); git -C "$dir" pull -q --rebase origin main
+    sleep $((i * 5 + RANDOM % 15)); git -C "$dir" pull -q --rebase origin main
   done
   test "$pushed" = 1 || exit 1
   test -z "$(git -C "$dir" status --porcelain --untracked-files=no)" || exit 1
