@@ -1033,3 +1033,21 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 - **`stage2-flows` `50819516918` (`6ce3f2d` tools on cached `88c9cdd` APK)**: running `edit_bookmark undo_bookmark effect_browser edit_trim_start undo_trim_start panel_graph` on emulator.
 - **Local C++ test fix (`6ce3f2d`):** Running `tools/salty/sm_ripple_text_test.cpp` caught that `UnitLocalT` dropped its `progress01 <= 0 / >= 1` boundary guard, which would shift staggered letters to `-1.0`/`+2.0` at static `Progress=0`/`1`. Fixed `UnitLocalT` to preserve overshoot outside `0..1` while clamping stagger inside `0..1`, and synced `sm_ripple_text_test.cpp` with Prompt 8 §7 defaults (`height=0, perpHeight=0, outerSoftness=60, insideSoftness=60`). Verified all 3 CPU C++ suites pass (`sm_math_test`, `sm_ripple_text_test`, `sm_prompt8_fixes_test`).
 - Corrected `BUILD_STATE.json` `material3_version` to actual `1.5.0` (verified in `android/build.gradle.kts:236`).
+
+## 2026-12-21T14:55Z — ALL 2,827 Compat JVM unit tests PASS + 33/33 flows PASS; final `phase=7` release `50827652610` dispatched
+- **Bookmark flow fixed (`e3ee95a`):** `flows.py` `tap_readout` called `dev.tap(180 * s, 514 * s)`, double-multiplying by DPI (`dev.tap` already takes dp!). Fixed to `dev.tap(180, 510)`.
+  - **`stage2-flows` `50819516918` (`88c9cdd` APK):** `effect_browser`, `edit_trim_start`, `undo_trim_start`, `panel_graph`, `invariants` **PASS**.
+  - **`stage2-flows` `50821824274` (`88c9cdd` APK):** `edit_bookmark` (**PASS**, 7 steps), `undo_bookmark` (**PASS**, 9 steps, exact original SHA-256), `invariants` **PASS**. **33/33 interactive flows GREEN!**
+- **Critical missing port caught by running `:app:testCompatDebugUnitTest` inside `kotlin-check`:**
+  - `50817533228` (`phase=7` on `88c9cdd`) failed `Compat JVM unit tests` (and `push_private.sh` collided with concurrent emulator log push). Added optional `run_unit_tests=true` to `kotlin-check.yml` + safe failure lines to `restart_release.sh`.
+  - `50822790590` identified `SmHistoryTest.kt` missing `SmHistory.kt` + `PreRenderDiskCacheTest.kt` Byte literals (`140`/`139`/`150`). Ported `shared/kotlin/app/absentmotion/model/SmHistory.kt` AND the surgical `VideoLibrary.kt` `trail()` host history hook (`HISTORY_TAG_BASE + frame`) so **SM Timeslice & SM RGB Split** decode real past video frames on device! (`5c36e9e`)
+  - Also ported `MatteFollowedEffects` (`absent.smoptics`, `absent.smrgbsplit`, `absent.smripple`) in `VideoBackground.kt` (`95d7042`).
+  - `50824433246` ran all 2,827 JVM unit tests: **2,821/2,827 passed**, exposing 5 remaining exact fixes (all resolved in `6d0433c`):
+    1. `ReleaseRulesTest`: moved `ndk { debugSymbolLevel = "NONE" }` below `proguardFiles(...)` inside `release { ... }`.
+    2. `EffectPackTest` (thumbs): copied missing 2 slow-asset animated copies (`smkinetictext.webp`, `smtextexplosion.webp`). Confirmed all 129 animated WebP thumbnails kept their `ANIM` header after Stage 5 shrinking!
+    3. `EffectPackTest` (native allowlist): added 6 SM IDs (`saltydeepglow`, `smjaws`, `smtimeslice`, `smoptics`, `smrgbsplit`, `smripple`).
+    4. `EffectTranslationTest` (help pages): copied 9 SM/deepglow help HTML pages from `classic-fork-history/main`.
+    5. `EffectTranslationTest` (i18n): added Prompt 8 §7 `outerSoftness`/`insideSoftness` labels across all 24 non-English `effects/i18n/*.json` files.
+  - **`kotlin-check` `50826148902` (`6d0433c`, `max_raw_material=0`, `run_unit_tests=true`): SUCCESS!** (`OK: testCompatDebugUnitTest passed`, 0 errors, 0 warnings, 0/208 raw material3, 251/251 effects, 56/56 parity tests.)
+- **Asset polish (`cb642f7`):** Minified `shared/assets/effects/i18n/*.json` (`7.20 MB -> 4.40 MB`, saved `2.80 MB` uncompressed).
+- **Final signed release dispatched:** `restart-release.yml` run `50827652610` (`phase=7`, `ref=cb642f7651faa1cfd27f7ac88e333ec987414643`).

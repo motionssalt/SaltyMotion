@@ -1029,10 +1029,9 @@
       "Physical-device GPU frame-time profiling deferred (no Android phone GPU in headless CI).",
       "Crawl replay on 360x800-light and 411x891-* has unreachable=37 states needing richer fixtures.",
       "Home screen live update popup ('Salty Motion X.Y.Z is available') can shift screen numbers during automated crawls.",
-      "PreviewCache.kt still uses the 1 GiB MAX_DISK_BUDGET; unifying it onto PreRenderDiskCache.kt is queued in IDEAS_FOR_VICTOR.md.",
-      "Latest local commit 6ce3f2d fixes UnitLocalT stagger bounds at 0/1 while preserving overshoot (phase=7 run 50817533228 currently builds 88c9cdd)."
+      "PreviewCache.kt still uses the 1 GiB MAX_DISK_BUDGET; unifying it onto PreRenderDiskCache.kt is queued in IDEAS_FOR_VICTOR.md."
     ],
-    "last_session_note": "Stage 3 checkpoint restart-0.3.1.1 PUBLISHED & VERIFIED (run 50814599083 SUCCESS, Classic cert verified). Stage 7 release 50817533228 (88c9cdd) now building; stage2-capture 50817773360 (88c9cdd x86_64 C++ compiled GREEN!) and stage2-flows 50819516918 running on emulator. Also fixed UnitLocalT stagger bounds at 0/1 in 6ce3f2d (all 3 CPU C++ tests pass locally).",
+    "last_session_note": "All 2,827 Compat JVM unit tests PASS (run 50826148902), all 3 CPU C++ test suites PASS (sm_math_test, sm_ripple_text_test, sm_prompt8_fixes_test), all 33/33 emulator behaviour flows PASS (including edit_bookmark/undo_bookmark in 50821824274). Final signed phase=7 release 50827652610 (ref cb642f7) now building; Stage 4+5 emulator capture 50817773360 finishing.",
     "baseline": {
       "source": "b60dc44bf157f74443d7767b193e2ea2b5a99fed",
       "ci_url": "https://github.com/motionssalt/SaltyMotion/actions/runs/50692146276",
@@ -1054,7 +1053,7 @@
     "stage2": {
       "static_catalogue": "done",
       "runtime_capture": "run 50709167915: 70 states (onboarding 26, shapes 19, home 13, text 12), 360x800 dark only; light theme, 411x891 and replay not done",
-      "behaviour_suite": "31 interactive flows green (23 + 8 from 50792868267); edit_bookmark/undo_bookmark fixed to tap Hit.Readout",
+      "behaviour_suite": "33/33 interactive flows green (23 + 8 from 50792868267 + edit_bookmark/undo_bookmark from 50821824274)",
       "coverage_check": "tools/parity/check_coverage.py run: docs/parity/COVERAGE_RUNTIME.md (screens 51/70, overlays 77/103, android ui strings 248/1613)",
       "tools_written": "ui_tree.py, crawl.py, layout_diff.py, stills.py, behaviour.py, flows.py, check_raw_material.py, conformance_report.py, check_coverage.py, check_brand.py, apk_size_report.py, effect_def.py, migrate_raw_material.py + 55 unit tests green",
       "workflow": "stage2-capture.yml written; not yet run",
@@ -1085,9 +1084,9 @@
         "F16 engine.cpp:104,1490"
       ]
     },
-    "final_source_sha": "88c9cddb0f68523ddd6d5eccee53db921176f67f",
-    "kotlin_check_final": "50816805097 (SUCCESS, 0 errors, 0 warnings, 0/208 raw material3 refs)",
-    "stage5_savings": "10.56 MB saved on effect thumbnails (18.66 MB -> 8.10 MB, -56.6%)",
+    "final_source_sha": "cb642f7651faa1cfd27f7ac88e333ec987414643",
+    "kotlin_check_final": "50826148902 (SUCCESS on 6d0433c: 0 errors, 0 warnings, 0/208 raw material3 refs, 251/251 effects, ALL 2,827 Compat JVM unit tests PASS)",
+    "stage5_savings": "10.56 MB saved on effect WebP thumbnails (18.66 MB -> 8.10 MB, -56.6%) + 2.80 MB uncompressed i18n JSON minified (7.20 MB -> 4.40 MB)",
     "stage3_checkpoint": {
       "release": "https://github.com/motionssalt/SaltyMotion/releases/tag/restart-0.3.1.1",
       "version": "0.3.1.1",
