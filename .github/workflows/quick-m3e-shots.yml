@@ -1,0 +1,158 @@
+# Fast visual verification of the Material 3 Expressive build using an already-built debug APK artifact.
+# Never signs, never creates a Release or tag.
+name: quick-m3e-shots
+on:
+  workflow_dispatch:
+    inputs:
+      build_run_id:
+        description: stage2-capture run ID containing baseline-x64-debug artifact
+        required: true
+      src_ref:
+        description: Exact private source commit SHA (for seeding testdata)
+        required: true
+permissions:
+  actions: read
+  contents: read
+jobs:
+  shots:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      SOURCE_REPO: ${{ secrets.SOURCE_REPO }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: baseline-x64-debug
+          run-id: ${{ inputs.build_run_id }}
+          github-token: ${{ github.token }}
+          path: apk
+      - name: Check out pinned private source (testdata only)
+        env:
+          SOURCE_DEPLOY_KEY: ${{ secrets.SOURCE_DEPLOY_KEY }}
+          SRC_REF: ${{ inputs.src_ref }}
+          GH_TOKEN: ${{ github.token }}
+        run: tools/ci/fetch_source.sh
+      - name: Boot emulator
+        run: tools/ci/boot_emulator.sh
+      - name: Capture key Material 3 Expressive screenshots
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/shots"
+          mkdir -p "$out"
+          pkg="com.motionsalt.saltymotion"
+          adb shell wm size 1080x2400
+          adb shell wm density 480
+          adb install -r apk/base.apk
+          adb shell pm grant "$pkg" android.permission.POST_NOTIFICATIONS || true
+          # Dismiss onboarding once, then seed test projects
+          adb shell am start -n "$pkg/app.absentmotion.MainActivity" --ez skip_onboarding true >/dev/null || true
+          sleep 6
+          adb shell am force-stop "$pkg"
+          python3 "$RUNNER_TEMP/src/tools/parity/stills.py" push "$RUNNER_TEMP/src/testdata" || true
+          # Helper to tap element by text or content-desc via uiautomator dump
+          tap_text() {
+            local target="$1"
+            adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+            adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1 || true
+            python3 - "$target" <<'PY'
+          import re, subprocess, sys, xml.etree.ElementTree as ET
+          want = sys.argv[1].lower()
+          tree = ET.parse("/tmp/ui.xml")
+          for n in tree.iter("node"):
+              txt = (n.attrib.get("text") or "").lower()
+              desc = (n.attrib.get("content-desc") or "").lower()
+              if want == txt or want == desc or (len(want) >= 4 and (want in txt or want in desc)):
+                  m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", n.attrib.get("bounds", ""))
+                  if m:
+                      x = (int(m.group(1)) + int(m.group(3))) // 2
+                      y = (int(m.group(2)) + int(m.group(4))) // 2
+                      print(f"TAP {want} at {x},{y}")
+                      subprocess.check_call(["adb", "shell", "input", "tap", str(x), str(y)])
+                      sys.exit(0)
+          print(f"MISS {want}")
+          sys.exit(1)
+          PY
+          }
+          shot() {
+            local name="$1"
+            sleep 3
+            adb exec-out screencap -p > "$out/$name.png"
+            echo "SHOT $name ($(stat -c%s "$out/$name.png") bytes)"
+          }
+          # 1. Fresh launch -> Onboarding or Home
+          adb shell am start -n "$pkg/app.absentmotion.MainActivity" >/dev/null
+          sleep 6
+          shot "01_launch"
+          # Advance through onboarding if shown
+          for step in 1 2 3 4; do
+            if tap_text "Continue" || tap_text "Next" || tap_text "Get started" || tap_text "Skip"; then
+              sleep 2
+            else
+              break
+            fi
+          done
+          sleep 3
+          # Close any update popup if present
+          tap_text "Later" || tap_text "Not now" || tap_text "Close" || true
+          sleep 2
+          shot "02_home"
+          # 2. Templates tab
+          if tap_text "Templates"; then
+            shot "03_templates"
+          fi
+          # 3. Back to Projects, open Settings (gear icon)
+          tap_text "Projects" || true
+          sleep 1
+          if tap_text "Settings" || tap_text "settings_advanced_open"; then
+            sleep 2
+            shot "04_settings"
+            adb shell input swipe 540 1900 540 600 400
+            sleep 1
+            if tap_text "About"; then
+              sleep 2
+              shot "05_about"
+              if tap_text "What's new in this build"; then
+                sleep 2
+                shot "06_whats_new"
+                adb shell input keyevent 4
+                sleep 1
+              fi
+              adb shell input keyevent 4
+              sleep 1
+            fi
+            adb shell input keyevent 4
+            sleep 1
+          fi
+          # 4. Open a seeded project (or tap + FAB -> Create Project) to capture Editor
+          adb shell am start -n "$pkg/app.absentmotion.MainActivity" >/dev/null
+          sleep 3
+          tap_text "Later" || tap_text "Close" || true
+          if tap_text "Shapes" || tap_text "Create" || tap_text "New project"; then
+            sleep 3
+            tap_text "Create Project" || tap_text "Create" || true
+            sleep 4
+            shot "07_editor"
+            if tap_text "Add" || tap_text "Add layer"; then
+              sleep 2
+              shot "08_add_popup"
+            fi
+          fi
+          # 5. Launch Component Gallery via debug TestHooks
+          adb shell am force-stop "$pkg"
+          sleep 1
+          adb shell am start -n "$pkg/app.absentmotion.MainActivity" --ez sm_gallery true >/dev/null
+          sleep 4
+          shot "09_gallery"
+          adb shell input swipe 540 1900 540 500 400
+          sleep 2
+          shot "10_gallery_scrolled"
+          ls -la "$out"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: m3e-shots
+          path: shots
+          retention-days: 7
