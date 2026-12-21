@@ -1124,3 +1124,21 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
   - `kotlin-check` `50896771242`: **SUCCESS** (0 errors, 0 warnings with `allWarningsAsErrors=true`, parity gates + full Compat JVM unit tests PASS).
   - `stage2-capture` `50896775128` (`budget_min=15`): running.
   - `restart-release` `50898279936` (`phase=8`): running.
+
+## 2026-12-21T21:58Z — Stage 3 & Stage 7 Verified Complete (`restart-0.8.6.1`)
+- **`stage2-capture` `50896775128` (`5a1895a`):** **SUCCESS**
+  - Golden stills vs Stage 4 (`50817773360`): **29/29 identical (0 diffs)**.
+  - Behaviour goldens vs Stage 4: `_determinism=True`, `effects=True`, `exports=True`.
+  - `effectcheck.json`: **251/251** checked (`245 ok/ok`, `6` expected `ok/empty`, **8/8 new SM effects `ok/ok`**, `0` failures).
+  - `logcat-errors.txt`: **0 bytes**.
+  - Exact 1:1 baseline-vs-M3E side-by-side conformance reports + PNGs committed under `docs/parity/conformance/` (`onboarding_language`, `settings_drawer`, `home`, `editor_shapes`, `editor_text`).
+- **`quick-m3e-shots` `50899589171` (`5a1895a`):** **SUCCESS** — captured 12 clean unblocked screenshots + UI trees including Onboarding Look, Templates, About, What's new in this build, New Project sheet, Add popup, and full-screen Component Gallery.
+- **`restart-release` `50898279936` (`5a1895a`):** **SUCCESS** — published **`restart-0.8.6.1`** (`https://github.com/motionssalt/SaltyMotion/releases/tag/restart-0.8.6.1`) with:
+  - `arm64-v8a`: `71,981,241 B` (`f54ee4266fc0ec48c55cabd19e6a3c413231803512416c6275552d3b301d9fb5`) + `.apk.zip`
+  - `armeabi-v7a`: `68,511,798 B` (`36d4c1a641427964e4d13f6a437f2b52e51dae963394ed27b61f0914371aa28f`) + `.apk.zip`
+  - `universal`: `82,955,305 B` (`90552ac18e60292a879829ab0f8b121c95da8bd91a1001339a7ee7b66f8d28d5`) + `.apk.zip`
+  - `SHA256SUMS.txt` + 6 side-by-side/gallery proof-of-work PNGs attached as release assets.
+- **`test-install` `50907675835` -> fixed ABI skip in `f198abb` -> `50908195107`:** **SUCCESS** on Android 14 (API 34) emulator (`x86_64,arm64-v8a`).
+  - Fresh installs (`arm64-v8a`, `universal`), upgrades `0.1.6.1 -> 0.8.6.1` (`arm64-v8a`, `universal`), upgrades `0.7.3.2 -> 0.8.6.1` (`arm64-v8a`, `universal`), streaming installs (`universal`, `arm64-v8a`), and smoke launch ALL returned **`Success`** (`versionCode=80080601 minSdk=26 targetSdk=37 versionName=0.8.6.1 signatures=v3:[e353a3f5]`).
+  - `armeabi-v7a` skipped only on the x86_64/arm64-only emulator (still built, signed, and published).
+- Marked **`S3` = `done`** and **`S7` = `done`** in `BUILD_STATE.json` and publishing final progress report **`report-2026-12-21-s12`**.

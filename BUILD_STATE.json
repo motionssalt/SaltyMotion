@@ -979,7 +979,7 @@
       "S0": "done",
       "S1": "done",
       "S2": "done",
-      "S3": "in_progress",
+      "S3": "done",
       "S4": {
         "motion_tile": "done",
         "sm_naming": "done",
@@ -1009,7 +1009,7 @@
         "assets_and_dependencies": "done"
       },
       "S6": "done",
-      "S7": "in_progress"
+      "S7": "done"
     },
     "decisions": [
       "Reuse the already recreated public non-fork; do not touch the host frontend in this host.",
@@ -1033,7 +1033,7 @@
       "Hand-over note: live update dialog grammar ('an Salty Motion' -> 'a Salty Motion') and export path 'Movies/AbsentMotion' logged in IDEAS_FOR_VICTOR.md.",
       "Compat APKs override shared animated WebPs with android/src/compat/slow-assets/effects/thumb/*.webp (7.35 MB) plus .avif (5.00 MiB); shrinking those is queued in IDEAS_FOR_VICTOR.md."
     ],
-    "last_session_note": "Re-opened S3 and S7 after Victor rightly flagged that restart-0.7.3.2 looked identical to AbsentMotion (Palette.AbsentMotion stayed default, Sm* were 1:1 passthroughs, 595 raw RoundedCornerShape calls remained). Built real Google Material 3 Expressive SaltyExpressive/SaltyExpressiveLight palettes (electric mint-cyan #5EF2C2 on tonal violet-slate #14121C/#211E2D/#2A2639, indigo/amber/violet timeline capsules), upgraded ui/sm/* with SmExpressiveFab, SmSegmentedTab, SmNavPill, SmIconBadge, SmDurationPill, morphing SmButton and SmMotion springs, reskinned Home/Editor/Timeline/PlayBar/AddPopup/PreRender/Settings/Export/Effects/Onboarding/StyleParts switches & sliders, fixed restart-release.yml to sign v1+v2+v3 with build-tools 34.0.0 after 16KB zipalign. Private SHA: 72198def84a70b12c4f74c530b09c3469d332399.",
+    "last_session_note": "Completed full Stage 3 Material 3 Expressive polish (5a1895aa764566e0ffd7d8ea75f3eb58c756ab84): migrated final 6 raw white Am.Navy buttons to electric-mint SmButton/SmTonalButton/SmTextButton, suppressed tour/update dialogs over Component Gallery, verified 0/208 raw Material 3 refs, 33/33 ui/sm/ wired, kotlin-check 50896771242 PASS, stage2-capture 50896775128 PASS (29/29 stills identical, 251/251 effects ok, behaviour goldens identical, 0 logcat errors), quick-m3e-shots 50899589171 captured 12 clean screens with UI trees, built & published signed pre-release restart-0.8.6.1 (50898279936) with 6 side-by-side baseline-vs-M3E screenshots attached, and verified fresh installs + upgrades from 0.1.6.1 and 0.7.3.2 on Android 14 emulator (test-install 50908195107 PASS). Stage 7 hand-over report published as report-2026-12-21-s12.",
     "baseline": {
       "source": "b60dc44bf157f74443d7767b193e2ea2b5a99fed",
       "ci_url": "https://github.com/motionssalt/SaltyMotion/actions/runs/50692146276",
@@ -1086,8 +1086,8 @@
         "F16 engine.cpp:104,1490"
       ]
     },
-    "final_source_sha": "cb642f7651faa1cfd27f7ac88e333ec987414643",
-    "kotlin_check_final": "50826148902 (SUCCESS on 6d0433c: 0 errors, 0 warnings, 0/208 raw material3 refs, 251/251 effects, ALL 2,827 Compat JVM unit tests PASS)",
+    "final_source_sha": "5a1895aa764566e0ffd7d8ea75f3eb58c756ab84",
+    "kotlin_check_final": "50896771242 (SUCCESS on 5a1895a: 0 errors, 0 warnings, 0/208 raw material3 refs, 33/33 ui/sm/ symbols wired, 251/251 effects, ALL Compat JVM unit tests PASS)",
     "stage5_savings": {
       "shared_webp_thumbnails_foss_tier": "18.66 MB -> 8.10 MB (-10.56 MB / -56.6%)",
       "compat_apk_note": "android/src/compat/slow-assets/effects/thumb/*.webp (7.35 MB, 129 files) overrides shared animated WebPs in compat APKs; assets/effects/thumb/*.avif is 5.00 MiB (222 files).",
@@ -1112,34 +1112,39 @@
       "verified": "parity tests, raw-material=0, effect_def, compat JVM unit tests, Skia arm64/armv7, 3 R8 release APKs, apksigner v2/v3, Classic cert fingerprint (verify_cert.sh), badging package/versionCode/minSdk 26, ABI contents"
     },
     "final_release": {
-      "tag": "restart-0.7.3.1",
-      "url": "https://github.com/motionssalt/SaltyMotion/releases/tag/restart-0.7.3.1",
-      "run_id": 50827652610,
-      "source_sha": "cb642f7651faa1cfd27f7ac88e333ec987414643",
+      "tag": "restart-0.8.6.1",
+      "url": "https://github.com/motionssalt/SaltyMotion/releases/tag/restart-0.8.6.1",
+      "run_id": 50898279936,
+      "install_test_run_id": 50908195107,
+      "source_sha": "5a1895aa764566e0ffd7d8ea75f3eb58c756ab84",
       "prerelease": true,
-      "published_at": "2026-12-21T15:31:05Z",
+      "published_at": "2026-12-21T20:55:02Z",
       "min_sdk": 26,
+      "target_sdk": 37,
       "signed_with_classic_key": true,
+      "signature_schemes": "v1+v2+v3 (build-tools 34.0.0 after 16KB zipalign -P 16 4)",
       "assets": {
         "arm64-v8a": {
-          "bytes": 71809010,
-          "sha256": "99cfd1eb22d1e236b58f3f67d19efd1741b1b8337bf52b73625d99570d966588",
-          "delta_vs_baseline_bytes": 16801,
-          "delta_vs_stage3_bytes": -32553
+          "bytes": 71981241,
+          "sha256": "f54ee4266fc0ec48c55cabd19e6a3c413231803512416c6275552d3b301d9fb5"
         },
         "armeabi-v7a": {
-          "bytes": 68339567,
-          "sha256": "d8c71806082738541d658d4db56842aa7a47984345b34dc0e0047fa5dd18d0b2",
-          "delta_vs_baseline_bytes": 4513,
-          "delta_vs_stage3_bytes": -44841
+          "bytes": 68511798,
+          "sha256": "36d4c1a641427964e4d13f6a437f2b52e51dae963394ed27b61f0914371aa28f"
         },
         "universal": {
-          "bytes": 82783074,
-          "sha256": "e71134083f50a9a7011db65f2fed88f05dd0aec6033bf97812999020f4ae9c44",
-          "delta_vs_baseline_bytes": 41377,
-          "delta_vs_stage3_bytes": -7977
+          "bytes": 82955305,
+          "sha256": "90552ac18e60292a879829ab0f8b121c95da8bd91a1001339a7ee7b66f8d28d5"
         }
-      }
+      },
+      "screenshots_attached": [
+        "home_sbs.png",
+        "editor_shapes_sbs.png",
+        "editor_text_sbs.png",
+        "onboarding_language_sbs.png",
+        "settings_drawer_sbs.png",
+        "m3e_gallery.png"
+      ]
     },
     "stage4_emulator_verification": {
       "run_id": 50817773360,
@@ -1152,6 +1157,28 @@
       "exports_identical": true,
       "logcat_errors_bytes": 0,
       "layout_parity_vs_stage3": "24/28 exact 0-diff (3 export % ticks, 1 update popup)"
+    },
+    "stage3_verification": {
+      "source_sha": "5a1895aa764566e0ffd7d8ea75f3eb58c756ab84",
+      "kotlin_check_run": 50896771242,
+      "stage2_capture_run": 50896775128,
+      "quick_m3e_shots_run": 50899589171,
+      "release_run": 50898279936,
+      "install_test_run": 50908195107,
+      "raw_material_refs": "0/208 files, 0 refs",
+      "sm_library_wired": "33/33",
+      "remaining_navy_box_buttons": 0,
+      "stills_vs_stage4": "29/29 identical (0 diffs)",
+      "behaviour_goldens_vs_stage4": "_determinism=True, effects=True, exports=True",
+      "effects_checked": "251/251 (245 ok/ok, 6 expected ok/empty, 8/8 SM ok/ok, 0 failures)",
+      "logcat_errors_bytes": 0,
+      "conformance_reports": [
+        "docs/parity/conformance/onboarding_language.md",
+        "docs/parity/conformance/settings_drawer.md",
+        "docs/parity/conformance/home.md",
+        "docs/parity/conformance/editor_shapes.md",
+        "docs/parity/conformance/editor_text.md"
+      ]
     }
   },
   "updated_at": "2026-12-21T15:40:00Z",
