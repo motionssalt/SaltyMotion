@@ -897,3 +897,7 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 - Run 50754897442: all 23 flows ok, invariants clean. Run 50754994655: stills and 243-effect table identical to run 50709167915; XML hash differed only by modifiedTime (now stripped).
 - media-f* (includes a video layer) still returns ok=false; media_images (same scene without video/audio) renders. So video rendering is uncovered on this emulator. Not yet root-caused further.
 - Baseline committed privately in docs/parity/baseline (5.5 MB).
+
+## 2026-12-21T09:55Z - Session 8
+- Run 50768675443: add effect, flip, fill-canvas and their undo flows all ok (43 flows in the private baseline).
+- First replays (50765458096, 50765461842): only 3-5 of 70 states matched, 59 unreachable. Hypothesis (unproven): selectors looked up once before the screen was drawn. reach() now retries and saves the failing screen. 411x891-dark (50765453921) failed only in the private push (concurrent pushes); push_private.sh retries more, with jitter. All three re-dispatched.
