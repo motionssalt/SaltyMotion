@@ -17,3 +17,10 @@ Per Prompt 8 ("No invented UI"), upstream behaviour was kept faithful during the
 
 5. **Seed fixtures for deeper `replay` reachability**:
    - `360x800-light` and `411x891-*` crawl replays hit `unreachable=37` mostly on states requiring populated project fixtures or specific scroll offsets. Expanding `stills.py`/`flows.py` fixtures lets replay verify those remaining panels across phone sizes and themes.
+4. **Shrink `compat` APK thumbnails (`slow-assets` + `.avif`)**:
+   - The Stage 5 WebP shrink (`-10.56 MB`) applied to `shared/assets/effects/thumb/*.webp` (used by `foss`), while the released `compat` APKs override all 129 animated WebPs with `android/src/compat/slow-assets/effects/thumb/*.webp` (7.35 MB) plus 222 `.avif` hero thumbnails (5.00 MiB).
+   - Tightening `slow-assets` dimensions/quality and re-evaluating whether `.avif` hero previews need to ship inside the APK could yield multi-MB real savings on `compat` APKs.
+5. **Update-dialog grammar polish**:
+   - The live update notice currently reads `"This copy did not come from an Salty Motion GitHub release"` (`an` -> `a`).
+6. **Optional export folder name migration**:
+   - Export confirmation still reports `"Movies/AbsentMotion"` (kept unchanged for compatibility with existing user export folders).

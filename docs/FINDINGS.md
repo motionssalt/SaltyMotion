@@ -1051,3 +1051,27 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
   - **`kotlin-check` `50826148902` (`6d0433c`, `max_raw_material=0`, `run_unit_tests=true`): SUCCESS!** (`OK: testCompatDebugUnitTest passed`, 0 errors, 0 warnings, 0/208 raw material3, 251/251 effects, 56/56 parity tests.)
 - **Asset polish (`cb642f7`):** Minified `shared/assets/effects/i18n/*.json` (`7.20 MB -> 4.40 MB`, saved `2.80 MB` uncompressed).
 - **Final signed release dispatched:** `restart-release.yml` run `50827652610` (`phase=7`, `ref=cb642f7651faa1cfd27f7ac88e333ec987414643`).
+
+## 2026-12-21T15:40Z — Stage 7 Hand-Over Complete: `restart-0.7.3.1` verified + `50817773360` verified + `slow-assets` APK size discovery
+
+- **Final signed release `restart-0.7.3.1` (`restart-release.yml` run `50827652610`, source `cb642f7`): SUCCESS!**
+  - URL: `https://github.com/motionssalt/SaltyMotion/releases/tag/restart-0.7.3.1`
+  - Verified all 3 APKs download & match `SHA256SUMS.txt` byte-for-byte:
+    - `SaltyMotion-0.7.3.1-arm64-v8a.apk`: `71,809,010` B (68.48 MiB), sha256 `99cfd1eb22d1e236b58f3f67d19efd1741b1b8337bf52b73625d99570d966588`
+    - `SaltyMotion-0.7.3.1-armeabi-v7a.apk`: `68,339,567` B (65.17 MiB), sha256 `d8c71806082738541d658d4db56842aa7a47984345b34dc0e0047fa5dd18d0b2`
+    - `SaltyMotion-0.7.3.1-universal.apk`: `82,783,074` B (78.95 MiB), sha256 `e71134083f50a9a7011db65f2fed88f05dd0aec6033bf97812999020f4ae9c44`
+  - All CI steps passed including `Gates, unit tests and native release build` and `Sign and verify APKs against Classic certificate`.
+- **Stage 5 APK size verification discovery (`tools/parity/apk_size_report.py` on real APKs):**
+  - Final `compat` APKs vs baseline `restart-0.1.6.1`: `arm64-v8a` `+16.8 KiB` (`-32.6 KiB` vs Stage 3), `armeabi-v7a` `+4.5 KiB` (`-44.8 KiB` vs Stage 3), `universal` `+41.4 KiB` (`-8.0 KiB` vs Stage 3).
+  - Root cause why the `-10.56 MB` shrink in `shared/assets/effects/thumb/*.webp` (`a99ed78`) did not reduce `compat` APK size by ~10 MB: `android/src/compat/slow-assets/effects/thumb/*.webp` (129 12 fps copies, **7.35 MB**) **overrides** `shared/assets/effects/thumb/*.webp` in `compat` APKs, and `assets/effects/thumb/*.avif` accounts for another **5.00 MiB** (222 files).
+  - Recorded accurately in `docs/performance/APK_SIZE_BREAKDOWN.md`, `docs/performance/STAGE5_RESULTS.md`, and `docs/parity/IDEAS_FOR_VICTOR.md`.
+- **Stage 4+5 emulator capture `50817773360` (`88c9cdd` x86_64 debug): SUCCESS, verified against Stage 3 (`50794534959`):**
+  - Golden stills: **29/29 byte-for-byte identical (0 diffs)** vs Stage 3 (`21/25` vs Stage 2 `50709167915`; only `media-f0..f80` differed due to earlier `file://` fixture fix).
+  - `behaviour_goldens.json`: `_determinism` OK, `exports` identical (`same=True`).
+  - `effectcheck.json`: **251/251 checked**, 245 `ok/ok`, 6 expected `ok/empty` (backdrop/displacement effects), **all 8 new SM effects `ok/ok`**.
+  - `logcat-errors.txt`: empty (0 bytes).
+  - Layout parity (`layout_diff.py`): **24/28** exact 0-diff matches (remaining 4: 3 export `%` ticks + 1 update popup).
+  - Saved in `docs/parity/STAGE4_VERIFICATION.md`.
+- **Private repo parity tests re-run locally:** 56 tests in `0.051s`, `OK (skipped=1)`.
+- **All workflows confirmed manual-only (`workflow_dispatch`):** docs-only pushes do not trigger APK builds.
+- **Stage 7 (`S7`) marked `done` in `BUILD_STATE.json`.** Publishing final progress report pre-release next.

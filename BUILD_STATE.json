@@ -1009,7 +1009,7 @@
         "assets_and_dependencies": "done"
       },
       "S6": "done",
-      "S7": "in_progress"
+      "S7": "done"
     },
     "decisions": [
       "Reuse the already recreated public non-fork; do not touch the host frontend in this host.",
@@ -1029,9 +1029,11 @@
       "Physical-device GPU frame-time profiling deferred (no Android phone GPU in headless CI).",
       "Crawl replay on 360x800-light and 411x891-* has unreachable=37 states needing richer fixtures.",
       "Home screen live update popup ('Salty Motion X.Y.Z is available') can shift screen numbers during automated crawls.",
-      "PreviewCache.kt still uses the 1 GiB MAX_DISK_BUDGET; unifying it onto PreRenderDiskCache.kt is queued in IDEAS_FOR_VICTOR.md."
+      "PreviewCache.kt still uses the 1 GiB MAX_DISK_BUDGET; unifying it onto PreRenderDiskCache.kt is queued in IDEAS_FOR_VICTOR.md.",
+      "Hand-over note: live update dialog grammar ('an Salty Motion' -> 'a Salty Motion') and export path 'Movies/AbsentMotion' logged in IDEAS_FOR_VICTOR.md.",
+      "Compat APKs override shared animated WebPs with android/src/compat/slow-assets/effects/thumb/*.webp (7.35 MB) plus .avif (5.00 MiB); shrinking those is queued in IDEAS_FOR_VICTOR.md."
     ],
-    "last_session_note": "All 2,827 Compat JVM unit tests PASS (run 50826148902), all 3 CPU C++ test suites PASS (sm_math_test, sm_ripple_text_test, sm_prompt8_fixes_test), all 33/33 emulator behaviour flows PASS (including edit_bookmark/undo_bookmark in 50821824274). Final signed phase=7 release 50827652610 (ref cb642f7) now building; Stage 4+5 emulator capture 50817773360 finishing.",
+    "last_session_note": "ALL STAGES S0-S7 COMPLETE (GPU/Skia-diff sub-items transparently deferred for lack of physical device GPU). Final signed pre-release restart-0.7.3.1 (run 50827652610, source cb642f7) verified (all 3 APKs SHA-256 match, Classic key). Emulator run 50817773360 verified: 29/29 stills byte-identical to Stage 3, 251/251 effects (8/8 SM ok/ok), exports identical, 0 logcat errors, 24/28 exact 0-diff layout parity. Compat APK size honestly measured: +4.5 to +41.4 KiB vs baseline (-8 to -44.8 KiB vs Stage 3); documented why -10.56 MB shared WebP shrink applies to foss while compat overrides with slow-assets (7.35 MB).",
     "baseline": {
       "source": "b60dc44bf157f74443d7767b193e2ea2b5a99fed",
       "ci_url": "https://github.com/motionssalt/SaltyMotion/actions/runs/50692146276",
@@ -1086,7 +1088,16 @@
     },
     "final_source_sha": "cb642f7651faa1cfd27f7ac88e333ec987414643",
     "kotlin_check_final": "50826148902 (SUCCESS on 6d0433c: 0 errors, 0 warnings, 0/208 raw material3 refs, 251/251 effects, ALL 2,827 Compat JVM unit tests PASS)",
-    "stage5_savings": "10.56 MB saved on effect WebP thumbnails (18.66 MB -> 8.10 MB, -56.6%) + 2.80 MB uncompressed i18n JSON minified (7.20 MB -> 4.40 MB)",
+    "stage5_savings": {
+      "shared_webp_thumbnails_foss_tier": "18.66 MB -> 8.10 MB (-10.56 MB / -56.6%)",
+      "compat_apk_note": "android/src/compat/slow-assets/effects/thumb/*.webp (7.35 MB, 129 files) overrides shared animated WebPs in compat APKs; assets/effects/thumb/*.avif is 5.00 MiB (222 files).",
+      "i18n_json_uncompressed": "7.20 MB -> 4.40 MB (-2.80 MB uncompressed; -4.4 KiB compressed in APK)",
+      "compat_arm64_final_vs_baseline": "+16.8 KiB (-32.6 KiB vs Stage 3)",
+      "compat_armv7_final_vs_baseline": "+4.5 KiB (-44.8 KiB vs Stage 3)",
+      "compat_universal_final_vs_baseline": "+41.4 KiB (-8.0 KiB vs Stage 3)",
+      "r8_full_mode": true,
+      "debug_symbol_level": "NONE"
+    },
     "stage3_checkpoint": {
       "release": "https://github.com/motionssalt/SaltyMotion/releases/tag/restart-0.3.1.1",
       "version": "0.3.1.1",
@@ -1099,9 +1110,51 @@
         "armeabi-v7a": 68384408
       },
       "verified": "parity tests, raw-material=0, effect_def, compat JVM unit tests, Skia arm64/armv7, 3 R8 release APKs, apksigner v2/v3, Classic cert fingerprint (verify_cert.sh), badging package/versionCode/minSdk 26, ABI contents"
+    },
+    "final_release": {
+      "tag": "restart-0.7.3.1",
+      "url": "https://github.com/motionssalt/SaltyMotion/releases/tag/restart-0.7.3.1",
+      "run_id": 50827652610,
+      "source_sha": "cb642f7651faa1cfd27f7ac88e333ec987414643",
+      "prerelease": true,
+      "published_at": "2026-12-21T15:31:05Z",
+      "min_sdk": 26,
+      "signed_with_classic_key": true,
+      "assets": {
+        "arm64-v8a": {
+          "bytes": 71809010,
+          "sha256": "99cfd1eb22d1e236b58f3f67d19efd1741b1b8337bf52b73625d99570d966588",
+          "delta_vs_baseline_bytes": 16801,
+          "delta_vs_stage3_bytes": -32553
+        },
+        "armeabi-v7a": {
+          "bytes": 68339567,
+          "sha256": "d8c71806082738541d658d4db56842aa7a47984345b34dc0e0047fa5dd18d0b2",
+          "delta_vs_baseline_bytes": 4513,
+          "delta_vs_stage3_bytes": -44841
+        },
+        "universal": {
+          "bytes": 82783074,
+          "sha256": "e71134083f50a9a7011db65f2fed88f05dd0aec6033bf97812999020f4ae9c44",
+          "delta_vs_baseline_bytes": 41377,
+          "delta_vs_stage3_bytes": -7977
+        }
+      }
+    },
+    "stage4_emulator_verification": {
+      "run_id": 50817773360,
+      "source_sha": "88c9cdd",
+      "stills_vs_stage3": "29/29 identical (0 diffs)",
+      "effects_checked": 251,
+      "effects_render_ok": 245,
+      "effects_expected_empty": 6,
+      "sm_effects_ok": 8,
+      "exports_identical": true,
+      "logcat_errors_bytes": 0,
+      "layout_parity_vs_stage3": "24/28 exact 0-diff (3 export % ticks, 1 update popup)"
     }
   },
-  "updated_at": "2026-12-21T11:49:49Z",
+  "updated_at": "2026-12-21T15:40:00Z",
   "stage3_progress": {
     "material3_version": "1.5.0",
     "kotlin_check_ui_sm_run": 50792386955,
@@ -1115,14 +1168,5 @@
     "commit_3_smtheme_root_sha": "4e9641509520418739c220f68c81a1c17d128f69",
     "commit_3_kotlin_check_run": 50794029729
   },
-  "active_ci_runs": {
-    "kotlin_check_commit3": 50794029729,
-    "stage2_goldens_media_fix": 50792636794,
-    "stage2_new_flows": 50792868267,
-    "stage2_replays": [
-      50789672004,
-      50789682774,
-      50789693953
-    ]
-  }
+  "active_ci_runs": {}
 }
