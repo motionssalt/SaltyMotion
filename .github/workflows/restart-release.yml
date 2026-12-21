@@ -58,7 +58,7 @@ jobs:
           unzip -q "$sdk_dir/tools.zip" -d "$sdk_dir"
           sdk="$sdk_dir/cmdline-tools/bin/sdkmanager"
           yes | "$sdk" --sdk_root="$ANDROID_HOME" --licenses >> "$RUNNER_TEMP/sdk.log" 2>&1
-          "$sdk" --sdk_root="$ANDROID_HOME" --channel=3 'platform-tools' 'platforms;android-37.0' 'build-tools;37.0.0' 'cmake;3.31.6' 'ndk;30.0.16248370' >> "$RUNNER_TEMP/sdk.log" 2>&1 || { tail -n 15 "$RUNNER_TEMP/sdk.log"; exit 1; }
+          "$sdk" --sdk_root="$ANDROID_HOME" --channel=3 'platform-tools' 'platforms;android-37.0' 'build-tools;37.0.0' 'build-tools;34.0.0' 'cmake;3.31.6' 'ndk;30.0.16248370' >> "$RUNNER_TEMP/sdk.log" 2>&1 || { tail -n 15 "$RUNNER_TEMP/sdk.log"; exit 1; }
       - name: Gates, unit tests and native release build
         run: tools/ci/restart_release.sh
       - name: Sign and verify APKs against Classic certificate
@@ -75,14 +75,18 @@ jobs:
           trap 'rm -f "$ks"' EXIT
           printf '%s' "$KEYSTORE_B64" | base64 -d > "$ks"
           tool="$ANDROID_HOME/build-tools/37.0.0"
-          mkdir -p "$RUNNER_TEMP/dist"
+          sign_tool="$ANDROID_HOME/build-tools/34.0.0"
+          mkdir -p "$RUNNER_TEMP/dist" "$RUNNER_TEMP/aligned"
           code=$((80000000 + SM_PHASE * 10000 + GITHUB_RUN_NUMBER * 100 + GITHUB_RUN_ATTEMPT))
           version="0.${SM_PHASE}.${GITHUB_RUN_NUMBER}.${GITHUB_RUN_ATTEMPT}"
           for abi in universal arm64-v8a armeabi-v7a; do
+            aligned="$RUNNER_TEMP/aligned/$abi.apk"
             apk="$RUNNER_TEMP/dist/SaltyMotion-$version-$abi.apk"
-            "$tool/apksigner" sign --ks "$ks" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KS_PASS --key-pass env:KEY_PASS \
-              --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled true --v4-signing-enabled false \
-              --out "$apk" "$RUNNER_TEMP/unsigned/$abi.apk" > "$RUNNER_TEMP/sign.log" 2>&1 || { echo 'APK signing failed'; exit 1; }
+            "$tool/zipalign" -f -P 16 4 "$RUNNER_TEMP/unsigned/$abi.apk" "$aligned"
+            "$sign_tool/apksigner" sign --ks "$ks" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KS_PASS --key-pass env:KEY_PASS \
+              --min-sdk-version 26 --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --v4-signing-enabled false \
+              --out "$apk" "$aligned" > "$RUNNER_TEMP/sign.log" 2>&1 || { echo 'APK signing failed'; exit 1; }
+            "$tool/zipalign" -c -P 16 4 "$apk" >/dev/null
             ls -l "$RUNNER_TEMP/unsigned/$abi.apk" "$apk" | awk '{print $5, $9}'
             badging=$("$tool/aapt2" dump badging "$apk" 2>> "$RUNNER_TEMP/sign.log" || true)
             want="package: name='com.motionsalt.saltymotion' versionCode='$code' versionName='$version'"
@@ -103,7 +107,7 @@ jobs:
             echo "OK: $abi package, sdk and ABI checks"
           done
           tools/ci/verify_cert.sh "$RUNNER_TEMP"/dist/*.apk
-          (cd "$RUNNER_TEMP/dist" && sha256sum *.apk > SHA256SUMS.txt)
+          (cd "$RUNNER_TEMP/dist" && for f in *.apk; do python3 -c "import zipfile,sys; z=zipfile.ZipFile(sys.argv[1]+'.zip','w',zipfile.ZIP_STORED); z.write(sys.argv[1],sys.argv[1]); z.close()" "$f"; done && sha256sum *.apk *.apk.zip > SHA256SUMS.txt)
       - name: Store test log and R8 mappings privately
         if: always()
         env:
@@ -131,4 +135,4 @@ jobs:
           gh release create "$tag" --repo "$GITHUB_REPOSITORY" --prerelease --target "$GITHUB_SHA" \
             --title "Salty Motion $version — $TITLE" \
             --notes "$NOTES Source revision: $(cat "$RUNNER_TEMP/source_sha")." \
-            "$RUNNER_TEMP"/dist/*.apk "$RUNNER_TEMP/dist/SHA256SUMS.txt"
+            "$RUNNER_TEMP"/dist/*.apk "$RUNNER_TEMP"/dist/*.apk.zip "$RUNNER_TEMP/dist/SHA256SUMS.txt"

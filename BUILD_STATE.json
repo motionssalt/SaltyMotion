@@ -979,7 +979,7 @@
       "S0": "done",
       "S1": "done",
       "S2": "done",
-      "S3": "done",
+      "S3": "in_progress",
       "S4": {
         "motion_tile": "done",
         "sm_naming": "done",
@@ -1009,7 +1009,7 @@
         "assets_and_dependencies": "done"
       },
       "S6": "done",
-      "S7": "done"
+      "S7": "in_progress"
     },
     "decisions": [
       "Reuse the already recreated public non-fork; do not touch the host frontend in this host.",
@@ -1033,7 +1033,7 @@
       "Hand-over note: live update dialog grammar ('an Salty Motion' -> 'a Salty Motion') and export path 'Movies/AbsentMotion' logged in IDEAS_FOR_VICTOR.md.",
       "Compat APKs override shared animated WebPs with android/src/compat/slow-assets/effects/thumb/*.webp (7.35 MB) plus .avif (5.00 MiB); shrinking those is queued in IDEAS_FOR_VICTOR.md."
     ],
-    "last_session_note": "ALL STAGES S0-S7 COMPLETE (GPU/Skia-diff sub-items transparently deferred for lack of physical device GPU). Final signed pre-release restart-0.7.3.1 (run 50827652610, source cb642f7) verified (all 3 APKs SHA-256 match, Classic key). Emulator run 50817773360 verified: 29/29 stills byte-identical to Stage 3, 251/251 effects (8/8 SM ok/ok), exports identical, 0 logcat errors, 24/28 exact 0-diff layout parity. Compat APK size honestly measured: +4.5 to +41.4 KiB vs baseline (-8 to -44.8 KiB vs Stage 3); documented why -10.56 MB shared WebP shrink applies to foss while compat overrides with slow-assets (7.35 MB).",
+    "last_session_note": "Re-opened S3 and S7 after Victor rightly flagged that restart-0.7.3.2 looked identical to AbsentMotion (Palette.AbsentMotion stayed default, Sm* were 1:1 passthroughs, 595 raw RoundedCornerShape calls remained). Built real Google Material 3 Expressive SaltyExpressive/SaltyExpressiveLight palettes (electric mint-cyan #5EF2C2 on tonal violet-slate #14121C/#211E2D/#2A2639, indigo/amber/violet timeline capsules), upgraded ui/sm/* with SmExpressiveFab, SmSegmentedTab, SmNavPill, SmIconBadge, SmDurationPill, morphing SmButton and SmMotion springs, reskinned Home/Editor/Timeline/PlayBar/AddPopup/PreRender/Settings/Export/Effects/Onboarding/StyleParts switches & sliders, fixed restart-release.yml to sign v1+v2+v3 with build-tools 34.0.0 after 16KB zipalign. Private SHA: 72198def84a70b12c4f74c530b09c3469d332399.",
     "baseline": {
       "source": "b60dc44bf157f74443d7767b193e2ea2b5a99fed",
       "ci_url": "https://github.com/motionssalt/SaltyMotion/actions/runs/50692146276",
