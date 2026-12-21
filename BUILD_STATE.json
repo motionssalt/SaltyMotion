@@ -1086,7 +1086,7 @@
       ]
     }
   },
-  "updated_at": "2026-12-21T11:44:50Z",
+  "updated_at": "2026-12-21T11:49:49Z",
   "stage3_progress": {
     "material3_version": "1.5.0",
     "kotlin_check_ui_sm_run": 50792386955,
@@ -1094,10 +1094,14 @@
     "commit_1_brand_rename_sha": "af76cc661e3ca02ce98b925c66f004a161d3d020",
     "commit_2_raw_material_zero_sha": "4aa51b3c07b97a348300834ec858ff590150b733",
     "raw_material_refs_remaining": 0,
-    "kotlin_check_migrated_run": 50793188334
+    "kotlin_check_migrated_run": 50793188334,
+    "commit_2_kotlin_check_run": 50793643405,
+    "commit_2_kotlin_check_conclusion": "success",
+    "commit_3_smtheme_root_sha": "4e9641509520418739c220f68c81a1c17d128f69",
+    "commit_3_kotlin_check_run": 50794029729
   },
   "active_ci_runs": {
-    "kotlin_check_migrated": 50793188334,
+    "kotlin_check_commit3": 50794029729,
     "stage2_goldens_media_fix": 50792636794,
     "stage2_new_flows": 50792868267,
     "stage2_replays": [
