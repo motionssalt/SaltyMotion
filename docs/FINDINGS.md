@@ -891,3 +891,9 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 - Run 50717452894: taps work; goldens differed only by modifiedTime.
 - Run 50718239113: VACUOUS PASS caught. Every flow hashed equal although "Circle 1" was visibly added: the find matched projects/versions/<id>/*.xml (snapshot taken at open). Fixed: read only projects/<id>.xml, press Home to flush the save, and DIFFER invariants fail any add flow that leaves the project unchanged. Lesson: every golden needs a proof that it can differ.
 - Decision: flows are a separate workflow from the crawl (short iterations, no concurrency block).
+
+## 2026-12-21T09:00Z - Session 7: baseline goldens established
+- Run 50720272393: undo_redo "differs" was upstream's random fill colour (EditorActions.randomColor), not an undo bug. Cross-run goldens mask fillColor/path-stroke colour only; undo/delete/reopen are checked inside one run with mark/changed/expect.
+- Run 50754897442: all 23 flows ok, invariants clean. Run 50754994655: stills and 243-effect table identical to run 50709167915; XML hash differed only by modifiedTime (now stripped).
+- media-f* (includes a video layer) still returns ok=false; media_images (same scene without video/audio) renders. So video rendering is uncovered on this emulator. Not yet root-caused further.
+- Baseline committed privately in docs/parity/baseline (5.5 MB).

@@ -1020,14 +1020,16 @@
    "Stage 2 capture design: label-based crawler (tools/parity/crawl.py) discovers screens depth-first through the real input path on an x86_64 foss DEBUG build (upstream debug hooks give scene loading via intent extras xml/frame/still/select/openexport/openeffects; onboarding=done skips first run); replay mode re-reaches each recorded path on other sizes/themes. Golden stills via upstream's own `still` hook (tools/parity/stills.py). Layout gate = tools/parity/layout_diff.py (8 dp / 15 percent, exceptions file). All unit-tested without an emulator.",
    "Storage permissions: compat manifest keeps upstream READ_EXTERNAL_STORAGE (maxSdk 32) and WRITE_EXTERNAL_STORAGE (maxSdk 28) only; no broad MANAGE_EXTERNAL_STORAGE. Kept for behavioural parity on Android 8-12 where SAF-only import would change behaviour; flagged in IDEAS_FOR_VICTOR for later.",
    "S1 done: baseline = upstream v5.6.0 compat tier, renamed only. NOT yet verified by running on a device: Stage 2 stills/crawl are the first runtime check.",
-   "2026-12-21: visible AbsentMotion branding in baseline UI is renamed as a separate listed commit at the start of Stage 3 (not before the baseline capture completes); logged as a brand-text exception in layout_diff."
+   "2026-12-21: visible AbsentMotion branding in baseline UI is renamed as a separate listed commit at the start of Stage 3 (not before the baseline capture completes); logged as a brand-text exception in layout_diff.",
+   "Flow goldens mask only the random new-shape fill/stroke colours (upstream randomColor); undo is proven within one run on unmasked XML."
   ],
   "known_issues": [
-   "Baseline runtime behaviour proven only by 20/24 golden stills so far; no interactive flows yet.",
-   "media-f* stills fail (scene not pushed).",
-   "Baseline UI still carries AbsentMotion brand text (see FINDINGS 2026-12-21T01:50Z)."
+   "Video layer stills fail on the API 34 swiftshader emulator (media-f*): video decode/render has NO golden coverage yet.",
+   "Crawl covers one size/theme; editor_styles/audit/easing roots added no states.",
+   "No flows yet for split/trim, markers, graph editor, pen, masks, media import, video export.",
+   "Baseline UI still carries AbsentMotion brand text (to change at start of Stage 3)."
   ],
-  "last_session_note": "Session 5: read run 50696179908 (28 states, home only). Fixed crawler (dialogs, scene path, root order, per-root budget). Re-dispatched stage2-capture with the cached APK. Next: read the new run, fix media stills, write the behaviour flow suite and CATALOGUE.md.",
+  "last_session_note": "Session 7: flows + goldens green and committed as baseline; edit/undo flows added. Next: read that run, add split/marker/graph/pen/mask/export flows, replay crawl at 411x891 and light, catalogue coverage, then Stage 3.",
   "baseline": {
    "source": "b60dc44bf157f74443d7767b193e2ea2b5a99fed",
    "ci_url": "https://github.com/motionssalt/SaltyMotion/actions/runs/50692146276",
@@ -1048,13 +1050,13 @@
   },
   "stage2": {
    "static_catalogue": "done",
-   "runtime_capture": "run 50696179908 read: 28 states, editor not explored; crawler fixed (private 1d789c561); re-run dispatched",
-   "behaviour_suite": "stills only so far; interactive flows not written",
+   "runtime_capture": "run 50709167915: 70 states (onboarding 26, shapes 19, home 13, text 12), 360x800 dark only; light theme, 411x891 and replay not done",
+   "behaviour_suite": "23 interactive flows green with invariants (run 50754897442); engine stills 24/28 and 243-effect table reproducible across runs (50754994655, 50709167915); baseline committed private docs/parity/baseline",
    "coverage_check": "static counts only",
    "tools_written": "ui_tree.py, crawl.py, layout_diff.py, stills.py + 13 unit tests green (private 26ba92c49)",
    "workflow": "stage2-capture.yml written; not yet run",
    "capture_run": "50696179908 (after crawler fixes, source fa287b8a4); first run 50688281296 found 12 states only",
-   "golden_stills": "20/24 ok, media scene failing (unresolved)"
+   "golden_stills": "media_images ok; media (video layer) fails on emulator"
   },
   "stage2_source_sha": "26ba92c4961394f182852f13fff47bbaecf11c4c"
  }
