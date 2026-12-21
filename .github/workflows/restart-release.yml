@@ -56,7 +56,7 @@ jobs:
           unzip -q "$sdk_dir/tools.zip" -d "$sdk_dir"
           sdk="$sdk_dir/cmdline-tools/bin/sdkmanager"
           yes | "$sdk" --sdk_root="$ANDROID_HOME" --licenses >> "$RUNNER_TEMP/sdk.log" 2>&1
-          "$sdk" --sdk_root="$ANDROID_HOME" --channel=3 'platform-tools' 'platforms;android-37.0' 'build-tools;37.0.0' 'build-tools;34.0.0' 'cmake;3.31.6' 'ndk;30.0.16248370' >> "$RUNNER_TEMP/sdk.log" 2>&1 || { tail -n 15 "$RUNNER_TEMP/sdk.log"; exit 1; }
+          "$sdk" --sdk_root="$ANDROID_HOME" --channel=3 'platform-tools' 'platforms;android-37.0' 'build-tools;37.0.0' 'cmake;3.31.6' 'ndk;30.0.16248370' >> "$RUNNER_TEMP/sdk.log" 2>&1 || { tail -n 15 "$RUNNER_TEMP/sdk.log"; exit 1; }
       - name: Gates, unit tests and native release build
         run: tools/ci/restart_release.sh
       - name: Sign and verify APKs against Classic certificate
@@ -73,7 +73,7 @@ jobs:
           trap 'rm -f "$ks"' EXIT
           printf '%s' "$KEYSTORE_B64" | base64 -d > "$ks"
           tool="$ANDROID_HOME/build-tools/37.0.0"
-          sign_tool="$ANDROID_HOME/build-tools/34.0.0"
+          sign_tool="$ANDROID_HOME/build-tools/37.0.0"
           mkdir -p "$RUNNER_TEMP/dist" "$RUNNER_TEMP/aligned"
           code=$((80000000 + SM_PHASE * 10000 + GITHUB_RUN_NUMBER * 100 + GITHUB_RUN_ATTEMPT))
           version="0.${SM_PHASE}.${GITHUB_RUN_NUMBER}.${GITHUB_RUN_ATTEMPT}"

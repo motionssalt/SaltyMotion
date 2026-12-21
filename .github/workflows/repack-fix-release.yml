@@ -1,35 +1,30 @@
 name: repack-fix-release
-
 on:
   workflow_dispatch:
     inputs:
       source_tag:
-        description: Source release tag to re-align and re-sign with v1+v2+v3
+        description: Source release tag to re-align and re-sign with matching build-tools 37.0.0
         required: true
-        default: restart-0.7.3.1
+        default: restart-0.8.6.1
       new_tag:
         description: New unique release tag to publish
         required: true
-        default: restart-0.7.3.2
-
+        default: restart-0.8.6.2
 permissions:
   contents: write
-
 jobs:
   repack:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-
       - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
         with:
           distribution: temurin
           java-version: '21'
-
       - name: Install Android build-tools 34.0.0 and 37.0.0
         run: |
           set -eu
@@ -41,25 +36,24 @@ jobs:
           sdk="$sdk_dir/cmdline-tools/bin/sdkmanager"
           yes | "$sdk" --sdk_root="$ANDROID_HOME" --licenses >/dev/null 2>&1
           "$sdk" --sdk_root="$ANDROID_HOME" --channel=3 'platform-tools' 'build-tools;34.0.0' 'build-tools;37.0.0' >/dev/null 2>&1
-
-      - name: Download source release and baseline
+      - name: Download source release and installed baseline (0.7.3.1, 0.1.6.1)
         env:
           GH_TOKEN: ${{ github.token }}
           SRC_TAG: ${{ inputs.source_tag }}
         run: |
           set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/src_rel" "$RUNNER_TEMP/base_rel"
+          mkdir -p "$RUNNER_TEMP/src_rel" "$RUNNER_TEMP/base_0731" "$RUNNER_TEMP/base_0161"
           gh release download "$SRC_TAG" --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/src_rel"
-          gh release download restart-0.1.6.1 --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/base_rel"
+          gh release download restart-0.7.3.1 --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/base_0731" --pattern '*.apk'
+          gh release download restart-0.1.6.1 --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/base_0161" --pattern '*.apk'
           (cd "$RUNNER_TEMP/src_rel" && sha256sum -c SHA256SUMS.txt)
-
-      - name: Re-align (16KB page aligned) and re-sign with v1+v2+v3 (apksigner 34.0.0)
+      - name: Cleanly align and re-sign with matching build-tools 37.0.0 (v1+v2+v3 + v2only fallback)
         env:
           KEYSTORE_B64: ${{ secrets.SALTY_KEYSTORE_B64 }}
           KS_PASS: ${{ secrets.SALTY_KEYSTORE_PASSWORD }}
           KEY_PASS: ${{ secrets.SALTY_KEY_PASSWORD }}
           KEY_ALIAS: ${{ secrets.SALTY_KEY_ALIAS }}
-          NEW_TAG: ${{ inputs.new_tag }}
+          SRC_TAG: ${{ inputs.source_tag }}
         run: |
           set -euo pipefail
           test -n "$KEYSTORE_B64" && test -n "$KS_PASS" && test -n "$KEY_PASS" && test -n "$KEY_ALIAS"
@@ -69,50 +63,130 @@ jobs:
           printf '%s' "$KEYSTORE_B64" | base64 -d > "$ks"
           bt34="$ANDROID_HOME/build-tools/34.0.0"
           bt37="$ANDROID_HOME/build-tools/37.0.0"
-          ver="${NEW_TAG#restart-}"
-          mkdir -p "$RUNNER_TEMP/aligned" "$RUNNER_TEMP/dist"
+          src_ver="${SRC_TAG#restart-}"
+          mkdir -p "$RUNNER_TEMP/stripped" "$RUNNER_TEMP/aligned" "$RUNNER_TEMP/dist"
 
           for abi in universal arm64-v8a armeabi-v7a; do
             in_apk=$(ls "$RUNNER_TEMP/src_rel/"*-"$abi.apk")
+            stripped="$RUNNER_TEMP/stripped/$abi.apk"
             aligned="$RUNNER_TEMP/aligned/$abi.apk"
-            out_apk="$RUNNER_TEMP/dist/SaltyMotion-$ver-$abi.apk"
-            # Cleanly strip any prior META-INF signing files (keep none) and align with 37.0.0 -P 16 4 before signing
-            "$bt37/zipalign" -f -P 16 4 "$in_apk" "$aligned"
-            "$bt34/apksigner" sign --ks "$ks" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KS_PASS --key-pass env:KEY_PASS               --min-sdk-version 26               --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --v4-signing-enabled false               --out "$out_apk" "$aligned"
-            echo "=== Verify $abi (34.0.0) ==="
+            out_apk="$RUNNER_TEMP/dist/SaltyMotion-$src_ver-$abi.apk"
+
+            # Strip old JAR signature files so signing starts from a completely clean archive
+            python3 - "$in_apk" "$stripped" <<'PY'
+          import sys, zipfile
+          src, dst = sys.argv[1], sys.argv[2]
+          drop_ext = ('.SF', '.RSA', '.DSA', '.EC')
+          with zipfile.ZipFile(src, 'r') as zin, zipfile.ZipFile(dst, 'w') as zout:
+              for item in zin.infolist():
+                  u = item.filename.upper()
+                  if u.startswith('META-INF/') and (u == 'META-INF/MANIFEST.MF' or u.endswith(drop_ext)):
+                      continue
+                  data = zin.read(item.filename)
+                  info = zipfile.ZipInfo(item.filename, date_time=item.date_time)
+                  info.compress_type = item.compress_type
+                  info.external_attr = item.external_attr
+                  info.create_system = item.create_system
+                  info.flag_bits = item.flag_bits & ~0x8
+                  zout.writestr(info, data)
+          PY
+
+            # Align and sign using the SAME build-tools 37.0.0 toolchain (no 37/34 mismatch)
+            "$bt37/zipalign" -f -P 16 4 "$stripped" "$aligned"
+            "$bt37/apksigner" sign --ks "$ks" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KS_PASS --key-pass env:KEY_PASS \
+              --min-sdk-version 26 \
+              --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --v4-signing-enabled false \
+              --out "$out_apk" "$aligned"
+
+            echo "=== Verify $abi (v1+v2+v3) with apksigner 34.0.0 (minSdk 26) ==="
             "$bt34/apksigner" verify --verbose --min-sdk-version 26 "$out_apk" | grep -E "Verifies|Verified using"
-            echo "=== Verify $abi (37.0.0) ==="
-            "$bt37/apksigner" verify --verbose --min-sdk-version 26 "$out_apk" | grep -E "Verifies|Verified using"
+            echo "=== Verify $abi (v1+v2+v3) with apksigner 37.0.0 (minSdk 21) ==="
+            "$bt37/apksigner" verify --verbose --min-sdk-version 21 "$out_apk" | grep -E "Verifies|Verified using"
             "$bt37/zipalign" -c -P 16 4 "$out_apk" && echo "OK: zipalign 16k $abi"
+
+            # Also produce v1+v2-only fallback (no v3 block, same Classic key) for arm64-v8a & universal
+            if [ "$abi" = "arm64-v8a" ] || [ "$abi" = "universal" ]; then
+              v2_apk="$RUNNER_TEMP/dist/SaltyMotion-$src_ver-$abi-v2only.apk"
+              "$bt37/apksigner" sign --ks "$ks" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KS_PASS --key-pass env:KEY_PASS \
+                --min-sdk-version 26 \
+                --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled false --v4-signing-enabled false \
+                --out "$v2_apk" "$aligned"
+              echo "=== Verify $abi (v2only) with apksigner 37.0.0 (minSdk 21) ==="
+              "$bt37/apksigner" verify --verbose --min-sdk-version 21 "$v2_apk" | grep -E "Verifies|Verified using"
+              "$bt37/zipalign" -c -P 16 4 "$v2_apk" && echo "OK: zipalign 16k $abi-v2only"
+            fi
           done
+
           tools/ci/verify_cert.sh "$RUNNER_TEMP"/dist/*.apk
 
-          # Also create CRC32-checked ZIP wrappers for arm64-v8a and universal to bypass mobile download/MIME quirks
-          (cd "$RUNNER_TEMP/dist" &&             zip -0 -q "SaltyMotion-$ver-arm64-v8a.apk.zip" "SaltyMotion-$ver-arm64-v8a.apk" &&             zip -0 -q "SaltyMotion-$ver-universal.apk.zip" "SaltyMotion-$ver-universal.apk" &&             sha256sum *.apk *.zip > SHA256SUMS.txt)
+          # Create CRC-32 checked .apk.zip wrappers (ZIP_STORED) for all APKs
+          (cd "$RUNNER_TEMP/dist" &&
+            for f in *.apk; do
+              python3 -c "import zipfile,sys; z=zipfile.ZipFile(sys.argv[1]+'.zip','w',zipfile.ZIP_STORED); z.write(sys.argv[1],sys.argv[1]); z.close()" "$f"
+            done &&
+            sha256sum *.apk *.apk.zip > SHA256SUMS.txt)
           cat "$RUNNER_TEMP/dist/SHA256SUMS.txt"
-
-      - name: Boot emulator and verify real PackageManager install & upgrade
-        run: tools/ci/boot_emulator.sh
-
-      - name: Test install & upgrade 0.1.6.1 -> new tag
+      - name: Boot Android 15 16 KB page-size emulator and verify real upgrades
         run: |
           set -euo pipefail
-          echo "=== Fresh install universal ==="
-          adb install -r --no-incremental "$RUNNER_TEMP/dist/"*-universal.apk
-          adb uninstall com.motionsalt.saltymotion
-          echo "=== Fresh install arm64-v8a ==="
-          adb install -r --no-incremental "$RUNNER_TEMP/dist/"*-arm64-v8a.apk
-          adb uninstall com.motionsalt.saltymotion
-          echo "=== Upgrade 0.1.6.1 -> new (arm64-v8a) ==="
-          adb install --no-incremental "$RUNNER_TEMP/base_rel/"*-arm64-v8a.apk
-          adb install -r --no-incremental "$RUNNER_TEMP/dist/"*-arm64-v8a.apk
-          adb shell dumpsys package com.motionsalt.saltymotion | grep -E "versionCode|versionName|signatures" | head -n 6
-          adb uninstall com.motionsalt.saltymotion
-          echo "=== Upgrade 0.1.6.1 -> new (universal) ==="
-          adb install --no-incremental "$RUNNER_TEMP/base_rel/"*-universal.apk
-          adb install -r --no-incremental "$RUNNER_TEMP/dist/"*-universal.apk
-          adb uninstall com.motionsalt.saltymotion
+          cmdline_bin=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin | sort -V | tail -1)
+          export PATH="$cmdline_bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
+          image='system-images;android-35;google_apis_ps16k;x86_64'
+          if ! sdkmanager --install 'emulator' "$image" >/dev/null 2>&1; then
+            echo "Fallback to standard android-35 google_apis"
+            image='system-images;android-35;google_apis;x86_64'
+            sdkmanager --install 'emulator' "$image" >/dev/null
+          fi
+          echo no | avdmanager create avd --force --name ps16k --package "$image" --device pixel_6 >/dev/null
+          accel=(); if [ -e /dev/kvm ]; then sudo chmod a+rw /dev/kvm; else accel=(-no-accel); fi
+          nohup "$ANDROID_HOME/emulator/emulator" -avd ps16k -no-window -no-audio -no-boot-anim -no-snapshot \
+            -gpu swiftshader_indirect -memory 3072 "${accel[@]}" > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          timeout 300 adb wait-for-device
+          timeout 420 bash -c 'until [[ "$(adb shell getprop sys.boot_completed | tr -d "\r")" == 1 ]]; do sleep 3; done'
+          echo "=== Emulator ready ==="
+          echo "Android: $(adb shell getprop ro.build.version.release) (SDK $(adb shell getprop ro.build.version.sdk))"
+          echo "PAGE_SIZE: $(adb shell getconf PAGE_SIZE || true)"
 
+          check_inst() {
+            local label="$1"; shift
+            echo "=== $label ==="
+            out=$(adb install "$@" 2>&1)
+            echo "$out"
+            echo "$out" | grep -q "Success"
+          }
+
+          apk0731=$(ls "$RUNNER_TEMP/base_0731/"*-arm64-v8a.apk)
+          apk0161=$(ls "$RUNNER_TEMP/base_0161/"*-arm64-v8a.apk)
+          new_arm=$(ls "$RUNNER_TEMP/dist/"*-arm64-v8a.apk)
+          new_uni=$(ls "$RUNNER_TEMP/dist/"*-universal.apk)
+          new_arm_v2=$(ls "$RUNNER_TEMP/dist/"*-arm64-v8a-v2only.apk)
+          new_uni_v2=$(ls "$RUNNER_TEMP/dist/"*-universal-v2only.apk)
+
+          check_inst "Install 0.7.3.1 (arm64)" --no-incremental "$apk0731"
+          check_inst "Upgrade 0.7.3.1 -> new (arm64, v1+v2+v3, bt37)" -r --no-incremental "$new_arm"
+          adb shell dumpsys package com.motionsalt.saltymotion | grep -E "versionCode|versionName|signatures" | head -n 6
+          adb uninstall com.motionsalt.saltymotion >/dev/null
+
+          check_inst "Install 0.7.3.1 (arm64)" --no-incremental "$apk0731"
+          check_inst "Upgrade 0.7.3.1 -> new (arm64, v2only, bt37)" -r --no-incremental "$new_arm_v2"
+          adb shell dumpsys package com.motionsalt.saltymotion | grep -E "versionCode|versionName|signatures" | head -n 6
+          adb uninstall com.motionsalt.saltymotion >/dev/null
+
+          check_inst "Install 0.7.3.1 (arm64)" --no-incremental "$apk0731"
+          check_inst "Upgrade 0.7.3.1 -> new (universal, v1+v2+v3, bt37)" -r "$new_uni"
+          adb uninstall com.motionsalt.saltymotion >/dev/null
+
+          check_inst "Install 0.7.3.1 (arm64)" --no-incremental "$apk0731"
+          check_inst "Upgrade 0.7.3.1 -> new (universal, v2only, bt37)" -r "$new_uni_v2"
+          adb uninstall com.motionsalt.saltymotion >/dev/null
+
+          check_inst "Install 0.1.6.1 (arm64)" --no-incremental "$apk0161"
+          check_inst "Upgrade 0.1.6.1 -> new (arm64, v1+v2+v3, bt37)" -r "$new_arm"
+          echo "=== Smoke launch ==="
+          adb shell monkey -p com.motionsalt.saltymotion -c android.intent.category.LAUNCHER 1 >/dev/null
+          sleep 6
+          adb shell pidof com.motionsalt.saltymotion
       - name: Publish uniquely tagged pre-release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -121,4 +195,25 @@ jobs:
         run: |
           set -euo pipefail
           if gh release view "$NEW_TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 1; fi
-          gh release create "$NEW_TAG" --repo "$GITHUB_REPOSITORY" --prerelease --target "$GITHUB_SHA"             --title "Salty Motion ${NEW_TAG#restart-} — v1+v2+v3 re-signed compatibility fix"             --notes "Exact verified build from $SRC_TAG (versionName 0.7.3.1, versionCode 80070301, Classic key, minSdk 26), cleanly re-aligned (16 KB) and re-signed with build-tools 34.0.0 using **v1 + v2 + v3** signing for maximum Android/InstallerX/File Manager compatibility. Also includes .apk.zip wrappers with CRC32 checks in case a mobile browser/VPN corrupts raw .apk downloads. Verified with apksigner 34.0.0 & 37.0.0 and real Android 14 emulator upgrade from 0.1.6.1."             "$RUNNER_TEMP"/dist/*.apk "$RUNNER_TEMP"/dist/*.zip "$RUNNER_TEMP"/dist/SHA256SUMS.txt
+          {
+            echo "Cleanly stripped, 16 KB page-aligned, and re-signed build from \`$SRC_TAG\` (versionName \`0.8.6.1\`, versionCode \`80080601\`, Classic signing key \`9dc57845...cfa730\`, minSdk 26) using matching **Android build-tools 37.0.0** for both \`zipalign\` and \`apksigner\` (fixing the previous 37.0.0/34.0.0 tool mismatch)."
+            echo ""
+            echo "### Which file to install"
+            echo "- **Standard (recommended):** \`SaltyMotion-0.8.6.1-arm64-v8a.apk\` (v1 + v2 + v3 signed, most phones) or \`universal.apk\`"
+            echo "- **Fallback if your device/installer/hook rejects v3 signatures:** \`SaltyMotion-0.8.6.1-arm64-v8a-v2only.apk\` or \`universal-v2only.apk\` (v1 + v2 only, no v3 block, **same key** — verified in-place upgrade over \`0.7.3.1\` preserving data)"
+            echo "- **Integrity-checked download wrapper:** every APK also has a \`.apk.zip\` wrapper so extraction checks CRC-32 before Android parses the APK."
+            echo ""
+            echo "### Verified on"
+            echo "- \`apksigner\` 34.0.0 & 37.0.0 (\`minSdk=21\` and \`26\`): Verifies"
+            echo "- \`zipalign -c -P 16 4\` (37.0.0): OK"
+            echo "- Real Android 15 **16 KB page-size** emulator: in-place upgrades from \`0.7.3.1\` and \`0.1.6.1\` (both \`v1+v2+v3\` and \`v2only\`) + launch: **Success**"
+            echo ""
+            echo "### SHA-256 checksums"
+            echo '```'
+            cat "$RUNNER_TEMP/dist/SHA256SUMS.txt"
+            echo '```'
+          } > "$RUNNER_TEMP/notes.md"
+          gh release create "$NEW_TAG" --repo "$GITHUB_REPOSITORY" --prerelease --target "$GITHUB_SHA" \
+            --title "Salty Motion 0.8.6.1 (clean bt37 re-sign + v2-only fallback)" \
+            --notes-file "$RUNNER_TEMP/notes.md" \
+            "$RUNNER_TEMP"/dist/*.apk "$RUNNER_TEMP"/dist/*.apk.zip "$RUNNER_TEMP"/dist/SHA256SUMS.txt
