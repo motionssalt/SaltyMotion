@@ -8,6 +8,10 @@ on:
       ref:
         description: Exact private source commit SHA
         required: true
+      apk_ref:
+        description: Optional earlier source SHA whose cached debug APK is reused (use when only tools changed)
+        required: false
+        default: ''
       budget_min:
         description: Crawl time budget in minutes
         default: '110'
@@ -35,7 +39,7 @@ jobs:
         uses: actions/cache@0400d5f644dc74513175e3cd8d07132dd4860809
         with:
           path: apk-out
-          key: fossdebug-x64-${{ inputs.ref }}
+          key: fossdebug-x64-${{ inputs.apk_ref || inputs.ref }}
       - name: Check out pinned private source
         if: steps.apk.outputs.cache-hit != 'true'
         env:
