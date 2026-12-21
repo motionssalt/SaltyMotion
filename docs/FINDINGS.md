@@ -953,3 +953,9 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
   - `arm64-v8a`: **71.79 MB** (68.47 MiB); `armeabi-v7a`: **68.34 MB** (65.17 MiB).
   - **Key finding (contradicts prior assumption):** `assets/` is over half the APK, NOT the native engine! `assets/effects` alone is **23.91 MB** (811 files), `assets/langpacks` **5.76 MB**, `assets/fonts` **4.34 MB**, `assets/help` **3.06 MB**, `assets/emoji` **2.63 MB**. `libamengine.so` is only **8.41 MB** compressed (arm64-v8a) / **7.68 MB** (armeabi-v7a).
   - Stage 5 size work should therefore target `assets/effects`, `assets/help`, `assets/fonts`, and `resources.arsc` alongside native stripping and R8 checks.
+
+## 2026-12-21T11:29Z - Stage 6 declarative effect validator + docs/EXTENDING.md
+- Added `tools/parity/effect_def.py` (+ unit tests, private commit `4497e1a`). Validated **243/243** real upstream effect JSON files with 0 errors. Supports optional Stage 6 `groups`, `passes` (`scale`, `skipWhen`, `previousFrame`), and `--require-sm-prefix`.
+- Added `docs/EXTENDING.md` covering adding a control (`ui/sm/`), adding a declarative effect (validated example), and adding a panel/screen.
+- Parity unit tests: **54 run, OK** (1 skipped: static data lives in public repo).
+- Also inspected `shared/assets/effects/` on disk: `.webp` = 327 files / 19.51 MB, `.png` = 16 files / 9.40 MB, `.json` = 271 files / 6.90 MB, `.avif` = 222 files / 5.25 MB. Biggest Stage 5 APK size wins are in these images/thumbnails.
