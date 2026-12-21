@@ -11,8 +11,11 @@ on:
         description: Source SHA whose cached x86_64 debug APK is used
         required: true
       suite:
-        description: flows or goldens (engine stills, effects, exports)
+        description: flows, goldens (engine stills, effects, exports) or replay
         default: flows
+      variant:
+        description: replay only, WxH-theme such as 411x891-light
+        default: 411x891-dark
       flows:
         description: Space-separated flow names (empty = all)
         default: ''
@@ -22,7 +25,7 @@ jobs:
   flows:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 150
     env:
       SOURCE_REPO: ${{ secrets.SOURCE_REPO }}
     steps:
@@ -54,6 +57,7 @@ jobs:
         env:
           FLOWS: ${{ inputs.flows }}
           SUITE: ${{ inputs.suite }}
+          VARIANT: ${{ inputs.variant }}
         run: |
           set -uo pipefail
           adb install -r apk-out/base.apk
@@ -64,6 +68,12 @@ jobs:
             python3 "$src/tools/parity/stills.py" push "$src/testdata"
             python3 "$src/tools/parity/stills.py" capture "$out/stills" || rc=$?
             python3 "$src/tools/parity/behaviour.py" capture "$out/behaviour" || rc=$?
+          elif [[ "$SUITE" == replay ]]; then
+            [[ "$VARIANT" =~ ^([0-9]+x[0-9]+)-(dark|light)$ ]] || exit 1
+            adb shell monkey -p com.motionsalt.saltymotion -c android.intent.category.LAUNCHER 1 >/dev/null; sleep 8
+            python3 "$src/tools/parity/stills.py" push "$src/testdata"
+            python3 "$src/tools/parity/crawl.py" replay --catalogue "$src/docs/parity/baseline/360x800-dark/catalogue.json" \
+              --out "$out" --size "${BASH_REMATCH[1]}" --theme "${BASH_REMATCH[2]}" || rc=$?
           else
             read -r -a names <<< "$FLOWS"
             python3 "$src/tools/parity/flows.py" capture "$out" "${names[@]}" || rc=$?
