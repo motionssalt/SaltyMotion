@@ -45,6 +45,7 @@ jobs:
           src="$RUNNER_TEMP/src"
           python3 -m unittest discover -s "$src/tools/parity/tests" 2>&1 | tail -n 5
           python3 "$src/tools/parity/check_raw_material.py" --root "$src" --max-violations "${{ inputs.max_raw_material }}"
+          python3 "$src/tools/parity/check_sm_usage.py" --root "$src"
           python3 "$src/tools/parity/effect_def.py" "$src/shared/assets/effects"
       - name: Cache Gradle
         uses: actions/cache@0400d5f644dc74513175e3cd8d07132dd4860809

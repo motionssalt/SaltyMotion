@@ -1,6 +1,7 @@
 # Fast visual verification of the Material 3 Expressive build using an already-built debug APK artifact.
 # Never signs, never creates a Release or tag.
 name: quick-m3e-shots
+
 on:
   workflow_dispatch:
     inputs:
@@ -10,9 +11,11 @@ on:
       src_ref:
         description: Exact private source commit SHA (for seeding testdata)
         required: true
+
 permissions:
   actions: read
   contents: read
+
 jobs:
   shots:
     if: github.ref == 'refs/heads/main'
@@ -48,74 +51,138 @@ jobs:
           adb shell wm density 480
           adb install -r apk/base.apk
           adb shell pm grant "$pkg" android.permission.POST_NOTIFICATIONS || true
-          # Dismiss onboarding once, then seed test projects
-          adb shell am start -n "$pkg/app.absentmotion.MainActivity" --ez skip_onboarding true >/dev/null || true
-          sleep 6
-          adb shell am force-stop "$pkg"
           python3 "$RUNNER_TEMP/src/tools/parity/stills.py" push "$RUNNER_TEMP/src/testdata" || true
-          # Helper to tap element by text or content-desc via uiautomator dump
-          tap_text() {
-            local target="$1"
+
+          dump_ui() {
             adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
             adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1 || true
-            python3 - "$target" <<'PY'
+          }
+          tap_any() {
+            dump_ui
+            python3 - "$@" <<'PY'
           import re, subprocess, sys, xml.etree.ElementTree as ET
-          want = sys.argv[1].lower()
-          tree = ET.parse("/tmp/ui.xml")
-          for n in tree.iter("node"):
-              txt = (n.attrib.get("text") or "").lower()
-              desc = (n.attrib.get("content-desc") or "").lower()
-              if want == txt or want == desc or (len(want) >= 4 and (want in txt or want in desc)):
-                  m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", n.attrib.get("bounds", ""))
-                  if m:
-                      x = (int(m.group(1)) + int(m.group(3))) // 2
-                      y = (int(m.group(2)) + int(m.group(4))) // 2
-                      print(f"TAP {want} at {x},{y}")
-                      subprocess.check_call(["adb", "shell", "input", "tap", str(x), str(y)])
-                      sys.exit(0)
-          print(f"MISS {want}")
+          wants = [w.lower() for w in sys.argv[1:]]
+          try:
+              tree = ET.parse("/tmp/ui.xml")
+          except Exception:
+              sys.exit(1)
+          nodes = list(tree.iter("node"))
+          for exact in (True, False):
+              for want in wants:
+                  for n in nodes:
+                      txt = (n.attrib.get("text") or "").strip().lower()
+                      desc = (n.attrib.get("content-desc") or "").strip().lower()
+                      hit = (want == txt or want == desc) if exact else (len(want) >= 4 and (want in txt or want in desc))
+                      if hit:
+                          m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", n.attrib.get("bounds", ""))
+                          if m:
+                              x = (int(m.group(1)) + int(m.group(3))) // 2
+                              y = (int(m.group(2)) + int(m.group(4))) // 2
+                              print(f"TAP '{want}' (matched '{txt or desc}') at {x},{y}")
+                              subprocess.check_call(["adb", "shell", "input", "tap", str(x), str(y)])
+                              sys.exit(0)
+          print(f"MISS {wants}")
           sys.exit(1)
           PY
           }
+          has_text() {
+            dump_ui
+            python3 - "$1" <<'PY'
+          import sys, xml.etree.ElementTree as ET
+          want = sys.argv[1].lower()
+          try:
+              tree = ET.parse("/tmp/ui.xml")
+          except Exception:
+              sys.exit(1)
+          for n in tree.iter("node"):
+              txt = (n.attrib.get("text") or "").lower()
+              desc = (n.attrib.get("content-desc") or "").lower()
+              if want in txt or want in desc:
+                  sys.exit(0)
+          sys.exit(1)
+          PY
+          }
+          dismiss_dev_dialog() {
+            for i in 1 2 3; do
+              if has_text "Developer build"; then
+                tap_any "OK" || true
+                sleep 2
+              else
+                break
+              fi
+            done
+          }
           shot() {
             local name="$1"
-            sleep 3
+            sleep 2
             adb exec-out screencap -p > "$out/$name.png"
             echo "SHOT $name ($(stat -c%s "$out/$name.png") bytes)"
           }
-          # 1. Fresh launch -> Onboarding or Home
+          dump_labels() {
+            dump_ui
+            python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          try:
+              tree = ET.parse("/tmp/ui.xml")
+          except Exception:
+              sys.exit(0)
+          vals = []
+          for n in tree.iter("node"):
+              t = (n.attrib.get("text") or "").strip()
+              d = (n.attrib.get("content-desc") or "").strip()
+              b = n.attrib.get("bounds", "")
+              if t or d:
+                  vals.append(f"{t or d} {b}")
+          print("UI:", " | ".join(vals[:25]))
+          PY
+          }
+
+          # 1. Fresh launch -> dismiss Developer build modal -> capture Language + Look onboarding
           adb shell am start -n "$pkg/app.absentmotion.MainActivity" >/dev/null
           sleep 6
-          shot "01_launch"
-          # Advance through onboarding if shown
+          dismiss_dev_dialog
+          shot "01a_onboarding_language"
+          if tap_any "Continue"; then
+            sleep 2
+            shot "01b_onboarding_look"
+          fi
           for step in 1 2 3 4; do
-            if tap_text "Continue" || tap_text "Next" || tap_text "Get started" || tap_text "Skip"; then
+            if tap_any "Continue" "Next" "Get started" "Start" "Skip" "Done"; then
               sleep 2
             else
               break
             fi
           done
-          sleep 3
-          # Close any update popup if present
-          tap_text "Later" || tap_text "Not now" || tap_text "Close" || true
           sleep 2
+          dismiss_dev_dialog
+          tap_any "Later" "Not now" "Got it" "Close" || true
+          sleep 2
+          dump_labels
           shot "02_home"
+
           # 2. Templates tab
-          if tap_text "Templates"; then
+          if tap_any "Templates"; then
+            sleep 2
             shot "03_templates"
           fi
-          # 3. Back to Projects, open Settings (gear icon)
-          tap_text "Projects" || true
+
+          # 3. Back to Projects, open Settings -> About -> What's new in this build
+          tap_any "Projects" || true
           sleep 1
-          if tap_text "Settings" || tap_text "settings_advanced_open"; then
+          dump_labels
+          if tap_any "Settings"; then
             sleep 2
+            dump_labels
             shot "04_settings"
-            adb shell input swipe 540 1900 540 600 400
+            adb shell input swipe 540 1900 540 500 400
             sleep 1
-            if tap_text "About"; then
+            if tap_any "About"; then
               sleep 2
+              dump_labels
               shot "05_about"
-              if tap_text "What's new in this build"; then
+              adb shell input swipe 540 1800 540 600 400
+              sleep 1
+              if tap_any "What's new in this build"; then
                 sleep 2
                 shot "06_whats_new"
                 adb shell input keyevent 4
@@ -127,29 +194,45 @@ jobs:
             adb shell input keyevent 4
             sleep 1
           fi
-          # 4. Open a seeded project (or tap + FAB -> Create Project) to capture Editor
+
+          # 4. Create/open project -> Editor -> Add popup
+          adb shell am force-stop "$pkg"
+          sleep 1
           adb shell am start -n "$pkg/app.absentmotion.MainActivity" >/dev/null
-          sleep 3
-          tap_text "Later" || tap_text "Close" || true
-          if tap_text "Shapes" || tap_text "Create" || tap_text "New project"; then
+          sleep 5
+          dismiss_dev_dialog
+          tap_any "Later" "Not now" "Got it" "Close" || true
+          sleep 1
+          dump_labels
+          if tap_any "Shapes" "Create project" "Create" "Add" "New project"; then
             sleep 3
-            tap_text "Create Project" || tap_text "Create" || true
-            sleep 4
+            if has_text "Create Project"; then
+              shot "07a_new_project_sheet"
+              tap_any "Create Project" || true
+              sleep 4
+            elif has_text "Create"; then
+              tap_any "Create" || true
+              sleep 4
+            fi
+            dump_labels
             shot "07_editor"
-            if tap_text "Add" || tap_text "Add layer"; then
+            if tap_any "Add layer" "Add"; then
               sleep 2
               shot "08_add_popup"
             fi
           fi
-          # 5. Launch Component Gallery via debug TestHooks
+
+          # 5. Launch Component Gallery via debug TestHooks (and dismiss dev dialog!)
           adb shell am force-stop "$pkg"
           sleep 1
           adb shell am start -n "$pkg/app.absentmotion.MainActivity" --ez sm_gallery true >/dev/null
-          sleep 4
+          sleep 5
+          dismiss_dev_dialog
           shot "09_gallery"
           adb shell input swipe 540 1900 540 500 400
           sleep 2
           shot "10_gallery_scrolled"
+
           ls -la "$out"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
