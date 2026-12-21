@@ -901,3 +901,10 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 ## 2026-12-21T09:55Z - Session 8
 - Run 50768675443: add effect, flip, fill-canvas and their undo flows all ok (43 flows in the private baseline).
 - First replays (50765458096, 50765461842): only 3-5 of 70 states matched, 59 unreachable. Hypothesis (unproven): selectors looked up once before the screen was drawn. reach() now retries and saves the failing screen. 411x891-dark (50765453921) failed only in the private push (concurrent pushes); push_private.sh retries more, with jitter. All three re-dispatched.
+
+## 2026-12-21T10:50Z - Session 9: root cause of 59 unreachable replay states (runs 50773537408, 50773540913)
+- Retries did not help: 411x891-dark ok 3 / mismatch 8 / unreachable 59; 360x800-light ok 5 / mismatch 6 / unreachable 59. The retry hypothesis from session 8 was WRONG.
+- Real cause, from `catalogue.json` paths: the crawl recorded taps INSIDE launch dialogs as navigation (`Exit to project list > New features / 29 > Improvements / 28 > Not now > Settings`). `AdbDevice.launch()` dismisses those dialogs before replay, so the first of those steps never finds its target and every state sharing the prefix (about 59) is unreachable.
+- Fix (private 7d0510aae): `crawl.is_startup_step` marks taps on What's-new accordions and Not now/Continue/OK as optional; `reach()` tries them once and skips them when absent; real navigation steps still fail with retries. Two new unit tests; 41 tests green. States whose only content is the dialog itself (s0003) are expected to stay mismatched and are not app screens.
+- Also: `tools/parity/**/__pycache__` was tracked in private git and made stash/pull fail; untracked and ignored.
+- Re-dispatched replay for 360x800-light, 411x891-dark, 411x891-light against ref 7d0510aae with the cached APK of fa287b8a4.

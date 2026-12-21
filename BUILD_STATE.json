@@ -1021,7 +1021,8 @@
    "Storage permissions: compat manifest keeps upstream READ_EXTERNAL_STORAGE (maxSdk 32) and WRITE_EXTERNAL_STORAGE (maxSdk 28) only; no broad MANAGE_EXTERNAL_STORAGE. Kept for behavioural parity on Android 8-12 where SAF-only import would change behaviour; flagged in IDEAS_FOR_VICTOR for later.",
    "S1 done: baseline = upstream v5.6.0 compat tier, renamed only. NOT yet verified by running on a device: Stage 2 stills/crawl are the first runtime check.",
    "2026-12-21: visible AbsentMotion branding in baseline UI is renamed as a separate listed commit at the start of Stage 3 (not before the baseline capture completes); logged as a brand-text exception in layout_diff.",
-   "Flow goldens mask only the random new-shape fill/stroke colours (upstream randomColor); undo is proven within one run on unmasked XML."
+   "Flow goldens mask only the random new-shape fill/stroke colours (upstream randomColor); undo is proven within one run on unmasked XML.",
+   "2026-12-21 S9: replay treats launch-dialog taps (What's new accordions, Not now/Continue/OK) as optional steps; retries were not the cause of 59 unreachable states."
   ],
   "known_issues": [
    "Video layer stills fail on the API 34 swiftshader emulator (media-f*): video decode/render has NO golden coverage yet.",
@@ -1029,7 +1030,7 @@
    "No flows yet for split/trim, markers, graph editor, pen, masks, media import, video export.",
    "Baseline UI still carries AbsentMotion brand text (to change at start of Stage 3)."
   ],
-  "last_session_note": "Session 7: flows + goldens green and committed as baseline; edit/undo flows added. Next: read that run, add split/marker/graph/pen/mask/export flows, replay crawl at 411x891 and light, catalogue coverage, then Stage 3.",
+  "last_session_note": "Session 9: found and fixed the replay prefix bug (private 7d0510aae); replays for 360x800-light, 411x891-dark and 411x891-light re-dispatched. Next: read them, then add split/marker/graph/pen/mask/export flows, video-layer golden, catalogue coverage check, then Stage 3 (brand-text commit first).",
   "baseline": {
    "source": "b60dc44bf157f74443d7767b193e2ea2b5a99fed",
    "ci_url": "https://github.com/motionssalt/SaltyMotion/actions/runs/50692146276",
@@ -1056,7 +1057,8 @@
    "tools_written": "ui_tree.py, crawl.py, layout_diff.py, stills.py + 13 unit tests green (private 26ba92c49)",
    "workflow": "stage2-capture.yml written; not yet run",
    "capture_run": "50696179908 (after crawler fixes, source fa287b8a4); first run 50688281296 found 12 states only",
-   "golden_stills": "media_images ok; media (video layer) fails on emulator"
+   "golden_stills": "media_images ok; media (video layer) fails on emulator",
+   "replay": "run 50773537408/50773540913 before fix: 3-5 ok, 59 unreachable (cause found); re-dispatched after fix 7d0510aae"
   },
   "stage2_source_sha": "26ba92c4961394f182852f13fff47bbaecf11c4c"
  }
