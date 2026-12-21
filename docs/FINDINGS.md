@@ -885,3 +885,9 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 - Workflow change (public): `stage2-capture.yml` has optional input `apk_ref` so a re-run reuses the cached APK when only tools changed (cache key `fossdebug-x64-<apk_ref or ref>`).
 - Re-dispatched as: ref 1d789c561, apk_ref fa287b8a4 (cached APK), budget 120 min.
 - Sandbox note: git identity is not configured by default (set user.name/email per repo), and the token env var does not persist between bash calls.
+
+## 2026-12-21T03:25Z - Session 6: interactive behaviour flows (tools/parity/flows.py, stage2-flows.yml)
+- Added a flow runner: clear app data, tap by label through the real UI, read the saved project XML, hash it after removing ids/timestamps (modifiedTime). Unit tested. New workflow stage2-flows.yml reuses the cached debug APK (cache key fossdebug-x64-<fa287b8a4 full sha>), about 10 min per 9 flows.
+- Run 50717452894: taps work; goldens differed only by modifiedTime.
+- Run 50718239113: VACUOUS PASS caught. Every flow hashed equal although "Circle 1" was visibly added: the find matched projects/versions/<id>/*.xml (snapshot taken at open). Fixed: read only projects/<id>.xml, press Home to flush the save, and DIFFER invariants fail any add flow that leaves the project unchanged. Lesson: every golden needs a proof that it can differ.
+- Decision: flows are a separate workflow from the crawl (short iterations, no concurrency block).
