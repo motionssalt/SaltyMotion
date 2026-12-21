@@ -1,0 +1,127 @@
+name: chunk1-baseline
+on:
+  workflow_dispatch:
+    inputs:
+      ref: {description: Exact private source commit SHA, required: true}
+      publish: {description: Publish a pre-release, type: boolean, default: true}
+permissions:
+  contents: write
+concurrency: {group: chunk1-baseline}
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 170
+    env:
+      SOURCE_REPO: ${{ secrets.SOURCE_REPO }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21'}
+      - name: Fetch private source
+        env:
+          SOURCE_DEPLOY_KEY: ${{ secrets.SOURCE_DEPLOY_KEY }}
+          SRC_REF: ${{ inputs.ref }}
+          GH_TOKEN: ${{ github.token }}
+        run: tools/ci/fetch_source.sh
+      - name: Restore Skia
+        uses: actions/cache/restore@v4
+        id: skia
+        with:
+          path: ${{ runner.temp }}/src/third_party/skia
+          key: skia-95ee33d-compat-v1
+      - name: SDK
+        run: |
+          yes | "$ANDROID_HOME"/cmdline-tools/latest/bin/sdkmanager 'platforms;android-37.0' 'build-tools;37.0.0' 'cmake;3.31.6' 'ndk;30.0.16248370' > /dev/null
+      - name: Unit tests
+        run: |
+          cd "$RUNNER_TEMP/src"
+          rm -rf third_party/whisper.cpp/{models,examples,bindings} third_party/ncnn/{examples,benchmark,python,images}
+          ./gradlew --no-daemon --console=plain :app:testCompatDebugUnitTest > "$RUNNER_TEMP/test.log" 2>&1 || { echo FAILED; grep -E 'FAILED|^e: |Exception' "$RUNNER_TEMP/test.log" | head -40 | cut -c1-200; exit 1; }
+      - name: Skia (arm64, armv7)
+        run: |
+          cd "$RUNNER_TEMP/src"; export ANDROID_NDK="$ANDROID_HOME/ndk/30.0.16248370"
+          for f in compat compat32; do SECONDS=0; tools/build_skia.sh $f > "$RUNNER_TEMP/skia-$f.log" 2>&1 || { tail -30 "$RUNNER_TEMP/skia-$f.log"; exit 1; }; echo "skia $f: ${SECONDS}s"; done
+      - name: Save Skia
+        if: steps.skia.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/src/third_party/skia
+          key: skia-95ee33d-compat-v1
+      - name: Release APKs
+        run: |
+          cd "$RUNNER_TEMP/src"; export PATH="$ANDROID_HOME/cmake/3.31.6/bin:$PATH"
+          code=$((90000000 + GITHUB_RUN_NUMBER*100 + GITHUB_RUN_ATTEMPT)); ver="0.1.$GITHUB_RUN_NUMBER"
+          opts=(--no-daemon --console=plain "-PsaltyVersionCode=$code" "-PsaltyVersionName=$ver")
+          mkdir -p "$RUNNER_TEMP/unsigned"; log="$RUNNER_TEMP/release.log"
+          b() { SECONDS=0; ./gradlew "${opts[@]}" "$@" >> "$log" 2>&1 || { grep -E 'FAILED|^e: |error:' "$log" | head -30 | cut -c1-200; exit 1; }; echo "gradle $*: ${SECONDS}s"; }
+          b :app:assembleCompatRelease :app:assembleCompat32Release
+          cp android/build/outputs/apk/compat/release/*-unsigned.apk "$RUNNER_TEMP/unsigned/arm64-v8a.apk"
+          cp android/build/outputs/apk/compat32/release/*-unsigned.apk "$RUNNER_TEMP/unsigned/armeabi-v7a.apk"
+          b -PsaltyUniversal=true :app:assembleCompatRelease
+          cp android/build/outputs/apk/compat/release/*-unsigned.apk "$RUNNER_TEMP/unsigned/universal.apk"
+      - name: Sign and verify
+        env:
+          KEYSTORE_B64: ${{ secrets.SALTY_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.SALTY_KEYSTORE_PASSWORD }}
+          KEY_PASS: ${{ secrets.SALTY_KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.SALTY_KEY_ALIAS }}
+        run: |
+          set -euo pipefail; umask 077
+          ks="$RUNNER_TEMP/k.p12"; trap 'rm -f "$ks"' EXIT
+          printf '%s' "$KEYSTORE_B64" | base64 -d > "$ks"
+          t="$ANDROID_HOME/build-tools/37.0.0"; mkdir -p "$RUNNER_TEMP/dist"
+          for abi in universal arm64-v8a armeabi-v7a; do
+            out="$RUNNER_TEMP/dist/SaltyMotion-0.1.$GITHUB_RUN_NUMBER-$abi.apk"
+            "$t/zipalign" -f -P 16 4 "$RUNNER_TEMP/unsigned/$abi.apk" "$RUNNER_TEMP/a.apk"
+            "$t/apksigner" sign --ks "$ks" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KS_PASS --key-pass env:KEY_PASS \
+              --min-sdk-version 26 --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --v4-signing-enabled false \
+              --out "$out" "$RUNNER_TEMP/a.apk" >/dev/null
+            "$t/aapt2" dump badging "$out" | grep -E "^package:|^application-label:" 
+          done
+          tools/ci/verify_cert.sh "$RUNNER_TEMP"/dist/*.apk
+          (cd "$RUNNER_TEMP/dist" && sha256sum *.apk > SHA256SUMS.txt && ls -l)
+      - name: Keep logs and mappings privately
+        if: always()
+        env:
+          PRIVATE_LOG_KEY: ${{ secrets.PRIVATE_LOG_KEY }}
+          PRIVATE_BRANCH: ci-logs
+        run: |
+          out=(); p="runs/$GITHUB_RUN_ID"
+          for f in test release skia-compat skia-compat32; do [ -f "$RUNNER_TEMP/$f.log" ] && out+=("$p/$f.log" "$RUNNER_TEMP/$f.log"); done
+          m="$RUNNER_TEMP/src/android/build/outputs/mapping/compatRelease/mapping.txt"; [ -f "$m" ] && out+=("$p/mapping.txt" "$m")
+          [ ${#out[@]} -eq 0 ] || tools/ci/push_private.sh "${out[@]}"
+      - uses: actions/upload-artifact@v4
+        with: {name: apks, path: '${{ runner.temp }}/dist', retention-days: 14}
+  smoke:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: apks, path: apks}
+      - name: Boot emulator
+        run: tools/ci/boot_emulator.sh
+      - name: Smoke test
+        run: python3 tools/ci/smoke_baseline.py apks/*-universal.apk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: smoke, path: "smoke.png\ncrash.txt"}
+  publish:
+    needs: [build, smoke]
+    if: inputs.publish
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {name: apks, path: apks}
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REF: ${{ inputs.ref }}
+        run: |
+          gh release create "baseline-0.1.$GITHUB_RUN_NUMBER" --repo "$GITHUB_REPOSITORY" --prerelease --target "$GITHUB_SHA" \
+            --title "Salty Motion 0.1.$GITHUB_RUN_NUMBER baseline" \
+            --notes "This build is intentionally identical to AbsentMotion 5.7.1 apart from the name, icon, app id, version, an About credit line, and no automatic upstream update prompt. Passed an emulator smoke test (launch, new project, editor). Source revision $REF." \
+            apks/*.apk apks/SHA256SUMS.txt

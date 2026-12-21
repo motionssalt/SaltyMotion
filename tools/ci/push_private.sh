@@ -12,7 +12,7 @@ export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o UserKnownHostsFile=
 {
   git clone -q --depth 1 --filter=blob:none --no-checkout "git@github.com:$SOURCE_REPO.git" "$dir" || exit 1
   git -C "$dir" sparse-checkout set --no-cone /ci-logs/ /releases/ || exit 1
-  git -C "$dir" checkout -q main || exit 1
+  git -C "$dir" checkout -q "${PRIVATE_BRANCH:-main}" || exit 1
   while [ $# -ge 2 ]; do
     mkdir -p "$dir/$(dirname "$1")" || exit 1
     cp "$2" "$dir/$1" || exit 1
@@ -23,8 +23,8 @@ export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o UserKnownHostsFile=
   git -C "$dir" -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "ci: outputs of run ${GITHUB_RUN_ID}" || exit 1
   pushed=0
   for i in 1 2 3 4 5 6 7 8; do
-    if git -C "$dir" push -q origin main; then pushed=1; break; fi
-    sleep $((i * 5 + RANDOM % 15)); git -C "$dir" pull -q --rebase origin main
+    if git -C "$dir" push -q origin "${PRIVATE_BRANCH:-main}"; then pushed=1; break; fi
+    sleep $((i * 5 + RANDOM % 15)); git -C "$dir" pull -q --rebase origin "${PRIVATE_BRANCH:-main}"
   done
   test "$pushed" = 1 || exit 1
   test -z "$(git -C "$dir" status --porcelain --untracked-files=no)" || exit 1
