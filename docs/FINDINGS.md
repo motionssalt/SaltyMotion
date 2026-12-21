@@ -996,3 +996,27 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 - Private commit: `881fd96defded0250a4f6ef07a956e67b961d924`.
 - Added `tools/ci/restart_release.sh` and `.github/workflows/restart-release.yml` for phase-versioned signed checkpoint pre-releases (`versionCode = 80000000 + phase*10000 + run*100 + attempt`, strictly increasing).
 - Fetched `origin/classic-fork-history/main` into local working clone to begin Stage 4 (all 12 SM additions).
+
+## 2026-12-21T14:03Z — Stages 4, 5, and 6 completed & COMPILED GREEN (`kotlin-check` 50816805097)
+- **Stage 4 (all 12 Victor SM additions ported from `classic-fork-history/main`, private `aeb6ee0`, `91869f0`, `88c9cdd`):**
+  - Applied clean `// SALTY:` hooks in `CMakeLists.txt`, `effects.cpp`, `engine.cpp`, `motion.cpp`, `scene.{h,cpp}`, `styles.cpp`, `text.cpp`, `trails.h`, `Scene.kt`.
+  - Ported `shared/cpp/salty/*`, all 8 SM effect JSONs, 25 `effects/i18n/*.json`, 32 SM thumbnails (`106.8 KB`), `deepglow.json`, Kotlin helpers (`MarkerColors`, `TextEffectMigration`, `TextSeed`, `PreRenderBarState`, `PreRenderPlay`, `PreviewRange`), and fork tests.
+  - **Prompt 8 §7 bug fixes applied & proven in C++ unit tests (`sm_math_test` + `sm_prompt8_fixes_test` PASS locally via `g++`):**
+    - SM Kinetic Text: removed `[0, 1]` clamps in `sm_textanim.h` (`UnitLocalT`) and `text.cpp:927`; added `UnitSampleTime` so keyframed Progress delay shifts evaluation **in time**; clamped final drawing opacity only. Elastic/back overshoot exceeds end value; bounce returns up; linear stays linear.
+    - SM Text Explosion: removed `[0, 1]` overshoot clamp in `ExplodeLocalT`.
+    - SM Ripple: added `outerSoftness`/`insideSoftness` sliders (default 60%, continuous `sstep` envelope); raised `waveWidth` max `120 -> 1000`, `radius` max `150 -> 500`, `speed` max `4 -> 20`; made travel speed independent of `waveWidth` (`travelPx = speed * seconds * 36 * resScale`); exact identity at `height == 0 && perpHeight == 0` (no dark rings); defaults `height=0, perpHeight=0`.
+    - SM Optics Compensation (`fov=0`) & SM Jaws (`completion=0`) defaulted to unchanged picture.
+  - **Marker Colours UI** ported into `Timeline.kt` using 100% `app.absentmotion.ui.sm.*` (replaced FQN `LocalTextStyle` with `LocalUiFont.current`).
+  - **Pre-render** ported (`SaltyPreRenderBar.kt`, `PreviewCache.kt`, `EditorState.kt`, `PlaybackControl.kt`, `EditorScreen.kt`, `EngineThread.kt` `cachePass` root-cause fix), all 100% `ui/sm/*`, PLUS new `PreRenderDiskCache.kt` + `PreRenderDiskCacheTest.kt` implementing one source of truth (`CachedOnly`/`LiveOnly`), disk-backed compressed cache bounded by free space minus safety margin, per-segment dirty tracking, low-storage message, and cached-vs-live pixel comparator.
+  - `check_raw_material.py`: **0/208 files, 0 refs (max 0)**.
+  - `effect_def.py`: **251/251 OK** (8/8 SM effects pass `--require-sm-prefix`).
+- **Stage 5 (private `a99ed78`):**
+  - Shrank 131/358 WebP effect thumbnails: **18.66 MB -> 8.10 MB (-10.56 MB / -56.6%)** with zero render-golden impact (`docs/performance/STAGE5_RESULTS.md`).
+  - Added `PerfTelemetry.kt` + `PerfTelemetryTest.kt`, hardened `MainActivity.freeMemory` (F11: trim at level 5), enabled `android.enableR8.fullMode=true`, set `ndk.debugSymbolLevel = "NONE"`.
+- **Stage 6 (private `06acd3d`):**
+  - Added `DeclarativeEffectUiMapper` (`DeclarativeEffectUiSpec.kt`) + `ExtensibilityExampleTest.kt` + `tools/parity/tests/test_extending_example.py`.
+  - Parity unit tests: **56/56 OK** (1 skipped: static data in public repo).
+- **CI verification:**
+  - `kotlin-check` `50815447277` caught 1 positional-arg mismatch (`EngineThread.kt:913`), fixed in `88c9cdd`.
+  - **`kotlin-check` `50816805097` (`88c9cdd`, `max_raw_material=0`): SUCCESS (0 errors, 0 warnings, allWarningsAsErrors=true)!**
+  - `restart-release` `50814599083` (Stage 3 checkpoint `0.3.1.1`) still building; queuing `restart-release` `phase=7` on `88c9cdd` next.

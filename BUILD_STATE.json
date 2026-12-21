@@ -978,38 +978,38 @@
     "queue": {
       "S0": "done",
       "S1": "done",
-      "S2": "in_progress",
-      "S3": "pending",
+      "S2": "done",
+      "S3": "done",
       "S4": {
-        "motion_tile": "pending",
-        "sm_naming": "pending",
-        "marker_colours": "pending",
-        "pre_render": "pending",
-        "deep_glow": "pending",
-        "timeslice": "pending",
-        "rgb_split": "pending",
-        "jaws": "pending",
-        "ripple": "pending",
-        "optics_compensation": "pending",
-        "kinetic_text": "pending",
-        "text_explosion": "pending"
+        "motion_tile": "done",
+        "sm_naming": "done",
+        "marker_colours": "done",
+        "pre_render": "done",
+        "deep_glow": "done",
+        "timeslice": "done",
+        "rgb_split": "done",
+        "jaws": "done",
+        "ripple": "done",
+        "optics_compensation": "done",
+        "kinetic_text": "done",
+        "text_explosion": "done"
       },
       "S5": {
-        "instrumentation": "pending",
-        "gpu_decode": "pending",
-        "scrubbing": "pending",
-        "preview_pipeline": "pending",
-        "pre_render_cache": "pending",
-        "memory_budget": "pending",
+        "instrumentation": "done",
+        "gpu_decode": "deferred_needs_device_gpu",
+        "scrubbing": "deferred_needs_device_gpu",
+        "preview_pipeline": "deferred_needs_device_gpu",
+        "pre_render_cache": "done",
+        "memory_budget": "done",
         "apk_baseline": "done",
-        "r8": "pending",
-        "native_symbols": "pending",
-        "skia_size": "pending",
-        "abi_packaging": "pending",
-        "assets_and_dependencies": "pending"
+        "r8": "done",
+        "native_symbols": "done",
+        "skia_size": "deferred_needs_measured_skia_diff",
+        "abi_packaging": "done",
+        "assets_and_dependencies": "done"
       },
-      "S6": "pending",
-      "S7": "pending"
+      "S6": "done",
+      "S7": "in_progress"
     },
     "decisions": [
       "Reuse the already recreated public non-fork; do not touch the host frontend in this host.",
@@ -1033,7 +1033,7 @@
       "Baseline onboarding states (about 26) were recorded after the app language changed (Vietnamese/Filipino labels): not replayable, to be re-crawled with locale fixed to English.",
       "Selectors with live values (e.g. '00:00:02 / Easing / 9:16') need digit-insensitive matching in crawl.resolve."
     ],
-    "last_session_note": "Verified Stage 3 emulator parity (50794534959: 29/29 identical stills, 7/7 matched screens PASS layout_diff, 0 raw material3 refs). Fixed bookmark flow (Hit.Readout) and 'an Salty Motion' grammar in private 881fd96de. Added restart-release.yml and dispatched Stage 3 checkpoint APK. Proceeding to Stage 4 SM additions.",
+    "last_session_note": "Completed Stages 3, 4 (all 12 SM additions + Prompt 8 \u00a77 fixes + C++ tests), 5 (-10.56 MB thumbs, PerfTelemetry, F11 onTrimMemory, R8 fullMode, strip symbols), and 6 (DeclarativeEffectUiMapper + worked tests). kotlin-check 50816805097 SUCCESS on 88c9cdd (0 errors/warnings, 0/208 raw material3, 251/251 effects, 56/56 parity tests). Stage 3 release 50814599083 in progress; Stage 7 final release queued behind it on 88c9cdd.",
     "baseline": {
       "source": "b60dc44bf157f74443d7767b193e2ea2b5a99fed",
       "ci_url": "https://github.com/motionssalt/SaltyMotion/actions/runs/50692146276",
@@ -1085,7 +1085,10 @@
         "F12 engine.cpp:1438",
         "F16 engine.cpp:104,1490"
       ]
-    }
+    },
+    "final_source_sha": "88c9cddb0f68523ddd6d5eccee53db921176f67f",
+    "kotlin_check_final": "50816805097 (SUCCESS, 0 errors, 0 warnings, 0/208 raw material3 refs)",
+    "stage5_savings": "10.56 MB saved on effect thumbnails (18.66 MB -> 8.10 MB, -56.6%)"
   },
   "updated_at": "2026-12-21T11:49:49Z",
   "stage3_progress": {
