@@ -17,6 +17,7 @@ mkdir -p "$RUNNER_TEMP/unsigned"
 rm -rf third_party/whisper.cpp/{models,examples,bindings} third_party/ncnn/{examples,benchmark,python,images}
 step 'Parity unit tests' python3 -m unittest discover -s tools/parity/tests
 step 'Raw Material gate' python3 tools/parity/check_raw_material.py --root . --max-violations 0
+step 'SM library usage gate' python3 tools/parity/check_sm_usage.py --root .
 step 'Effect definitions gate' python3 tools/parity/effect_def.py shared/assets/effects
 step 'Compat JVM unit tests' ./gradlew --no-daemon --console=plain :app:testCompatDebugUnitTest
 step 'Skia arm64' tools/build_skia.sh compat
