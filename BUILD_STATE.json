@@ -1033,7 +1033,7 @@
       "Baseline onboarding states (about 26) were recorded after the app language changed (Vietnamese/Filipino labels): not replayable, to be re-crawled with locale fixed to English.",
       "Selectors with live values (e.g. '00:00:02 / Easing / 9:16') need digit-insensitive matching in crawl.resolve."
     ],
-    "last_session_note": "Built & pushed Stage 2/3/5/6 tooling (check_raw_material, conformance_report, check_coverage, check_brand, apk_size_report, effect_def, migrate_raw_material; 55/55 parity unit tests ok), Stage 3 additive ui/sm Material 3 Expressive library + debug gallery (private 17639e4, material3:1.4.0 verified), Stage 5 measured baseline APK size breakdown (assets 50.5% / 41.75 MB vs libamengine.so 8.41 MB), Stage 4 SM port plan, docs/EXTENDING.md, flows.py scrub+split+graph+export_png, and kotlin-check CI workflow. Active CI runs: 50791458617 (kotlin-check), 50791368383 (new flows), 50790055569 (goldens w/ AMVideo logs), 50789672004/50789682774/50789693953 (replays).",
+    "last_session_note": "Verified Stage 3 emulator parity (50794534959: 29/29 identical stills, 7/7 matched screens PASS layout_diff, 0 raw material3 refs). Fixed bookmark flow (Hit.Readout) and 'an Salty Motion' grammar in private 881fd96de. Added restart-release.yml and dispatched Stage 3 checkpoint APK. Proceeding to Stage 4 SM additions.",
     "baseline": {
       "source": "b60dc44bf157f74443d7767b193e2ea2b5a99fed",
       "ci_url": "https://github.com/motionssalt/SaltyMotion/actions/runs/50692146276",
@@ -1055,12 +1055,12 @@
     "stage2": {
       "static_catalogue": "done",
       "runtime_capture": "run 50709167915: 70 states (onboarding 26, shapes 19, home 13, text 12), 360x800 dark only; light theme, 411x891 and replay not done",
-      "behaviour_suite": "23 interactive flows green with invariants (run 50754897442); engine stills 24/28 and 243-effect table reproducible across runs (50754994655, 50709167915); baseline committed private docs/parity/baseline",
+      "behaviour_suite": "31 interactive flows green (23 + 8 from 50792868267); edit_bookmark/undo_bookmark fixed to tap Hit.Readout",
       "coverage_check": "tools/parity/check_coverage.py run: docs/parity/COVERAGE_RUNTIME.md (screens 51/70, overlays 77/103, android ui strings 248/1613)",
       "tools_written": "ui_tree.py, crawl.py, layout_diff.py, stills.py, behaviour.py, flows.py, check_raw_material.py, conformance_report.py, check_coverage.py, check_brand.py, apk_size_report.py, effect_def.py, migrate_raw_material.py + 55 unit tests green",
       "workflow": "stage2-capture.yml written; not yet run",
       "capture_run": "50696179908 (after crawler fixes, source fa287b8a4); first run 50688281296 found 12 states only",
-      "golden_stills": "media_images ok; media (video layer) fails on emulator",
+      "golden_stills": "29/29 ok (run 50792636794; video media-f* and media_images-f* FIXED with file:// URI)",
       "replay": "run 50773537408/50773540913 before fix: 3-5 ok, 59 unreachable (cause found); re-dispatched after fix 7d0510aae"
     },
     "stage2_source_sha": "26ba92c4961394f182852f13fff47bbaecf11c4c",
@@ -1070,7 +1070,8 @@
       "material3_version": "1.4.0 (compose-bom 2026.09.00; MaterialExpressiveTheme + MotionScheme.expressive() verified)",
       "raw_material_baseline": "137/207 files, 306 refs (135/137 auto-mappable by migrate_raw_material.py)",
       "branding_audit": "73 strings.xml entries + 16 UI Kotlin literal lines (docs/parity/BRANDING_AUDIT.md)",
-      "kotlin_check_run": "50791458617"
+      "kotlin_check_run": "50794029729 (SUCCESS, 0 errors/warnings)",
+      "emulator_run": "50794534959 (SUCCESS, 0 logcat errors, 29/29 stills byte-identical, 7/7 matched non-popup screens PASS layout_diff)"
     },
     "stage5_baseline": {
       "apk_size_report": "docs/performance/APK_SIZE_BREAKDOWN.md",
