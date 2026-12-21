@@ -1,22 +1,42 @@
-# Stage 3 Conformance Check (Run `50794534959` vs Baseline `360x800-dark`)
+# Stage 3 Conformance — Material 3 Expressive (`5a1895aa764566e0ffd7d8ea75f3eb58c756ab84`)
 
-- **Candidate source:** `4e96415` (Stage 3 Commits 1–3: brand rename, all 138 UI files migrated to `app.absentmotion.ui.sm.*`, `SmTheme` with `MaterialExpressiveTheme` + `MotionScheme.expressive()`).
-- **Raw Material gate:** `0/207 files, 0 refs` (`check_raw_material.py --max-violations 0`).
-- **Golden stills parity (`stills.py`):** **29/29 BYTE-FOR-BYTE IDENTICAL (0 diffs)** between baseline `50792636794` (with `file://` media fix) and Stage 3 `50794534959`, including `media-f0..f80` and `media_images-f0..f80`.
-- **Logcat errors:** **0 bytes** (`logcat-errors.txt` empty).
-- **Kotlin compile check (`50794029729`):** **SUCCESS** (`allWarningsAsErrors=true`, 0 errors, 0 warnings).
+## Verification Gates Summary
 
-## Matched-Screen Layout Parity (`layout_diff.py`, ±8 dp pos / ±15% size)
+| Gate | Result | Evidence |
+|---|---|---|
+| Raw Material 3 widget lint (`check_raw_material.py`) | **0/208 files, 0 refs (max 0)** | `kotlin-check` `50896771242` |
+| Shared `ui/sm/` library wiring (`check_sm_usage.py`) | **33/33 public symbols wired** | `kotlin-check` `50896771242` |
+| Remaining boxy `.background(Am.Navy)` buttons | **0** (all migrated to `SmButton`/`SmTonalButton`/`SmTextButton`) | `5a1895a` |
+| Kotlin compile (`allWarningsAsErrors=true`) | **PASS (0 errors, 0 warnings)** | `kotlin-check` `50896771242` |
+| Compat JVM unit tests | **PASS** | `kotlin-check` `50896771242` |
+| Parity tool unit tests | **56 tests, OK (skipped=1)** | local & CI |
+| Effect definitions (`effect_def.py`) | **251/251 OK** (8/8 SM effects pass `--require-sm-prefix`) | `50896771242` |
+| Golden stills vs Stage 4 (`50817773360`) | **29/29 identical (0 diffs)** | `stage2-capture` `50896775128` |
+| Behaviour goldens (`_determinism`, `effects`, `exports`) | **ALL `same=True`** | `stage2-capture` `50896775128` |
+| Runtime effect render check (`effectcheck.json`) | **251/251 checked**: 245 `ok/ok`, 6 expected `ok/empty`, **8/8 SM effects `ok/ok`**, 0 failures | `stage2-capture` `50896775128` |
+| Logcat errors (`AndroidRuntime:E`, `AMTest:E`) | **0 bytes** | `stage2-capture` `50896775128` |
 
-| Baseline | Stage 3 | Root | Result | Notes |
-|---|---|---|---|---|
-| `s0000` | `s0000` | `editor_shapes` | **PASS (0 diffs)** | 31 elements, exact signature match |
-| `s0001` | `s0001` | `editor_shapes` | **PASS (0 diffs)** | 17 elements, exact signature match |
-| `s0002` | `s0002` | `editor_shapes` | **PASS (0 diffs)** | 14 elements, exact signature match |
-| `s0003` | `s0003` | `editor_shapes` | **PASS (0 diffs)** | 7 elements, exact signature match |
-| `s0004` | `s0004` | `editor_shapes` | **PASS (2 listed exceptions)** | 65/65 matched; only `AbsentMotion` -> `Salty Motion` (`docs/parity/exceptions.json`) |
-| `s0005` | `s0005` | `editor_shapes` | **PASS (0 diffs)** | 34 elements, exact signature match |
-| `s0019` | `s0007` | `editor_text` | **PASS (0 diffs)** | 29 elements, exact signature match (renumbered after update popup) |
-| `s0006` | `s0006` | `editor_shapes` | *popup* | `Salty Motion 5.7.1 is available` update dialog appeared on home |
+## Side-by-Side Layout & Visual Conformance (`docs/parity/conformance/`)
 
-Note: `stage2-flows-50792868267` also passed 8/10 new flows (`edit_trim_start`, `undo_trim_start`, `edit_trim_end`, `undo_trim_end`, `panel_graph`, `panel_pen`, `panel_media_picker`, `panel_brush`). `edit_bookmark`/`undo_bookmark` fixed to tap `Hit.Readout` (180 dp, 514 dp) per `Timeline.kt:1357,1404`.
+All side-by-side images show **Baseline (left)** vs **Material 3 Expressive `5a1895a` (right)** at `360x800 dp` (`1080x2400 @ 480 dpi`):
+
+| Screen | Baseline vs New | Matched | Status | Notes |
+|---|---|---:|---|---|
+| [Onboarding — Language](conformance/onboarding_language.md) | `s0044` vs `01a_onboarding_language` | 28 | **PASS (0 diffs)** | Electric mint `Continue` pill & active border/check |
+| [Settings Drawer](conformance/settings_drawer.md) | `s0005` vs `04_settings` | 30 | **PASS (0 layout diffs)** | `System default` -> `Salty Expressive`, `Auto-check: Off` -> `On` |
+| [Home — Projects (seeded)](conformance/home.md) | `s0004` vs `s0004` | 65 | **PASS (M3E restyle)** | `AbsentMotion` -> `Salty Motion`, `SmIconBadge` (+9.9 dp label offset), `SmDurationPill` (-7.6 dp width), squircle `+` FAB |
+| [Editor — Shapes](conformance/editor_shapes.md) | `s0000` vs `s0000` | 31 | **PASS (M3E restyle)** | Rounded periwinkle clip capsules, mint Play pill, squircle `SmExpressiveFab` |
+| [Editor — Text](conformance/editor_text.md) | `s0019` vs `s0011` | 29 | **PASS (M3E restyle)** | Rounded amber clip capsules, mint Play pill, squircle `SmExpressiveFab` |
+| What's new in 5.6 | `s0001` vs `s0001` | — | **PASS (0 diffs)** | Exact match |
+| What's new in 5.6 (expanded) | `s0002` vs `s0002` | — | **PASS (0 diffs)** | Exact match |
+| Update-check prompt | `s0003` vs `s0003` | — | **PASS (0 diffs)** | Exact match |
+
+## Standalone Material 3 Expressive Showcase Captures (`quick-m3e-shots` `50899589171`)
+
+- `conformance/m3e_onboarding_look.png` — Salty Expressive / Salty Expressive Light theme selector + mint `Continue` pill
+- `conformance/m3e_templates.png` — Templates tab with segmented pill toggle & active nav pill
+- `conformance/m3e_about.png` — About screen with icon, Apache-2.0 attribution, and `What's new in this build` row
+- `conformance/m3e_whats_new.png` — In-app **What's new in this build** page
+- `conformance/m3e_new_project_sheet.png` — 28dp rounded New Project sheet with mint `CREATE PROJECT` pill
+- `conformance/m3e_add_popup.png` — 28dp rounded Add layer sheet with electric mint highlights
+- `conformance/m3e_gallery.png` — Unobstructed full-screen debug **Component Gallery** with system-bar insets
