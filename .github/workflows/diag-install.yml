@@ -1,0 +1,166 @@
+name: diag-install
+on:
+  workflow_dispatch:
+    inputs:
+      api:
+        description: Android API level to test (34, 35, 36)
+        required: true
+        default: '35'
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install build-tools 34, 35, 36, 37 and inspect APKs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KEYSTORE_B64: ${{ secrets.SALTY_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.SALTY_KEYSTORE_PASSWORD }}
+          KEY_PASS: ${{ secrets.SALTY_KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.SALTY_KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          cmdline_bin=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin | sort -V | tail -1)
+          export PATH="$cmdline_bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          sdkmanager --channel=3 'platform-tools' 'build-tools;34.0.0' 'build-tools;35.0.0' 'build-tools;36.0.0' 'build-tools;37.0.0' >/dev/null 2>&1 || \
+            sdkmanager 'platform-tools' 'build-tools;34.0.0' 'build-tools;35.0.0' 'build-tools;36.0.0' >/dev/null 2>&1
+          echo "=== Installed build-tools ==="
+          ls "$ANDROID_HOME/build-tools"
+          echo "=== Available API 35/36/37 system images ==="
+          sdkmanager --list 2>/dev/null | grep -E "system-images;android-(34|35|36|37).*(google_apis|default).*x86_64" | head -n 20 || true
+
+          mkdir -p "$RUNNER_TEMP/apks/0731" "$RUNNER_TEMP/apks/0861" "$RUNNER_TEMP/apks/0161" "$RUNNER_TEMP/resigned"
+          gh release download restart-0.1.6.1 --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/apks/0161" --pattern '*arm64-v8a.apk'
+          gh release download restart-0.7.3.1 --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/apks/0731" --pattern '*arm64-v8a.apk'
+          gh release download restart-0.8.6.1 --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/apks/0861" --pattern '*.apk'
+          (cd "$RUNNER_TEMP/apks/0861" && grep '\.apk$' SHA256SUMS.txt 2>/dev/null || true)
+
+          echo "=== Manifest & Badging diff 0.7.3.1 vs 0.8.6.1 ==="
+          aapt2=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
+          echo "--- 0.7.3.1 badging ---"
+          "$aapt2" dump badging "$RUNNER_TEMP/apks/0731/"*.apk | grep -E "^(package|sdkVersion|minSdkVersion|targetSdkVersion|maxSdkVersion|native-code|compileSdk)" || true
+          echo "--- 0.8.6.1 badging ---"
+          "$aapt2" dump badging "$RUNNER_TEMP/apks/0861/"*-arm64-v8a.apk | grep -E "^(package|sdkVersion|minSdkVersion|targetSdkVersion|maxSdkVersion|native-code|compileSdk)" || true
+          echo "--- 0.8.6.1 manifest application flags ---"
+          "$aapt2" dump xmltree --file AndroidManifest.xml "$RUNNER_TEMP/apks/0861/"*-arm64-v8a.apk | grep -E "manifest|uses-sdk|application|extractNativeLibs|pageSize|debuggable|testOnly|allowBackup|useEmbeddedDex" | head -n 40 || true
+
+          echo "=== jarsigner -verify 0.8.6.1 arm64-v8a ==="
+          jarsigner -verify -certs "$RUNNER_TEMP/apks/0861/"*-arm64-v8a.apk 2>&1 | tail -n 20 || true
+
+          echo "=== apksigner verify min-sdk 21 & 26 across ALL build-tools on 0.8.6.1 arm64-v8a ==="
+          for bt in $(ls "$ANDROID_HOME/build-tools" | sort -V); do
+            echo "--- build-tools $bt (minSdk=21) ---"
+            "$ANDROID_HOME/build-tools/$bt/apksigner" verify --verbose --min-sdk-version 21 "$RUNNER_TEMP/apks/0861/"*-arm64-v8a.apk 2>&1 | grep -E "Verifies|Verified using|DOES NOT VERIFY|ERROR|WARNING" | head -n 15 || true
+            echo "--- build-tools $bt (minSdk=26) ---"
+            "$ANDROID_HOME/build-tools/$bt/apksigner" verify --verbose --min-sdk-version 26 "$RUNNER_TEMP/apks/0861/"*-arm64-v8a.apk 2>&1 | grep -E "Verifies|Verified using|DOES NOT VERIFY|ERROR|WARNING" | head -n 15 || true
+            echo "--- build-tools $bt zipalign -c 4 / -P 16 4 ---"
+            "$ANDROID_HOME/build-tools/$bt/zipalign" -c 4 "$RUNNER_TEMP/apks/0861/"*-arm64-v8a.apk && echo "zipalign 4: OK" || echo "zipalign 4: FAIL"
+            "$ANDROID_HOME/build-tools/$bt/zipalign" -c -P 16 4 "$RUNNER_TEMP/apks/0861/"*-arm64-v8a.apk 2>&1 && echo "zipalign 16k: OK" || echo "zipalign 16k: FAIL"
+          done
+
+          echo "=== Check apksigner verify on 0.8.6.1 with --min-sdk-version 35 (default) ==="
+          bt_max=$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)
+          "$ANDROID_HOME/build-tools/$bt_max/apksigner" verify --verbose --print-certs "$RUNNER_TEMP/apks/0861/"*-arm64-v8a.apk 2>&1 || true
+
+          echo "=== Check re-signed test variants (same Classic key) ==="
+          umask 077
+          ks="$RUNNER_TEMP/ks.p12"
+          trap 'rm -f "$ks"' EXIT
+          printf '%s' "$KEYSTORE_B64" | base64 -d > "$ks"
+          src="$RUNNER_TEMP/apks/0861/"*-arm64-v8a.apk
+
+          # Variant A: bt_max zipalign + bt_max apksigner (v1+v2+v3)
+          "$ANDROID_HOME/build-tools/$bt_max/zipalign" -f -P 16 4 "$src" "$RUNNER_TEMP/resigned/a-aligned.apk"
+          "$ANDROID_HOME/build-tools/$bt_max/apksigner" sign --ks "$ks" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KS_PASS --key-pass env:KEY_PASS \
+            --min-sdk-version 26 --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --v4-signing-enabled false \
+            --out "$RUNNER_TEMP/resigned/var-a-v123.apk" "$RUNNER_TEMP/resigned/a-aligned.apk"
+
+          # Variant C: bt_max zipalign + bt_max apksigner (v1+v2, NO v3)
+          "$ANDROID_HOME/build-tools/$bt_max/apksigner" sign --ks "$ks" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KS_PASS --key-pass env:KEY_PASS \
+            --min-sdk-version 26 --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled false --v4-signing-enabled false \
+            --out "$RUNNER_TEMP/resigned/var-c-v12.apk" "$RUNNER_TEMP/resigned/a-aligned.apk"
+
+          # Verify both with bt 34 and bt_max
+          for v in "$RUNNER_TEMP/resigned/var-a-v123.apk" "$RUNNER_TEMP/resigned/var-c-v12.apk"; do
+            echo "--- $(basename "$v") ---"
+            "$ANDROID_HOME/build-tools/$bt_max/apksigner" verify --verbose --min-sdk-version 21 "$v" 2>&1 | grep -E "Verifies|Verified using|DOES NOT VERIFY|ERROR|WARNING" | head -n 12 || true
+          done
+      - name: Boot target Android emulator (API ${{ inputs.api }}) and test install + upgrade
+        env:
+          TARGET_API: ${{ inputs.api }}
+        run: |
+          set -euo pipefail
+          cmdline_bin=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin | sort -V | tail -1)
+          export PATH="$cmdline_bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
+          image="system-images;android-${TARGET_API};google_apis;x86_64"
+          echo "Installing $image..."
+          if ! sdkmanager --install 'emulator' "$image" >/dev/null 2>&1; then
+            echo "Fallback: trying default image for API $TARGET_API"
+            image="system-images;android-${TARGET_API};default;x86_64"
+            sdkmanager --install 'emulator' "$image" >/dev/null
+          fi
+          echo no | avdmanager create avd --force --name diag --package "$image" --device pixel_6 >/dev/null
+          accel=(); if [ -e /dev/kvm ]; then sudo chmod a+rw /dev/kvm; else accel=(-no-accel); fi
+          nohup "$ANDROID_HOME/emulator/emulator" -avd diag -no-window -no-audio -no-boot-anim -no-snapshot \
+            -gpu swiftshader_indirect -memory 3072 "${accel[@]}" > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          timeout 300 adb wait-for-device
+          timeout 420 bash -c 'until [[ "$(adb shell getprop sys.boot_completed | tr -d "\r")" == 1 ]]; do sleep 3; done'
+          echo "=== Emulator ready ==="
+          adb shell getprop ro.build.version.release
+          adb shell getprop ro.build.version.sdk
+          adb shell getprop ro.product.cpu.abilist
+          adb shell getconf PAGE_SIZE || true
+
+          run_case() {
+            local label="$1"; shift
+            echo "--- $label ---"
+            out=$(adb "$@" 2>&1) || true
+            echo "$out"
+          }
+          apk0731=$(ls "$RUNNER_TEMP/apks/0731/"*-arm64-v8a.apk)
+          apk0861=$(ls "$RUNNER_TEMP/apks/0861/"*-arm64-v8a.apk)
+          apk0861u=$(ls "$RUNNER_TEMP/apks/0861/"*-universal.apk)
+          varA="$RUNNER_TEMP/resigned/var-a-v123.apk"
+          varC="$RUNNER_TEMP/resigned/var-c-v12.apk"
+
+          run_case "Install 0.7.3.1 (arm64)" install --no-incremental "$apk0731"
+          run_case "Upgrade 0.7.3.1 -> 0.8.6.1 (arm64, no-incremental)" install -r --no-incremental "$apk0861"
+          run_case "Uninstall" uninstall com.motionsalt.saltymotion
+
+          run_case "Install 0.7.3.1 (arm64)" install --no-incremental "$apk0731"
+          run_case "Upgrade 0.7.3.1 -> 0.8.6.1 (arm64, streaming)" install -r "$apk0861"
+          run_case "Uninstall" uninstall com.motionsalt.saltymotion
+
+          run_case "Install 0.7.3.1 (arm64)" install --no-incremental "$apk0731"
+          run_case "Upgrade 0.7.3.1 -> 0.8.6.1 (universal, pm session)" push "$apk0861u" /data/local/tmp/u.apk
+          sz=$(adb shell stat -c%s /data/local/tmp/u.apk | tr -d '\r')
+          sid=$(adb shell pm install-create -r -S "$sz" | sed -nE 's/.*\[([0-9]+)\].*/\1/p')
+          echo "pm session id=$sid size=$sz"
+          adb shell pm install-write -S "$sz" "$sid" base.apk /data/local/tmp/u.apk
+          adb shell pm install-commit "$sid"
+          adb shell rm -f /data/local/tmp/u.apk
+          run_case "Uninstall" uninstall com.motionsalt.saltymotion
+
+          run_case "Install 0.7.3.1 (arm64)" install --no-incremental "$apk0731"
+          run_case "Upgrade 0.7.3.1 -> var-a (bt_max v1+v2+v3)" install -r --no-incremental "$varA"
+          adb shell dumpsys package com.motionsalt.saltymotion | grep -E "versionCode|versionName|signatures" | head -n 6 || true
+          run_case "Uninstall" uninstall com.motionsalt.saltymotion
+
+          run_case "Install 0.7.3.1 (arm64)" install --no-incremental "$apk0731"
+          run_case "Upgrade 0.7.3.1 -> var-c (bt_max v1+v2, NO v3)" install -r --no-incremental "$varC"
+          adb shell dumpsys package com.motionsalt.saltymotion | grep -E "versionCode|versionName|signatures" | head -n 6 || true
+          run_case "Uninstall" uninstall com.motionsalt.saltymotion
+
+          echo "=== logcat verification/package errors ==="
+          adb logcat -d -s PackageManager:E PackageParser:E ApkVerifier:E PackageInstaller:E 2>&1 | tail -n 50 || true
