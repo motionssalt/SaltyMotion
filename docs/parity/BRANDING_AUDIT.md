@@ -1,0 +1,101 @@
+# Visible Branding Audit (AbsentMotion -> Salty Motion)
+
+- strings.xml entries to rename: 73 (total matched: 73)
+- UI Kotlin string-literal lines: 16
+
+Note: Apache-2.0 attribution lines, package names, and upstream repository URLs are intentionally preserved.
+
+## shared/res/values/strings.xml
+
+- `keep_absentmotion_open_and_your_screen`: Keep AbsentMotion open and your screen on until the export has finished.
+- `one_absproj_package_with_the_project`: One .absproj package with the project and the original media it uses, saved to Documents/AbsentMotion or your Bundles folder. Keep it as a backup or move the project to another phone.
+- `absentmotion_closed_unexpectedly`: AbsentMotion closed unexpectedly
+- `settings_media_hint`: FFamp is AbsentMotion\'s own engine for videos and sounds: faster, and it opens more file types. Standard uses the phone\'s own decoders. A change takes effect the next time AbsentMotion starts.
+- `update_available`: AbsentMotion %1$s is available
+- `update_permission_title`: Allow updates from AbsentMotion
+- `update_notify_done`: AbsentMotion %1$s is installed. Tap to open it.
+- `update_err_manifest`: This update has no signed release list or needs a newer updater, so it was not downloaded. Get it from the AbsentMotion website.
+- `update_err_untrusted`: The download was redirected to an address outside the AbsentMotion releases, so it was stopped.
+- `update_err_wrong_app`: The downloaded file is not the right AbsentMotion version for this app, so it was not installed.
+- `update_err_settings`: This device cannot open the setting to allow installs. Allow AbsentMotion under Install unknown apps in the system settings.
+- `update_err_interrupted`: The update did not finish because AbsentMotion was closed. Try again to continue where it stopped.
+- `update_external`: This copy did not come from an AbsentMotion GitHub release, so it cannot update itself. Get the update from where you installed it.
+- `library_err_not_backup`: This file is not an AbsentMotion backup.
+- `home_close_save_failed`: Your last changes could not be saved. Free some storage space, then tap Try Again. If you close without saving, AbsentMotion offers these changes again the next time it starts.
+- `community_too_new`: Update AbsentMotion to see the community library
+- `downloader_restart`: Close AbsentMotion and open it again to finish setting up the add-on.
+- `backup_weekly_failed`: The last weekly backup could not be saved. Free some storage space; it is tried again the next time AbsentMotion starts.
+- `backup_saved`: Saved as Documents/AbsentMotion/%1$s. It stays on this phone even if AbsentMotion is uninstalled; copy it to a computer or cloud storage to keep it safe.
+- `about_independent_note`: AbsentMotion is an independent project. It is not affiliated with, endorsed by or sponsored by any other app maker; names of other products belong to their owners.
+- `about_compatibility_note`: AbsentMotion can open scene XML files and .amproj packages exported from Alight Motion, and it exports scene XML in the same format. It saves its own packages as .absproj.
+- `unsupported_old_vulkan`: AbsentMotion draws the preview and the export with the graphics chip through Vulkan 1.1, and this phone only has an older Vulkan version.
+- `unsupported_no_vulkan`: The phone\'s graphics driver would not start Vulkan, which AbsentMotion needs to draw the preview and the export.
+- `unsupported_no_opengl`: AbsentMotion also tried OpenGL ES 3.0, and that would not start either.
+- `unsupported_driver_features`: The phone\'s graphics driver is missing features AbsentMotion needs to draw the preview and the export.
+- `unsupported_skia`: AbsentMotion\'s drawing engine does not work with this phone\'s graphics driver.
+- `unsupported_unknown`: AbsentMotion\'s drawing engine could not start on this phone.
+- `export_error_windows_folder_access`: Windows denied access to %1$s. Controlled Folder Access (ransomware protection) may be blocking AbsentMotion. Try choosing Downloads as the export folder.
+- `storage_permission_explain`: On this Android version AbsentMotion needs storage access to save backups, exports and camera shots in your folders. Try again and allow it, or turn on Storage for AbsentMotion in the app settings.
+- `camera_permission_blocked`: Camera access is turned off for AbsentMotion. Turn on Camera (and Microphone for sound) in the app settings to take photos and videos.
+- `camera_permission_explain`: AbsentMotion uses the camera to take photos and record videos for your project, and the microphone to record their sound. They are saved to your gallery in DCIM/AbsentMotion and stay on this device.
+- `brushes_formats`: Brush files you can import: AbsentMotion (.ambrush), Photoshop (.abr, picture tips), Procreate (.brush, .brushset), Krita (.kpp, .bundle), GIMP (.gbr, .gih, .vbr), MyPaint (.myb), and any PNG, JPEG or WebP picture as a brush tip.
+- `brush_reason_unsupported`: this kind of brush cannot be used in AbsentMotion
+- `gpu_software_fallback`: The last start crashed in the graphics driver, so AbsentMotion now draws without the graphics card (slower). Updating the graphics driver may fix this.
+- `gpu_lost_software`: The graphics card stopped responding twice in a minute, so AbsentMotion draws without it until the next start (slower). Updating the graphics driver may fix this.
+- `export_audio_only_hint`: Saved to Music/AbsentMotion. WAV and FLAC keep every detail; M4A, OGG and MP3 are smaller.
+- `low_memory_body`: This phone has %1$s GB of memory. AbsentMotion works best with 3 GB or more: long projects, large videos and many effects can be slow or close the app.
+- `desk_language_restart`: Restart AbsentMotion to use the new language.
+- `desk_system_title_bar_note`: Applies the next time AbsentMotion starts.
+- `desk_close_save_failed`: Your last changes could not be saved. Free some disk space, then click Try Again. If you close without saving, AbsentMotion offers these changes again the next time it starts.
+- `desk_gpu_software`: The graphics card could not be used, so AbsentMotion draws on the processor. Previews and exports are slower. Updating the graphics driver can help.
+- `desk_engine_blocked`: Windows couldn\'t load %1$s, so AbsentMotion can\'t start.\n\n%2$s\n\nSmart App Control and some antivirus programs block apps that aren\'t signed. To use AbsentMotion, allow its folder in your antivirus or turn off Smart App Control in Windows Security > App & browser control.
+- `desk_export_hide_note`: The export keeps running in the background. If you close the window, AbsentMotion asks whether to keep exporting.
+- `desk_quit_body`: Closing AbsentMotion now stops the export. You can also keep exporting in a small window and quit when it is done.
+- `desk_export_open_app`: Show AbsentMotion
+- `desk_update_opened_body`: Quit AbsentMotion so the installer can replace it. Your open project is saved first.
+- `desk_update_quit`: Quit AbsentMotion
+- `desk_update_ready_install_body`: The download was checked against the signed release list. AbsentMotion saves your project, closes, installs the update and opens again.
+- `desk_update_closing_body`: Your project is saved first. AbsentMotion closes, installs the update and opens again.
+- `desk_welcome_title`: Welcome to AbsentMotion
+- `desk_camera_failed`: The camera could not be opened. Close other apps that use it and check that AbsentMotion may use the camera and microphone in your system settings.
+- `update_ready_to_install`: The update is ready. AbsentMotion will close while it installs.
+- `desk_menu_help`: AbsentMotion Help
+- `update_background_hint`: You can leave AbsentMotion. The download keeps going, and a notification tells you when it\'s ready to install.
+- `update_foreground_hint`: Keep AbsentMotion open until the download finishes.
+- `update_notification_downloading`: Downloading AbsentMotion %1$s
+- `update_notification_ready`: AbsentMotion %1$s is ready to install
+- `added_effect_community_update`: Update AbsentMotion to get this effect
+- `project_link_qr_none`: No Alight Motion or AbsentMotion QR code in this picture
+- `project_link_qr_missed`: No Alight Motion or AbsentMotion QR code in: %1$s
+- `send_scan_with`: Scan with AbsentMotion on the other device: Tools › %1$s
+- `send_update`: Update AbsentMotion on both devices, then try again.
+- `send_nearby`: Allow Nearby devices so AbsentMotion can reach your other device.
+- `send_mac_title`: Allow AbsentMotion on your network
+- `send_windows_title`: Allow AbsentMotion through the firewall
+- `send_help_mac`: Turn on AbsentMotion in System Settings › Privacy & Security › Local Network.
+- `send_help_windows`: In Windows Security › Firewall & network protection › Allow an app through firewall, tick Private for AbsentMotion.
+- `send_help_linux`: Make sure both devices are on the same Wi-Fi and no firewall blocks AbsentMotion.
+- `ctool_not_signed`: This tool is not signed by AbsentMotion.
+- `ctool_revoked`: AbsentMotion turned this tool off because it isn\'t safe.
+- `ctool_signed`: Signed by AbsentMotion
+- `ctool_too_new`: Update AbsentMotion to use this tool.
+- `ctool_unknown_permission`: This tool asks for a permission AbsentMotion doesn\'t know: %1$s
+
+## UI Kotlin literals
+
+- `shared/kotlin/app/absentmotion/ui/home/BackupUi.kt:118`: `val name = "AbsentMotion-backup-${stamp()}.${Backup.EXTENSION}"`
+- `shared/kotlin/app/absentmotion/ui/home/BackupUi.kt:198`: `private const val WEEKLY_PREFIX = "AbsentMotion-weekly-"`
+- `shared/kotlin/app/absentmotion/ui/home/BackupUi.kt:207`: `val name = "AbsentMotion-backup-${stamp()}.${Backup.EXTENSION}"`
+- `shared/kotlin/app/absentmotion/ui/home/CrashLogsUi.kt:147`: `context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText("AbsentMotion", scrubReport("$time\n$sentence\n\n$detail")))`
+- `shared/kotlin/app/absentmotion/ui/home/FrameGrabScreen.kt:55`: `val title = state.project.title.replace(UnsafeName, "").trim().take(60).ifEmpty { "AbsentMotion" }`
+- `shared/kotlin/app/absentmotion/ui/home/HomeScreen.kt:438`: `Text("AbsentMotion", color = Am.Navy, fontSize = 22.sp, fontWeight = FontWeight.Medium)`
+- `shared/kotlin/app/absentmotion/ui/home/InstallSite.kt:7`: `internal const val SETUP_EXE = "AbsentMotionSetup.exe"`
+- `shared/kotlin/app/absentmotion/ui/home/ReportSheet.kt:156`: `fitReport(scrubReport(if (live) "AbsentMotion ${versionName(context)}\n${systemName()}\n\n$summary\n\n${runCatching { CrashLogs.snapshot() }.getOrDefault("")}".`
+- `shared/kotlin/app/absentmotion/ui/home/UpdateCheck.kt:162`: `"AbsentMotion-$version-${when (flavour) { "compat" -> "compatible"; "compat32" -> "compatible-32bit"; else -> flavour }}${if (abi == "x86_64" && flavour != "com`
+- `shared/kotlin/app/absentmotion/ui/home/UpdateSource.kt:84`: `connection.setRequestProperty("User-Agent", "AbsentMotion")`
+- `shared/kotlin/app/absentmotion/ui/theme/Am.kt:484`: `val BuiltIn: List<Pair<String, Palette>> = listOf("AbsentMotion" to AbsentMotion, "Dark" to Dark, "Daylight" to Daylight, "LightGreen" to LightGreen)`
+- `android/src/main/kotlin/app/absentmotion/ui/camera/CameraScreen.kt:249`: `put(MediaStore.MediaColumns.DISPLAY_NAME, "AbsentMotion_" + SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date()) + "." + extension)`
+- `android/src/main/kotlin/app/absentmotion/ui/camera/CameraScreen.kt:251`: `if (Build.VERSION.SDK_INT >= 29) put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DCIM + "/AbsentMotion")`
+- `android/src/main/kotlin/app/absentmotion/ui/home/DeviceSendPlatform.kt:77`: `val lock = runCatching { wifi.createWifiLock(mode, "AbsentMotion:send").apply { setReferenceCounted(false); acquire() } }.getOrNull() ?: return {}`
+- `android/src/main/kotlin/app/absentmotion/ui/home/UnsupportedPhone.kt:69`: `"AbsentMotion $version (${if (Tier.compatible) "Compatible" else "Latest"})",`
+- `android/src/main/kotlin/app/absentmotion/ui/home/UnsupportedPhone.kt:137`: `context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText("AbsentMotion", engineProblemDetails(version, shown, problem)))`

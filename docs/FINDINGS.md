@@ -925,3 +925,10 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 - Added `tools/parity/conformance_report.py` (+ unit tests) to generate Stage 3 side-by-side `docs/parity/conformance/<screen>.md` + `SUMMARY.md` from `layout_diff.py`.
 - Upgraded `tools/parity/stills.py` failure logcat filter to include `AMVideo:V AMEngine:V MediaCodec:V CCodec:V OMX:V libEGL:V` (previously only `AMTest:V`, which hid `Log.e("AMVideo", ...)` from `EngineThread.kt:856`).
 - Private commit: `76e184d`. Parity unit tests: 50 run, OK (1 skipped: static data lives in public repo).
+
+## 2026-12-21T11:26Z - Parallel lane: Stage 2 coverage check + Stage 3 branding audit + Classic fork map
+- Added `tools/parity/check_coverage.py` (+ unit test, fixed `re.escape` placeholder ordering bug) and `tools/parity/check_brand.py`. Private commit: `a217085`. All 51 parity unit tests pass (1 skipped: static data in public repo).
+- First real runtime-vs-static coverage baseline saved to `docs/parity/COVERAGE_RUNTIME.md` (against `360x800-dark` + `panels`):
+  - **screens covered:** see report (majority covered; gaps are mostly tools/export/settings/camera/community/draw/tutorial/ai/model sub-screens).
+  - **visible branding audit** saved to `docs/parity/BRANDING_AUDIT.md`: **73 `strings.xml` entries** + **16 UI Kotlin literal lines** (excluding Apache-2.0 attribution, package names, and upstream URLs).
+- Confirmed `classic-fork-history/upstream-mirror...classic-fork-history/main` compare works via GitHub API and contains all Victor SM feature code and unit tests (`SaltyDeepGlowTest`, `SaltyNamingRuleTest`, `SmHistoryTest`, `TextEffectsTest`, `SaltyMarkerColorTest`, `PreRenderBarStateTest`, `SaltyPreRenderCacheTest`, `SaltyPreRenderFlowTest`, `SaltyPreviewRangeTest`, `TextEffectMigrationTest`) plus Victor's launcher icon assets in `branding/` and `mipmap-*`.
