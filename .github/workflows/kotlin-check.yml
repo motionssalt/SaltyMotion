@@ -1,0 +1,77 @@
+# Fast Kotlin + Compose compile check (no Skia native build) plus parity tool checks.
+# Never signs, never publishes a Release.
+name: kotlin-check
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Exact private source commit SHA
+        required: true
+      max_raw_material:
+        description: Max allowed raw material3 widget refs outside ui/sm and ui/theme
+        default: '306'
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      SOURCE_REPO: ${{ secrets.SOURCE_REPO }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Check out pinned private source
+        env:
+          SOURCE_DEPLOY_KEY: ${{ secrets.SOURCE_DEPLOY_KEY }}
+          SRC_REF: ${{ inputs.ref }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$SRC_REF" =~ ^[a-f0-9]{40}$ ]]
+          tools/ci/fetch_source.sh
+          test "$(cat "$RUNNER_TEMP/source_sha")" = "$SRC_REF"
+      - name: Parity unit tests and static gates
+        run: |
+          set -euo pipefail
+          src="$RUNNER_TEMP/src"
+          python3 -m unittest discover -s "$src/tools/parity/tests" 2>&1 | tail -n 5
+          python3 "$src/tools/parity/check_raw_material.py" --root "$src" --max-violations "${{ inputs.max_raw_material }}"
+          python3 "$src/tools/parity/effect_def.py" "$src/shared/assets/effects"
+      - name: Cache Gradle
+        uses: actions/cache@0400d5f644dc74513175e3cd8d07132dd4860809
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-kotlin-${{ hashFiles('**/*.gradle.kts') }}
+          restore-keys: gradle-kotlin-
+      - name: Install Android SDK platform for Kotlin compile
+        run: |
+          set -eu
+          sdk_dir="$RUNNER_TEMP/android-cli"; mkdir -p "$sdk_dir"
+          curl -fsSL --retry 3 -o "$sdk_dir/tools.zip" https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+          echo "2d2d50857e4eb553af5a6dc3ad507a17adf43d115264b1afc116f95c92e5e258  $sdk_dir/tools.zip" | sha256sum -c -
+          unzip -q "$sdk_dir/tools.zip" -d "$sdk_dir"
+          sdk="$sdk_dir/cmdline-tools/bin/sdkmanager"
+          yes | "$sdk" --sdk_root="$ANDROID_HOME" --licenses >> "$RUNNER_TEMP/sdk.log" 2>&1 || true
+          "$sdk" --sdk_root="$ANDROID_HOME" --channel=3 'platform-tools' 'platforms;android-37.0' 'build-tools;37.0.0' >> "$RUNNER_TEMP/sdk.log" 2>&1 || { tail -n 15 "$RUNNER_TEMP/sdk.log"; exit 1; }
+      - name: Compile FossDebug Kotlin (with allWarningsAsErrors)
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/src"
+          log="$RUNNER_TEMP/kotlin-check.log"
+          ./gradlew --no-daemon --console=plain -PamAbi=x86_64 -PtoolVerificationOff=true :app:compileFossDebugKotlin > "$log" 2>&1 \
+            || { echo 'FAILED: compileFossDebugKotlin (private log)'; grep -E '^e: |FAILED|error:' "$log" | head -n 40 | cut -c1-200 || true; exit 1; }
+          echo "OK: compileFossDebugKotlin passed with 0 errors and 0 warnings"
+      - name: Store log privately
+        if: always()
+        env:
+          PRIVATE_LOG_KEY: ${{ secrets.PRIVATE_LOG_KEY }}
+        run: |
+          [[ -f "$RUNNER_TEMP/kotlin-check.log" ]] && tools/ci/push_private.sh "ci-logs/kotlin-check-$GITHUB_RUN_ID.log" "$RUNNER_TEMP/kotlin-check.log" || true
