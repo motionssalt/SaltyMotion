@@ -1084,3 +1084,15 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
   2. Independent Python APK Sig v2 & v3 parser + `openssl dgst -sha512 -verify`: chunked SHA-512 matches and RSA-4096 signatures verify OK on all 3 APKs; certificate SHA-256 `9dc57845bf8dc0518bb8e435ac54b9a621e659723aa1d4d671b333b3e9cfa730` matches `0.1.6.1` byte-for-byte; `zip testzip()` is `None`; all stored entries 4-byte aligned and all `.so` files 16 KB aligned; single EOCD, no ZIP64, all-zero padding gap.
   3. Added `.github/workflows/verify-release.yml` and ran `50839504037` on `restart-0.7.3.1`: **SUCCESS**. Both `apksigner` **34.0.0** and **37.0.0** (`--min-sdk-version 26`) report **`Verifies`** (`v2: true`, `v3: true`, Classic cert match) and `zipalign -c 4` OK (plus `zipalign -c -P 16 4` OK on 37.0.0; 34.0.0 predates the `-P 16` flag).
 - **Root cause:** The APKs on GitHub Releases are completely valid and signed with the exact same key and structure as `0.1.6.1`. The APK file handed to InstallerX Revived on the phone was corrupted or truncated in transit (e.g. mobile/VPN download interruption or browser/installer cache). Fix for Victor: delete the downloaded APK, re-download fresh (try temporarily disabling VPN or using `universal`/`arm64-v8a`), verify its SHA-256 matches `SHA256SUMS.txt`, and install again (or test the standard Android Package Installer).
+
+## 2026-12-21T16:26Z — Real Android 14 emulator install test (`50844659946`) + `restart-0.7.3.2` repack (`50845336892`)
+
+- Victor sent a second screenshot showing File Manager+ displaying `SaltyMotion-0.7.3.1-universal.apk` (`82.78 MB`) with the generic green Android robot icon (invalid APK on device) and `SaltyMotion-0.7.3.1-arm64-v8a.apk` (`71.81 MB`) with the Salty Motion icon.
+- Verified `SaltyMotion-0.7.3.1-universal.apk` vs `arm64-v8a.apk`: ZERO non-`lib/` diffs (`AndroidManifest.xml`, `resources.arsc`, `res/`, `assets/`, `classes*.dex` are 100% identical). AndroidManifest.xml differs from `0.1.6.1` by only 5 bytes (`versionName` + `versionCode`).
+- Ran real Android 14 (API 34) emulator install test (`test-install.yml` run `50844659946`) directly on GitHub Releases assets:
+  - Fresh install `0.7.3.1-arm64-v8a.apk`: **Success**
+  - Fresh install `0.7.3.1-universal.apk`: **Success**
+  - Upgrade `0.1.6.1 -> 0.7.3.1` (`arm64-v8a`): **Success**
+  - Upgrade `0.1.6.1 -> 0.7.3.1` (`universal`): **Success**
+  - Streaming install (both): **Success**; logcat errors: empty.
+- Re-aligned (`zipalign -f -P 16 4` with `build-tools;37.0.0`) and re-signed with `build-tools;34.0.0` `apksigner` (`--min-sdk-version 26 --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true`), verified with both `34.0.0` and `37.0.0`, tested real emulator fresh + upgrade from `0.1.6.1` (`run 50845336892`: ALL **Success**), and published **`restart-0.7.3.2`** with both raw `.apk` files AND CRC32-checked `.apk.zip` wrappers (`SaltyMotion-0.7.3.2-arm64-v8a.apk.zip`, `SaltyMotion-0.7.3.2-universal.apk.zip`).
