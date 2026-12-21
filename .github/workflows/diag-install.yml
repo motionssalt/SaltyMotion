@@ -60,9 +60,9 @@ jobs:
           echo "=== apksigner verify min-sdk 21 & 26 across ALL build-tools on 0.8.6.1 arm64-v8a ==="
           for bt in $(ls "$ANDROID_HOME/build-tools" | sort -V); do
             echo "--- build-tools $bt (minSdk=21) ---"
-            "$ANDROID_HOME/build-tools/$bt/apksigner" verify --verbose --min-sdk-version 21 "$RUNNER_TEMP/apks/0861/"*-arm64-v8a.apk 2>&1 | grep -E "Verifies|Verified using|DOES NOT VERIFY|ERROR|WARNING" | head -n 15 || true
+            "$ANDROID_HOME/build-tools/$bt/apksigner" verify --verbose --min-sdk-version 21 "$RUNNER_TEMP/apks/0861/"*-arm64-v8a.apk 2>&1 | grep -E "Verifies|Verified using|DOES NOT VERIFY|ERROR" || true
             echo "--- build-tools $bt (minSdk=26) ---"
-            "$ANDROID_HOME/build-tools/$bt/apksigner" verify --verbose --min-sdk-version 26 "$RUNNER_TEMP/apks/0861/"*-arm64-v8a.apk 2>&1 | grep -E "Verifies|Verified using|DOES NOT VERIFY|ERROR|WARNING" | head -n 15 || true
+            "$ANDROID_HOME/build-tools/$bt/apksigner" verify --verbose --min-sdk-version 26 "$RUNNER_TEMP/apks/0861/"*-arm64-v8a.apk 2>&1 | grep -E "Verifies|Verified using|DOES NOT VERIFY|ERROR" || true
             echo "--- build-tools $bt zipalign -c 4 / -P 16 4 ---"
             "$ANDROID_HOME/build-tools/$bt/zipalign" -c 4 "$RUNNER_TEMP/apks/0861/"*-arm64-v8a.apk && echo "zipalign 4: OK" || echo "zipalign 4: FAIL"
             "$ANDROID_HOME/build-tools/$bt/zipalign" -c -P 16 4 "$RUNNER_TEMP/apks/0861/"*-arm64-v8a.apk 2>&1 && echo "zipalign 16k: OK" || echo "zipalign 16k: FAIL"
@@ -77,7 +77,7 @@ jobs:
           ks="$RUNNER_TEMP/ks.p12"
           trap 'rm -f "$ks"' EXIT
           printf '%s' "$KEYSTORE_B64" | base64 -d > "$ks"
-          src="$RUNNER_TEMP/apks/0861/"*-arm64-v8a.apk
+          src=$(ls "$RUNNER_TEMP/apks/0861/"*-arm64-v8a.apk)
 
           # Variant A: bt_max zipalign + bt_max apksigner (v1+v2+v3)
           "$ANDROID_HOME/build-tools/$bt_max/zipalign" -f -P 16 4 "$src" "$RUNNER_TEMP/resigned/a-aligned.apk"
@@ -93,7 +93,7 @@ jobs:
           # Verify both with bt 34 and bt_max
           for v in "$RUNNER_TEMP/resigned/var-a-v123.apk" "$RUNNER_TEMP/resigned/var-c-v12.apk"; do
             echo "--- $(basename "$v") ---"
-            "$ANDROID_HOME/build-tools/$bt_max/apksigner" verify --verbose --min-sdk-version 21 "$v" 2>&1 | grep -E "Verifies|Verified using|DOES NOT VERIFY|ERROR|WARNING" | head -n 12 || true
+            "$ANDROID_HOME/build-tools/$bt_max/apksigner" verify --verbose --min-sdk-version 21 "$v" 2>&1 | grep -E "Verifies|Verified using|DOES NOT VERIFY|ERROR" || true
           done
       - name: Boot target Android emulator (API ${{ inputs.api }}) and test install + upgrade
         env:
