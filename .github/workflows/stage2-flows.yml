@@ -1,0 +1,65 @@
+# Stage 2 behaviour flows: run tools/parity/flows.py on an emulator against an already-built (cached) debug APK.
+# Never signs or releases. Results are stored privately; only flow names and pass/fail reach the public log.
+name: stage2-flows
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Exact private source commit SHA (tools and testdata)
+        required: true
+      apk_ref:
+        description: Source SHA whose cached x86_64 debug APK is used
+        required: true
+      flows:
+        description: Space-separated flow names (empty = all)
+        default: ''
+permissions:
+  contents: read
+jobs:
+  flows:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE_REPO: ${{ secrets.SOURCE_REPO }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Restore built APK
+        id: apk
+        uses: actions/cache@0400d5f644dc74513175e3cd8d07132dd4860809
+        with:
+          path: apk-out
+          key: fossdebug-x64-${{ inputs.apk_ref }}
+      - name: Require the cached APK
+        if: steps.apk.outputs.cache-hit != 'true'
+        run: exit 1
+      - name: Check out pinned private source
+        env:
+          SOURCE_DEPLOY_KEY: ${{ secrets.SOURCE_DEPLOY_KEY }}
+          SRC_REF: ${{ inputs.ref }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$SRC_REF" =~ ^[a-f0-9]{40}$ ]]
+          tools/ci/fetch_source.sh
+      - name: Parity tool unit tests
+        run: python3 -m unittest discover -s "$RUNNER_TEMP/src/tools/parity/tests" 2>&1 | tail -n 5
+      - name: Boot emulator
+        run: tools/ci/boot_emulator.sh
+      - name: Run flows
+        env:
+          FLOWS: ${{ inputs.flows }}
+        run: |
+          set -uo pipefail
+          adb install -r apk-out/base.apk
+          rc=0
+          read -r -a names <<< "$FLOWS"
+          python3 "$RUNNER_TEMP/src/tools/parity/flows.py" capture "$RUNNER_TEMP/flows" "${names[@]}" || rc=$?
+          tar -czf "$RUNNER_TEMP/flows.tgz" -C "$RUNNER_TEMP/flows" .
+          echo "flows exit code $rc"
+      - name: Store results privately
+        if: always()
+        env:
+          PRIVATE_LOG_KEY: ${{ secrets.PRIVATE_LOG_KEY }}
+        run: tools/ci/push_private.sh "ci-logs/stage2-flows-$GITHUB_RUN_ID.tgz" "$RUNNER_TEMP/flows.tgz"
