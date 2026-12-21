@@ -1,0 +1,27 @@
+name: chunk1-gallery
+on:
+  workflow_dispatch:
+    inputs:
+      tag: {description: Baseline release tag, required: true}
+permissions: {contents: write}
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - env: {GH_TOKEN: '${{ github.token }}', TAG: '${{ inputs.tag }}'}
+        run: gh release download "$TAG" --pattern '*universal.apk' --dir apks
+      - run: tools/ci/boot_emulator.sh
+      - run: python3 tools/ci/capture_gallery.py apks/*universal.apk && cat out/summary.txt
+      - env:
+          PRIVATE_LOG_KEY: ${{ secrets.PRIVATE_LOG_KEY }}
+          SOURCE_REPO: ${{ secrets.SOURCE_REPO }}
+          PRIVATE_BRANCH: ci-logs
+        run: |
+          (cd out && zip -qr ../gallery.zip .)
+          tools/ci/push_private.sh gallery/gallery.zip gallery.zip gallery/summary.txt out/summary.txt
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          gh release create "chunk1-report-$(date -u +%F)-$GITHUB_RUN_NUMBER" --prerelease --target "$GITHUB_SHA" --title "Chunk 1 screen gallery" \
+            --notes "Unzip gallery.zip and open index.html. $(cat out/summary.txt)" gallery.zip

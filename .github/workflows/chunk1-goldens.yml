@@ -1,0 +1,35 @@
+name: chunk1-goldens
+on:
+  workflow_dispatch:
+    inputs:
+      ref: {description: Private source commit SHA, required: true}
+permissions: {contents: read}
+jobs:
+  goldens:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE_REPO: ${{ secrets.SOURCE_REPO }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21'}
+      - env:
+          SOURCE_DEPLOY_KEY: ${{ secrets.SOURCE_DEPLOY_KEY }}
+          SRC_REF: ${{ inputs.ref }}
+          GH_TOKEN: ${{ github.token }}
+        run: tools/ci/fetch_source.sh
+      - name: Record, then verify in a second clean run
+        run: |
+          yes | "$ANDROID_HOME"/cmdline-tools/latest/bin/sdkmanager 'platforms;android-37.0' 'build-tools;37.0.0' > /dev/null
+          cd "$RUNNER_TEMP/src"; chmod +x tools/parity/run_behaviour.sh
+          { tools/parity/run_behaviour.sh --record && rm -rf android/build/behaviour-goldens android/build/test-results && tools/parity/run_behaviour.sh; } > "$RUNNER_TEMP/g.log" 2>&1 && echo ok > "$RUNNER_TEMP/status" || echo fail > "$RUNNER_TEMP/status"
+      - env:
+          PRIVATE_LOG_KEY: ${{ secrets.PRIVATE_LOG_KEY }}
+          PRIVATE_BRANCH: ci-logs
+        run: |
+          out=(goldens/status "$RUNNER_TEMP/status" goldens/run.log "$RUNNER_TEMP/g.log")
+          for f in "$RUNNER_TEMP"/src/docs/parity/golden/*.sha256; do [ -f "$f" ] && out+=("goldens/$(basename "$f")" "$f"); done
+          tools/ci/push_private.sh "${out[@]}"; grep -q ok "$RUNNER_TEMP/status"
