@@ -24,3 +24,7 @@ Per Prompt 8 ("No invented UI"), upstream behaviour was kept faithful during the
    - The live update notice currently reads `"This copy did not come from an Salty Motion GitHub release"` (`an` -> `a`).
 6. **Optional export folder name migration**:
    - Export confirmation still reports `"Movies/AbsentMotion"` (kept unchanged for compatibility with existing user export folders).
+7. **Tiny left-edge clip on About footer links**:
+   - In `conformance/m3e_about.png`, the `Project home page` / `Website and guide` labels at the bottom of `AboutScreen` clip ~1 px on the left edge of the first glyph (`P`, `W`, `h`) at 480 dpi. Adding `2.dp` horizontal padding fixes it cleanly.
+8. **Optional theme accent for `Check for Update` pill in Settings drawer**:
+   - In `conformance/settings_drawer_sbs.png`, the `Check for Update` pill in the Settings drawer still uses light lavender (`Am.Navy`) instead of electric mint (`Am.Accent`). Kept as-is since it reads clearly and preserves hierarchy next to the mint FABs.
