@@ -911,3 +911,10 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 
 ## 2026-12-21T11:20Z - Session 9: split flow result (run 50781891021)
 - `edit_split`/`undo_split` (tap "Split" with the playhead at 0) both failed the `changed` invariant: the project is unchanged, so the invariant did its job and caught a no-op. Split needs the playhead moved inside the layer first; flow removed from the suite (private commit after 7d0510aae) until a playhead-move step exists. Replays 50781751707, 50781763887, 50781775780 still running at this note.
+
+## 2026-12-21T11:40Z - Session 9: first fix was only partly right (run 50781775780, 360x800-light: ok 5, mismatch 7, unreachable 58)
+- The remaining failing steps, counted from the `*.unreachable.json` files: step 1 `Tiếp tục` (17 states), `00:00:02 / Easing / 9:16` (11), `Search` (10), `Chạy kiểm tra` (6), step 4 `Advanced settings`/`Settings`. At failure time the screen still showed the What's new sheet.
+- Cause A (fixed, private 2506e9b2d): upstream re-shows What's new / update dialogs when home reappears after "Exit to project list", so a launch-time dismissal is not enough. `reach()` now calls `dismiss_startup_now()` before every real step (unit tested, 42 tests).
+- Cause B (NOT fixed): baseline `onboarding` states carry non-English labels (`Tiếp tục` = Continue, `Chạy kiểm tra`, `Simulan ang pagsusuri`), e.g. s0047 path `Continue > Chạy kiểm tra > Tiếp tục`. The onboarding flow changes the app language during the crawl, so later onboarding states were recorded in a different locale and cannot be replayed by label. Decision: treat those states as locale-contaminated, exclude them from parity gates, and re-crawl onboarding with the locale fixed to English in a later session; do not use them as Stage 3 evidence.
+- Cause C (NOT fixed): some labels embed live values (`00:00:02 / Easing / 9:16`); selectors need digit-insensitive matching.
+- Re-dispatching replays with ref 2506e9b2d.
