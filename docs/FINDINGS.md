@@ -1108,3 +1108,19 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
   - Updated `restart-release.yml` to run `zipalign -f -P 16 4` (37.0.0) before `build-tools;34.0.0` `apksigner` with `v1=true, v2=true, v3=true` and attach CRC32 `.apk.zip` wrappers + `SHA256SUMS.txt`.
 
 - **2026-12-21 — Full component library wiring (`64a87ab17714a42968febb72d36d5e0bd8d552f2`):** First real M3E pass (`72198def`) passed `kotlin-check` `50848734195` (compile `allWarningsAsErrors=true`, parity tests, and full Compat JVM unit suite). Follow-up commit `64a87ab17714a42968febb72d36d5e0bd8d552f2` wired ALL 30 `Sm*` components/tokens outside `ui/sm/` (0 unused symbols): added `SmPillSwitch` + `SmExpressiveSlider` wired into `StyleParts.kt` (`ThinSwitch`/`ThinSlider` across every panel/setting), added `SmCard` wired into `SettingsPage`/`AboutScreen`/`SmComponentGallery`, wired `DialogPill` -> `SmButton`/`SmTextButton`, `BigButton` & `CardButton` -> `SmButton`/`SmTonalButton`, `AccentPill` -> `SmButton`, and added the in-app **"What's new in this build"** page inside About (`BuildWhatsNewPage`) per Prompt 8 §1b Rule 2.
+
+## 2026-12-21T20:54Z — Stage 3 Visual Inspection + Final M3E Button Polish (`5a1895a`)
+- Inspected `m3e-shots` artifact from `quick-m3e-shots` run `50859327114` (`01a_onboarding_language.png`, `01b_onboarding_look.png`, `02_home.png`, `09_gallery.png`) before `3b3746b` and caught remaining visual issues:
+  1. `"Take the 5-minute tour?"` (`TutorialHost.kt`) popped over `SmComponentGallery` because `MainActivity.kt` mounted `TutorialHost` even when `TestHooks.showGallery(intent)` was true.
+  2. Six raw boxy white `.background(Am.Navy)` buttons remained in `shared/kotlin/`: `TutorialHost.kt:624` (`Start the tour`), `WhatsNew.kt:250`, `ToolsTab.kt:768`, `ReportSheet.kt:207`, `CrashLogsUi.kt:146`, `CommunityTab.kt:276,562`.
+  3. Previous `quick-m3e-shots` did not dismiss `"Take the 5-minute tour?"` or dump `ui_tree.py` JSON trees for side-by-side conformance reports.
+- Committed & pushed private `main` **`5a1895aa764566e0ffd7d8ea75f3eb58c756ab84`**:
+  - Upgraded all 6 remaining `.background(Am.Navy)` sites to `SmButton` / `SmTonalButton` / `SmTextButton` / `SmShapes.pill` / `SmShapes.dialog` with electric mint `Am.Accent`/`Am.OnAccent` (**0 remaining `.background(Am.Navy)`** anywhere in `shared/kotlin/`).
+  - Guarded startup dialogs and `TutorialHost` in `MainActivity.kt` with `!TestHooks.showGallery(intent)` so Component Gallery renders unobstructed with `systemBarsPadding()`.
+  - Updated `AboutScreen.kt` `BuildWhatsNewPage` notes to list the unified mint buttons, full-screen gallery fix, and silenced upstream update popup.
+  - Verified locally: `check_raw_material.py` **0/208 files, 0 refs**, `check_sm_usage.py` **33/33 wired**, parity unit tests **OK (skipped=1)**.
+- Updated `.github/workflows/quick-m3e-shots.yml` (`5685345`) to dismiss tour/update/what's-new dialogs and emit `ui_tree.py 480` JSON dumps alongside every PNG.
+- CI runs launched on `5a1895aa764566e0ffd7d8ea75f3eb58c756ab84`:
+  - `kotlin-check` `50896771242`: **SUCCESS** (0 errors, 0 warnings with `allWarningsAsErrors=true`, parity gates + full Compat JVM unit tests PASS).
+  - `stage2-capture` `50896775128` (`budget_min=15`): running.
+  - `restart-release` `50898279936` (`phase=8`): running.
