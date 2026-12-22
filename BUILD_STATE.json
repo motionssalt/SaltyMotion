@@ -165,7 +165,7 @@
     "package_id": "com.motionsalt.saltymotion",
     "emulator_smoke": "passed (run 50625764695)"
   },
-  "last_updated": "2026-12-22T16:23:30Z",
+  "last_updated": "2026-12-22T18:48:32Z",
   "last_session_note": "Session 4: completed B2 (JVM Robolectric+Roborazzi baseline, 352 drawn / 89 documented exceptions, check_coverage exit 0) and B3 (+52 missed Modifier.<gesture> calls, 4778 total usages, check_dumps exit 0); rebuilt gallery.zip (2327 pictures) and CHUNK1_REPORT.md; published chunk1-report-2026-12-22-3.",
   "round_2": {
     "status": "done",
@@ -1284,13 +1284,13 @@
         "id": "C2-2",
         "title": "Component library",
         "status": "in_progress",
-        "notes": "Private bab965e4 adds SmText, SmIcon, SmRadio, SmSurface, SmDrawer and a 56 dp SmPrimaryAction with spring press morph. Initial subset only; not the complete component inventory. Compile/unit and behaviour-golden verification: run 51124275737. Run passed (unit 5m31s; behaviour 13s). The full inventory is still open. Subsequent staged commits c8828a2 and 242c954 add a shape-morphing form action and expressive busy/determinate progress. Inventory still incomplete."
+        "notes": "Private bab965e4 adds SmText, SmIcon, SmRadio, SmSurface, SmDrawer and a 56 dp SmPrimaryAction with spring press morph. Initial subset only; not the complete component inventory. Compile/unit and behaviour-golden verification: run 51124275737. Run passed (unit 5m31s; behaviour 13s). The full inventory is still open. Subsequent staged commits c8828a2 and 242c954 add a shape-morphing form action and expressive busy/determinate progress. Inventory still incomplete. Shared SmTypeToggle/SmTextField c122d1b and stateful SmDrawerSheet 30488c3 added; compile not yet confirmed at this checkpoint."
       },
       {
         "id": "C2-3",
         "title": "Migrate screens",
         "status": "in_progress",
-        "notes": "Private 8e110fae migrates direct Material control calls in the phone HomeScreen.kt and adopts the shared primary action without changing the bottom-bar swipe handling. Stock/custom controls elsewhere still need migration. Branch scan after this unit: 1671 calls / 315 imports against 1715 / 321 at the theme checkpoint. Compile/unit and goldens: run 51124397825. Run passed (unit 5m29s; behaviour 14s). Reviewed public Home before/after at docs/parity/chunk2/home. This does not mark the complete home group migrated. Staged wide Home presentation a45eb1c, phone and wide project form action f2777ff, Settings drawer 0569178 and Settings page 6097cec. Static scan: 1,532 raw calls / 298 imports remain. Unit/goldens runs 51136635085 and 51136870442; light/dark captures 51136643482 and 51136876383. These slices do not complete their screen groups. Initial Settings check 51136870442 caught unforwarded textDecoration; deeeaa9 forwards it without altering the underline. Replacement check 51137558976 and capture 51137565824. Home/Project unit and behaviour goldens passed on f2777ff (5m49s and 14s); capture bundle contained seven successful states and 28 primary images, and the phone project form was reviewed against Chunk 1. The capture does not exercise the wide create form end-to-end."
+        "notes": "Private 8e110fae migrates direct Material control calls in the phone HomeScreen.kt and adopts the shared primary action without changing the bottom-bar swipe handling. Stock/custom controls elsewhere still need migration. Branch scan after this unit: 1671 calls / 315 imports against 1715 / 321 at the theme checkpoint. Compile/unit and goldens: run 51124397825. Run passed (unit 5m29s; behaviour 14s). Reviewed public Home before/after at docs/parity/chunk2/home. This does not mark the complete home group migrated. Staged wide Home presentation a45eb1c, phone and wide project form action f2777ff, Settings drawer 0569178 and Settings page 6097cec. Static scan: 1,532 raw calls / 298 imports remain. Unit/goldens runs 51136635085 and 51136870442; light/dark captures 51136643482 and 51136876383. These slices do not complete their screen groups. Initial Settings check 51136870442 caught unforwarded textDecoration; deeeaa9 forwards it without altering the underline. Replacement check 51137558976 and capture 51137565824. Home/Project unit and behaviour goldens passed on f2777ff (5m49s and 14s); capture bundle contained seven successful states and 28 primary images, and the phone project form was reviewed against Chunk 1. The capture does not exercise the wide create form end-to-end. Corrected Settings checks 51137558976 and 51137565824 both completed successfully. Staged phone form d07887c, wide form 858d472 and Settings drawer 30488c3; targeted capture adds explicit wide states (20236f7). Static scan: 1,531 raw Material calls / 297 imports. New checks 51140486277 and 51140491333 dispatched; do not mark done until verified."
       },
       {
         "id": "C2-4",
@@ -1305,11 +1305,11 @@
         "notes": "No new APK or release. Visual checkpoint only: restored opt-in JVM harness (2a3b6962) and matching typed catalogue (2c695b76); rerun 51124546535 replaces canceled run 51124457949. Need complete migration, tests, light/dark review, emulator project open and signed upgrade verification before release. Capture run passed: 34 statuses, 0 reported errors, 136 primary images plus 89 extra windows; JVM fake data does not prove runtime or native parity."
       }
     ],
-    "last_session_note": "Private chunk2 is at deeeaa9; Settings compile failure on the earlier candidate was corrected and rerun. No APK published.",
+    "last_session_note": "Private chunk2 project-form and Settings-drawer checkpoint pushed. Current CI is pending; no APK published.",
     "resume": {
-      "private_ref": "deeeaa9",
+      "private_ref": "20236f7",
       "release_gate": "Do not publish until the raw-call gate reaches zero and behavioural, import, project-open and signed installation-over-0.2.6 checks pass.",
-      "next": "Finish the library inventory and outstanding Home and project-creation controls; then complete Settings and proceed to Export."
+      "next": "Review CI 51140486277 and 51140491333; compare phone light/dark to Chunk 1, verify wide project and asset captures, then finish remaining Home/project/Settings custom inventory before Export."
     }
   }
 }

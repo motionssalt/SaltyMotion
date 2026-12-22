@@ -1264,3 +1264,10 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 |---|---|---|
 | Light | ![Baseline light](parity/chunk2/new-project/before-light.png) | ![Checkpoint light](parity/chunk2/new-project/after-light.png) |
 | Dark | ![Baseline dark](parity/chunk2/new-project/before-dark.png) | ![Checkpoint dark](parity/chunk2/new-project/after-dark.png) |
+
+### Chunk 2: shared project form controls and Settings drawer
+
+- Resumed from `deeeaa9`. The corrected [Settings unit/behaviour run](https://github.com/motionssalt/SaltyMotion/actions/runs/51137558976) and [Settings capture workflow](https://github.com/motionssalt/SaltyMotion/actions/runs/51137565824) both concluded successfully; capture workflow status alone does not prove every capture state rendered.
+- Library `c122d1b` adds a shared two-choice control with animated selection shape and accessible selected state, plus text field overloads that preserve selection, IME actions and focus/gesture gates. Phone `d07887c` and wide `858d472` use these controls, preserving the existing form callbacks and the numeric dimensions' double-tap-to-type gate. Settings drawer `30488c3` forwards the same drawer state, custom window insets and shape into the library. No renderer or project-I/O changes.
+- Added direct project/asset wide modal capture at 1100 × 760 in `20236f7`: the earlier catalogue did not capture `DeskNewProject` directly. [Latest unit/behaviour check](https://github.com/motionssalt/SaltyMotion/actions/runs/51140486277) and [focused light/dark capture](https://github.com/motionssalt/SaltyMotion/actions/runs/51140491333) were dispatched at this checkpoint. Do not infer signed installation or project-open results from the JVM capture.
+- Release remains gated: local scan reports 1,531 direct Material calls and 297 imports outside the library. The component inventory, screen migrations, Cleanup, native smoke, XML import and signed upgrade gates are still open. The current public galleries are earlier checkpoints, not images of these latest commits.
