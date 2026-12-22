@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       run: {description: Build run id holding the signed apks, required: true}
-permissions: {contents: read, actions: read}
+permissions: {contents: write, actions: write}
 jobs:
   smoke:
     runs-on: ubuntu-24.04
@@ -24,3 +24,11 @@ jobs:
           out=()
           for f in smoke.log smoke.png crash.txt; do [ -f $f ] && out+=("smoke/$GITHUB_RUN_ID/$f" $f); done
           tools/ci/push_private.sh "${out[@]}"
+      - name: Publish the smoke-tested APKs as a pre-release
+        env: {GH_TOKEN: '${{ github.token }}', RUN: '${{ inputs.run }}'}
+        run: |
+          n=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" --jq .run_number)
+          gh release create "baseline-0.1.$n" --prerelease --target "$GITHUB_SHA" --title "Salty Motion 0.1.$n baseline" \
+            --notes "This build is intentionally identical to AbsentMotion 5.7.1 apart from the name, icon, app id, version, an About credit line, and no automatic upstream update prompt. APKs built in run $RUN from private source 81b993521033; emulator smoke test (launch, new project, editor) passed. Early build: not yet tried on a real phone." \
+            apks/*.apk apks/SHA256SUMS.txt
+          gh workflow run chunk1-gallery.yml -f tag="baseline-0.1.$n"

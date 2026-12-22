@@ -44,9 +44,9 @@ for size, wm, w, h in [('360x800', '1080x2400', 1080, 2400), ('411x891', '1233x2
             capture('new_project', v)
             if tap('Create project'):
                 time.sleep(6); capture('editor', v)
-                if tap('Add layer', 'Add'): capture('add_popup', v); adb('shell', 'input', 'keyevent', '4'); time.sleep(2)
+                if tap('Add layer'): capture('add_popup', v); adb('shell', 'input', 'keyevent', '4'); time.sleep(2)
                 else: missed.append(f'add_popup/{v}')
-                if tap('Export'): capture('export', v)
+                if tap('Export & Share'): capture('export', v)
                 else: missed.append(f'export/{v}')
             else: missed.append(f'editor/{v}')
         else: missed.append(f'new_project/{v}')
