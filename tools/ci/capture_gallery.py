@@ -4,7 +4,8 @@ import html, json, re, subprocess, sys, time, pathlib, xml.etree.ElementTree as 
 PKG = 'com.motionsalt.saltymotion'
 def adb(*a, t=120): return subprocess.run(['adb', *a], capture_output=True, text=True, timeout=t).stdout
 def dump():
-    adb('shell', 'uiautomator', 'dump', '/data/local/tmp/c.xml', t=40)
+    try: adb('shell', 'uiautomator', 'dump', '/data/local/tmp/c.xml', t=60)
+    except subprocess.TimeoutExpired: return []
     try: root = ET.fromstring(adb('exec-out', 'cat', '/data/local/tmp/c.xml'))
     except ET.ParseError: return []
     return [{'order': i, 'type': n.get('class'), 'text': n.get('text'), 'desc': n.get('content-desc'), 'clickable': n.get('clickable') == 'true',

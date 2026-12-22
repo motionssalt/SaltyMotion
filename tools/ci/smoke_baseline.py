@@ -6,7 +6,9 @@ DISMISS = ('skip', 'not now', 'continue', 'next', 'get started', 'done', 'maybe 
 def adb(*a, t=90):
     return subprocess.run(['adb', *a], capture_output=True, text=True, timeout=t).stdout
 def nodes():
-    adb('shell', 'uiautomator', 'dump', '/data/local/tmp/s.xml', t=30)
+    try:
+        adb('shell', 'uiautomator', 'dump', '/data/local/tmp/s.xml', t=60)   # slow emulators time out; retry next round
+    except subprocess.TimeoutExpired: return []
     try: root = ET.fromstring(adb('exec-out', 'cat', '/data/local/tmp/s.xml'))
     except ET.ParseError: return []
     out = []
@@ -21,7 +23,7 @@ def main(apk):
     assert 'Success' in adb('install', apk, t=240), 'install failed'
     adb('logcat', '-c')
     adb('shell', 'am', 'start', '-W', '-n', f'{PKG}/app.absentmotion.MainActivity')
-    seen, stage, end = [], 0, time.time() + 420
+    seen, stage, end = [], 0, time.time() + 600
     while time.time() < end and stage < 2:
         time.sleep(3); ns = nodes(); seen = [l for l, _, _ in ns]
         low = {l.lower(): (x, y) for l, x, y in ns}
