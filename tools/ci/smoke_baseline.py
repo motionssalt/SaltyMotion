@@ -27,6 +27,7 @@ def main(apk):
         low = {l.lower(): (x, y) for l, x, y in ns}
         hit = None
         if 'wait' in low: hit = low['wait']                       # system "not responding" dialog
+        elif 'later' in low: hit = low['later']                   # tour offer
         elif stage == 1 and ('export' in low): stage = 2; break
         elif stage == 0 and 'create project' in low: hit = low['create project']; stage = 1
         elif stage == 0 and 'new project' in low: hit = low['new project']

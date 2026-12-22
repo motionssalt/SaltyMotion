@@ -13,11 +13,11 @@ def dump():
 def tap(*labels):
     for _ in range(8):
         ns = dump()
-        for want in ('wait',) + tuple(x.lower() for x in labels):
+        for want in ('wait', 'later') + tuple(x.lower() for x in labels):
             for n in ns:
                 if (n['text'] or n['desc'] or '').strip().lower() == want:
                     b = n['bounds_px']; adb('shell', 'input', 'tap', str((b[0]+b[2])//2), str((b[1]+b[3])//2)); time.sleep(3)
-                    if want != 'wait': return True
+                    if want not in ('wait', 'later') or want in [x.lower() for x in labels]: return True
         time.sleep(2)
     return False
 out = pathlib.Path('out'); shots = []; missed = []
@@ -35,7 +35,7 @@ for size, wm, w, h in [('360x800', '1080x2400', 1080, 2400), ('411x891', '1233x2
         adb('shell', 'pm', 'clear', PKG); start(); capture('first_run', v)
         for _ in range(8):
             if any((n['desc'] or n['text'] or '').lower() == 'new project' for n in dump()): break
-            tap('skip', 'not now', 'continue', 'next', 'get started', 'done', 'maybe later', 'close', 'ok', 'got it', 'no thanks')
+            tap('later', 'skip', 'not now', 'continue', 'next', 'get started', 'done', 'maybe later', 'close', 'ok', 'got it', 'no thanks')
         capture('home', v)
         if tap('Settings'): capture('settings', v); adb('shell', 'input', 'keyevent', '4'); time.sleep(2)
         else: missed.append(f'settings/{v}')
