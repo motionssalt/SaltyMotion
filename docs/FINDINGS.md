@@ -1338,3 +1338,9 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 - Leftover `"AbsentMotion"` strings logged for `C2-13`: `BackupUi.kt:118,119,198,207`, `CrashLogsUi.kt:148`, `PresetsPage.kt:119`.
 - Verification: `chunk2-check` run `51156997858`: `completed / success` — log lines: 139:BUILD SUCCESSFUL in 5m 13s 192:BUILD SUCCESSFUL in 14s .
 - Queued `chunk1-screens` run `51158561196` for `TemplatesTab|BackupRows|CrashList|CrashLogsScreen|ThemeMaker`.
+
+## 2026-12-22 (continued) — `51158561196` screenshot review + 13 more `C2-5` files migrated
+- Reviewed `chunk1-screens` run `51158561196` (`a66c172`, `exit 0`, `BUILD SUCCESSFUL in 3m 55s`): `BackupRows` (68 elements), `CrashList` (32), `CrashLogsScreen` (44), `TemplatesTab/default` (36), `TemplatesTab/presetsOnly=true` (44), `ThemeMaker` (1692). Visually inspected 360×800 light/dark PNGs — crisp, no clipping. Saved representative renders under `docs/parity/chunk2/c2-5-batch1/`.
+- Extended `SmTextField(String, ...)` in `SmFormControls.kt` (`146bdb3`) with optional defaulted `enabled`, `singleLine`, `textStyle`, `cursorBrush` parameters.
+- Migrated 13 more `C2-5` files to `Sm*` library controls (`85976b8..8a56095`), driving raw Material calls from `1,431` / `278` imports down to **`1,288` / `252` imports**: `DeskProject.kt`, `Onboarding.kt`, `MobileDataDialog.kt`, `CompatibleNotes.kt`, `PackUpdateAlert.kt`, `FrameGrabScreen.kt`, `MergeScreen.kt`, `EnhanceImageScreen.kt`, `ReportSheet.kt`, `ToolKit.kt`, `TemplateEditor.kt`, `ToolsCustomize.kt`, `UserTools.kt`.
+- Additional `"AbsentMotion"` strings logged for `C2-13`: `FrameGrabScreen.kt:55` default filename, `ReportSheet.kt:156` report header, `UserTools.kt:659` tester dialog title. Note `ReportSheet.kt:90,120` references `checkUpdates` and `UpdateSource` — handle cleanly when removing updater in `C2-12`.
