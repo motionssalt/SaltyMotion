@@ -1344,3 +1344,29 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 - Extended `SmTextField(String, ...)` in `SmFormControls.kt` (`146bdb3`) with optional defaulted `enabled`, `singleLine`, `textStyle`, `cursorBrush` parameters.
 - Migrated 13 more `C2-5` files to `Sm*` library controls (`85976b8..8a56095`), driving raw Material calls from `1,431` / `278` imports down to **`1,288` / `252` imports**: `DeskProject.kt`, `Onboarding.kt`, `MobileDataDialog.kt`, `CompatibleNotes.kt`, `PackUpdateAlert.kt`, `FrameGrabScreen.kt`, `MergeScreen.kt`, `EnhanceImageScreen.kt`, `ReportSheet.kt`, `ToolKit.kt`, `TemplateEditor.kt`, `ToolsCustomize.kt`, `UserTools.kt`.
 - Additional `"AbsentMotion"` strings logged for `C2-13`: `FrameGrabScreen.kt:55` default filename, `ReportSheet.kt:156` report header, `UserTools.kt:659` tester dialog title. Note `ReportSheet.kt:90,120` references `checkUpdates` and `UpdateSource` — handle cleanly when removing updater in `C2-12`.
+
+
+### 2026-12-22 — `C2-6` & `C2-7` code migrations complete (`0dc21c5..6a90999`, 861 raw calls remaining)
+- Recorded 11 previously landed `C2-7` commits (`0dc21c5..011c9c0`: `DeviceSendPlatform.kt`, `SmoothingHelp.kt`, `SharedMedia.kt`, `MediaInfoDialog.kt`, `MissingMedia.kt`, `CameraUi.kt`, `DeskMedia.kt`, `ExportDone.kt`, `ExportPreview.kt`, `FullColorPicker.kt`, `CameraPanel.kt`).
+- `chunk2-check` run `51159999425` and run `51165539039` (`011c9c0`, `goldens: true`): `completed / success`.
+- Added expressive helper APIs in `shared/kotlin/app/absentmotion/ui/library/SmControls.kt`:
+  - `60aeed2`: `smCheckboxColors` and `smSwitchColors`
+  - `82b3eaf`: optional `textStyle` parameter on `SmOutlinedTextField` + `smOutlinedTextFieldColors`
+- Migrated remaining 10 `C2-6` / `C2-7` files (each read in full, separate commits, zero `material3` refs left):
+  - `4c40c1e` `EffectSettings.kt` (28 → 0, plus fq `LinearProgressIndicator`) — completes `C2-6` code
+  - `ac6173b` `CameraScreen.kt` (18 → 0)
+  - `6f2b9dc` `MediaTab.kt` (9 → 0)
+  - `6d7c69e` `ExportScreen.kt` (86 → 0, plus 2 fq `Checkbox`, `LocalTextStyle` → `smTextStyle()`, `MenuDefaults.shape` → `SmShapes.large`)
+  - `5ec30db` `CompressScreen.kt` (15 → 0; kept `CompressLevel.Discord` file-size preset)
+  - `ebe77c8` `SmoothSlowmoScreen.kt` (15 → 0; wavy `SmLinearProgress`)
+  - `65da044` `SplitLayersScreen.kt` (20 → 0)
+  - `5620141` `ProjectSafetyUi.kt` (23 → 0)
+  - `5ae8884` `ProjectLinkDialog.kt` (25 → 0)
+  - `6a90999` `DeviceSend.kt` (28 → 0; both determinate and indeterminate `SmLinearProgress`) — completes `C2-7` code
+- Branch scan (`tools/parity/count_raw_controls.py`): **`material imports: 192  material calls: 861`** (down from `236 / 1,181`).
+- Also scanned for fully-qualified `androidx.compose.material3.*` references outside `ui/library/` (which `count_raw_controls.py` does not catch) and found 22 hits to eliminate alongside their owning files (`LayerTools.kt`, `ShapeThumbnail.kt`, `Timeline.kt`, `Meters.kt`, `Preview.kt`, `AudioBrowser.kt`, `SpeedCurvePanel.kt`, `SpeedPanel.kt`, `SettingsDrawer.kt`, `DeskWorkspace.kt`, `DeskCamera.kt`, `DeskMediaViewer.kt`, `AndroidPlatform.kt`, `DesktopPlatform.kt`, `IosApp.kt`).
+- Flagged for `C2-13`: `CameraScreen.kt:248-250` (`"AbsentMotion_"` / `DCIM/AbsentMotion`), `ExportScreen.kt:1631` (`R.string.keep_absentmotion_open_and_your_screen`).
+- Dispatched on `6a909998328cf00f5662968e735949298eaf3faa`:
+  - `chunk2-check` run `51166749177` (`goldens: true`)
+  - `chunk1-screens` run `51166874806` (focused C2-6/C2-7 captures)
+- Next: proceed with `C2-8` (`DeskMenu.kt`, `EditorScreen.kt`, `EditorTopBar.kt`, `ShortcutMenu.kt`, `EditorMenus.kt`) while CI runs.

@@ -165,7 +165,7 @@
     "package_id": "com.motionsalt.saltymotion",
     "emulator_smoke": "passed (run 50625764695)"
   },
-  "last_updated": "2026-12-22T18:53:45Z",
+  "last_updated": "2026-12-22T20:52:00Z",
   "last_session_note": "Session 4: completed B2 (JVM Robolectric+Roborazzi baseline, 352 drawn / 89 documented exceptions, check_coverage exit 0) and B3 (+52 missed Modifier.<gesture> calls, 4778 total usages, check_dumps exit 0); rebuilt gallery.zip (2327 pictures) and CHUNK1_REPORT.md; published chunk1-report-2026-12-22-3.",
   "round_2": {
     "status": "done",
@@ -1181,7 +1181,7 @@
       ]
     }
   },
-  "updated_at": "2026-12-22T16:23:30Z",
+  "updated_at": "2026-12-22T20:52:00Z",
   "stage3_progress": {
     "material3_version": "1.5.0",
     "kotlin_check_ui_sm_run": 50792386955,
@@ -1195,7 +1195,19 @@
     "commit_3_smtheme_root_sha": "4e9641509520418739c220f68c81a1c17d128f69",
     "commit_3_kotlin_check_run": 50794029729
   },
-  "active_ci_runs": {},
+  "active_ci_runs": {
+    "chunk2_check": {
+      "id": 51166749177,
+      "ref": "6a909998328cf00f5662968e735949298eaf3faa",
+      "goldens": true,
+      "status": "in_progress"
+    },
+    "chunk1_screens": {
+      "id": 51166874806,
+      "ref": "6a909998328cf00f5662968e735949298eaf3faa",
+      "status": "in_progress"
+    }
+  },
   "latest_release": "restart-0.8.6.2",
   "last_install_fix": {
     "tag": "restart-0.8.6.2",
@@ -1305,12 +1317,12 @@
         "notes": "No new APK or release. Visual checkpoint only: restored opt-in JVM harness (2a3b6962) and matching typed catalogue (2c695b76); rerun 51124546535 replaces canceled run 51124457949. Need complete migration, tests, light/dark review, emulator project open and signed upgrade verification before release. Capture run passed: 34 statuses, 0 reported errors, 136 primary images plus 89 extra windows; JVM fake data does not prove runtime or native parity."
       }
     ],
-    "last_session_note": "Added core expressive Sm* library controls (95a0eb8) and migrated 7 C2-5 Home files (4a0cb14..a66c172: TemplatesTab, BackupUi, CrashLogsUi, HomeImport, PresetsPage, ToolRange, ThemeMaker). Raw Material calls outside ui/library/: 1,431 / 278 imports. chunk2-check 51156997858 passed. Focused captures queued for TemplatesTab/BackupRows/CrashList/CrashLogsScreen/ThemeMaker.",
+    "last_session_note": "Completed all C2-6 (EffectSettings.kt 4c40c1e) and C2-7 code migrations (0dc21c5..011c9c0 prior + ac6173b..6a90999 this session: CameraScreen, MediaTab, ExportScreen, CompressScreen, SmoothSlowmoScreen, SplitLayersScreen, ProjectSafetyUi, ProjectLinkDialog, DeviceSend; plus SmControls.kt helpers 60aeed2 & 82b3eaf). Raw Material calls outside ui/library/: 861 / 192 imports (down from 1,181 / 236). chunk2-check 51165539039 passed on 011c9c0 (with goldens). Queued chunk2-check 51166749177 (goldens: true) and chunk1-screens on 6a90999.",
     "resume": {
-      "private_ref": "a66c172",
-      "ledger": "docs/parity/chunk2/SCREENS.csv (11 of 235 read in full; 3 screenshot-verified so far, focused capture pending)",
-      "release_gate": "Do not publish until raw-call gate reaches zero and behavioural, import, project-open and signed installation-over-0.2.6 checks pass.",
-      "next": "Inspect captures from active chunk1-screens run, then migrate DeskProject.kt, Onboarding.kt, ToolsCustomize.kt, TemplateEditor.kt, UserTools.kt, CommunityTab.kt, ToolsTab.kt."
+      "private_ref": "6a909998328cf00f5662968e735949298eaf3faa",
+      "ledger": "docs/parity/chunk2/SCREENS.csv (146 of 235 at 0 raw calls; 36 read in full; 7 screenshot-verified)",
+      "release_gate": "Do not publish final release until raw-call gate reaches zero and behavioural, import, project-open and signed installation-over-0.2.6 checks pass.",
+      "next": "Verify chunk2-check 51166749177 and chunk1-screens on 6a90999, review C2-6/C2-7 screenshots, then migrate C2-8 (DeskMenu, EditorScreen, EditorTopBar, ShortcutMenu, EditorMenus)."
     }
   }
 }
