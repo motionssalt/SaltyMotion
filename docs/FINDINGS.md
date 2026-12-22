@@ -1187,3 +1187,6 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 - Private branch chunk1-screens: android/src/parity (test-only, -PparityScreens=true), workflow chunk1-screens.yml.
 - Trial run 51022958792: 5/5 screens drawn in 4 configs with dumps. Dead ends fixed: locals named `java`/`app` shadowed packages; EngineThread loads libamengine on its thread (NoClassDefFoundError), fixed by pausing its Robolectric looper; slot tables were empty until the root compositionData was added by hand.
 - Scanner now finds 265 screen-like composables / 440 states (old name-suffix scan: 202 / 202).
+
+## 2026-12-22 13:30Z chunk 1 / session 3 (takeover)
+- No run in progress; last run 51052414923 was a filtered re-run. Dispatching a full capture of chunk1-screens 0bba78a4 (6 shards).
