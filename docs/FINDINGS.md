@@ -1167,3 +1167,12 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 - Upstream newest stable v5.7.1 = 50f3bc2891d17558e65302ba3047d06d3c3c5c92. Previous ports used v5.6.0.
 - Release key cert SHA-256 9dc57845bf8dc0518bb8e435ac54b9a621e659723aa1d4d671b333b3e9cfa730 (tools/ci/verify_cert.sh). Highest versionCode released: 80080601.
 - Private branches archived; new line is `chunk1-baseline` (Gradle module :app lives in android/, sources in shared/kotlin).
+
+## 2026-12-22 chunk 1 / build, test, capture
+- Upstream .gitmodules used a relative FFamp URL; made absolute or the private checkout fails.
+- Scene.toXml() stamps modifiedTime; goldens strip it.
+- push_private.sh must clone the target branch (shallow clone is single-branch). Logs go to private branch ci-logs.
+- Actions logs/artifacts cannot be downloaded from the sandbox (blob host blocked): workflows push outputs to ci-logs.
+- Smoke: a tour popup ("Later") blocks first run; editor export button is "Export & Share"; uiautomator dumps can time out.
+- Runs: baseline 51008258582 (baseline-0.1.5), goldens 50991180884, gallery 51017523125.
+- Home and About titles were hardcoded "AbsentMotion" (missed by the string rename); fixed in 883f623.

@@ -1,0 +1,1820 @@
+[
+ {
+  "id": "AboutPage",
+  "file": "shared/kotlin/app/absentmotion/ui/home/AboutScreen.kt",
+  "line": 87,
+  "kind": "page",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "AboutScreen",
+  "file": "shared/kotlin/app/absentmotion/ui/home/AboutScreen.kt",
+  "line": 71,
+  "kind": "screen",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "AddPopup",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/AddPopup.kt",
+  "line": 128,
+  "kind": "popup",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "AddToolsSheet",
+  "file": "shared/kotlin/app/absentmotion/ui/home/ToolsTab.kt",
+  "line": 341,
+  "kind": "sheet",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "AddedCreatorMenu",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/effects/EffectBrowser.kt",
+  "line": 1132,
+  "kind": "menu",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "AiCutoutDialog",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/effects/AiBrowser.kt",
+  "line": 372,
+  "kind": "dialog",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "AiEnhanceDialog",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/effects/AiBrowser.kt",
+  "line": 456,
+  "kind": "dialog",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "AiNoiseDialog",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/effects/AiBrowser.kt",
+  "line": 329,
+  "kind": "dialog",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "AiProgressDialog",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/effects/AiBrowser.kt",
+  "line": 551,
+  "kind": "dialog",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "AiRemoveDialog",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/effects/RemoveDialog.kt",
+  "line": 100,
+  "kind": "dialog",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "AiVideoDialog",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/effects/AiBrowser.kt",
+  "line": 280,
+  "kind": "dialog",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "AnimationSheet",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/MotionSheets.kt",
+  "line": 265,
+  "kind": "sheet",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "AppDialog",
+  "file": "shared/kotlin/app/absentmotion/ui/AppDialog.kt",
+  "line": 57,
+  "kind": "dialog",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "AudioEffectsPanel",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/AudioEffectsPanel.kt",
+  "line": 96,
+  "kind": "panel",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "AudioOnlyPage",
+  "file": "shared/kotlin/app/absentmotion/ui/export/ExportScreen.kt",
+  "line": 1307,
+  "kind": "page",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "AudioSettingsPage",
+  "file": "shared/kotlin/app/absentmotion/ui/export/ExportScreen.kt",
+  "line": 1274,
+  "kind": "page",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "AudioTab",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/AudioTab.kt",
+  "line": 104,
+  "kind": "tab",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "AxesTab",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/panels/MoveTransformPanel.kt",
+  "line": 1046,
+  "kind": "tab",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "BeatLinkSheet",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/BeatLinkSheet.kt",
+  "line": 60,
+  "kind": "sheet",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "BeatMarkerSheet",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/BeatMarkerSheet.kt",
+  "line": 549,
+  "kind": "sheet",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "BlendingPanel",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/panels/BlendingPanel.kt",
+  "line": 92,
+  "kind": "panel",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "BoneDynamicsSheet",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/panels/BoneDynamicsSheet.kt",
+  "line": 51,
+  "kind": "sheet",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "BorderShadowPanel",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/panels/BorderShadowPanel.kt",
+  "line": 170,
+  "kind": "panel",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "BorderTab",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/panels/BorderShadowPanel.kt",
+  "line": 480,
+  "kind": "tab",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "BundlePage",
+  "file": "shared/kotlin/app/absentmotion/ui/export/ExportScreen.kt",
+  "line": 1958,
+  "kind": "page",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "CameraMovesSheet",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/CameraUi.kt",
+  "line": 84,
+  "kind": "sheet",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "CameraPanel",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/panels/CameraPanel.kt",
+  "line": 96,
+  "kind": "panel",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "CameraScreen",
+  "file": "android/src/main/kotlin/app/absentmotion/ui/camera/CameraScreen.kt",
+  "line": 148,
+  "kind": "screen",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "CameraSizeTab",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/panels/CameraPanel.kt",
+  "line": 222,
+  "kind": "tab",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "CaptionsSheet",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/CaptionsSheet.kt",
+  "line": 164,
+  "kind": "sheet",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "CenteredPanel",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/CaptionsSheet.kt",
+  "line": 484,
+  "kind": "panel",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "ClosedDialog",
+  "file": "shared/kotlin/app/absentmotion/ui/home/ProjectSafetyUi.kt",
+  "line": 375,
+  "kind": "dialog",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "CodeScreen",
+  "file": "shared/kotlin/app/absentmotion/ui/home/DeviceSend.kt",
+  "line": 599,
+  "kind": "screen",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "ColliderOverlay",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/Preview.kt",
+  "line": 927,
+  "kind": "overlay",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "ColorFillPanel",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/panels/ColorFillPanel.kt",
+  "line": 85,
+  "kind": "panel",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "ColourEditor",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/panels/BorderShadowPanel.kt",
+  "line": 225,
+  "kind": "editor",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "CommunityItemSheet",
+  "file": "shared/kotlin/app/absentmotion/ui/home/CommunityTab.kt",
+  "line": 882,
+  "kind": "sheet",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "CommunityItemsPage",
+  "file": "shared/kotlin/app/absentmotion/ui/home/CommunityTab.kt",
+  "line": 704,
+  "kind": "page",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "CommunityPackBundleSheet",
+  "file": "shared/kotlin/app/absentmotion/ui/home/CommunityTab.kt",
+  "line": 1210,
+  "kind": "sheet",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "CommunityTab",
+  "file": "shared/kotlin/app/absentmotion/ui/home/CommunityTab.kt",
+  "line": 316,
+  "kind": "tab",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "CompressScreen",
+  "file": "shared/kotlin/app/absentmotion/ui/home/CompressScreen.kt",
+  "line": 112,
+  "kind": "screen",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "ConfirmScreen",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/CaptionsSheet.kt",
+  "line": 521,
+  "kind": "screen",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "ConvertImageScreen",
+  "file": "shared/kotlin/app/absentmotion/ui/home/ConvertImageScreen.kt",
+  "line": 26,
+  "kind": "screen",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "CopyEffectsDialog",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/panels/EffectsPanel.kt",
+  "line": 264,
+  "kind": "dialog",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "CopyPasteMenu",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/EditorMenus.kt",
+  "line": 373,
+  "kind": "menu",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "CrashLogsScreen",
+  "file": "shared/kotlin/app/absentmotion/ui/home/CrashLogsUi.kt",
+  "line": 62,
+  "kind": "screen",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "CrashReportDialog",
+  "file": "shared/kotlin/app/absentmotion/ui/home/ReportSheet.kt",
+  "line": 213,
+  "kind": "dialog",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "CropOverlay",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/CropOverlay.kt",
+  "line": 129,
+  "kind": "overlay",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "CropPanel",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/panels/CropPanel.kt",
+  "line": 96,
+  "kind": "panel",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "CustomPanel",
+  "file": "shared/kotlin/app/absentmotion/ui/home/CompressScreen.kt",
+  "line": 379,
+  "kind": "panel",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "CustomizeQuickSheet",
+  "file": "shared/kotlin/app/absentmotion/ui/home/ToolsCustomize.kt",
+  "line": 483,
+  "kind": "sheet",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "CustomizeToolsSheet",
+  "file": "shared/kotlin/app/absentmotion/ui/home/ToolsCustomize.kt",
+  "line": 178,
+  "kind": "sheet",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "DaFontPanel",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/FontBrowser.kt",
+  "line": 339,
+  "kind": "panel",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "DarkPanel",
+  "file": "shared/kotlin/app/absentmotion/ui/home/DeviceSend.kt",
+  "line": 587,
+  "kind": "panel",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "DeskDialog",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/desk/DeskChrome.kt",
+  "line": 99,
+  "kind": "dialog",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "DeskMenuPopup",
+  "file": "shared/kotlin/app/absentmotion/desk/DeskMenu.kt",
+  "line": 234,
+  "kind": "popup",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "DeskPopupMenu",
+  "file": "shared/kotlin/app/absentmotion/ui/home/DeskKit.kt",
+  "line": 214,
+  "kind": "menu",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "DeskProjectPanel",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/desk/DeskProject.kt",
+  "line": 68,
+  "kind": "panel",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "DeskTab",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/effects/EffectBrowser.kt",
+  "line": 960,
+  "kind": "tab",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "DesktopTimelineMenu",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/Timeline.kt",
+  "line": 487,
+  "kind": "menu",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "DoneDialog",
+  "file": "shared/kotlin/app/absentmotion/ui/home/DeviceSend.kt",
+  "line": 715,
+  "kind": "dialog",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "DoneScreen",
+  "file": "shared/kotlin/app/absentmotion/ui/export/ExportDone.kt",
+  "line": 32,
+  "kind": "screen",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "DownloaderScreen",
+  "file": "shared/kotlin/app/absentmotion/ui/home/ToolsTab.kt",
+  "line": 616,
+  "kind": "screen",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "DrawingEditor",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/DrawingEditor.kt",
+  "line": 128,
+  "kind": "editor",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "EasingPanel",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/panels/EasingPanel.kt",
+  "line": 106,
+  "kind": "panel",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "EdgePanel",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/panels/EdgePanel.kt",
+  "line": 48,
+  "kind": "panel",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "EditShapePanel",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/panels/EditShapePanel.kt",
+  "line": 67,
+  "kind": "panel",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "EditorScreen",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/EditorScreen.kt",
+  "line": 89,
+  "kind": "screen",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "EffectsPanel",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/panels/EffectsPanel.kt",
+  "line": 102,
+  "kind": "panel",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "EnhanceImageScreen",
+  "file": "shared/kotlin/app/absentmotion/ui/home/EnhanceImageScreen.kt",
+  "line": 53,
+  "kind": "screen",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "ExportScreen",
+  "file": "shared/kotlin/app/absentmotion/ui/export/ExportScreen.kt",
+  "line": 322,
+  "kind": "screen",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "ExtractAudioScreen",
+  "file": "shared/kotlin/app/absentmotion/ui/home/ExtractAudioScreen.kt",
+  "line": 27,
+  "kind": "screen",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "FaceOverlay",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/FaceEditor.kt",
+  "line": 54,
+  "kind": "overlay",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "FacePanel",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/FaceEditor.kt",
+  "line": 150,
+  "kind": "panel",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "FillTab",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/panels/ColorFillPanel.kt",
+  "line": 184,
+  "kind": "tab",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "FormatPage",
+  "file": "shared/kotlin/app/absentmotion/ui/export/ExportScreen.kt",
+  "line": 1531,
+  "kind": "page",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "FrameGrabScreen",
+  "file": "shared/kotlin/app/absentmotion/ui/home/FrameGrabScreen.kt",
+  "line": 49,
+  "kind": "screen",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "FramePanel",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/panels/FramePanel.kt",
+  "line": 32,
+  "kind": "panel",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "FreehandOverlay",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/DrawingEditor.kt",
+  "line": 366,
+  "kind": "overlay",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "FreehandPanel",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/DrawingEditor.kt",
+  "line": 731,
+  "kind": "panel",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "FullPage",
+  "file": "shared/kotlin/app/absentmotion/ui/home/DeviceSend.kt",
+  "line": 571,
+  "kind": "page",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "GifScreen",
+  "file": "shared/kotlin/app/absentmotion/ui/home/GifScreen.kt",
+  "line": 33,
+  "kind": "screen",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "GradientPanel",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/panels/GradientPanel.kt",
+  "line": 47,
+  "kind": "panel",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "GroupSettingsPanel",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/EditorMenus.kt",
+  "line": 696,
+  "kind": "panel",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "HelpDialog",
+  "file": "shared/kotlin/app/absentmotion/ui/home/DeviceSend.kt",
+  "line": 773,
+  "kind": "dialog",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "HelpScreen",
+  "file": "android/src/main/kotlin/app/absentmotion/ui/home/HelpScreen.kt",
+  "line": 58,
+  "kind": "screen",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "HomeScreen",
+  "file": "shared/kotlin/app/absentmotion/ui/home/HomeScreen.kt",
+  "line": 195,
+  "kind": "screen",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "ImportDialog",
+  "file": "shared/kotlin/app/absentmotion/ui/home/HomeScreen.kt",
+  "line": 642,
+  "kind": "dialog",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "LanguageDialog",
+  "file": "shared/kotlin/app/absentmotion/ui/onboarding/Onboarding.kt",
+  "line": 370,
+  "kind": "dialog",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "LayerMenu",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/EditorMenus.kt",
+  "line": 224,
+  "kind": "menu",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "LayerPanel",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/LayerTools.kt",
+  "line": 485,
+  "kind": "panel",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "LayerPointsOverlay",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/Preview.kt",
+  "line": 955,
+  "kind": "overlay",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "LayersPopup",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/DrawingEditor.kt",
+  "line": 707,
+  "kind": "popup",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "LegacyRotationTab",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/panels/MoveTransformPanel.kt",
+  "line": 594,
+  "kind": "tab",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "LicencesPage",
+  "file": "shared/kotlin/app/absentmotion/ui/home/AboutScreen.kt",
+  "line": 199,
+  "kind": "page",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "LightPanel",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/panels/LightPanel.kt",
+  "line": 40,
+  "kind": "panel",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "LockMenu",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/Timeline.kt",
+  "line": 584,
+  "kind": "menu",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "LoopSheet",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/LoopSheet.kt",
+  "line": 65,
+  "kind": "sheet",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "MediaInfoDialog",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/MediaInfoDialog.kt",
+  "line": 33,
+  "kind": "dialog",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "MediaTab",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/MediaTab.kt",
+  "line": 283,
+  "kind": "tab",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "Menu",
+  "file": "shared/kotlin/app/absentmotion/ui/home/TemplatesTab.kt",
+  "line": 269,
+  "kind": "menu",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "MenuPopup",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/EditorMenus.kt",
+  "line": 169,
+  "kind": "popup",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "MergeScreen",
+  "file": "shared/kotlin/app/absentmotion/ui/home/MergeScreen.kt",
+  "line": 58,
+  "kind": "screen",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "MobileDataDialog",
+  "file": "shared/kotlin/app/absentmotion/ui/home/MobileDataDialog.kt",
+  "line": 12,
+  "kind": "dialog",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "ModeTab",
+  "file": "android/src/main/kotlin/app/absentmotion/ui/camera/CameraScreen.kt",
+  "line": 554,
+  "kind": "tab",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "ModelPanel",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/panels/ModelPanel.kt",
+  "line": 32,
+  "kind": "panel",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "MotionSheet",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/MotionSheets.kt",
+  "line": 399,
+  "kind": "sheet",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "MoveTransformPanel",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/panels/MoveTransformPanel.kt",
+  "line": 133,
+  "kind": "panel",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "MovingDialog",
+  "file": "shared/kotlin/app/absentmotion/ui/home/DeviceSend.kt",
+  "line": 674,
+  "kind": "dialog",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "MultiParentMenu",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/StructureUi.kt",
+  "line": 554,
+  "kind": "menu",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "NewProjectSheet",
+  "file": "shared/kotlin/app/absentmotion/ui/home/NewProjectSheet.kt",
+  "line": 297,
+  "kind": "sheet",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "ObjectOverlay",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/FaceEditor.kt",
+  "line": 100,
+  "kind": "overlay",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "ObjectPage",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/StructureUi.kt",
+  "line": 185,
+  "kind": "page",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "OfferDialog",
+  "file": "shared/kotlin/app/absentmotion/ui/tutorial/TutorialHost.kt",
+  "line": 592,
+  "kind": "dialog",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "Onboarding",
+  "file": "shared/kotlin/app/absentmotion/ui/onboarding/Onboarding.kt",
+  "line": 111,
+  "kind": "screen",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "OpenFailedDialog",
+  "file": "shared/kotlin/app/absentmotion/ui/home/ProjectSafetyUi.kt",
+  "line": 426,
+  "kind": "dialog",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "OpeningOverlay",
+  "file": "shared/kotlin/app/absentmotion/ui/home/ProjectSafetyUi.kt",
+  "line": 94,
+  "kind": "overlay",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "OverflowMenu",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/panels/EasingPanel.kt",
+  "line": 477,
+  "kind": "menu",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "PackMergeMenu",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/effects/EffectBrowser.kt",
+  "line": 830,
+  "kind": "menu",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "Page",
+  "file": "shared/kotlin/app/absentmotion/ui/home/SettingsPage.kt",
+  "line": 360,
+  "kind": "page",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "PaletteEditor",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/panels/PaletteSheet.kt",
+  "line": 195,
+  "kind": "editor",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "PaletteSheet",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/panels/PaletteSheet.kt",
+  "line": 145,
+  "kind": "sheet",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "ParentMenu",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/StructureUi.kt",
+  "line": 544,
+  "kind": "menu",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "PasteStylePanel",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/PasteStylePanel.kt",
+  "line": 125,
+  "kind": "panel",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "PasteStylePopup",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/PasteStylePanel.kt",
+  "line": 101,
+  "kind": "popup",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "PhoneScreen",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/WideEditor.kt",
+  "line": 361,
+  "kind": "screen",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "PivotTab",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/panels/MoveTransformPanel.kt",
+  "line": 948,
+  "kind": "tab",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "PointOverlay",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/PointEditor.kt",
+  "line": 124,
+  "kind": "overlay",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "PointPanel",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/PointEditor.kt",
+  "line": 294,
+  "kind": "panel",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "PosePanel",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/panels/ModelPosePanel.kt",
+  "line": 67,
+  "kind": "panel",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "PositionTab",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/panels/MoveTransformPanel.kt",
+  "line": 161,
+  "kind": "tab",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "PresetSavedDialog",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/PresetScreen.kt",
+  "line": 390,
+  "kind": "dialog",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "PresetScreen",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/PresetScreen.kt",
+  "line": 101,
+  "kind": "screen",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "PresetShareScreen",
+  "file": "shared/kotlin/app/absentmotion/ui/export/ExportScreen.kt",
+  "line": 2281,
+  "kind": "screen",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "PreviewModePanel",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/PreviewMode.kt",
+  "line": 56,
+  "kind": "panel",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "ProblemDialog",
+  "file": "shared/kotlin/app/absentmotion/ui/home/DeviceSend.kt",
+  "line": 750,
+  "kind": "dialog",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "ProjectEffectsDialog",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/effects/AddedEffectDialogs.kt",
+  "line": 613,
+  "kind": "dialog",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "ProjectLinkDialog",
+  "file": "shared/kotlin/app/absentmotion/ui/home/ProjectLinkDialog.kt",
+  "line": 135,
+  "kind": "dialog",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "ProjectSettingsPopup",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/EditorMenus.kt",
+  "line": 556,
+  "kind": "popup",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "ProjectToolsEditor",
+  "file": "shared/kotlin/app/absentmotion/ui/home/ToolsCustomize.kt",
+  "line": 338,
+  "kind": "editor",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "QuickEditor",
+  "file": "shared/kotlin/app/absentmotion/ui/home/ToolsCustomize.kt",
+  "line": 505,
+  "kind": "editor",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "RecordSheet",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/RecordSheet.kt",
+  "line": 117,
+  "kind": "sheet",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "RefMenu",
+  "file": "shared/kotlin/app/absentmotion/ui/home/HomeScreen.kt",
+  "line": 1136,
+  "kind": "menu",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "RenameDialog",
+  "file": "shared/kotlin/app/absentmotion/ui/home/TemplatesTab.kt",
+  "line": 317,
+  "kind": "dialog",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "RenamePresetDialog",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/PresetScreen.kt",
+  "line": 372,
+  "kind": "dialog",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "RenameStateDialog",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/panels/SpriteControllerPanel.kt",
+  "line": 707,
+  "kind": "dialog",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "ReportDialog",
+  "file": "shared/kotlin/app/absentmotion/ui/home/ReportSheet.kt",
+  "line": 160,
+  "kind": "dialog",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "RiskDialog",
+  "file": "shared/kotlin/app/absentmotion/ui/RiskDialog.kt",
+  "line": 28,
+  "kind": "dialog",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "RotationTab",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/panels/MoveTransformPanel.kt",
+  "line": 496,
+  "kind": "tab",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "RunningPanel",
+  "file": "shared/kotlin/app/absentmotion/ui/export/ExportScreen.kt",
+  "line": 1610,
+  "kind": "panel",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "SavedPage",
+  "file": "shared/kotlin/app/absentmotion/ui/home/NewProjectSheet.kt",
+  "line": 532,
+  "kind": "page",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "ScanScreen",
+  "file": "shared/kotlin/app/absentmotion/ui/home/DeviceSend.kt",
+  "line": 643,
+  "kind": "screen",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "SendScreen",
+  "file": "shared/kotlin/app/absentmotion/ui/home/DeviceSend.kt",
+  "line": 789,
+  "kind": "screen",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "SettingsDrawer",
+  "file": "shared/kotlin/app/absentmotion/ui/home/SettingsDrawer.kt",
+  "line": 123,
+  "kind": "drawer",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "SettingsPage",
+  "file": "shared/kotlin/app/absentmotion/ui/home/SettingsPage.kt",
+  "line": 120,
+  "kind": "page",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "SettingsPanel",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/EditorMenus.kt",
+  "line": 571,
+  "kind": "panel",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "SetupScreen",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/CaptionsSheet.kt",
+  "line": 322,
+  "kind": "screen",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "ShadowTab",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/panels/BorderShadowPanel.kt",
+  "line": 565,
+  "kind": "tab",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "SharedMediaDialog",
+  "file": "android/src/main/kotlin/app/absentmotion/SharedMedia.kt",
+  "line": 102,
+  "kind": "dialog",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "SizeNameDialog",
+  "file": "shared/kotlin/app/absentmotion/ui/home/NewProjectSheet.kt",
+  "line": 812,
+  "kind": "dialog",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "SizeTab",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/panels/MoveTransformPanel.kt",
+  "line": 746,
+  "kind": "tab",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "SkewTab",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/panels/MoveTransformPanel.kt",
+  "line": 834,
+  "kind": "tab",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "SmoothSlowmoScreen",
+  "file": "shared/kotlin/app/absentmotion/ui/home/SmoothSlowmoScreen.kt",
+  "line": 114,
+  "kind": "screen",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "SpeedCurveEditor",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/panels/SpeedCurvePanel.kt",
+  "line": 150,
+  "kind": "editor",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "SpeedPanel",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/panels/SpeedPanel.kt",
+  "line": 117,
+  "kind": "panel",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "SplitLayersScreen",
+  "file": "shared/kotlin/app/absentmotion/ui/home/SplitLayersScreen.kt",
+  "line": 148,
+  "kind": "screen",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "SplitPartEditor",
+  "file": "shared/kotlin/app/absentmotion/ui/home/SplitLayersScreen.kt",
+  "line": 539,
+  "kind": "editor",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "SpriteControllerPanel",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/panels/SpriteControllerPanel.kt",
+  "line": 177,
+  "kind": "panel",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "SpriteSheetDialog",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/panels/SpriteControllerPanel.kt",
+  "line": 722,
+  "kind": "dialog",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "SquareDialog",
+  "file": "shared/kotlin/app/absentmotion/ui/home/ProjectSafetyUi.kt",
+  "line": 250,
+  "kind": "dialog",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "StretchSheet",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/StretchSheet.kt",
+  "line": 59,
+  "kind": "sheet",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "StrokeTab",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/panels/BorderShadowPanel.kt",
+  "line": 282,
+  "kind": "tab",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "TabPage",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/AddPopup.kt",
+  "line": 184,
+  "kind": "page",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "TemplateEditor",
+  "file": "shared/kotlin/app/absentmotion/ui/home/TemplateEditor.kt",
+  "line": 222,
+  "kind": "editor",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "TemplatePage",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/AddPopup.kt",
+  "line": 333,
+  "kind": "page",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "TemplatesTab",
+  "file": "shared/kotlin/app/absentmotion/ui/home/TemplatesTab.kt",
+  "line": 85,
+  "kind": "tab",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "TextEditor",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/TextEditor.kt",
+  "line": 104,
+  "kind": "editor",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "TexturesPanel",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/panels/ModelTexturesPanel.kt",
+  "line": 93,
+  "kind": "panel",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "TiltTab",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/panels/MoveTransformPanel.kt",
+  "line": 881,
+  "kind": "tab",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "ToolPage",
+  "file": "shared/kotlin/app/absentmotion/ui/home/UserTools.kt",
+  "line": 309,
+  "kind": "page",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "ToolPanel",
+  "file": "shared/kotlin/app/absentmotion/ui/home/UserTools.kt",
+  "line": 510,
+  "kind": "panel",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "ToolReviewDialog",
+  "file": "shared/kotlin/app/absentmotion/ui/home/UserTools.kt",
+  "line": 204,
+  "kind": "dialog",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "ToolSheet",
+  "file": "shared/kotlin/app/absentmotion/ui/home/ToolsTab.kt",
+  "line": 441,
+  "kind": "sheet",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "ToolsTab",
+  "file": "shared/kotlin/app/absentmotion/ui/home/ToolsTab.kt",
+  "line": 220,
+  "kind": "tab",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "TopTab",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/panels/FullColorPicker.kt",
+  "line": 215,
+  "kind": "tab",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "TrackOverlay",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/TrackEditor.kt",
+  "line": 62,
+  "kind": "overlay",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "TrackPanel",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/TrackEditor.kt",
+  "line": 131,
+  "kind": "panel",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "TransformControlsMenu",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/EditorMenus.kt",
+  "line": 360,
+  "kind": "menu",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "TransformMenu",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/EditorMenus.kt",
+  "line": 336,
+  "kind": "menu",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "TransitionSheet",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/MotionSheets.kt",
+  "line": 209,
+  "kind": "sheet",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "TrimScreen",
+  "file": "shared/kotlin/app/absentmotion/ui/home/TrimScreen.kt",
+  "line": 32,
+  "kind": "screen",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "TurnTab",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/panels/Turning.kt",
+  "line": 137,
+  "kind": "tab",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "UpdateAskDialog",
+  "file": "shared/kotlin/app/absentmotion/ui/home/UpdateCheck.kt",
+  "line": 276,
+  "kind": "dialog",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "UpdateDialog",
+  "file": "android/src/main/kotlin/app/absentmotion/ui/home/UpdateDialog.kt",
+  "line": 64,
+  "kind": "dialog",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "UpdateFlowDialog",
+  "file": "android/src/main/kotlin/app/absentmotion/ui/home/UpdateDialog.kt",
+  "line": 125,
+  "kind": "dialog",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "UserToolPanel",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/EditorScreen.kt",
+  "line": 267,
+  "kind": "panel",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "UserToolScreen",
+  "file": "shared/kotlin/app/absentmotion/ui/home/UserTools.kt",
+  "line": 419,
+  "kind": "screen",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "VideoPage",
+  "file": "shared/kotlin/app/absentmotion/ui/export/ExportScreen.kt",
+  "line": 1213,
+  "kind": "page",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "VoiceSheet",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/VoiceSheet.kt",
+  "line": 66,
+  "kind": "sheet",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "VolumePanel",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/VolumePanel.kt",
+  "line": 87,
+  "kind": "panel",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "WhatsNewDialog",
+  "file": "shared/kotlin/app/absentmotion/ui/home/WhatsNew.kt",
+  "line": 473,
+  "kind": "dialog",
+  "states": [
+   "default"
+  ]
+ },
+ {
+  "id": "WorkingScreen",
+  "file": "shared/kotlin/app/absentmotion/ui/editor/CaptionsSheet.kt",
+  "line": 539,
+  "kind": "screen",
+  "states": [
+   "default"
+  ]
+ }
+]

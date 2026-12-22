@@ -1219,46 +1219,49 @@
     "id": "B0",
     "title": "take stock and reset",
     "status": "done",
-    "notes": "Private: archive-main-2026-12-22, archive-attempt-1 (new engine), archive-attempt-2 (restart-v1) pushed. Public repo already non-fork. Cert SHA-256 9dc57845...a730; highest released versionCode 80080601 (restart-0.8.6.x). Keystore is in Actions secrets of SaltyMotion."
+    "notes": "Old lines archived (archive-main-2026-12-22, archive-attempt-1, archive-attempt-2); key and versionCodes checked."
    },
    {
     "id": "B1",
     "title": "baseline import, rename, signed pre-release, smoke",
-    "status": "in_progress",
-    "notes": "branch chunk1-baseline = import of v5.7.1 (50f3bc2) + rename commit"
+    "status": "done",
+    "notes": "baseline-0.1.5 published from private 883f623 after unit tests, signature check and emulator smoke. Private main = new line. Workflows are dispatch-only, so docs pushes build nothing. Not tried on a real phone."
    },
    {
     "id": "B2",
     "title": "screen catalogue and snapshots",
-    "status": "pending",
-    "notes": ""
+    "status": "blocked",
+    "notes": "7 of 202 states have screenshot+dump (28 each). Emulator main-path crawl only; JVM screenshot tooling and test doubles not built; hand review of scanner not done."
    },
    {
     "id": "B3",
     "title": "control inventory",
-    "status": "pending",
-    "notes": ""
+    "status": "blocked",
+    "notes": "Inventory: 235 UI files, 4277 usages, staleness check passes. Missing: cross-check against screen dumps."
    },
    {
     "id": "B4",
     "title": "engine seam and edit operation maps",
-    "status": "pending",
-    "notes": ""
+    "status": "done",
+    "notes": "ENGINE_SEAM_MAP.md and EDIT_OPERATIONS_MAP.md with file citations; unread claims marked inferred."
    },
    {
     "id": "B5",
     "title": "behaviour goldens",
-    "status": "pending",
-    "notes": ""
+    "status": "done",
+    "notes": "11 goldens recorded and re-verified (run 50991180884). Pen, export, rendered frames not automated (need native engine)."
    }
   ],
   "decisions": [
    "Upstream v5.7.1 (newest stable, released 2026-12-21).",
    "versionCode = 90000000 + run*100 + attempt (above every earlier release); versionName 0.1.<run>.",
    "Ship compat flavor (minSdk 26, as earlier releases): arm64-v8a, armeabi-v7a, universal.",
-   "Automatic upstream update check disabled: upstream releases are a different app."
+   "Automatic upstream update check disabled: upstream releases are a different app.",
+   "Screens captured on emulator instead of JVM Compose tooling."
   ],
-  "known_issues": [],
-  "last_session_note": ""
+  "known_issues": [
+   "Auto-check label says On though automatic check is disabled; some AbsentMotion theme/file names remain."
+  ],
+  "last_session_note": "Remaining: B2 full coverage and B3 dump cross-check. Do not start chunk 2 until Victor says."
  }
 }
