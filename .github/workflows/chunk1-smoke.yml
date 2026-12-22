@@ -1,0 +1,26 @@
+name: chunk1-smoke
+on:
+  workflow_dispatch:
+    inputs:
+      run: {description: Build run id holding the signed apks, required: true}
+permissions: {contents: read, actions: read}
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: apks, path: apks, run-id: '${{ inputs.run }}', github-token: '${{ github.token }}'}
+      - run: tools/ci/boot_emulator.sh
+      - run: set -o pipefail; python3 tools/ci/smoke_baseline.py apks/*-universal.apk 2>&1 | tee smoke.log
+      - if: always()
+        env:
+          PRIVATE_LOG_KEY: ${{ secrets.PRIVATE_LOG_KEY }}
+          SOURCE_REPO: ${{ secrets.SOURCE_REPO }}
+          PRIVATE_BRANCH: ci-logs
+        run: |
+          sed -i 's#/ci-logs/ /releases/ /runs/#/smoke/ /ci-logs/ /releases/ /runs/#' tools/ci/push_private.sh
+          out=()
+          for f in smoke.log smoke.png crash.txt; do [ -f $f ] && out+=("smoke/$GITHUB_RUN_ID/$f" $f); done
+          tools/ci/push_private.sh "${out[@]}"
