@@ -1290,7 +1290,7 @@
         "id": "C2-3",
         "title": "Migrate screens",
         "status": "in_progress",
-        "notes": "Private 8e110fae migrates direct Material control calls in the phone HomeScreen.kt and adopts the shared primary action without changing the bottom-bar swipe handling. Stock/custom controls elsewhere still need migration. Branch scan after this unit: 1671 calls / 315 imports against 1715 / 321 at the theme checkpoint. Compile/unit and goldens: run 51124397825. Run passed (unit 5m29s; behaviour 14s). Reviewed public Home before/after at docs/parity/chunk2/home. This does not mark the complete home group migrated. Staged wide Home presentation a45eb1c, phone and wide project form action f2777ff, Settings drawer 0569178 and Settings page 6097cec. Static scan: 1,532 raw calls / 298 imports remain. Unit/goldens runs 51136635085 and 51136870442; light/dark captures 51136643482 and 51136876383. These slices do not complete their screen groups."
+        "notes": "Private 8e110fae migrates direct Material control calls in the phone HomeScreen.kt and adopts the shared primary action without changing the bottom-bar swipe handling. Stock/custom controls elsewhere still need migration. Branch scan after this unit: 1671 calls / 315 imports against 1715 / 321 at the theme checkpoint. Compile/unit and goldens: run 51124397825. Run passed (unit 5m29s; behaviour 14s). Reviewed public Home before/after at docs/parity/chunk2/home. This does not mark the complete home group migrated. Staged wide Home presentation a45eb1c, phone and wide project form action f2777ff, Settings drawer 0569178 and Settings page 6097cec. Static scan: 1,532 raw calls / 298 imports remain. Unit/goldens runs 51136635085 and 51136870442; light/dark captures 51136643482 and 51136876383. These slices do not complete their screen groups. Initial Settings check 51136870442 caught unforwarded textDecoration; deeeaa9 forwards it without altering the underline. Replacement check 51137558976 and capture 51137565824."
       },
       {
         "id": "C2-4",
@@ -1305,9 +1305,9 @@
         "notes": "No new APK or release. Visual checkpoint only: restored opt-in JVM harness (2a3b6962) and matching typed catalogue (2c695b76); rerun 51124546535 replaces canceled run 51124457949. Need complete migration, tests, light/dark review, emulator project open and signed upgrade verification before release. Capture run passed: 34 statuses, 0 reported errors, 136 primary images plus 89 extra windows; JVM fake data does not prove runtime or native parity."
       }
     ],
-    "last_session_note": "In progress on private chunk2; newest staged changes at 6097cec. No source promoted and no APK published. Verify Actions and captures before advancing.",
+    "last_session_note": "Private chunk2 is at deeeaa9; Settings compile failure on the earlier candidate was corrected and rerun. No APK published.",
     "resume": {
-      "private_ref": "6097cec",
+      "private_ref": "deeeaa9",
       "release_gate": "Do not publish until the raw-call gate reaches zero and behavioural, import, project-open and signed installation-over-0.2.6 checks pass.",
       "next": "Finish the library inventory and outstanding Home and project-creation controls; then complete Settings and proceed to Export."
     }
