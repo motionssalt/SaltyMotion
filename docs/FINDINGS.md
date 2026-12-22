@@ -1280,3 +1280,22 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 - Environment check: this host has `git`, `curl`, `python3`, no JDK/Gradle/Android SDK. Compilation, unit tests, behaviour goldens and JVM screenshot captures run on GitHub Actions (`motionssalt/SaltyMotion` workflows `chunk2-check.yml` and `chunk1-screens.yml`).
 - Created the 235-row baseline ledger `docs/parity/chunk2/SCREENS.csv` (172 files from `CONTROL_INVENTORY.csv` + 63 no-control files from `CONTROL_INVENTORY.md`), with exact `raw calls before` (at `ee19327`, total 1,712) and `raw calls now` (at `20236f7`, total 1,528; plus 2 in new `ui/theme/Tokens.kt` and 1 in new `platform/SmThemeHost.kt` = 1,531 total matching `count_raw_controls.py`). `read in full` and `screenshots checked` start at `n` and are flipped only after this/future sessions read each file end-to-end and verify its screenshots.
 - Next risky step: inspect `NewProjectSheet.kt`, `DeskNewProject.kt`, `HomeScreen.kt`, `SmFormControls.kt` and `docs/parity/chunk2/new-project/phone-shared-controls-comparison.png` to fix the narrow-phone Background label clipping and finish remaining Home/project form and Settings custom controls before Export.
+
+### 2026-12-22 — NewProjectSheet narrow-phone dropdown clip fixed & verified (`83d2f4a`)
+- Read `shared/kotlin/app/absentmotion/ui/home/NewProjectSheet.kt` (819 lines) in full.
+- Root cause of `"Transparen"` clipping in 360 × 800 dp captures: `FormRow` split 0.45/0.55 left ~169 dp for the field; `DropdownField` used `start=16dp, end=11dp`, `Swatch=24dp`, `Spacer=8dp`, `ChevronDown=24dp` (= 83 dp chrome), leaving only ~86 dp for `"Transparent"` at `16.sp` with no `autoSize` or `overflow`.
+- Fix in private `chunk2` commit `83d2f4a4a73de2978f7215f7adde2600bebc33ff`:
+  - `FormRow`: label `weight(0.40f)` / field `weight(0.60f)`.
+  - `DropdownField`: `padding(start = 12.dp, end = 8.dp)`, `Swatch(swatch, size = 20.dp)` (matching `DeskNewProject.kt`), `Spacer(Modifier.width(6.dp))`, `softWrap = false`, `overflow = TextOverflow.Ellipsis`, `autoSize = TextAutoSize.StepBased(11.sp, 16.sp, 0.5.sp)`.
+  - `PickRow` keeps default `Swatch` size `24.dp`.
+- Verification:
+  - `chunk2-check` run `51147859638`: `completed / success` — unit tests `BUILD SUCCESSFUL in 3m 32s`, behaviour goldens `BUILD SUCCESSFUL in 9s` (unchanged).
+  - `chunk1-screens` run `51147863757` (`only=NewProjectSheet`): `completed / success` — `BUILD SUCCESSFUL in 4m 31s`, `exit 0`; `default` status `{"elements":196}`, `initialElement=true` status `{"elements":200}`.
+  - Visually inspected `360x800-light.png` and `360x800-dark.png` for both `default` and `initialElement=true`: `"Transparent"` renders completely with clear gap before the chevron in all four views. Saved `phone-dropdown-fix-light.png` and `phone-dropdown-fix-dark.png` under `docs/parity/chunk2/new-project/`.
+- Manual-check audit of the 3 failed Chunk 1 capture states (code reviewed line by line):
+  1. `AnimationSheet` (`MotionSheets.kt:265-279`): returns early when `state.scene.layer(id)?.canAnimate == true` is false (no animating layer in fake scene). Also note `tutorialTarget` hook on line 309 to clean carefully in C2-12.
+  2. `RefMenu` expanded (`HomeScreen.kt:1130-1150`): `Popup` + `Presence` + `SmSurface(shape, shadowElevation = 8.dp)`; Robolectric API 36 throws `UnsupportedOperationException (Unable to obtain android.graphics.Path)` for rounded Popup shadow outline.
+  3. `RenameStateDialog` (`SpriteControllerPanel.kt:707-719`): `Dialog` with `OutlinedTextField` + `TextButton`s; Robolectric hits `AppNotIdleException` after 60s. Still holds raw Material calls to migrate in C2-10.
+- Also read `AboutScreen.kt` (270 lines) in full to queue next: line 217 uses `fontFamily = FontFamily.Monospace`, so `SmText` must forward `fontFamily: FontFamily? = null` before migrating `AboutScreen.kt`. Note `DiscordButton()` on line 129 stays until C2-12.
+- Raw count unchanged outside `ui/library/`: 1,531 calls / 297 imports (1,528 in the 235-row baseline ledger + 2 in `ui/theme/Tokens.kt` + 1 in `platform/SmThemeHost.kt`). No APK published (release gate remains open).
+- Stale workflow observation: earlier duplicate `chunk2-check` run `51140383960` (on `925a1c1`) remained stuck in `Store log privately`.

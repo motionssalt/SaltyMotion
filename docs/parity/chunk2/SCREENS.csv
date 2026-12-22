@@ -202,7 +202,7 @@ shared/kotlin/app/absentmotion/ui/home/HomeScreen.kt,C2-5,44,0,n,n,8e110fa
 shared/kotlin/app/absentmotion/ui/home/Hover.kt,C2-5,0,0,n,n,
 shared/kotlin/app/absentmotion/ui/home/MergeScreen.kt,C2-5,3,3,n,n,
 shared/kotlin/app/absentmotion/ui/home/MobileDataDialog.kt,C2-5,2,2,n,n,
-shared/kotlin/app/absentmotion/ui/home/NewProjectSheet.kt,C2-5,20,0,n,n,d07887c
+shared/kotlin/app/absentmotion/ui/home/NewProjectSheet.kt,C2-5,20,0,y,y,83d2f4a
 shared/kotlin/app/absentmotion/ui/home/PackUpdateAlert.kt,C2-5,2,2,n,n,
 shared/kotlin/app/absentmotion/ui/home/PresetsPage.kt,C2-5,6,6,n,n,
 shared/kotlin/app/absentmotion/ui/home/ProjectLinkDialog.kt,C2-7,25,25,n,n,
