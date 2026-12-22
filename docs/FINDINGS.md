@@ -1299,3 +1299,15 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 - Also read `AboutScreen.kt` (270 lines) in full to queue next: line 217 uses `fontFamily = FontFamily.Monospace`, so `SmText` must forward `fontFamily: FontFamily? = null` before migrating `AboutScreen.kt`. Note `DiscordButton()` on line 129 stays until C2-12.
 - Raw count unchanged outside `ui/library/`: 1,531 calls / 297 imports (1,528 in the 235-row baseline ledger + 2 in `ui/theme/Tokens.kt` + 1 in `platform/SmThemeHost.kt`). No APK published (release gate remains open).
 - Stale workflow observation: earlier duplicate `chunk2-check` run `51140383960` (on `925a1c1`) remained stuck in `Store log privately`.
+
+### 2026-12-22 — `AboutScreen.kt` migrated to `Sm*` & verified (`3852b41`)
+- Read `shared/kotlin/app/absentmotion/ui/home/AboutScreen.kt` (270 lines) and `shared/kotlin/app/absentmotion/ui/library/SmPresentation.kt` (109 lines) in full.
+- Added optional `fontFamily: FontFamily? = null` forwarding to `SmText` in `SmPresentation.kt`.
+- Migrated `AboutScreen.kt` (16 raw Material calls → 0; 2 imports removed): replaced all `Text`/`Icon` calls with `SmText`/`SmIcon`, and replaced the custom navy `"See what's new"` pill `Box` with the expressive morphing `SmButton` (48 dp min touch height, spring press morph, theme colors). Kept `DiscordButton()` intact for `C2-12` and kept Apache-2.0 attribution and upstream home link.
+- Branch scan: `material imports: 295  material calls: 1515` (down from 297 / 1,531).
+- Verification:
+  - `chunk2-check` run `51150171511`: `completed / success` — unit tests `BUILD SUCCESSFUL in 5m 34s`, behaviour goldens `BUILD SUCCESSFUL in 14s`.
+  - `chunk1-screens` run `51150176867` (`only=AboutScreen|AboutPage|LicencesPage`): `completed / success` — `BUILD SUCCESSFUL in 4m 13s`, `exit 0`; statuses: `AboutPage` 108 elements, `AboutScreen` 120 elements, `LicencesPage` 32 elements.
+  - Visually inspected `AboutPage` and `LicencesPage` 360 × 800 dp light/dark renders: clean typography, icon, licence copy, compatibility note, Discord button, Open source licenses row, and Project home page link in both themes. Saved `about-page-light.png` and `about-page-dark.png` under `docs/parity/chunk2/about/`.
+  - Could not verify in JVM capture: the `"See what's new"` `SmButton` (hidden when `versionName` is `0.1.0` with no matching `whats-new/*.md` asset) and loaded monospace licence entries (`LicencesPage` captured in its `"Loading..."` state while `produceState` runs on `Dispatchers.IO`).
+- Next: finish reading lines 1–133 of `WhatsNew.kt`, check `SmText(AnnotatedString, ...)` parameter parity, and migrate `WhatsNew.kt` (16 raw calls → 0).

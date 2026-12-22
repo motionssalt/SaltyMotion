@@ -179,7 +179,7 @@ shared/kotlin/app/absentmotion/ui/export/ExportIcons.kt,C2-7,0,0,n,n,
 shared/kotlin/app/absentmotion/ui/export/ExportPreview.kt,C2-7,7,7,n,n,
 shared/kotlin/app/absentmotion/ui/export/ExportScreen.kt,C2-7,86,86,n,n,
 shared/kotlin/app/absentmotion/ui/export/SmoothingHelp.kt,C2-7,3,3,n,n,
-shared/kotlin/app/absentmotion/ui/home/AboutScreen.kt,C2-6,16,16,n,n,
+shared/kotlin/app/absentmotion/ui/home/AboutScreen.kt,C2-6,16,0,y,y,3852b41
 shared/kotlin/app/absentmotion/ui/home/BackupUi.kt,C2-5,12,12,n,n,
 shared/kotlin/app/absentmotion/ui/home/CommunityGuidelines.kt,C2-5,0,0,n,n,
 shared/kotlin/app/absentmotion/ui/home/CommunityTab.kt,C2-5,52,52,n,n,
