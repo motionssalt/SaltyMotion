@@ -1176,3 +1176,9 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 - Smoke: a tour popup ("Later") blocks first run; editor export button is "Export & Share"; uiautomator dumps can time out.
 - Runs: baseline 51008258582 (baseline-0.1.5), goldens 50991180884, gallery 51017523125.
 - Home and About titles were hardcoded "AbsentMotion" (missed by the string rename); fixed in 883f623.
+
+## 2026-12-22 09:25Z chunk 1 / session 2 (takeover)
+- Read state: B0, B1, B4, B5 marked done; B2, B3 marked "blocked" but only unfinished (no real blocker). Reopening B2 and B3.
+- Checked: token absent from public history and private baseline tree; no CI run in progress; releases baseline-0.1.4/0.1.5 and chunk1-report-* present.
+- Sandbox cannot reach Maven Central or Google Maven (HTTP 000): all Gradle work runs on GitHub Actions.
+- Plan (decision): JVM screenshots with Robolectric + Roborazzi in a test-only source set behind -PparityScreens (release build untouched). Real EditorState/ProjectStore/AppSettings filled with fake project data; EngineThread never started. Composables invoked by reflection from signatures produced by the scanner; semantics + slot-table source locations give dumps and an inventory cross-check.
