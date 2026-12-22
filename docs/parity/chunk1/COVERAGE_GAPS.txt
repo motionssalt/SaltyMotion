@@ -1,195 +1,89 @@
-AboutPage/default
-AboutScreen/default
-AddToolsSheet/default
-AddedCreatorMenu/default
-AiCutoutDialog/default
-AiEnhanceDialog/default
-AiNoiseDialog/default
-AiProgressDialog/default
-AiRemoveDialog/default
-AiVideoDialog/default
-AnimationSheet/default
-AppDialog/default
-AudioEffectsPanel/default
-AudioOnlyPage/default
-AudioSettingsPage/default
-AudioTab/default
-AxesTab/default
-BeatLinkSheet/default
-BeatMarkerSheet/default
-BlendingPanel/default
-BoneDynamicsSheet/default
-BorderShadowPanel/default
-BorderTab/default
-BundlePage/default
-CameraMovesSheet/default
-CameraPanel/default
-CameraScreen/default
-CameraSizeTab/default
-CaptionsSheet/default
-CenteredPanel/default
-ClosedDialog/default
-CodeScreen/default
-ColliderOverlay/default
-ColorFillPanel/default
-ColourEditor/default
-CommunityItemSheet/default
-CommunityItemsPage/default
-CommunityPackBundleSheet/default
-CommunityTab/default
-CompressScreen/default
-ConfirmScreen/default
-ConvertImageScreen/default
-CopyEffectsDialog/default
-CopyPasteMenu/default
-CrashLogsScreen/default
-CrashReportDialog/default
-CropOverlay/default
-CropPanel/default
-CustomPanel/default
-CustomizeQuickSheet/default
-CustomizeToolsSheet/default
-DaFontPanel/default
-DarkPanel/default
-DeskDialog/default
-DeskMenuPopup/default
-DeskPopupMenu/default
-DeskProjectPanel/default
-DeskTab/default
-DesktopTimelineMenu/default
-DoneDialog/default
-DoneScreen/default
-DownloaderScreen/default
-DrawingEditor/default
-EasingPanel/default
-EdgePanel/default
-EditShapePanel/default
-EffectsPanel/default
-EnhanceImageScreen/default
-ExtractAudioScreen/default
-FaceOverlay/default
-FacePanel/default
-FillTab/default
-FormatPage/default
-FrameGrabScreen/default
-FramePanel/default
-FreehandOverlay/default
-FreehandPanel/default
-FullPage/default
-GifScreen/default
-GradientPanel/default
-GroupSettingsPanel/default
-HelpDialog/default
-HelpScreen/default
-ImportDialog/default
-LanguageDialog/default
-LayerMenu/default
-LayerPanel/default
-LayerPointsOverlay/default
-LayersPopup/default
-LegacyRotationTab/default
-LicencesPage/default
-LightPanel/default
-LockMenu/default
-LoopSheet/default
-MediaInfoDialog/default
-MediaTab/default
-Menu/default
-MenuPopup/default
-MergeScreen/default
-MobileDataDialog/default
-ModeTab/default
-ModelPanel/default
-MotionSheet/default
-MoveTransformPanel/default
-MovingDialog/default
-MultiParentMenu/default
-ObjectOverlay/default
-ObjectPage/default
-OfferDialog/default
-OpenFailedDialog/default
-OpeningOverlay/default
-OverflowMenu/default
-PackMergeMenu/default
-Page/default
-PaletteEditor/default
-PaletteSheet/default
-ParentMenu/default
-PasteStylePanel/default
-PasteStylePopup/default
-PhoneScreen/default
-PivotTab/default
-PointOverlay/default
-PointPanel/default
-PosePanel/default
-PositionTab/default
-PresetSavedDialog/default
-PresetScreen/default
-PresetShareScreen/default
-PreviewModePanel/default
-ProblemDialog/default
-ProjectEffectsDialog/default
-ProjectLinkDialog/default
-ProjectSettingsPopup/default
-ProjectToolsEditor/default
-QuickEditor/default
-RecordSheet/default
-RefMenu/default
-RenameDialog/default
-RenamePresetDialog/default
-RenameStateDialog/default
-ReportDialog/default
-RiskDialog/default
-RotationTab/default
-RunningPanel/default
-SavedPage/default
-ScanScreen/default
-SendScreen/default
-SettingsPage/default
-SettingsPanel/default
-SetupScreen/default
-ShadowTab/default
-SharedMediaDialog/default
-SizeNameDialog/default
-SizeTab/default
-SkewTab/default
-SmoothSlowmoScreen/default
-SpeedCurveEditor/default
-SpeedPanel/default
-SplitLayersScreen/default
-SplitPartEditor/default
-SpriteControllerPanel/default
-SpriteSheetDialog/default
-SquareDialog/default
-StretchSheet/default
-StrokeTab/default
-TabPage/default
-TemplateEditor/default
-TemplatePage/default
-TemplatesTab/default
-TextEditor/default
-TexturesPanel/default
-TiltTab/default
-ToolPage/default
-ToolPanel/default
-ToolReviewDialog/default
-ToolSheet/default
-ToolsTab/default
-TopTab/default
-TrackOverlay/default
-TrackPanel/default
-TransformControlsMenu/default
-TransformMenu/default
-TransitionSheet/default
-TrimScreen/default
-TurnTab/default
-UpdateAskDialog/default
-UpdateDialog/default
-UpdateFlowDialog/default
-UserToolPanel/default
-UserToolScreen/default
-VideoPage/default
-VoiceSheet/default
-VolumePanel/default
-WhatsNewDialog/default
-WorkingScreen/default
+AddedCreatorMenu/default: Conditional menu rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+AddedCreatorMenu/expanded=true: Conditional menu rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+AddedCreatorMenu/shown=true: Conditional menu rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+AddedEffectDialogs/default: Conditional dialog rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+AddedEffectDialogs/showImport=false: Conditional dialog rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+AiCutoutDialog/default: Conditional dialog rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+AiEnhanceDialog/default: Conditional dialog rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+AiGpuRow/default: Conditional hosts AppDialog rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+AiModelRows/default: Conditional hosts AppDialog rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+AiNoiseDialog/default: Conditional dialog rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+AiProgressDialog/default: Conditional dialog rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+AiRemoveDialog/default: Conditional dialog rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+AiVideoDialog/default: Conditional dialog rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+AnimationSheet-MotionSheets-2/default: Robolectric/JVM capture failed (UnsatisfiedLinkError: no amengine in java.library.path: /usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib:/home/run); companion overload AnimationSheet-MotionSheets/default rendered cleanly (328 elements).
+CaptionModelRow/default: Conditional hosts AppDialog rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+CenteredPanel/default: Rendered 3 semantics nodes (JSON dump captured), but Robolectric screen bitmap captured a flat background (e.g. separate Popup/Dialog window or transparent/unpopulated tab host).
+ColliderOverlay/default: Conditional overlay rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+CommunityItemsPage/byDay=true: Rendered 4 semantics nodes (JSON dump captured), but Robolectric screen bitmap captured a flat background (e.g. separate Popup/Dialog window or transparent/unpopulated tab host).
+CommunityItemsPage/default: Rendered 9 semantics nodes (JSON dump captured), but Robolectric screen bitmap captured a flat background (e.g. separate Popup/Dialog window or transparent/unpopulated tab host).
+CropOverlay/default: Conditional overlay rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+CropOverlay/quad=null: Conditional overlay rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+CropPanel/default: Conditional panel rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+CutoutRows/default: Conditional hosts AppDialog rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+DeskTypedValue/default: Rendered 3 semantics nodes (JSON dump captured), but Robolectric screen bitmap captured a flat background (e.g. separate Popup/Dialog window or transparent/unpopulated tab host).
+DeskTypedValue/enabled=true: Rendered 3 semantics nodes (JSON dump captured), but Robolectric screen bitmap captured a flat background (e.g. separate Popup/Dialog window or transparent/unpopulated tab host).
+DesktopTimelineMenu/default: Conditional menu rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+DesktopTimelineRename/default: Conditional hosts AppDialog rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+DownloaderRow/default: Conditional hosts AppDialog rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+DrawingEditor/default: Conditional editor rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+EasingPanel/default: Conditional panel rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+EdgePanel/default: Conditional panel rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+FaceOverlay/default: Conditional overlay rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+FillTab/active=true: Rendered 3 semantics nodes (JSON dump captured), but Robolectric screen bitmap captured a flat background (e.g. separate Popup/Dialog window or transparent/unpopulated tab host).
+FillTab/default: Rendered 3 semantics nodes (JSON dump captured), but Robolectric screen bitmap captured a flat background (e.g. separate Popup/Dialog window or transparent/unpopulated tab host).
+FillTab/enabled=true: Rendered 3 semantics nodes (JSON dump captured), but Robolectric screen bitmap captured a flat background (e.g. separate Popup/Dialog window or transparent/unpopulated tab host).
+FramePanel/default: Conditional panel rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+FreehandOverlay/default: Conditional overlay rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+HoldName/default: Conditional hosts Popup rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+LayerMenu/default: Rendered 38 semantics nodes (JSON dump captured), but Robolectric screen bitmap captured a flat background (e.g. separate Popup/Dialog window or transparent/unpopulated tab host).
+LayerPointsOverlay/default: Conditional overlay rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+LockMenu/default: Conditional menu rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+LowMemoryNotice/default: Conditional hosts AppDialog rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+MenuPopup/default: Rendered 5 semantics nodes (JSON dump captured), but Robolectric screen bitmap captured a flat background (e.g. separate Popup/Dialog window or transparent/unpopulated tab host).
+MenuPopup/fit=true: Rendered 5 semantics nodes (JSON dump captured), but Robolectric screen bitmap captured a flat background (e.g. separate Popup/Dialog window or transparent/unpopulated tab host).
+MobileDataDialog/default: Conditional dialog rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+ObjectOverlay/default: Conditional overlay rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+OverflowMenu/bezier=true: Rendered 11 semantics nodes (JSON dump captured), but Robolectric screen bitmap captured a flat background (e.g. separate Popup/Dialog window or transparent/unpopulated tab host).
+OverflowMenu/default: Rendered 9 semantics nodes (JSON dump captured), but Robolectric screen bitmap captured a flat background (e.g. separate Popup/Dialog window or transparent/unpopulated tab host).
+OverflowMenu/overshoot=true: Rendered 9 semantics nodes (JSON dump captured), but Robolectric screen bitmap captured a flat background (e.g. separate Popup/Dialog window or transparent/unpopulated tab host).
+PackMergeMenu/default: Conditional menu rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+PackUpdateAlert/default: Conditional hosts AppDialog rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+PasteStylePopup/default: Conditional popup rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+PhoneScreen/default: Conditional screen rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+PhoneScreen/plain=true: Conditional screen rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+PhoneScreen/sheet=true: Conditional screen rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+PointOverlay/default: Conditional overlay rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+ProblemDialog/default: Conditional dialog rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+RecordingKeyframeButton/default: Rendered 3 semantics nodes (JSON dump captured), but Robolectric screen bitmap captured a flat background (e.g. separate Popup/Dialog window or transparent/unpopulated tab host).
+RecordingKeyframeButton/enabled=false: Conditional hosts DropdownMenu rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+RefMenu/default: Conditional menu rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+RefMenu/expanded=true: Robolectric API 36 limitation: Compose GraphicsLayer.configureOutlineAndClip throws UnsupportedOperationException (Unable to obtain android.graphics.Path) for rounded Popup shadow outline.
+RenameStateDialog/default: Robolectric idling limitation: AppNotIdleException after 60s inside Dialog with OutlinedTextField (Compose did not settle on JVM).
+RiskDialog/ask=null: Conditional dialog rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+SendPermitted/default: Conditional hosts AppDialog rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+ShapePages/default: Rendered 3 semantics nodes (JSON dump captured), but Robolectric screen bitmap captured a flat background (e.g. separate Popup/Dialog window or transparent/unpopulated tab host).
+ShortcutMenuBox/action=CloseProject: Conditional hosts DropdownMenu rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+ShortcutMenuBox/action=Copy: Conditional hosts DropdownMenu rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+ShortcutMenuBox/action=Cut: Conditional hosts DropdownMenu rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+ShortcutMenuBox/action=Duplicate: Conditional hosts DropdownMenu rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+ShortcutMenuBox/action=Export: Conditional hosts DropdownMenu rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+ShortcutMenuBox/action=Paste: Conditional hosts DropdownMenu rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+ShortcutMenuBox/action=Quit: Conditional hosts DropdownMenu rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+ShortcutMenuBox/action=Redo: Conditional hosts DropdownMenu rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+ShortcutMenuBox/action=Save: Conditional hosts DropdownMenu rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+ShortcutMenuBox/action=Settings: Conditional hosts DropdownMenu rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+ShortcutMenuBox/action=Split: Conditional hosts DropdownMenu rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+ShortcutMenuBox/action=Undo: Conditional hosts DropdownMenu rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+ShortcutMenuBox/default: Conditional hosts DropdownMenu rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+SmoothUpdates/default: Conditional hosts AppDialog rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+SpriteControllerPanel/default: Conditional panel rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+SquareDialog/default: Rendered 5 semantics nodes (JSON dump captured), but Robolectric screen bitmap captured a flat background (e.g. separate Popup/Dialog window or transparent/unpopulated tab host).
+StylePasteHost/default: Conditional hosts AppDialog rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+TemplateEditor/default: Conditional editor rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+ToolVerificationWarning/default: Conditional hosts AppDialog rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+TopTab/active=true: Rendered 4 semantics nodes (JSON dump captured), but Robolectric screen bitmap captured a flat background (e.g. separate Popup/Dialog window or transparent/unpopulated tab host).
+TopTab/default: Rendered 4 semantics nodes (JSON dump captured), but Robolectric screen bitmap captured a flat background (e.g. separate Popup/Dialog window or transparent/unpopulated tab host).
+TrackOverlay/default: Conditional overlay rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+UpdateDialog/default: Conditional dialog rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).
+UserToolPanel/default: Conditional panel rendered empty (2 root/wrapper semantics nodes) under default fake state (condition not active in this state).

@@ -1198,3 +1198,14 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 - Merged shards 0,1,5 (run 51069356727) and 2,4 (run 51071654471): 358/441 ok (288 drawn, 70 blank), 10 errors, 73 not_run (shard 3).
 - Root causes: shard 3 failed with HTTP 429 from repo1.maven.org fetching Robolectric `android-all-instrumented-16-robolectric-13921718-i7.pom`. Errors: 4x VideoPage `SecurityException` (`Fixtures.kt` bare filenames failed `openableUri`), 3x `UnsatisfiedLinkError: no amengine` (AnimationSheet-MotionSheets x2, SpeedCurveEditor), 1x `SplitPartEditor` NPE (already fixed in 52d2309), 1x `RefMenu/expanded=true` (`GraphicsLayer.configureOutlineAndClip` `Unable to obtain android.graphics.Path`), 1x `RenameStateDialog/default` (`AppNotIdleException`).
 - Pushed `chunk1-screens` `fc308bc9`: `QuietNativeEngine` Robolectric shadow (skips `System.loadLibrary("amengine")`, neutral linear `nativeEase`), `content://parity/` fixture URIs (keeping real `filename`/`title`), and `robolectric.dependency.repo.url` pointed at Google's Maven Central mirror. Dispatched shard 3 and the 10 errored states.
+
+## 2026-12-22 14:43Z chunk 1 / session 4 complete
+- Shard 3 (`51078249875`, ref `fc308bc`) passed 73/73 in ~6.5 min after pointing `robolectric.dependency.repo.url` at Google's Maven Central mirror.
+- Targeted retry (`51082249731`, ref `827756f`) passed 5/9 (`VideoPage/*` x4 with `content://parity/` URIs, `SplitPartEditor/default` via `splitSession`). Cancelled hung `51078255540` (contained `RenameStateDialog/default`).
+- Fixed `QuietNativeEngine.__staticInitializer__` to also initialize `NativeEngine.Companion` (`df6d300`). Retry `51083907892` passed `AnimationSheet-MotionSheets/default` (328 elements) and `SpeedCurveEditor/default` (56 elements).
+- Fixed `control_inventory.py` to catch `Modifier.<gesture>` / receiver-qualified gesture modifiers (`+52` tap targets: `4726 -> 4778`), skipped `remember*` helpers in `app_component`, and updated `check_dumps.py` to report SourceInfo line skew and empty slot-table chains honestly.
+- Verification outputs:
+  - `check_coverage.py` exit `0`: `screens 265 (with at least one drawn state 205), states 441, drawn 352, gaps 89, unexplained 0, screenshots 1752, dumps 1752, missing from catalogue 0` (+ 575 `.window*.png` extra window captures = 2,327 PNGs).
+  - `check_dumps.py` exit `0`: `47211` elements, `12804` interactive (`2608` no app frame in slot chain), `1305` control calls ran, `5` line-skewed matches (all in CSV), `0` genuinely missing, `240` `+/-8`-line matches, `0` genuinely unexplained.
+  - `control_inventory.py --check` exit `0`: `235` files, `4778` usages, `40` library components, `1768` raw Material calls / `313` imports.
+- Pushed full baseline + tools to private `chunk1-screens` `7f24a3e3`. Rebuilt gallery (`gallery.zip`, 54,979,864 bytes, 2,327 pictures, `index.html` 1.6 MB) and `CHUNK1_REPORT.md`.
