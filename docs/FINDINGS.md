@@ -1322,3 +1322,11 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
   - Visually inspected `360x800-light.window1.png` and `360x800-dark.window1.png`: card surface, heading, divider and expressive emerald/teal `Continue` `SmButton` render cleanly in both themes. Saved `whats-new-light.png` and `whats-new-dark.png` under `docs/parity/chunk2/whats-new/`.
   - Could not verify in JVM capture: expanded/collapsed section headers, grouped labels, rich inline links and bulleted markdown rows (the synthetic fixture passes a title-only `WhatsNew` sample).
 - Read `android/src/main/kotlin/app/absentmotion/ui/home/UnsupportedPhone.kt` lines 41–168 to queue next: 7 raw `Text` calls and leftover `"AbsentMotion"` strings on lines 69 and 144 (leave string renames for `C2-13`).
+
+### 2026-12-22 — `UnsupportedPhone.kt` migrated & `SmTonalButton` added (`f74e53a`)
+- Read `android/src/main/kotlin/app/absentmotion/ui/home/UnsupportedPhone.kt` (168 lines) in full.
+- Added `SmTonalButton` (Material 3 Expressive `FilledTonalButton`, spring press shape morph, 48 dp min height) to `shared/kotlin/app/absentmotion/ui/library/SmButton.kt`.
+- Migrated all 7 raw `Text` calls → 0 (1 import removed) and replaced custom `Action` `Box` buttons with `SmButton` / `SmTonalButton`. Leftover `"AbsentMotion"` strings on lines 69 and 144 left for `C2-13`.
+- Branch scan: `material imports: 292  material calls: 1492`.
+- Verification: `chunk2-check` run `51155292008`: `completed / success` — log lines: 140:BUILD SUCCESSFUL in 3m 29s 193:BUILD SUCCESSFUL in 9s .
+- Not in JVM capture catalogue (`CATALOGUE.json`); add to manual device check list.

@@ -15,7 +15,7 @@ android/src/main/kotlin/app/absentmotion/ui/home/DeviceSendPlatform.kt,C2-7,1,1,
 android/src/main/kotlin/app/absentmotion/ui/home/HelpScreen.kt,C2-6,0,0,n,n,
 android/src/main/kotlin/app/absentmotion/ui/home/HomeFileDrop.kt,C2-5,0,0,n,n,
 android/src/main/kotlin/app/absentmotion/ui/home/ProjectQrPicture.kt,C2-5,0,0,n,n,
-android/src/main/kotlin/app/absentmotion/ui/home/UnsupportedPhone.kt,C2-6,7,7,n,n,
+android/src/main/kotlin/app/absentmotion/ui/home/UnsupportedPhone.kt,C2-6,7,0,y,n,f74e53a
 android/src/main/kotlin/app/absentmotion/ui/home/UpdateDialog.kt,C2-12,12,12,n,n,
 android/src/main/kotlin/app/absentmotion/ui/home/Updater.kt,C2-12,0,0,n,n,
 shared/kotlin/app/absentmotion/Tier.kt,C2-9,0,0,n,n,
