@@ -1193,3 +1193,8 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 
 ## 2026-12-22 13:45Z full capture run 51069356727
 - Shards 0,1,5 ok (213 states drawn or recorded, 8 errors). Shard 2: transient plugin download failure. Shards 3,4: private push lost the race (8 tries). Fixes: mirror init script + waiting retry, 25 push tries, fakes for uri/SplitEditSession (52d2309c). Re-running shards 2,3,4 and the errored states.
+
+## 2026-12-22 14:10Z chunk 1 / session 4 (takeover)
+- Merged shards 0,1,5 (run 51069356727) and 2,4 (run 51071654471): 358/441 ok (288 drawn, 70 blank), 10 errors, 73 not_run (shard 3).
+- Root causes: shard 3 failed with HTTP 429 from repo1.maven.org fetching Robolectric `android-all-instrumented-16-robolectric-13921718-i7.pom`. Errors: 4x VideoPage `SecurityException` (`Fixtures.kt` bare filenames failed `openableUri`), 3x `UnsatisfiedLinkError: no amengine` (AnimationSheet-MotionSheets x2, SpeedCurveEditor), 1x `SplitPartEditor` NPE (already fixed in 52d2309), 1x `RefMenu/expanded=true` (`GraphicsLayer.configureOutlineAndClip` `Unable to obtain android.graphics.Path`), 1x `RenameStateDialog/default` (`AppNotIdleException`).
+- Pushed `chunk1-screens` `fc308bc9`: `QuietNativeEngine` Robolectric shadow (skips `System.loadLibrary("amengine")`, neutral linear `nativeEase`), `content://parity/` fixture URIs (keeping real `filename`/`title`), and `robolectric.dependency.repo.url` pointed at Google's Maven Central mirror. Dispatched shard 3 and the 10 errored states.
