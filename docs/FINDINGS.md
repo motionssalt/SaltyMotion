@@ -1389,3 +1389,13 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
   - `chunk2-check` run `51168624033` (`goldens: true`)
   - `chunk1-screens` run `51168628120` (focused C2-8/C2-9/C2-12 captures)
 - Manual device check list (to include in final report): `AnimationSheet-MotionSheets-2`, `RefMenu expanded`, `RenameStateDialog`, `UnsupportedPhone`, `ProblemDialog`, `AboutScreen` `"See what's new"` button + loaded monospace licenses, `WhatsNew` sections/bullets.
+
+
+### 2026-12-22 — Final Chunk 2 verification PASSED (`2998f29`); signed APK release dispatched
+- `chunk2-check` `51168624033` on `68714683` caught 2 unresolved references to `TutorialRows` (`SettingsDrawer.kt:182`, `SettingsPage.kt:403`). Fixed in `2998f29` by removing `TutorialRows` from both and also removing the remaining `"discord"` quick-settings drawer entry (kept `CompressLevel.Discord` and `CrashLogs`).
+- `chunk2-check` `51169205756` on `2998f296b2d9a6ee6470f345992fb2df37b2261d` (`goldens: true`): **`completed / success`**
+  - Unit tests: `BUILD SUCCESSFUL in 3m 56s` (`26 actionable tasks: 26 executed`)
+  - 11 behaviour goldens: `BUILD SUCCESSFUL in 9s` (`26 actionable tasks: 1 executed, 25 up-to-date`)
+- `chunk1-screens` `51169210272` on `2998f296b2d9a6ee6470f345992fb2df37b2261d`: **`completed / success`** — 18/20 states rendered cleanly in light/dark (`AboutPage` 108→100 and `AboutScreen` 120→112 confirm Discord button removal). `DrawingEditor/default` and `SpriteControllerPanel/default` rendered blank in the JVM fixture (8 elements) — added to manual device check list.
+- `docs/parity/chunk2/SCREENS.csv`: `234/235` rows at `0` raw calls; `35/235` rows screenshot-verified.
+- Dispatched `chunk1-baseline.yml` run `51170387073` on `2998f296b2d9a6ee6470f345992fb2df37b2261d` (`tag_prefix=chunk2`, `ver_prefix=0.3`, `publish=true`) to build signed `universal`/`arm64-v8a`/`armeabi-v7a` APKs, run `verify_cert.sh` + emulator smoke test, and publish the pre-release.
