@@ -182,7 +182,7 @@ shared/kotlin/app/absentmotion/ui/export/SmoothingHelp.kt,C2-7,3,3,n,n,
 shared/kotlin/app/absentmotion/ui/home/AboutScreen.kt,C2-6,16,0,y,y,3852b41
 shared/kotlin/app/absentmotion/ui/home/BackupUi.kt,C2-5,12,0,y,y,c73762a
 shared/kotlin/app/absentmotion/ui/home/CommunityGuidelines.kt,C2-5,0,0,n,n,
-shared/kotlin/app/absentmotion/ui/home/CommunityTab.kt,C2-5,52,52,n,n,
+shared/kotlin/app/absentmotion/ui/home/CommunityTab.kt,C2-5,52,0,y,n,9532e2d
 shared/kotlin/app/absentmotion/ui/home/CompatibleNotes.kt,C2-5,2,0,y,n,7bb14c1
 shared/kotlin/app/absentmotion/ui/home/CompressScreen.kt,C2-7,15,15,n,n,
 shared/kotlin/app/absentmotion/ui/home/ConvertImageScreen.kt,C2-5,0,0,n,n,
@@ -219,7 +219,7 @@ shared/kotlin/app/absentmotion/ui/home/ThemeMaker.kt,C2-5,6,0,y,y,a66c172
 shared/kotlin/app/absentmotion/ui/home/ToolKit.kt,C2-5,5,0,y,n,fc402c0
 shared/kotlin/app/absentmotion/ui/home/ToolRange.kt,C2-5,6,0,y,n,7f00aa3
 shared/kotlin/app/absentmotion/ui/home/ToolsCustomize.kt,C2-5,18,0,y,n,1911e14
-shared/kotlin/app/absentmotion/ui/home/ToolsTab.kt,C2-5,55,55,n,n,
+shared/kotlin/app/absentmotion/ui/home/ToolsTab.kt,C2-5,55,0,y,n,12f6a55
 shared/kotlin/app/absentmotion/ui/home/TrimScreen.kt,C2-5,0,0,n,n,
 shared/kotlin/app/absentmotion/ui/home/UpdateCheck.kt,C2-5,11,11,n,n,
 shared/kotlin/app/absentmotion/ui/home/UserTools.kt,C2-5,36,0,y,n,8a56095
