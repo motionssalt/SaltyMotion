@@ -1441,3 +1441,5 @@ Fix strategy: change what screens actually read (palette, type and corner scales
 - Dead end: removing UpdateDownload.kt whole breaks Community.kt (sha256Of). Its hash and failure helpers now live in NetworkFailures.kt.
 - CI loop: chunk2-check (ref, goldens=true) takes about 4-6 min; chunk1-screens (6 shards) writes PNGs to private ci-logs gallery/screens/<run>.
 - Attribution to keep: Material Symbols (Apache-2.0, Google).
+
+- 2026-12-23: chunk1-screens "Store outputs privately" can fail or stall when many shards push at once; rerun failed jobs. Dialog content is in *.window1.png, review that file. UI at private skin-fix f89cbf0 passes unit tests and goldens, not yet visually verified.
