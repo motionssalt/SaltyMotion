@@ -1340,12 +1340,14 @@
       {
         "id": "S2",
         "title": "palette and theme tokens",
-        "status": "in_progress"
+        "status": "applied_pending_screens",
+        "commit": "private skin-fix 6b78f30+contrast"
       },
       {
         "id": "S3",
         "title": "type, corner and shared controls",
-        "status": "pending"
+        "status": "applied_pending_screens",
+        "commit": "private skin-fix 6b78f30+contrast"
       },
       {
         "id": "S4",
@@ -1365,7 +1367,8 @@
       {
         "id": "S7",
         "title": "remove update checker",
-        "status": "pending"
+        "status": "done",
+        "commit": "private 2f3af2f, 6b78f30 (unit tests + goldens pass, run 51188682741)"
       },
       {
         "id": "S8",
@@ -1379,7 +1382,10 @@
       }
     ],
     "decisions": [
-      "Screenshots and build logs stay in private ci-logs; prompt stored with the token redacted (public repo)."
+      "Screenshots and build logs stay in private ci-logs; prompt stored with the token redacted (public repo).",
+      "Removed the app update checker, its downloader/installer, notification receiver, install permissions and the automatic effect-pack update alert. Kept \"newer version of an imported effect/tool\" replace prompts: they are import actions, not update checks. Network failure types were kept (community downloads use them).",
+      "Report/feature links are no longer refreshed from the upstream README because that fetch was tied to update consent; stored defaults are used.",
+      "Custom icons replaced by Material Symbols Rounded (npm @material-symbols/svg-500 0.40.0, Apache-2.0) keeping names and sizes."
     ]
   }
 }

@@ -1438,3 +1438,6 @@ Measured on private `chunk2` 2998f29, 167 UI files (library excluded):
 
 Component audit: really styled: SmButton, SmTonalButton, SmTextButton, SmPrimaryAction, SmTypeToggle, SmDropdownMenu, SmLoading, SmProgress/SmLinearProgress. Pass-through: SmText, SmIcon, SmRadio, SmSurface, SmDrawer, SmDrawerSheet, SmIconButton, SmDivider, SmCheckbox, SmSwitch, SmOutlinedTextField, SmCircularProgress, SmTextField. The other names in LIBRARY_COMPONENT_LIST.md were never built.
 Fix strategy: change what screens actually read (palette, type and corner scales, the shared composables they call), not only the wrappers.
+- Dead end: removing UpdateDownload.kt whole breaks Community.kt (sha256Of). Its hash and failure helpers now live in NetworkFailures.kt.
+- CI loop: chunk2-check (ref, goldens=true) takes about 4-6 min; chunk1-screens (6 shards) writes PNGs to private ci-logs gallery/screens/<run>.
+- Attribution to keep: Material Symbols (Apache-2.0, Google).
