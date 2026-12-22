@@ -1239,3 +1239,14 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 - Used typed, shared primitives rather than import aliases. `bab965e4` contains the first library subset; `8e110fae` uses those controls in the phone Home screen. Kept existing swipe navigation, project selection, and popup anchor logic. Launcher control keeps the same footprint while adding a shape morph and reusable styling. This is not the full library or home-group migration; the scanner still reports 1,671 raw Material calls (315 imports).
 - Carried forward the opt-in baseline capture harness, without adding it to ordinary unit or release builds. The first capture dispatch targeted the obsolete 202-entry lightweight catalogue; canceled it and pushed the matching typed catalogue from `chunk1-screens`. Replacement capture: `51124546535`. Unit/behaviour runs: `51124275737` and `51124397825`.
 - For manual visual coverage before release: `AnimationSheet-MotionSheets-2/default`, `RefMenu/expanded=true`, and `RenameStateDialog/default` failed in Chunk 1. The complete list, including the 86 baseline blank states, remains at [COVERAGE_EXCEPTIONS.json](parity/chunk1/COVERAGE_EXCEPTIONS.json).
+
+### Verification and focused Home gallery
+
+- Both new unit/behaviour runs passed: [library](https://github.com/motionssalt/SaltyMotion/actions/runs/51124275737) (`5m31s`/`13s`) and [phone Home](https://github.com/motionssalt/SaltyMotion/actions/runs/51124397825) (`5m29s`/`14s`). Behaviour golden files were not re-recorded or modified.
+- [Capture run 51124546535](https://github.com/motionssalt/SaltyMotion/actions/runs/51124546535) returned 34 state status records with no harness errors, 136 primary images and 89 extra-window images. Visually reviewed the representative Home light/dark before/after pair and editor light/dark outputs. Editor light chrome changes as expected; the editor fixture can show a synthetic missing-media dialog in some captures. This JVM harness does not verify native preview or playback, on-device dynamic colours, or real project import/export.
+- Release decision: do **not** publish a signed APK until the component inventory and ordered migration are completed, raw calls reach zero outside the library, and the new build passes the emulator project-open, import, and signed install-over-baseline gates. The reference release remains `thermal-fix-0.2.6`.
+
+| 360 × 800 dp Home | Chunk 1 | Chunk 2 checkpoint |
+|---|---|---|
+| Light | ![Baseline light Home](parity/chunk2/home/before-light.png) | ![Checkpoint light Home](parity/chunk2/home/after-light.png) |
+| Dark | ![Baseline dark Home](parity/chunk2/home/before-dark.png) | ![Checkpoint dark Home](parity/chunk2/home/after-dark.png) |

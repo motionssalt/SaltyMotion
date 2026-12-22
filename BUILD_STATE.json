@@ -1277,20 +1277,20 @@
       {
         "id": "C2-1",
         "title": "Theme foundation",
-        "status": "in_progress",
-        "notes": "Private 5425bb61 implements Salty light/dark palettes, system mode including editor chrome, dynamic colour setting and pinned Material 3 Expressive theme. Prior chunk2-check run 51121949949 succeeded; retained log shows two successful Gradle invocations. Fresh visual evidence and review still required."
+        "status": "done",
+        "notes": "Private 5425bb61: brand palettes, light/dark/follow-system across home and editor chrome, Android 12+ Monet toggle, and Material3 1.5.0 pin. Unit and behaviour CI successful; light/dark JVM capture reviewed. Native playback and signed upgrade remain release gates."
       },
       {
         "id": "C2-2",
         "title": "Component library",
         "status": "in_progress",
-        "notes": "Private bab965e4 adds SmText, SmIcon, SmRadio, SmSurface, SmDrawer and a 56 dp SmPrimaryAction with spring press morph. Initial subset only; not the complete component inventory. Compile/unit and behaviour-golden verification: run 51124275737."
+        "notes": "Private bab965e4 adds SmText, SmIcon, SmRadio, SmSurface, SmDrawer and a 56 dp SmPrimaryAction with spring press morph. Initial subset only; not the complete component inventory. Compile/unit and behaviour-golden verification: run 51124275737. Run passed (unit 5m31s; behaviour 13s). The full inventory is still open."
       },
       {
         "id": "C2-3",
         "title": "Migrate screens",
         "status": "in_progress",
-        "notes": "Private 8e110fae migrates direct Material control calls in the phone HomeScreen.kt and adopts the shared primary action without changing the bottom-bar swipe handling. Stock/custom controls elsewhere still need migration. Branch scan after this unit: 1671 calls / 315 imports against 1715 / 321 at the theme checkpoint. Compile/unit and goldens: run 51124397825."
+        "notes": "Private 8e110fae migrates direct Material control calls in the phone HomeScreen.kt and adopts the shared primary action without changing the bottom-bar swipe handling. Stock/custom controls elsewhere still need migration. Branch scan after this unit: 1671 calls / 315 imports against 1715 / 321 at the theme checkpoint. Compile/unit and goldens: run 51124397825. Run passed (unit 5m29s; behaviour 14s). Reviewed public Home before/after at docs/parity/chunk2/home. This does not mark the complete home group migrated."
       },
       {
         "id": "C2-4",
@@ -1302,9 +1302,9 @@
         "id": "C2-5",
         "title": "Verify and release",
         "status": "pending",
-        "notes": "No new APK or release. Visual checkpoint only: restored opt-in JVM harness (2a3b6962) and matching typed catalogue (2c695b76); rerun 51124546535 replaces canceled run 51124457949. Need complete migration, tests, light/dark review, emulator project open and signed upgrade verification before release."
+        "notes": "No new APK or release. Visual checkpoint only: restored opt-in JVM harness (2a3b6962) and matching typed catalogue (2c695b76); rerun 51124546535 replaces canceled run 51124457949. Need complete migration, tests, light/dark review, emulator project open and signed upgrade verification before release. Capture run passed: 34 statuses, 0 reported errors, 136 primary images plus 89 extra windows; JVM fake data does not prove runtime or native parity."
       }
     ],
-    "last_session_note": "Resumed on the existing private chunk2 branch. Public main records evidence; no applet or deployment changes."
+    "last_session_note": "Verified theme foundation and first phone Home slice. Continue component inventory and screen migration on private chunk2; no new release."
   }
 }
