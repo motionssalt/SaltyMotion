@@ -1330,3 +1330,11 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 - Branch scan: `material imports: 292  material calls: 1492`.
 - Verification: `chunk2-check` run `51155292008`: `completed / success` — log lines: 140:BUILD SUCCESSFUL in 3m 29s 193:BUILD SUCCESSFUL in 9s .
 - Not in JVM capture catalogue (`CATALOGUE.json`); add to manual device check list.
+
+### 2026-12-22 — Core expressive library (`95a0eb8`) & 7 `C2-5` Home files (`4a0cb14..a66c172`)
+- Library `95a0eb8`: added `minLines`/`onTextLayout` to `SmText`; added `SmTextButton`, `SmIconButton` (`SmButton.kt`), `SmLinearProgress` (wavy indeterminate/determinate) & `SmCircularProgress` (`SmProgress.kt`), `SmDropdownMenu` & `SmDropdownMenuItem` (`SmMenus.kt`), `SmDivider`, `SmCheckbox`, `SmSwitch`, `SmOutlinedTextField` (`SmControls.kt`). Caught `SmElevation.overlay` not existing in `Tokens.kt` and used `SmElevation.modal`.
+- Migrated 7 files (each read in full, separate commits): `TemplatesTab.kt` (`4a0cb14`, also animated `Chip` corner radius on selection), `BackupUi.kt` (`c73762a`), `CrashLogsUi.kt` (`ec8c1d3`, expressive `SmTonalButton`/`SmButton` for Copy/Report), `HomeImport.kt` (`a9e4087`), `PresetsPage.kt` (`8c9b534`), `ToolRange.kt` (`7f00aa3`), `ThemeMaker.kt` (`a66c172`).
+- Branch scan: `material imports: 278  material calls: 1431` (down from 292 / 1,492; −61 calls, −14 imports).
+- Leftover `"AbsentMotion"` strings logged for `C2-13`: `BackupUi.kt:118,119,198,207`, `CrashLogsUi.kt:148`, `PresetsPage.kt:119`.
+- Verification: `chunk2-check` run `51156997858`: `completed / success` — log lines: 139:BUILD SUCCESSFUL in 5m 13s 192:BUILD SUCCESSFUL in 14s .
+- Queued `chunk1-screens` run `51158561196` for `TemplatesTab|BackupRows|CrashList|CrashLogsScreen|ThemeMaker`.
