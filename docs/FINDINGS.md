@@ -1370,3 +1370,22 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
   - `chunk2-check` run `51166749177` (`goldens: true`)
   - `chunk1-screens` run `51166874806` (focused C2-6/C2-7 captures)
 - Next: proceed with `C2-8` (`DeskMenu.kt`, `EditorScreen.kt`, `EditorTopBar.kt`, `ShortcutMenu.kt`, `EditorMenus.kt`) while CI runs.
+
+
+### 2026-12-22 — `C2-8`..`C2-13` complete; 0 raw Material UI control calls left (`c4eaafd..68714683`)
+- `chunk2-check` run `51166749177` (`6a90999`, `goldens: true`): Step 6 `Compile and test` succeeded (unit tests + 11 behaviour goldens).
+- `chunk1-screens` run `51166874806` (`6a90999`): `completed / success`, `BUILD SUCCESSFUL in 4m 44s`, `exit 0`. Pixel luminance/variance check confirmed 37/38 captured states rendered with healthy contrast in both light & dark modes; `ProblemDialog/default` rendered blank (`sd=0.0, col=1`, 8 elements) because `DeviceSend.problem` is null in the JVM fixture (added to manual device check list). `CameraScreen/default` stays dark in both modes as expected for a camera viewfinder.
+- Completed `C2-8` (5 files: `EditorTopBar`, `ShortcutMenu`, `DeskMenu`, `EditorScreen`, `EditorMenus` + `smMenuItemColors` in `SmMenus.kt`): `861 -> 809` calls.
+- Completed `C2-9` (all remaining `shared/` & `android/` files including `Timeline.kt` + fq `LocalTextStyle`, `AiBrowser`, `EffectBrowser`, `AddedEffectDialogs`, `CaptionsSheet`, `SpriteControllerPanel`, `DrawingEditor`, `AudioTab`, `EffectsPanel`, `BeatMarkerSheet`, `PresetScreen`, `BrushBrowser`, `DeskLibrary`, `AudioEffectsPanel`, `TextEditor`, `ShapeThumbnail` fq `Icon`, `AndroidPlatform` fq `Text`, `StyleParts` unused import, `AppDialog`, and all remaining 42 pure `Text`/`Icon` files): `809 -> 49` calls.
+- Completed `C2-12` removals (`3044b1f..` + `SettingsDrawer`, `SettingsPage`, `Onboarding`, `DeskMenu`):
+  - Removed `DiscordButton` from `AboutScreen.kt` and `DeskPages.kt` (kept `CompressLevel.Discord` preset).
+  - Replaced `TutorialHost` UI with clean no-op (`21 -> 0`), keeping `tutorialTarget`/`tutorialGuard` no-op modifiers for layout safety.
+  - Disabled `Updates.check()` (both auto & manual), `outdatedNow()`, `UpdateDialog()`, `UpdateAskDialog()`, `OutdatedHint()`, `WideUpdateCard()`, `UpdateOfferContent()`, and removed update-check buttons/switches from `SettingsDrawer`, `SettingsPage`, `Onboarding`, and `DeskMenu`. Kept `UpdateSource.kt` (shared by `CommunityFeed` and `ReportSheet`) and pure `Version`/parser helpers (so `UpdateCheckTest.kt` remains untouched and green). Kept `CrashLogs`.
+- Completed `C2-13` safe renames (`CameraScreen.kt`, `BackupUi.kt`, `CrashLogsUi.kt`, `FrameGrabScreen.kt`, `PresetsPage.kt`, `ReportSheet.kt`, `UserTools.kt`, `UnsupportedPhone.kt`, `DeviceSendPlatform.kt`). Kept `"AbsentMotion"` saved palette ID (`Am.kt`, `Onboarding.kt`), `WEEKLY_PREFIX` (`BackupUi.kt`), and upstream attribution URLs (`HOME_PAGE`, `AbsentMotion-Community`) for backwards compatibility and Apache-2.0 attribution. Confirmed `AiVideo.kt` pairs `thermal.start()` (239) with `releaseJob(encoder, thermal::stop)` (281) and `AiVideoCleanupTest`.
+- Official gate `tools/parity/count_raw_controls.py`: **`material imports: 17  material calls: 4`** (`Shapes`, `Typography`, `MaterialTheme`, `MaterialExpressiveTheme` — theme foundation only; **0 raw UI control calls** imported or fully qualified in `shared/kotlin` & `android/src/main/kotlin`).
+- Note for completeness: `pc/src/standins` and `ios/src/standins` (not scanned by `count_raw_controls.py`) still contain 25 `material3` imports.
+- `docs/parity/chunk2/SCREENS.csv`: `234/235` rows at `0` raw calls (only `UiFont.kt` `MaterialTheme` remains).
+- Dispatched on `68714683d3dbe29da467ce15deb8fc5337fc2171`:
+  - `chunk2-check` run `51168624033` (`goldens: true`)
+  - `chunk1-screens` run `51168628120` (focused C2-8/C2-9/C2-12 captures)
+- Manual device check list (to include in final report): `AnimationSheet-MotionSheets-2`, `RefMenu expanded`, `RenameStateDialog`, `UnsupportedPhone`, `ProblemDialog`, `AboutScreen` `"See what's new"` button + loaded monospace licenses, `WhatsNew` sections/bullets.

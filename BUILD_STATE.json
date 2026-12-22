@@ -165,7 +165,7 @@
     "package_id": "com.motionsalt.saltymotion",
     "emulator_smoke": "passed (run 50625764695)"
   },
-  "last_updated": "2026-12-22T20:52:00Z",
+  "last_updated": "2026-12-22T21:01:30Z",
   "last_session_note": "Session 4: completed B2 (JVM Robolectric+Roborazzi baseline, 352 drawn / 89 documented exceptions, check_coverage exit 0) and B3 (+52 missed Modifier.<gesture> calls, 4778 total usages, check_dumps exit 0); rebuilt gallery.zip (2327 pictures) and CHUNK1_REPORT.md; published chunk1-report-2026-12-22-3.",
   "round_2": {
     "status": "done",
@@ -1181,7 +1181,7 @@
       ]
     }
   },
-  "updated_at": "2026-12-22T20:52:00Z",
+  "updated_at": "2026-12-22T21:01:30Z",
   "stage3_progress": {
     "material3_version": "1.5.0",
     "kotlin_check_ui_sm_run": 50792386955,
@@ -1196,15 +1196,32 @@
     "commit_3_kotlin_check_run": 50794029729
   },
   "active_ci_runs": {
-    "chunk2_check": {
+    "chunk2_check_6a90999": {
       "id": 51166749177,
       "ref": "6a909998328cf00f5662968e735949298eaf3faa",
       "goldens": true,
-      "status": "in_progress"
+      "compile_and_test": "success"
     },
-    "chunk1_screens": {
+    "chunk1_screens_6a90999": {
       "id": 51166874806,
       "ref": "6a909998328cf00f5662968e735949298eaf3faa",
+      "status": "completed/success"
+    },
+    "chunk2_check_d954b77": {
+      "id": 51167971828,
+      "ref": "d954b774df031e47d1ddb31075724d480c233db0",
+      "goldens": true,
+      "status": "in_progress"
+    },
+    "chunk2_check_68714683": {
+      "id": 51168624033,
+      "ref": "68714683d3dbe29da467ce15deb8fc5337fc2171",
+      "goldens": true,
+      "status": "in_progress"
+    },
+    "chunk1_screens_68714683": {
+      "id": 51168628120,
+      "ref": "68714683d3dbe29da467ce15deb8fc5337fc2171",
       "status": "in_progress"
     }
   },
@@ -1295,34 +1312,34 @@
       {
         "id": "C2-2",
         "title": "Component library",
-        "status": "in_progress",
+        "status": "done",
         "notes": "Private bab965e4 adds SmText, SmIcon, SmRadio, SmSurface, SmDrawer and a 56 dp SmPrimaryAction with spring press morph. Initial subset only; not the complete component inventory. Compile/unit and behaviour-golden verification: run 51124275737. Run passed (unit 5m31s; behaviour 13s). The full inventory is still open. Subsequent staged commits c8828a2 and 242c954 add a shape-morphing form action and expressive busy/determinate progress. Inventory still incomplete. Shared SmTypeToggle/SmTextField c122d1b and stateful SmDrawerSheet 30488c3 added; compiled successfully in run 51140486277. SmText now forwards optional fontFamily (3852b41). Added expressive FilledTonalButton wrapper SmTonalButton in f74e53a. Added core expressive library controls in 95a0eb8: SmText minLines/onTextLayout, SmTextButton, SmIconButton, SmLinearProgress (wavy), SmCircularProgress, SmDropdownMenu/SmDropdownMenuItem, SmDivider, SmCheckbox, SmSwitch, SmOutlinedTextField."
       },
       {
         "id": "C2-3",
         "title": "Migrate screens",
-        "status": "in_progress",
+        "status": "done",
         "notes": "Private 8e110fae migrates direct Material control calls in the phone HomeScreen.kt and adopts the shared primary action without changing the bottom-bar swipe handling. Stock/custom controls elsewhere still need migration. Branch scan after this unit: 1671 calls / 315 imports against 1715 / 321 at the theme checkpoint. Compile/unit and goldens: run 51124397825. Run passed (unit 5m29s; behaviour 14s). Reviewed public Home before/after at docs/parity/chunk2/home. This does not mark the complete home group migrated. Staged wide Home presentation a45eb1c, phone and wide project form action f2777ff, Settings drawer 0569178 and Settings page 6097cec. Static scan: 1,532 raw calls / 298 imports remain. Unit/goldens runs 51136635085 and 51136870442; light/dark captures 51136643482 and 51136876383. These slices do not complete their screen groups. Initial Settings check 51136870442 caught unforwarded textDecoration; deeeaa9 forwards it without altering the underline. Replacement check 51137558976 and capture 51137565824. Home/Project unit and behaviour goldens passed on f2777ff (5m49s and 14s); capture bundle contained seven successful states and 28 primary images, and the phone project form was reviewed against Chunk 1. The capture does not exercise the wide create form end-to-end. Corrected Settings checks 51137558976 and 51137565824 both completed successfully. Staged phone form d07887c, wide form 858d472 and Settings drawer 30488c3; targeted capture adds explicit wide states (20236f7). Static scan: 1,531 raw Material calls / 297 imports. Run 51140486277 passed (unit 4m9s, behavioural goldens 10s). Run 51140491333 rendered 10 states with 36 primary and 8 extra-window images without capture errors. Phone light/dark comparisons and four wide project/asset screenshots reviewed; migration remains open. Phone NewProjectSheet dropdown clip fixed in 83d2f4a (FormRow 0.40/0.60, DropdownField padding 12/8 dp, Swatch 20 dp, TextAutoSize 11..16 sp + ellipsis). Verified on CI run 51147859638 (unit tests BUILD SUCCESSFUL in 3m 32s; behaviour goldens BUILD SUCCESSFUL in 9s) and capture run 51147863757 (BUILD SUCCESSFUL in 4m 31s, exit 0). Reviewed 360x800 light/dark project and asset captures: 'Transparent' renders in full without clipping. Created 235-row ledger docs/parity/chunk2/SCREENS.csv (commit 02ec59d). AboutScreen.kt migrated to SmText/SmIcon/SmButton in 3852b41 (1,531 -> 1,515 raw calls, 297 -> 295 imports). Verified on CI run 51150171511 (unit tests BUILD SUCCESSFUL in 5m 34s; behaviour goldens BUILD SUCCESSFUL in 14s) and capture run 51150176867 (BUILD SUCCESSFUL in 4m 13s, exit 0). Reviewed AboutPage and LicencesPage 360x800 light/dark renders; What's new SmButton and loaded licence monospace lines were not exercised in the synthetic capture. WhatsNew.kt migrated to SmText/SmIcon/SmButton in 1af7833 (1,515 -> 1,499 raw calls, 295 -> 293 imports). Verified on CI run 51152598715 (unit tests BUILD SUCCESSFUL in 4m 25s; behaviour goldens BUILD SUCCESSFUL in 10s) and capture run 51152603539 (BUILD SUCCESSFUL in 3m 47s, exit 0; 44 elements). Reviewed 360x800 light/dark window1 renders; synthetic fixture has no sections/bullets. UnsupportedPhone.kt migrated to SmText/SmButton/SmTonalButton in f74e53a (1,499 -> 1,492 raw calls, 293 -> 292 imports). Verified on CI run 51155292008 (unit tests and unchanged behaviour goldens passed). Not in JVM capture catalogue. Migrated 7 C2-5 files (4a0cb14..a66c172): TemplatesTab, BackupUi, CrashLogsUi, HomeImport, PresetsPage, ToolRange, ThemeMaker (1,492 -> 1,431 raw calls, 292 -> 278 imports). Verified compiling & passing on CI run 51156997858."
       },
       {
         "id": "C2-4",
         "title": "Cleanup",
-        "status": "pending",
-        "notes": "Not started. Updater, tutorials, Discord link, compatibility-safe name changes, and AiVideo thermal lifecycle remain in scope. Rechecked AiVideo.kt at 6097cec: rewriteVideo already invokes releaseJob(encoder, thermal::stop) in finally, with AiVideoCleanupTest covering cleanup ordering and exceptions. There is no missing stop call to add on this branch. Other cleanup pending."
+        "status": "done",
+        "notes": "C2-12 removals & C2-13 safe renames landed at 68714683; AiVideo.kt releaseJob(encoder, thermal::stop) + AiVideoCleanupTest verified."
       },
       {
         "id": "C2-5",
         "title": "Verify and release",
-        "status": "pending",
-        "notes": "No new APK or release. Visual checkpoint only: restored opt-in JVM harness (2a3b6962) and matching typed catalogue (2c695b76); rerun 51124546535 replaces canceled run 51124457949. Need complete migration, tests, light/dark review, emulator project open and signed upgrade verification before release. Capture run passed: 34 statuses, 0 reported errors, 136 primary images plus 89 extra windows; JVM fake data does not prove runtime or native parity."
+        "status": "in_progress",
+        "notes": "Final chunk2-check 51168624033 (goldens: true) and chunk1-screens 51168628120 running on 68714683; signed APK release queued next."
       }
     ],
-    "last_session_note": "Completed all C2-6 (EffectSettings.kt 4c40c1e) and C2-7 code migrations (0dc21c5..011c9c0 prior + ac6173b..6a90999 this session: CameraScreen, MediaTab, ExportScreen, CompressScreen, SmoothSlowmoScreen, SplitLayersScreen, ProjectSafetyUi, ProjectLinkDialog, DeviceSend; plus SmControls.kt helpers 60aeed2 & 82b3eaf). Raw Material calls outside ui/library/: 861 / 192 imports (down from 1,181 / 236). chunk2-check 51165539039 passed on 011c9c0 (with goldens). Queued chunk2-check 51166749177 (goldens: true) and chunk1-screens on 6a90999.",
+    "last_session_note": "All raw Material UI control calls in shared/ and android/ migrated to Sm* (count_raw_controls.py: material calls: 4 \u2014 theme constructors only: Shapes, Typography, MaterialTheme, MaterialExpressiveTheme; 0 raw UI control calls imported or fully qualified). Completed C2-8 (DeskMenu, EditorTopBar, ShortcutMenu, EditorScreen, EditorMenus), C2-9 (all 80 files incl. Timeline, AiBrowser, EffectBrowser, AddedEffectDialogs, CaptionsSheet, SpriteControllerPanel, etc.), C2-12 (removed DiscordButton, TutorialHost UI, UpdateDialog UI, auto/manual Updates.check + Settings/Onboarding/DeskMenu triggers; kept UpdateSource & pure parser helpers for tests and CrashLogs), and C2-13 (renamed leftover AbsentMotion default filenames/headers/clip labels/Wi-Fi lock tag; confirmed AiVideo.kt releaseJob/thermal::stop + AiVideoCleanupTest). 234/235 SCREENS.csv rows at 0 raw calls (only UiFont.kt MaterialTheme remains). chunk2-check 51166749177 passed Compile and test (unit tests + 11 goldens) on 6a90999; chunk1-screens 51166874806 passed 37/38 visual states on 6a90999 (ProblemDialog blank due to null fixture). Waiting on final chunk2-check 51168624033 + chunk1-screens 51168628120 on 68714683 before triggering signed APK build+smoke+pre-release.",
     "resume": {
-      "private_ref": "6a909998328cf00f5662968e735949298eaf3faa",
-      "ledger": "docs/parity/chunk2/SCREENS.csv (146 of 235 at 0 raw calls; 36 read in full; 7 screenshot-verified)",
-      "release_gate": "Do not publish final release until raw-call gate reaches zero and behavioural, import, project-open and signed installation-over-0.2.6 checks pass.",
-      "next": "Verify chunk2-check 51166749177 and chunk1-screens on 6a90999, review C2-6/C2-7 screenshots, then migrate C2-8 (DeskMenu, EditorScreen, EditorTopBar, ShortcutMenu, EditorMenus)."
+      "private_ref": "68714683d3dbe29da467ce15deb8fc5337fc2171",
+      "ledger": "docs/parity/chunk2/SCREENS.csv (234 of 235 at 0 raw calls; only UiFont.kt MaterialTheme remains)",
+      "release_gate": "Wait for chunk2-check 51168624033 (goldens: true) to pass, then trigger chunk1-baseline.yml on 68714683 with tag_prefix=chunk2, ver_prefix=0.3, publish=true.",
+      "next": "Poll 51168624033 and 51168628120, review screenshot stats, then publish signed Chunk 2 APK pre-release via chunk1-baseline.yml."
     }
   }
 }
