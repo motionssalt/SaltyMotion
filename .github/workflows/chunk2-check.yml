@@ -1,0 +1,50 @@
+# Compile + JVM unit tests of a private source commit. No signing, no release. Log is kept privately.
+name: chunk2-check
+on:
+  workflow_dispatch:
+    inputs:
+      ref: {description: Private source commit SHA, required: true}
+      goldens: {description: Also verify behaviour goldens, type: boolean, default: false}
+permissions: {contents: read}
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE_REPO: ${{ secrets.SOURCE_REPO }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21'}
+      - env:
+          SOURCE_DEPLOY_KEY: ${{ secrets.SOURCE_DEPLOY_KEY }}
+          SRC_REF: ${{ inputs.ref }}
+          GH_TOKEN: ${{ github.token }}
+        run: tools/ci/fetch_source.sh
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-c2-${{ github.run_id }}
+          restore-keys: gradle-c2-
+      - name: Compile and test
+        run: |
+          yes | "$ANDROID_HOME"/cmdline-tools/latest/bin/sdkmanager 'platforms;android-37.0' 'build-tools;37.0.0' > /dev/null
+          cd "$RUNNER_TEMP/src"; rm -rf third_party/whisper.cpp/{models,examples,bindings} third_party/ncnn/{examples,benchmark,python,images}
+          python3 tools/parity/count_raw_controls.py | tail -1
+          rc=0; ./gradlew --no-daemon --console=plain :app:testCompatDebugUnitTest > "$RUNNER_TEMP/test.log" 2>&1 || rc=1
+          if [ $rc = 0 ] && [ "${{ inputs.goldens }}" = true ]; then chmod +x tools/parity/run_behaviour.sh; tools/parity/run_behaviour.sh >> "$RUNNER_TEMP/test.log" 2>&1 || { rc=1; echo "goldens FAILED"; }; fi
+          [ $rc = 0 ] && echo "OK: tests passed" || echo "FAILED (see private log)"
+          exit $rc
+      - name: Store log privately
+        if: always()
+        env:
+          PRIVATE_LOG_KEY: ${{ secrets.PRIVATE_LOG_KEY }}
+          PRIVATE_BRANCH: ci-logs
+        run: |
+          [ -f "$RUNNER_TEMP/test.log" ] || exit 0
+          tail -c 200000 "$RUNNER_TEMP/test.log" > "$RUNNER_TEMP/t.log"
+          tools/ci/push_private.sh "ci-logs/chunk2-check-$GITHUB_RUN_ID.log" "$RUNNER_TEMP/t.log"
