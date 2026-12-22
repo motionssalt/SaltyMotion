@@ -22,7 +22,7 @@ export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o UserKnownHostsFile=
   if git -C "$dir" diff --cached --quiet; then echo "nothing staged" >&2; exit 1; fi
   git -C "$dir" -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "ci: outputs of run ${GITHUB_RUN_ID}" || exit 1
   pushed=0
-  for i in 1 2 3 4 5 6 7 8; do
+  for i in $(seq 1 25); do
     if git -C "$dir" push -q origin "${PRIVATE_BRANCH:-main}"; then pushed=1; break; fi
     sleep $((i * 5 + RANDOM % 15)); git -C "$dir" pull -q --rebase origin "${PRIVATE_BRANCH:-main}"
   done

@@ -1190,3 +1190,6 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 
 ## 2026-12-22 13:30Z chunk 1 / session 3 (takeover)
 - No run in progress; last run 51052414923 was a filtered re-run. Dispatching a full capture of chunk1-screens 0bba78a4 (6 shards).
+
+## 2026-12-22 13:45Z full capture run 51069356727
+- Shards 0,1,5 ok (213 states drawn or recorded, 8 errors). Shard 2: transient plugin download failure. Shards 3,4: private push lost the race (8 tries). Fixes: mirror init script + waiting retry, 25 push tries, fakes for uri/SplitEditSession (52d2309c). Re-running shards 2,3,4 and the errored states.
