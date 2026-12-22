@@ -165,7 +165,7 @@
     "package_id": "com.motionsalt.saltymotion",
     "emulator_smoke": "passed (run 50625764695)"
   },
-  "last_updated": "2026-12-22T15:46:30Z",
+  "last_updated": "2026-12-22T16:23:30Z",
   "last_session_note": "Session 4: completed B2 (JVM Robolectric+Roborazzi baseline, 352 drawn / 89 documented exceptions, check_coverage exit 0) and B3 (+52 missed Modifier.<gesture> calls, 4778 total usages, check_dumps exit 0); rebuilt gallery.zip (2327 pictures) and CHUNK1_REPORT.md; published chunk1-report-2026-12-22-3.",
   "round_2": {
     "status": "done",
@@ -1181,7 +1181,7 @@
       ]
     }
   },
-  "updated_at": "2026-12-22T15:46:30Z",
+  "updated_at": "2026-12-22T16:23:30Z",
   "stage3_progress": {
     "material3_version": "1.5.0",
     "kotlin_check_ui_sm_run": 50792386955,
@@ -1271,10 +1271,10 @@
       {
         "id": "C2-0",
         "title": "Fix ThermalMonitor ANR blocking project open/create",
-        "status": "in_progress",
-        "notes": "Root cause documented in docs/FINDINGS.md. Fix and ThermalMonitorBlockingTest pushed to private main ee1932740fc530f1d6c3783d40ec850024599c3f. Building signed pre-release APK + unit tests + emulator smoke in GitHub Actions."
+        "status": "done",
+        "notes": "Root cause documented in docs/FINDINGS.md (ThermalMonitor @Synchronized lock held across binder IPC while addThermalStatusListener registered refresh() on app.mainExecutor). Upstream AbsentMotion main has the exact same code. Fixed on private main ee1932740fc530f1d6c3783d40ec850024599c3f (ThermalSource seam, arithmetic-only stateLock, daemon am-thermal & am-thermal-reg executors, non-blocking listener using passed status, main-thread refresh returns cached state). Added ThermalMonitorBlockingTest (3 tests). Build run 51100157919: unit tests BUILD SUCCESSFUL in 4m 54s, Skia + release APKs + Sign and verify passed. Smoke run 51107764319: SMOKE OK: launch -> new project -> editor (crash.txt 0 bytes). Published pre-release thermal-fix-0.2.6 (versionCode 90000601). Marked UNVERIFIED ON DEVICE until Victor confirms."
       }
     ],
-    "last_session_note": "Chunk 2 item 1 blocker fix pushed (ee19327); CI build/test/smoke/release dispatched."
+    "last_session_note": "ThermalMonitor ANR fix built, unit-tested, smoke-tested, and published as thermal-fix-0.2.6 (unverified on device). Ready for Victor to test before starting component library/reskin."
   }
 }
