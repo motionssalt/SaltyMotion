@@ -4,6 +4,10 @@ on:
     inputs:
       ref: {description: Exact private source commit SHA, required: true}
       publish: {description: Publish a pre-release, type: boolean, default: true}
+      tag_prefix: {description: Release tag prefix, default: 'baseline'}
+      ver_prefix: {description: Version name prefix, default: '0.1'}
+      release_title: {description: Optional release title, default: ''}
+      release_notes: {description: Optional release notes, default: ''}
 permissions:
   contents: write
 concurrency: {group: chunk1-baseline}
@@ -23,6 +27,8 @@ jobs:
         env:
           SOURCE_DEPLOY_KEY: ${{ secrets.SOURCE_DEPLOY_KEY }}
           SRC_REF: ${{ inputs.ref }}
+          IN_TITLE: ${{ inputs.release_title }}
+          IN_NOTES: ${{ inputs.release_notes }}
           GH_TOKEN: ${{ github.token }}
         run: tools/ci/fetch_source.sh
       - name: Restore Skia
@@ -52,7 +58,7 @@ jobs:
       - name: Release APKs
         run: |
           cd "$RUNNER_TEMP/src"; export PATH="$ANDROID_HOME/cmake/3.31.6/bin:$PATH"
-          code=$((90000000 + GITHUB_RUN_NUMBER*100 + GITHUB_RUN_ATTEMPT)); ver="0.1.$GITHUB_RUN_NUMBER"
+          code=$((90000000 + GITHUB_RUN_NUMBER*100 + GITHUB_RUN_ATTEMPT)); ver="${{ inputs.ver_prefix }}.$GITHUB_RUN_NUMBER"
           opts=(--no-daemon --console=plain "-PsaltyVersionCode=$code" "-PsaltyVersionName=$ver")
           mkdir -p "$RUNNER_TEMP/unsigned"; log="$RUNNER_TEMP/release.log"
           b() { SECONDS=0; ./gradlew "${opts[@]}" "$@" >> "$log" 2>&1 || { grep -E 'FAILED|^e: |error:' "$log" | head -30 | cut -c1-200; exit 1; }; echo "gradle $*: ${SECONDS}s"; }
@@ -73,7 +79,7 @@ jobs:
           printf '%s' "$KEYSTORE_B64" | base64 -d > "$ks"
           t="$ANDROID_HOME/build-tools/37.0.0"; mkdir -p "$RUNNER_TEMP/dist"
           for abi in universal arm64-v8a armeabi-v7a; do
-            out="$RUNNER_TEMP/dist/SaltyMotion-0.1.$GITHUB_RUN_NUMBER-$abi.apk"
+            out="$RUNNER_TEMP/dist/SaltyMotion-${{ inputs.ver_prefix }}.$GITHUB_RUN_NUMBER-$abi.apk"
             "$t/zipalign" -f -P 16 4 "$RUNNER_TEMP/unsigned/$abi.apk" "$RUNNER_TEMP/a.apk"
             "$t/apksigner" sign --ks "$ks" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KS_PASS --key-pass env:KEY_PASS \
               --min-sdk-version 26 --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --v4-signing-enabled false \
@@ -121,8 +127,13 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
           REF: ${{ inputs.ref }}
+          IN_TITLE: ${{ inputs.release_title }}
+          IN_NOTES: ${{ inputs.release_notes }}
         run: |
-          gh release create "baseline-0.1.$GITHUB_RUN_NUMBER" --repo "$GITHUB_REPOSITORY" --prerelease --target "$GITHUB_SHA" \
-            --title "Salty Motion 0.1.$GITHUB_RUN_NUMBER baseline" \
-            --notes "This build is intentionally identical to AbsentMotion 5.7.1 apart from the name, icon, app id, version, an About credit line, and no automatic upstream update prompt. Passed an emulator smoke test (launch, new project, editor). Source revision $REF." \
-            apks/*.apk apks/SHA256SUMS.txt
+          TAG="${{ inputs.tag_prefix }}-${{ inputs.ver_prefix }}.$GITHUB_RUN_NUMBER"
+          TITLE="$IN_TITLE"
+          [ -n "$TITLE" ] || TITLE="Salty Motion ${{ inputs.ver_prefix }}.$GITHUB_RUN_NUMBER baseline"
+          NOTES="$IN_NOTES"
+          [ -n "$NOTES" ] || NOTES="This build is intentionally identical to AbsentMotion 5.7.1 apart from the name, icon, app id, version, an About credit line, and no automatic upstream update prompt. Passed an emulator smoke test (launch, new project, editor). Source revision $REF."
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --prerelease --target "$GITHUB_SHA" \
+            --title "$TITLE" --notes "$NOTES" apks/*.apk apks/SHA256SUMS.txt

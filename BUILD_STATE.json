@@ -165,7 +165,7 @@
     "package_id": "com.motionsalt.saltymotion",
     "emulator_smoke": "passed (run 50625764695)"
   },
-  "last_updated": "2026-12-22T14:43:00Z",
+  "last_updated": "2026-12-22T15:46:30Z",
   "last_session_note": "Session 4: completed B2 (JVM Robolectric+Roborazzi baseline, 352 drawn / 89 documented exceptions, check_coverage exit 0) and B3 (+52 missed Modifier.<gesture> calls, 4778 total usages, check_dumps exit 0); rebuilt gallery.zip (2327 pictures) and CHUNK1_REPORT.md; published chunk1-report-2026-12-22-3.",
   "round_2": {
     "status": "done",
@@ -1181,7 +1181,7 @@
       ]
     }
   },
-  "updated_at": "2026-12-22T14:43:00Z",
+  "updated_at": "2026-12-22T15:46:30Z",
   "stage3_progress": {
     "material3_version": "1.5.0",
     "kotlin_check_ui_sm_run": 50792386955,
@@ -1265,5 +1265,16 @@
       "3 failed JVM states documented in COVERAGE_EXCEPTIONS.json: AnimationSheet-MotionSheets-2/default, RefMenu/expanded=true, RenameStateDialog/default; 86 blank states (67 with <=2 root nodes, 19 flat Popup/Dialog/tab hosts)."
     ],
     "last_session_note": "Session 4: completed B2 (JVM Robolectric+Roborazzi baseline, 352 drawn / 89 documented exceptions, check_coverage exit 0) and B3 (+52 missed Modifier.<gesture> calls, 4778 total usages, check_dumps exit 0); rebuilt gallery.zip (2327 pictures) and CHUNK1_REPORT.md; published chunk1-report-2026-12-22-3."
+  },
+  "chunk2": {
+    "queue": [
+      {
+        "id": "C2-0",
+        "title": "Fix ThermalMonitor ANR blocking project open/create",
+        "status": "in_progress",
+        "notes": "Root cause documented in docs/FINDINGS.md. Fix and ThermalMonitorBlockingTest pushed to private main ee1932740fc530f1d6c3783d40ec850024599c3f. Building signed pre-release APK + unit tests + emulator smoke in GitHub Actions."
+      }
+    ],
+    "last_session_note": "Chunk 2 item 1 blocker fix pushed (ee19327); CI build/test/smoke/release dispatched."
   }
 }
