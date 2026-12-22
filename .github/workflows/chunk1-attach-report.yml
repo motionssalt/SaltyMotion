@@ -1,0 +1,14 @@
+name: chunk1-attach-report
+on:
+  workflow_dispatch:
+    inputs:
+      tag: {description: Docs pre-release tag, required: true}
+permissions: {contents: write}
+jobs:
+  attach:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - env: {GH_TOKEN: '${{ github.token }}', TAG: '${{ inputs.tag }}'}
+        run: gh release upload "$TAG" docs/parity/chunk1/CHUNK1_REPORT.md
