@@ -1,0 +1,55 @@
+name: chunk1-screens
+on:
+  workflow_dispatch:
+    inputs:
+      ref: {description: Private source commit SHA, required: true}
+      shards: {description: JSON list of shard indexes, default: '[0,1,2,3]'}
+      total: {description: Shard count, default: '4'}
+      only: {description: Regex over screen/state, default: ''}
+permissions: {contents: read}
+jobs:
+  capture:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(inputs.shards) }}
+    env:
+      SOURCE_REPO: ${{ secrets.SOURCE_REPO }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21'}
+      - name: Fetch private source
+        env:
+          SOURCE_DEPLOY_KEY: ${{ secrets.SOURCE_DEPLOY_KEY }}
+          SRC_REF: ${{ inputs.ref }}
+          GH_TOKEN: ${{ github.token }}
+        run: tools/ci/fetch_source.sh
+      - name: Capture screens
+        env:
+          SHARD: ${{ matrix.shard }}
+          TOTAL: ${{ inputs.total }}
+          ONLY: ${{ inputs.only }}
+        run: |
+          yes | "$ANDROID_HOME"/cmdline-tools/latest/bin/sdkmanager 'platforms;android-37.0' 'build-tools;37.0.0' > /dev/null
+          cd "$RUNNER_TEMP/src"; rm -rf third_party/whisper.cpp/{models,examples,bindings} third_party/ncnn/{examples,benchmark,python,images}
+          rc=0; tools/parity/run_screens.sh "$SHARD/$TOTAL" "$ONLY" > "$RUNNER_TEMP/screens.log" 2>&1 || rc=$?
+          echo "exit $rc" >> "$RUNNER_TEMP/screens.log"
+          mkdir -p android/build/parity/shots
+          tar -C android/build/parity -czf "$RUNNER_TEMP/shots.tgz" shots
+          ls android/build/parity/shots | wc -l; du -h "$RUNNER_TEMP/shots.tgz"
+      - name: Store outputs privately
+        if: always()
+        env:
+          PRIVATE_LOG_KEY: ${{ secrets.PRIVATE_LOG_KEY }}
+          PRIVATE_BRANCH: ci-logs
+          SHARD: ${{ matrix.shard }}
+        run: |
+          p="gallery/screens/$GITHUB_RUN_ID"; out=()
+          [ -f "$RUNNER_TEMP/screens.log" ] && { tail -c 300000 "$RUNNER_TEMP/screens.log" > "$RUNNER_TEMP/s.log"; out+=("$p/shard$SHARD.log" "$RUNNER_TEMP/s.log"); }
+          [ -f "$RUNNER_TEMP/shots.tgz" ] && out+=("$p/shard$SHARD.tgz" "$RUNNER_TEMP/shots.tgz")
+          tools/ci/push_private.sh "${out[@]}"
