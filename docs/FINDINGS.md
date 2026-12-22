@@ -1182,3 +1182,8 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 - Checked: token absent from public history and private baseline tree; no CI run in progress; releases baseline-0.1.4/0.1.5 and chunk1-report-* present.
 - Sandbox cannot reach Maven Central or Google Maven (HTTP 000): all Gradle work runs on GitHub Actions.
 - Plan (decision): JVM screenshots with Robolectric + Roborazzi in a test-only source set behind -PparityScreens (release build untouched). Real EditorState/ProjectStore/AppSettings filled with fake project data; EngineThread never started. Composables invoked by reflection from signatures produced by the scanner; semantics + slot-table source locations give dumps and an inventory cross-check.
+
+## 2026-12-22 09:50Z chunk 1 / B2 harness works
+- Private branch chunk1-screens: android/src/parity (test-only, -PparityScreens=true), workflow chunk1-screens.yml.
+- Trial run 51022958792: 5/5 screens drawn in 4 configs with dumps. Dead ends fixed: locals named `java`/`app` shadowed packages; EngineThread loads libamengine on its thread (NoClassDefFoundError), fixed by pausing its Robolectric looper; slot tables were empty until the root compositionData was added by hand.
+- Scanner now finds 265 screen-like composables / 440 states (old name-suffix scan: 202 / 202).
