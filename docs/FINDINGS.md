@@ -1399,3 +1399,31 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
 - `chunk1-screens` `51169210272` on `2998f296b2d9a6ee6470f345992fb2df37b2261d`: **`completed / success`** — 18/20 states rendered cleanly in light/dark (`AboutPage` 108→100 and `AboutScreen` 120→112 confirm Discord button removal). `DrawingEditor/default` and `SpriteControllerPanel/default` rendered blank in the JVM fixture (8 elements) — added to manual device check list.
 - `docs/parity/chunk2/SCREENS.csv`: `234/235` rows at `0` raw calls; `35/235` rows screenshot-verified.
 - Dispatched `chunk1-baseline.yml` run `51170387073` on `2998f296b2d9a6ee6470f345992fb2df37b2261d` (`tag_prefix=chunk2`, `ver_prefix=0.3`, `publish=true`) to build signed `universal`/`arm64-v8a`/`armeabi-v7a` APKs, run `verify_cert.sh` + emulator smoke test, and publish the pre-release.
+
+
+### 2026-12-22 — Chunk 2 COMPLETE & released as `chunk2-0.3.1` (unverified on device)
+- `chunk1-baseline` build run `51170387073` on `2998f296b2d9a6ee6470f345992fb2df37b2261d`:
+  - `build`: **`completed / success`** (`Unit tests`, `Skia (arm64, armv7)`, `Release APKs`, `Sign and verify` with `verify_cert.sh`, private R8 mapping upload, artifact `apks` 217 MB).
+  - `smoke`: failed once due to flaky emulator/adb hang (empty 134-byte `smoke.png`, `adb logcat` timeout after initial language screen).
+- Re-ran `chunk1-smoke.yml` on the exact same signed APKs from `51170387073`:
+  - Run `51178676610`: **`completed / success`** — `SMOKE OK: launch -> new project -> editor`.
+- Published pre-release **`chunk2-0.3.1`** (`versionName 0.3.7`, `versionCode 90000701` > `90000601`):
+  - https://github.com/motionssalt/SaltyMotion/releases/tag/chunk2-0.3.1
+  - Assets: `SaltyMotion-0.3.7-universal.apk` (86,628,793 B), `SaltyMotion-0.3.7-arm64-v8a.apk` (75,601,481 B), `SaltyMotion-0.3.7-armeabi-v7a.apk` (72,103,366 B), `SHA256SUMS.txt` (296 B).
+  - Earlier releases untouched (`thermal-fix-0.2.6` remains intact).
+- Smoke log tail:
+```
+screen: ['Choose your language', 'English', 'Other languages', 'Bahasa Indonesia', 'Indonesian', 'हिन्दी', 'Hindi', 'Português (Brasil)', 'Portuguese (Brazil)', 'Español (Latinoamérica)', 'Spanish', 'Español (España)']
+screen: ['Select your theme', 'System default', 'Light', 'Dark', 'You can change this later in Settings.', 'Continue']
+screen: ['Check what this device can do', 'A quick check shows which video formats and sizes this device can export, and how fast it is. It runs once, takes a few seconds and everything stays on this device.', 'Export formats', 'H.264/AVC', '–', 'H.265/HEVC', '–', 'AV1', '–', 'VP9', '–', 'APV']
+screen: ['Settings', 'Salty Motion', 'Advanced settings', 'Search', 'Projects', 'Assets', 'Presets', 'Import project (XML, .absproj)', 'Import link or QR code', 'No projects yet', 'There are no projects here. Create one to start animating.', 'Create a project']
+screen: ['Settings', 'Salty Motion', 'Advanced settings', 'Search', 'Projects', 'Assets', 'Presets', 'Import project (XML, .absproj)', 'Import link or QR code', 'PROJECT', 'ASSET', 'New Project 1']
+SMOKE OK: launch -> new project -> editor
+```
+- Manual device checks for Victor:
+  - `AnimationSheet-MotionSheets-2`, `RefMenu expanded`, `RenameStateDialog` (capture failures)
+  - `UnsupportedPhone` (not in `CATALOGUE.json`)
+  - `ProblemDialog`, `DrawingEditor`, `SpriteControllerPanel` (blank in synthetic JVM fixture)
+  - `AboutScreen` `"See what's new"` button + loaded monospace licenses, `WhatsNew` sections/bullets
+  - Verify Alight Motion XML import, opening an existing project, installing over `0.2.6`, and confirming no update prompts, tutorials, or Discord button appear (while crash logs remain).
+- Note: `pc/src/standins` and `ios/src/standins` (excluded from `count_raw_controls.py`) still contain 25 `material3` imports.

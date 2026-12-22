@@ -165,7 +165,7 @@
     "package_id": "com.motionsalt.saltymotion",
     "emulator_smoke": "passed (run 50625764695)"
   },
-  "last_updated": "2026-12-22T21:09:10Z",
+  "last_updated": "2026-12-22T21:52:30Z",
   "last_session_note": "Session 4: completed B2 (JVM Robolectric+Roborazzi baseline, 352 drawn / 89 documented exceptions, check_coverage exit 0) and B3 (+52 missed Modifier.<gesture> calls, 4778 total usages, check_dumps exit 0); rebuilt gallery.zip (2327 pictures) and CHUNK1_REPORT.md; published chunk1-report-2026-12-22-3.",
   "round_2": {
     "status": "done",
@@ -1181,7 +1181,7 @@
       ]
     }
   },
-  "updated_at": "2026-12-22T21:09:10Z",
+  "updated_at": "2026-12-22T21:52:30Z",
   "stage3_progress": {
     "material3_version": "1.5.0",
     "kotlin_check_ui_sm_run": 50792386955,
@@ -1195,15 +1195,23 @@
     "commit_3_smtheme_root_sha": "4e9641509520418739c220f68c81a1c17d128f69",
     "commit_3_kotlin_check_run": 50794029729
   },
-  "active_ci_runs": {
-    "chunk1_baseline_release": {
-      "id": 51170387073,
-      "ref": "2998f296b2d9a6ee6470f345992fb2df37b2261d",
-      "status": "in_progress",
-      "url": "https://github.com/motionssalt/SaltyMotion/actions/runs/51170387073"
-    }
+  "active_ci_runs": {},
+  "latest_release": {
+    "tag": "chunk2-0.3.1",
+    "versionName": "0.3.7",
+    "versionCode": 90000701,
+    "url": "https://github.com/motionssalt/SaltyMotion/releases/tag/chunk2-0.3.1",
+    "source_ref": "2998f296b2d9a6ee6470f345992fb2df37b2261d",
+    "build_run": 51170387073,
+    "smoke_run": 51178676610,
+    "status": "unverified on device",
+    "assets": [
+      "SaltyMotion-0.3.7-universal.apk",
+      "SaltyMotion-0.3.7-arm64-v8a.apk",
+      "SaltyMotion-0.3.7-armeabi-v7a.apk",
+      "SHA256SUMS.txt"
+    ]
   },
-  "latest_release": "restart-0.8.6.2",
   "last_install_fix": {
     "tag": "restart-0.8.6.2",
     "url": "https://github.com/motionssalt/SaltyMotion/releases/tag/restart-0.8.6.2",
@@ -1308,15 +1316,16 @@
       {
         "id": "C2-5",
         "title": "Verify and release",
-        "status": "in_progress",
-        "notes": "Final chunk2-check 51168624033 (goldens: true) and chunk1-screens 51168628120 running on 68714683; signed APK release queued next."
+        "status": "done",
+        "notes": "Signed APK release published as chunk2-0.3.1 (versionName 0.3.7, versionCode 90000701, universal + arm64-v8a + armeabi-v7a + SHA256SUMS.txt). Verified: chunk2-check 51169205756 (unit tests + 11 goldens), chunk1-screens 51169210272, chunk1-baseline 51170387073 build+sign (verify_cert.sh), chunk1-smoke 51178676610 (launch -> new project -> editor). Unverified on device."
       }
     ],
-    "last_session_note": "chunk2-check 51169205756 PASSED on 2998f296b2d9a6ee6470f345992fb2df37b2261d (unit tests BUILD SUCCESSFUL in 3m 56s; 11 behaviour goldens BUILD SUCCESSFUL in 9s). chunk1-screens 51169210272 PASSED (18/20 states rendered cleanly in light/dark; DrawingEditor & SpriteControllerPanel blank due to JVM fixture). 0 raw Material UI control calls remain in shared/ & android/ (count_raw_controls.py: material calls: 4, theme foundation constructors only). Dispatched signed APK build + smoke test + pre-release chunk1-baseline.yml run 51170387073.",
+    "last_session_note": "Chunk 2 COMPLETE and released as pre-release chunk2-0.3.1 (versionName 0.3.7, versionCode 90000701; unverified on device). 0 raw Material UI control calls remain in shared/ & android/ (count_raw_controls.py: material calls: 4 \u2014 theme foundation constructors only). 234/235 SCREENS.csv rows at 0 raw calls (only UiFont.kt MaterialTheme remains). Unit tests, 11 behaviour goldens, signing verify_cert.sh, and emulator smoke test all passed.",
     "resume": {
       "private_ref": "2998f296b2d9a6ee6470f345992fb2df37b2261d",
+      "release": "https://github.com/motionssalt/SaltyMotion/releases/tag/chunk2-0.3.1",
       "ledger": "docs/parity/chunk2/SCREENS.csv (234 of 235 at 0 raw calls; 35 screenshot-verified)",
-      "next": "Wait for chunk1-baseline release run to finish smoke test and publish pre-release APKs, then record release link and finalize."
+      "next": "Victor installs chunk2-0.3.1 over 0.2.6 to verify on device, including manual check items, then start Chunk 3 (engine seam)."
     }
   }
 }
