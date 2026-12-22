@@ -1427,3 +1427,14 @@ SMOKE OK: launch -> new project -> editor
   - `AboutScreen` `"See what's new"` button + loaded monospace licenses, `WhatsNew` sections/bullets
   - Verify Alight Motion XML import, opening an existing project, installing over `0.2.6`, and confirming no update prompts, tutorials, or Discord button appear (while crash logs remain).
 - Note: `pc/src/standins` and `ios/src/standins` (excluded from `count_raw_controls.py`) still contain 25 `material3` imports.
+
+## Skin fix (2026-12-22): why chunk2 looked 1-2% different
+Measured on private `chunk2` 2998f29, 167 UI files (library excluded):
+- The Sm* library is 7 files / 730 lines of thin wrappers. Screens barely call it: SmButton/Tonal/Text 14 calls, SmIconButton 1, SmSwitch 1.
+- 619 `clickable` custom controls draw their own buttons, rows and chips.
+- 1080 literal `fontSize`, about 500 `RoundedCornerShape`, 139 `CircleShape`, 3116 direct `Am.` colour reads; `MaterialTheme.typography` is read once.
+- So theme changes reached almost nothing. "0 raw Material calls" measured wrappers, not styling.
+- "Check for Update" did nothing because `Updates.check()` starts with `return` while the button stayed.
+
+Component audit: really styled: SmButton, SmTonalButton, SmTextButton, SmPrimaryAction, SmTypeToggle, SmDropdownMenu, SmLoading, SmProgress/SmLinearProgress. Pass-through: SmText, SmIcon, SmRadio, SmSurface, SmDrawer, SmDrawerSheet, SmIconButton, SmDivider, SmCheckbox, SmSwitch, SmOutlinedTextField, SmCircularProgress, SmTextField. The other names in LIBRARY_COMPONENT_LIST.md were never built.
+Fix strategy: change what screens actually read (palette, type and corner scales, the shared composables they call), not only the wrappers.
