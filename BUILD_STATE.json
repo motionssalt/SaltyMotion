@@ -1272,39 +1272,39 @@
         "id": "C2-0",
         "title": "Fix ThermalMonitor ANR blocking project open/create",
         "status": "done",
-        "notes": "Root cause documented in docs/FINDINGS.md (ThermalMonitor @Synchronized lock held across binder IPC while addThermalStatusListener registered refresh() on app.mainExecutor). Upstream AbsentMotion main has the exact same code. Fixed on private main ee1932740fc530f1d6c3783d40ec850024599c3f (ThermalSource seam, arithmetic-only stateLock, daemon am-thermal & am-thermal-reg executors, non-blocking listener using passed status, main-thread refresh returns cached state). Added ThermalMonitorBlockingTest (3 tests). Build run 51100157919: unit tests BUILD SUCCESSFUL in 4m 54s, Skia + release APKs + Sign and verify passed. Smoke run 51107764319: SMOKE OK: launch -> new project -> editor (crash.txt 0 bytes). Published pre-release thermal-fix-0.2.6 (versionCode 90000601). Marked UNVERIFIED ON DEVICE until Victor confirms."
+        "notes": "Root cause documented in docs/FINDINGS.md (ThermalMonitor @Synchronized lock held across binder IPC while addThermalStatusListener registered refresh() on app.mainExecutor). Upstream AbsentMotion main has the exact same code. Fixed on private main ee1932740fc530f1d6c3783d40ec850024599c3f (ThermalSource seam, arithmetic-only stateLock, daemon am-thermal & am-thermal-reg executors, non-blocking listener using passed status, main-thread refresh returns cached state). Added ThermalMonitorBlockingTest (3 tests). Build run 51100157919: unit tests BUILD SUCCESSFUL in 4m 54s, Skia + release APKs + Sign and verify passed. Smoke run 51107764319: SMOKE OK: launch -> new project -> editor (crash.txt 0 bytes). Published pre-release thermal-fix-0.2.6 (versionCode 90000601). Marked UNVERIFIED ON DEVICE until Victor confirms. The Chunk 2 handoff subsequently reports that 0.2.6 was tested successfully on Victor’s phone, including Alight Motion XML import; this is user-reported, not reproduced by this session."
       },
       {
         "id": "C2-1",
         "title": "Theme foundation",
-        "status": "pending",
-        "notes": ""
+        "status": "in_progress",
+        "notes": "Private 5425bb61 implements Salty light/dark palettes, system mode including editor chrome, dynamic colour setting and pinned Material 3 Expressive theme. Prior chunk2-check run 51121949949 succeeded; retained log shows two successful Gradle invocations. Fresh visual evidence and review still required."
       },
       {
         "id": "C2-2",
         "title": "Component library",
-        "status": "pending",
-        "notes": ""
+        "status": "in_progress",
+        "notes": "Private bab965e4 adds SmText, SmIcon, SmRadio, SmSurface, SmDrawer and a 56 dp SmPrimaryAction with spring press morph. Initial subset only; not the complete component inventory. Compile/unit and behaviour-golden verification: run 51124275737."
       },
       {
         "id": "C2-3",
         "title": "Migrate screens",
-        "status": "pending",
-        "notes": ""
+        "status": "in_progress",
+        "notes": "Private 8e110fae migrates direct Material control calls in the phone HomeScreen.kt and adopts the shared primary action without changing the bottom-bar swipe handling. Stock/custom controls elsewhere still need migration. Branch scan after this unit: 1671 calls / 315 imports against 1715 / 321 at the theme checkpoint. Compile/unit and goldens: run 51124397825."
       },
       {
         "id": "C2-4",
         "title": "Cleanup",
         "status": "pending",
-        "notes": ""
+        "notes": "Not started. Updater, tutorials, Discord link, compatibility-safe name changes, and AiVideo thermal lifecycle remain in scope."
       },
       {
         "id": "C2-5",
         "title": "Verify and release",
         "status": "pending",
-        "notes": ""
+        "notes": "No new APK or release. Visual checkpoint only: restored opt-in JVM harness (2a3b6962) and matching typed catalogue (2c695b76); rerun 51124546535 replaces canceled run 51124457949. Need complete migration, tests, light/dark review, emulator project open and signed upgrade verification before release."
       }
     ],
-    "last_session_note": "ThermalMonitor ANR fix built, unit-tested, smoke-tested, and published as thermal-fix-0.2.6 (unverified on device). Ready for Victor to test before starting component library/reskin."
+    "last_session_note": "Resumed on the existing private chunk2 branch. Public main records evidence; no applet or deployment changes."
   }
 }
