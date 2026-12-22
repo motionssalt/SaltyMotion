@@ -1311,3 +1311,14 @@ Strict CI 50129797365 confirmed green. Added `defaultLayerDurationS` (AbsentMoti
   - Visually inspected `AboutPage` and `LicencesPage` 360 × 800 dp light/dark renders: clean typography, icon, licence copy, compatibility note, Discord button, Open source licenses row, and Project home page link in both themes. Saved `about-page-light.png` and `about-page-dark.png` under `docs/parity/chunk2/about/`.
   - Could not verify in JVM capture: the `"See what's new"` `SmButton` (hidden when `versionName` is `0.1.0` with no matching `whats-new/*.md` asset) and loaded monospace licence entries (`LicencesPage` captured in its `"Loading..."` state while `produceState` runs on `Dispatchers.IO`).
 - Next: finish reading lines 1–133 of `WhatsNew.kt`, check `SmText(AnnotatedString, ...)` parameter parity, and migrate `WhatsNew.kt` (16 raw calls → 0).
+
+### 2026-12-22 — `WhatsNew.kt` migrated to `Sm*` & verified (`1af7833`)
+- Read `shared/kotlin/app/absentmotion/ui/home/WhatsNew.kt` (501 lines) in full.
+- Migrated all 16 raw Material calls → 0 (2 imports removed): replaced `Text`/`Icon` calls with `SmText` (both `String` and `AnnotatedString` overloads matched verbatim) and `SmIcon`, and replaced the custom navy `Continue` `Box` button with the expressive morphing `SmButton` (48 dp min touch height, spring press morph, theme colors).
+- Branch scan: `material imports: 293  material calls: 1499` (down from 295 / 1,515; now below 1,500).
+- Verification:
+  - `chunk2-check` run `51152598715`: `completed / success` — unit tests `BUILD SUCCESSFUL in 4m 25s`, behaviour goldens `BUILD SUCCESSFUL in 10s`.
+  - `chunk1-screens` run `51152603539` (`only=WhatsNewDialog`): `completed / success` — `BUILD SUCCESSFUL in 3m 47s`, `exit 0`, status `{"elements":44}`.
+  - Visually inspected `360x800-light.window1.png` and `360x800-dark.window1.png`: card surface, heading, divider and expressive emerald/teal `Continue` `SmButton` render cleanly in both themes. Saved `whats-new-light.png` and `whats-new-dark.png` under `docs/parity/chunk2/whats-new/`.
+  - Could not verify in JVM capture: expanded/collapsed section headers, grouped labels, rich inline links and bulleted markdown rows (the synthetic fixture passes a title-only `WhatsNew` sample).
+- Read `android/src/main/kotlin/app/absentmotion/ui/home/UnsupportedPhone.kt` lines 41–168 to queue next: 7 raw `Text` calls and leftover `"AbsentMotion"` strings on lines 69 and 144 (leave string renames for `C2-13`).

@@ -223,7 +223,7 @@ shared/kotlin/app/absentmotion/ui/home/ToolsTab.kt,C2-5,55,55,n,n,
 shared/kotlin/app/absentmotion/ui/home/TrimScreen.kt,C2-5,0,0,n,n,
 shared/kotlin/app/absentmotion/ui/home/UpdateCheck.kt,C2-5,11,11,n,n,
 shared/kotlin/app/absentmotion/ui/home/UserTools.kt,C2-5,36,36,n,n,
-shared/kotlin/app/absentmotion/ui/home/WhatsNew.kt,C2-6,16,16,n,n,
+shared/kotlin/app/absentmotion/ui/home/WhatsNew.kt,C2-6,16,0,y,y,1af7833
 shared/kotlin/app/absentmotion/ui/home/WideHome.kt,C2-5,1,0,n,n,a45eb1c
 shared/kotlin/app/absentmotion/ui/onboarding/Onboarding.kt,C2-5,24,24,n,n,
 shared/kotlin/app/absentmotion/ui/theme/Am.kt,C2-2,0,0,n,n,5425bb6
