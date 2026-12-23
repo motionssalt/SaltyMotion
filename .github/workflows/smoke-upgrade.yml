@@ -1,0 +1,23 @@
+name: smoke-upgrade
+on:
+  workflow_dispatch:
+    inputs:
+      run: {description: Build run id holding the signed apks, required: true}
+      old_tag: {description: Release to upgrade from, default: 'thermal-fix-0.2.6'}
+permissions: {contents: read, actions: read}
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: apks, path: apks, run-id: '${{ inputs.run }}', github-token: '${{ github.token }}'}
+      - env: {GH_TOKEN: '${{ github.token }}', TAG: '${{ inputs.old_tag }}'}
+        run: gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern '*universal*.apk' --dir old
+      - run: tools/ci/boot_emulator.sh
+      - run: python3 tools/ci/smoke_upgrade.py old/*.apk apks/*-universal.apk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: smoke-upgrade, path: "*.png\ncrash.txt"}
