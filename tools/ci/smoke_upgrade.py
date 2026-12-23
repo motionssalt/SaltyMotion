@@ -64,7 +64,8 @@ def main(old, new):
     ids = re.findall(r'_id=(\d+), _display_name=SmokeImport\.xml', q); assert ids, 'xml not indexed'
     print(adb('shell', 'am', 'start', '-a', 'android.intent.action.VIEW', '-d', f'content://media/external/file/{ids[0]}',
               '-t', 'text/xml', '--grant-read-uri-permission', '-n', f'{PKG}/app.absentmotion.ImportActivity'))
-    drive(lambda l: l.get('import') or l.get('add'), lambda l: editor(l) and imported_project(l), 'xml_import', 180)
+    drive(lambda l: l.get('import') or l.get('add') or (None if editor(l) else l.get('smokeimport')),
+          lambda l: editor(l) and imported_project(l), 'xml_import', 180)
     crashes()
     print('SMOKE UPGRADE OK: old new project -> upgrade -> open existing -> XML import')
 if __name__ == '__main__':
