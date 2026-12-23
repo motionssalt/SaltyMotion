@@ -1410,7 +1410,8 @@
    "emulator_gallery": "51222880212",
    "candidate_unit_and_goldens": "51223336974",
    "signed_unpublished_candidate": "51223343088",
-   "upgrade_and_xml_smoke": "51223358408"
+   "upgrade_and_xml_smoke": "51223358408",
+   "signed_candidate_gallery": "51224115974"
   },
   "verification": {
    "candidate_publication": "withheld",
@@ -1418,7 +1419,9 @@
    "prior_screenshot_pngs": 2166,
    "prior_renderer_errors": 4,
    "prior_root_only_records": 64,
-   "release_blocker": "The full visual gate is not met: JVM states are missing, blank or occluded; the device fallback, candidate tests/build and its upgrade/import smoke have not all been verified. No validated signed APK is available for release."
+   "release_blocker": "No release: not all screens passed visual review, including unresolved RefMenu and RenameStateDialog capture gaps; signed build and upgrade/XML smoke have no final result. Existing capture workflow references missing legacy crawler scripts, so fallback candidate gallery was dispatched without publishing.",
+   "latest_unit_and_goldens": "passed (51223336974, ec47e53)",
+   "focused": "passed render; visually verified 360x800 export and OpenFailedDialog (51222876569, 5aefbba)"
   }
  }
 }
