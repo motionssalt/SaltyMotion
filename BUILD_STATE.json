@@ -1470,12 +1470,14 @@
    {
     "id": "S7",
     "title": "Headless proof and debug part swap",
-    "status": "in_progress"
+    "status": "done",
+    "notes": "Headless command render and effect swap proven: runs 51304732561 and 51307763368 (8fa452e)."
    },
    {
     "id": "S8",
     "title": "Docs and release",
-    "status": "todo"
+    "status": "in_progress",
+    "notes": "Docs pushed. Signed candidate from 8fa452e building; timing comparison in progress."
    }
   ],
   "decisions": [
@@ -1487,6 +1489,7 @@
    "S5/S6: the editor records every change as a typed serialisable command. Main edit groups use semantic commands; drawing, points, text, tracking and other complex edits are recorded as ScenePatch (exact tree diff) to avoid rewriting them and risking behaviour changes.",
    "S7: headless means no editor UI (ProjectDocument + engine thread on an emulator); the JVM cannot run the native renderer.",
    "Timing: compare baseline and head emulator runs side by side, more than once, because shared runners vary."
-  ]
+  ],
+  "verified_commit": "8fa452e36039f71f4020baa954c776540ba97af2"
  }
 }

@@ -1482,3 +1482,6 @@ Fix strategy: change what screens actually read (palette, type and corner scales
 - `Layer.newId()` is not deterministic. Commands that mint layers (split, duplicate, group) carry their ids so a replay matches.
 - ScenePatch hands back the computed result for its own source node, which keeps `forgetEdit` identity checks working.
 - Open: S4 green run 51258481000 showed export 3796 ms / frame median 16.07 ms against baseline 2573 / 10.36. Paired runs started to check for noise.
+
+- S7 proven (51304732561, 51307763368). Head timings, export ms / median frame ms: 2247/14.70, 3162/12.42, 2751/13.25.
+- Dead end: baseline timing runs on 526277c (51303697082, 51307811339, 51307835805) produced no output: that commit lacks the run-as staging fix. Use chunk3-baseline head ee13d71, whose app code is the same.
