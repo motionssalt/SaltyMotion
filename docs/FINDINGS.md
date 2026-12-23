@@ -1475,3 +1475,10 @@ Fix strategy: change what screens actually read (palette, type and corner scales
 - Dead end: device run 51244857856 (short baseline 8174fb5) waited 900 s with no `result.txt` and no app lines in logcat; likely `am start` or debug hook did not run. Added diagnostics (print `am start`, app logcat tail, per-job markers, pid check, 1800 s cap) in baseline `526277c`.
 - Dead end: run 51249997805 failed in `fetch_source.sh` because the dispatched `ref` input was a 7-char SHA (`526277c`); the fetch needs the full 40-char SHA. Rerun with `526277cc46c7d94e7d95cd749ad22f8408e8ccef`.
 - GitHub REST quirk in this environment: `repos/motionsalt/SaltyMotion/...` returns 404 while `repositories/1495032228/...` works for the same public repo. Use the repository id for dispatch/status checks.
+
+### Chunk 3, second session (2026-12-23)
+- Resumed at private bb11cd056 (S5 pushed, not compiling: command decoder read objects where the encoder wrote arrays).
+- `Scene` is a value class: identity checks must compare `.node`.
+- `Layer.newId()` is not deterministic. Commands that mint layers (split, duplicate, group) carry their ids so a replay matches.
+- ScenePatch hands back the computed result for its own source node, which keeps `forgetEdit` identity checks working.
+- Open: S4 green run 51258481000 showed export 3796 ms / frame median 16.07 ms against baseline 2573 / 10.36. Paired runs started to check for noise.
