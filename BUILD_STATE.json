@@ -165,7 +165,7 @@
   "package_id": "com.motionsalt.saltymotion",
   "emulator_smoke": "passed (run 50625764695)"
  },
- "last_updated": "2026-12-22T21:52:30Z",
+ "last_updated": "2026-12-23T05:05:00Z",
  "last_session_note": "Session 4: completed B2 (JVM Robolectric+Roborazzi baseline, 352 drawn / 89 documented exceptions, check_coverage exit 0) and B3 (+52 missed Modifier.<gesture> calls, 4778 total usages, check_dumps exit 0); rebuilt gallery.zip (2327 pictures) and CHUNK1_REPORT.md; published chunk1-report-2026-12-22-3.",
  "round_2": {
   "status": "done",
@@ -1181,7 +1181,7 @@
    ]
   }
  },
- "updated_at": "2026-12-22T21:52:30Z",
+ "updated_at": "2026-12-23T05:05:00Z",
  "stage3_progress": {
   "material3_version": "1.5.0",
   "kotlin_check_ui_sm_run": 50792386955,
@@ -1429,12 +1429,13 @@
   "source_branch": "chunk3",
   "base": "skin-fix",
   "baseline_branch": "chunk3-baseline",
-  "baseline_commit": "892385bf9",
+  "baseline_commit": "526277cc46c7d94e7d95cd749ad22f8408e8ccef",
   "queue": [
    {
     "id": "S1",
     "title": "Read and map (ledger)",
-    "status": "in_progress"
+    "status": "done",
+    "notes": "docs/parity/chunk3/S1_LEDGER.md committed: 14 native-holder files/143 external fun and all 155 mapped edit ops verified line-exact; 39 unlisted ops (194 total) and stale PackUpdateAlert.kt recorded; complete engine-touch and project-mutation tables."
    },
    {
     "id": "S2",
@@ -1475,7 +1476,9 @@
   "decisions": [
    "Resumed an earlier chunk3 session that left S2-S4 commits on private chunk3 but no state, ledger or green run.",
    "Goldens are recorded from chunk3-baseline (skin-fix + S2 test/debug files only), never from refactored code.",
-   "No force pushes; fetch before each push because the earlier session may still be alive."
+   "No force pushes; fetch before each push because the earlier session may still be alive.",
+   "S1 ledger is public at docs/parity/chunk3/S1_LEDGER.md (baseline 526277c production code = skin-fix c0e582c).",
+   "S2 device run 51244857856 waited 900s without result.txt and had no app logcat lines; 51249997805 failed immediately because fetch_source.sh needs a full 40-char SHA (passed 7-char 526277c). Rerun launched with full SHA."
   ]
  }
 }
