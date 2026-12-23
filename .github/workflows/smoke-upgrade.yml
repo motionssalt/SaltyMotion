@@ -8,10 +8,29 @@ permissions: {contents: read, actions: read}
 jobs:
   smoke:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
+      - name: Wait for signed APK artifact
+        timeout-minutes: 120
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD_RUN: ${{ inputs.run }}
+        run: |
+          set -euo pipefail
+          [[ "$BUILD_RUN" =~ ^[0-9]+$ ]]
+          route="repos/$GITHUB_REPOSITORY/actions/runs/$BUILD_RUN"
+          while true; do
+            ready=$(gh api "$route/artifacts" --jq '.artifacts | any(.name == "apks" and .expired == false)')
+            if [[ "$ready" == true ]]; then break; fi
+            state=$(gh api "$route" --jq '.status')
+            if [[ "$state" == completed ]]; then
+              echo 'Build finished without a usable APK artifact.'
+              exit 1
+            fi
+            sleep 60
+          done
       - uses: actions/download-artifact@v4
         with: {name: apks, path: apks, run-id: '${{ inputs.run }}', github-token: '${{ github.token }}'}
       - env: {GH_TOKEN: '${{ github.token }}', TAG: '${{ inputs.old_tag }}'}
