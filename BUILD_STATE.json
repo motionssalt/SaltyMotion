@@ -1387,8 +1387,14 @@
    "Report/feature links are no longer refreshed from the upstream README because that fetch was tied to update consent; stored defaults are used.",
    "Custom icons replaced by Material Symbols Rounded (npm @material-symbols/svg-500 0.40.0, Apache-2.0) keeping names and sizes.",
    "Resumed session: private skin-fix f89cbf0 adds expressive custom sliders, rounded lists and brush tiles, segmented camera tabs, floating play toolbar, sentence-case English labels, stale screenshot catalogue entries removed. Unit tests + goldens pass (run 51198230606).",
-   "Floating toolbar keeps the old outer height so preview and timeline lose no space."
+   "Floating toolbar keeps the old outer height so preview and timeline lose no space.",
+   "Private skin-fix 256cbbf: light tabs restyled, shared 4 dp panel/item shapes rounded, parity fixtures hide the missing-media popup in EditorScreen. chunk2-check 51205224310 not confirmed. Editor panels reviewed (dark, 411x891) at 6c36a50; other sizes, themes and most non-editor screens not reviewed. Not released: the rule requires every screen to pass."
   ],
-  "screens_run": "51198233900"
+  "screens_run": "51198233900",
+  "next": [
+   "Review remaining screens light+dark (screens run on 256cbbf)",
+   "Style timeline clips, value fields, brush/about/colour picker",
+   "smoke test, fresh review, signed release, report"
+  ]
  }
 }
