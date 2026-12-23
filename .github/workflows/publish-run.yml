@@ -1,0 +1,25 @@
+# Publish the signed APKs of an earlier build run, after its smoke tests have passed.
+name: publish-run
+on:
+  workflow_dispatch:
+    inputs:
+      run: {description: Build run id holding the signed apks, required: true}
+      smoke_run: {description: smoke-upgrade run id that must have succeeded, required: true}
+      tag: {description: Release tag, required: true}
+      notes: {description: Release notes, required: true}
+permissions: {contents: write, actions: read}
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Require a passing smoke test
+        env: {GH_TOKEN: '${{ github.token }}', SMOKE: '${{ inputs.smoke_run }}'}
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SMOKE" --jq .conclusion)" = success
+      - uses: actions/download-artifact@v4
+        with: {name: apks, path: apks, run-id: '${{ inputs.run }}', github-token: '${{ github.token }}'}
+      - env: {GH_TOKEN: '${{ github.token }}', TAG: '${{ inputs.tag }}', NOTES: '${{ inputs.notes }}'}
+        run: |
+          (cd apks && sha256sum -c SHA256SUMS.txt)
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Salty Motion ${TAG#skin-}" --notes "$NOTES" apks/*.apk apks/SHA256SUMS.txt
