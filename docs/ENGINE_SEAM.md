@@ -19,6 +19,8 @@ first implementation. With nothing switched, every call goes straight to it.
 | Whole renderer, including compositing | `EngineParts.renderer = factory` | After `EngineThread.restart()` |
 | Video export | `EngineParts.videoExport = exporter` | Next export |
 | Engine maths | `EngineMath.current = impl` | Next call (results already cached stay) |
+| Audio export | `EngineParts.audioExport = exporter` | Next export |
+| Demuxer, still-frame grabber | `MediaReadersPart.demuxer` / `.grabber` | Next media opened |
 | Video frame queue | `DecodedFramesPart.replacement = factory` | Next decoder opened |
 
 To compare a new part with the old one: render the same project with the switch off, turn it on, render again,
@@ -27,6 +29,6 @@ emulator and requires the third frame to equal the first.
 
 ## Not behind a switch yet
 - Compositing and blend modes can only be replaced together with the whole renderer.
-- Demuxing and codecs (MediaCodec, Ffamp), audio export and audio FX, and the AI and tracking native libraries are
+- Video and audio codecs (MediaCodec, Ffamp decode), audio FX, and the AI and tracking native libraries are
   still called directly. Add a switch here before replacing one of them.
 - The desktop and iOS stand-ins keep their own engines and are not part of the Android seam.

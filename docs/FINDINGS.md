@@ -1485,3 +1485,10 @@ Fix strategy: change what screens actually read (palette, type and corner scales
 
 - S7 proven (51304732561, 51307763368). Head timings, export ms / median frame ms: 2247/14.70, 3162/12.42, 2751/13.25.
 - Dead end: baseline timing runs on 526277c (51303697082, 51307811339, 51307835805) produced no output: that commit lacks the run-as staging fix. Use chunk3-baseline head ee13d71, whose app code is the same.
+
+### Chunk 3, third session (2026-12-23)
+- Resumed with S1-S7 done and S8 open. Timing pairs on 3ca5c95 had finished but were not analysed.
+- Run 51322752652 failed before its first still: the slow emulator recreated MainActivity (onCreate logged twice), which cancelled the debug harness job (`JobCancellationException`). Harness flake; rerun if seen again.
+- Audit found audio export and demuxer/grabber with no seam switch. Added both (private 53e9f6d) with `SeamSwitchTest`. Codecs, audio FX, AI/tracking and compositing-on-its-own remain unswitchable; documented.
+- Writes outside commands are creation/import/migration only; documented in docs/COMMANDS.md.
+- Artifact blob downloads and job logs are blocked from the agent sandbox, so the earlier signed candidate (run 51319980722) could not be tied to a ref. Rebuilt from a known commit (run 51363636660).

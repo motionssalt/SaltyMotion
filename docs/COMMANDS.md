@@ -47,3 +47,7 @@ Clip timing, delete, rename, hide, lock, group, ungroup, effect move/remove/dupl
 and project settings use the typed commands above. Drawing, point editing, text, tracking, keyframe panels, media
 import and other complex edits still compute their result with the existing Kotlin helpers and are recorded as
 `patch`. A headless agent can do those with `replaceLayer`, `layerElement`, `addLayers` or `patch`.
+
+## What is not a command
+Creating a project, importing XML or a received file, the version migration on open, and saving a new project made from
+a downloaded file write through `ProjectStore` directly. They make or convert a project; they are not undoable edits.
