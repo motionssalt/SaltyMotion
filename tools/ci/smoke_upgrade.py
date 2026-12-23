@@ -8,9 +8,12 @@ XML = '<scene title="SmokeImport" width="1080" height="1920" fps="30" totalTime=
 def adb(*a, t=90):
     return subprocess.run(['adb', *a], capture_output=True, text=True, timeout=t).stdout
 def nodes():
-    try: adb('shell', 'uiautomator', 'dump', '/data/local/tmp/s.xml', t=60)
+    path = '/data/local/tmp/salty-upgrade-smoke.xml'
+    try:
+        adb('shell', 'rm', '-f', path, t=15)
+        adb('shell', 'uiautomator', 'dump', path, t=60)
+        root = ET.fromstring(adb('exec-out', 'cat', path, t=15))
     except subprocess.TimeoutExpired: return []
-    try: root = ET.fromstring(adb('exec-out', 'cat', '/data/local/tmp/s.xml'))
     except ET.ParseError: return []
     out = []
     for n in root.iter('node'):
@@ -36,10 +39,16 @@ def launch(): adb('shell', 'am', 'start', '-W', '-n', ACT)
 def crashes():
     log = adb('logcat', '-d', '-b', 'crash'); open('crash.txt', 'w').write(log)
     assert PKG not in log, 'app crashed (crash.txt)'
+def create_project(low):
+    return low.get('create project') or low.get('create a project') or low.get('new project')
+
+def imported_project(low):
+    return any(re.sub(r'[^a-z0-9]', '', label) in ('smokeimport', 'smokeimportxml') for label in low)
+
 def main(old, new):
     assert 'Success' in adb('install', old, t=240), 'install old failed'
     adb('logcat', '-c'); launch()
-    drive(lambda l: l.get('create project') or l.get('new project'), editor, 'old_new_project')
+    drive(create_project, editor, 'old_new_project')
     time.sleep(5); adb('shell', 'input', 'keyevent', 'BACK'); time.sleep(4); adb('shell', 'am', 'force-stop', PKG)
     out = adb('install', '-r', new, t=240); assert 'Success' in out, 'upgrade install failed: ' + out
     launch()
@@ -48,14 +57,15 @@ def main(old, new):
     launch()
     drive(lambda l: l.get('create a project') or l.get('new project') if 'new project 1' not in l else None,
           lambda l: 'new project 1' in l, 'home_after_upgrade', 120)
-    adb('shell', f"echo '{XML}' > /sdcard/Download/smoke.xml")
-    adb('shell', 'am', 'broadcast', '-a', 'android.intent.action.MEDIA_SCANNER_SCAN_FILE', '-d', 'file:///sdcard/Download/smoke.xml')
+    adb('shell', f"echo '{XML}' > /sdcard/Download/SmokeImport.xml")
+    adb('shell', 'am', 'broadcast', '-a', 'android.intent.action.MEDIA_SCANNER_SCAN_FILE', '-d', 'file:///sdcard/Download/SmokeImport.xml')
     time.sleep(8)
     q = adb('shell', 'content', 'query', '--uri', 'content://media/external/file', '--projection', '_id:_display_name')
-    ids = re.findall(r'_id=(\d+), _display_name=smoke\.xml', q); assert ids, 'xml not indexed'
+    ids = re.findall(r'_id=(\d+), _display_name=SmokeImport\.xml', q); assert ids, 'xml not indexed'
     print(adb('shell', 'am', 'start', '-a', 'android.intent.action.VIEW', '-d', f'content://media/external/file/{ids[0]}',
               '-t', 'text/xml', '--grant-read-uri-permission', '-n', ACT))
-    drive(lambda l: l.get('import') or l.get('add'), lambda l: any('smokeimport' in k for k in l) or (editor(l) and 'new project 1' not in l), 'xml_import', 180)
+    drive(lambda l: l.get('import') or l.get('add'), lambda l: editor(l) and imported_project(l), 'xml_import', 180)
     crashes()
     print('SMOKE UPGRADE OK: old new project -> upgrade -> open existing -> XML import')
-main(sys.argv[1], sys.argv[2])
+if __name__ == '__main__':
+    main(sys.argv[1], sys.argv[2])
