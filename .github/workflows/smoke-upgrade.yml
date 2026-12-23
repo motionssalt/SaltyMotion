@@ -36,7 +36,19 @@ jobs:
       - env: {GH_TOKEN: '${{ github.token }}', TAG: '${{ inputs.old_tag }}'}
         run: gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern '*universal*.apk' --dir old
       - run: tools/ci/boot_emulator.sh
-      - run: python3 tools/ci/smoke_upgrade.py old/*.apk apks/*-universal.apk
+      - run: |
+          set -o pipefail
+          python3 tools/ci/smoke_upgrade.py old/*.apk apks/*-universal.apk 2>&1 | tee smoke.log
+      - name: Keep the log and screenshots privately
+        if: always()
+        continue-on-error: true
+        env:
+          PRIVATE_LOG_KEY: ${{ secrets.PRIVATE_LOG_KEY }}
+          PRIVATE_BRANCH: ci-logs
+        run: |
+          out=(); p="smoke/$GITHUB_RUN_ID"
+          for f in smoke.log crash.txt *.png; do [ -f "$f" ] && out+=("$p/$f" "$f"); done
+          [ ${#out[@]} -eq 0 ] || tools/ci/push_private.sh "${out[@]}"
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: smoke-upgrade, path: "*.png\ncrash.txt"}
