@@ -36,11 +36,16 @@ for size, wm, w, h in [('360x800', '1080x2400', 1080, 2400), ('411x891', '1233x2
         adb('shell', 'pm', 'clear', PKG); start(); capture('first_run', v)
         for _ in range(8):
             if any((n['desc'] or n['text'] or '').lower() == 'new project' for n in dump()): break
-            tap('later', 'skip', 'not now', 'continue', 'next', 'get started', 'done', 'maybe later', 'close', 'ok', 'got it', 'no thanks')
+            labels = {(n['text'] or n['desc'] or '').strip().lower() for n in dump()}
+            if 'system default' in labels and 'continue' in labels:
+                tap('system default')  # Explicitly follow emulator night mode, including on dark-by-default builds.
+                tap('continue')
+            else:
+                tap('later', 'skip', 'not now', 'english', 'continue', 'next', 'get started', 'done', 'maybe later', 'close', 'ok', 'got it', 'no thanks')
         capture('home', v)
         if tap('Settings'): capture('settings', v); adb('shell', 'input', 'keyevent', '4'); time.sleep(2)
         else: missed.append(f'settings/{v}')
-        if tap('New project'):
+        if tap('New project', 'Create a project'):
             capture('new_project', v)
             if tap('Create project'):
                 time.sleep(6); capture('editor', v)
