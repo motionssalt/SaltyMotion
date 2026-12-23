@@ -1462,7 +1462,7 @@
       {
         "id": "P6",
         "task": "Publish docs-only pre-release",
-        "status": "prepared",
+        "status": "done",
         "tag": "design-plan-1"
       }
     ],
@@ -1500,13 +1500,17 @@
       },
       "prior_baseline_unit_goldens": "51225325738",
       "baseline_rerun": "51237639388",
-      "baseline_focused_capture": "51237765448"
+      "baseline_focused_capture": "51237765448",
+      "baseline_rerun_result": "passed: both Gradle invocations",
+      "focused_capture_result": "passed workflow, exit 0; seven main-state pairs inspected, Android Effects browser absent (only desktop-tab stubs captured)"
     },
     "blockers": [],
     "unverified": [
       "Runtime and physical-device preview/timeline bounds, motion, gestures and defects on redesigned UI: implementation not started",
       "Reference images absent; portal article returned a JavaScript shell; current source and AndroidX docs used instead",
-      "Static proposals do not prove all catalogue states are reachable; follow BUILD_QUEUE B00/B08"
-    ]
+      "Static proposals do not prove all catalogue states are reachable; follow BUILD_QUEUE B00/B08",
+      "Android Effects library screenshot: current source audited; focused fixture captured desktop-tab helpers only"
+    ],
+    "release_url": "https://github.com/motionssalt/SaltyMotion/releases/tag/design-plan-1"
   }
 }
