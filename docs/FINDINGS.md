@@ -1466,3 +1466,8 @@ Fix strategy: change what screens actually read (palette, type and corner scales
 - Action logs are not reachable from the agent sandbox: dispatch fetch-log.yml and read ci-logs/public-<run>.log on the private main branch.
 - publish-run.yml releases an already smoke-tested build.
 - Synthetic renders omit the export-done background and effect thumbnails; those two are not defects.
+
+## Chunk 3 (engine seam and command layer)
+
+- Resume state (2026-12-23): private branch `chunk3` already held S2, S3 and S4 commits, but no ledger, state or recorded goldens. Public `chunk3.yml` was on main.
+- Dead end: run 51241213318 (ref = S2 commit) failed to compile: `Chunk3Check.kt` lacked `import app.absentmotion.model.fontNames`. Fixed on `chunk3-baseline` (892385bf9), which differs from skin-fix only by tests, fixtures and debug code.

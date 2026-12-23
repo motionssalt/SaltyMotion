@@ -1424,5 +1424,58 @@
     "Victor device test"
    ]
   }
+ },
+ "chunk3": {
+  "source_branch": "chunk3",
+  "base": "skin-fix",
+  "baseline_branch": "chunk3-baseline",
+  "baseline_commit": "892385bf9",
+  "queue": [
+   {
+    "id": "S1",
+    "title": "Read and map (ledger)",
+    "status": "in_progress"
+   },
+   {
+    "id": "S2",
+    "title": "Safety net first",
+    "status": "in_progress"
+   },
+   {
+    "id": "S3",
+    "title": "Engine interface and adapter",
+    "status": "code_pushed_unverified"
+   },
+   {
+    "id": "S4",
+    "title": "Move callers behind the interface",
+    "status": "code_pushed_unverified"
+   },
+   {
+    "id": "S5",
+    "title": "Command layer: model, undo/redo",
+    "status": "todo"
+   },
+   {
+    "id": "S6",
+    "title": "Move edit operations to commands",
+    "status": "todo"
+   },
+   {
+    "id": "S7",
+    "title": "Headless proof and debug part swap",
+    "status": "todo"
+   },
+   {
+    "id": "S8",
+    "title": "Docs and release",
+    "status": "todo"
+   }
+  ],
+  "decisions": [
+   "Resumed an earlier chunk3 session that left S2-S4 commits on private chunk3 but no state, ledger or green run.",
+   "Goldens are recorded from chunk3-baseline (skin-fix + S2 test/debug files only), never from refactored code.",
+   "No force pushes; fetch before each push because the earlier session may still be alive."
+  ]
  }
 }
