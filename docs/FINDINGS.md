@@ -1459,3 +1459,10 @@ Fix strategy: change what screens actually read (palette, type and corner scales
 - Dark-default follow-up: `ec47e53` makes Salty Dark the fresh-install default while preserving saved values and legacy fallback. The new exact-revision checks are [tests and goldens](https://github.com/motionssalt/SaltyMotion/actions/runs/51223336974), [signed candidate with publishing disabled](https://github.com/motionssalt/SaltyMotion/actions/runs/51223343088), and [upgrade/XML smoke](https://github.com/motionssalt/SaltyMotion/actions/runs/51223358408). These supersede the candidate links above.
 - Focused evidence: run `51222876569` rendered all five requested states. Opened the 360×800 light and dark default Export renders; “Current Frame as PNG” fits on two lines in both. The repaired Open Failed dialog showed the expected history and no-history variants in the images reviewed. This does not establish complete Export or dialog coverage.
 - Latest exact-revision unit tests and all 11 behaviour goldens passed in `51223336974`; both Gradle invocations report `BUILD SUCCESSFUL`. The old stage2 device crawler references absent `stills.py`, `behaviour.py` and `crawl.py` in this source branch. A separate [candidate emulator gallery](https://github.com/motionssalt/SaltyMotion/actions/runs/51224115974) now waits for the signed artifact and exercises reachable flows in both device themes without opening a GitHub release. It does not automatically cover the missing states.
+
+## 2026-12-23: release skin-0.4.11
+- Added at shared level: spring press with morphing corners (PressIndication), larger titles, filled name field, Salty mark on About.
+- Upgrade smoke dead ends: file VIEW intents belong to ImportActivity, not MainActivity; an imported XML is listed on Home and is not opened automatically. Both were test errors, not app bugs.
+- Action logs are not reachable from the agent sandbox: dispatch fetch-log.yml and read ci-logs/public-<run>.log on the private main branch.
+- publish-run.yml releases an already smoke-tested build.
+- Synthetic renders omit the export-done background and effect thumbnails; those two are not defects.

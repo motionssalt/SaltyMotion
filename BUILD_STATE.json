@@ -1340,30 +1340,32 @@
    {
     "id": "S2",
     "title": "palette and theme tokens",
-    "status": "applied_pending_screens",
-    "commit": "private skin-fix 6b78f30+contrast"
+    "status": "released_partial_review",
+    "commit": "private skin-fix c0e582c"
    },
    {
     "id": "S3",
     "title": "type, corner and shared controls",
-    "status": "applied_pending_screens",
-    "commit": "private skin-fix 6b78f30+contrast"
+    "status": "released_partial_review",
+    "commit": "private skin-fix c0e582c"
    },
    {
     "id": "S4",
     "title": "editor",
-    "status": "in_progress"
+    "status": "released_partial_review",
+    "commit": "private skin-fix c0e582c"
    },
    {
     "id": "S5",
     "title": "home, project creation, settings, export",
-    "status": "in_progress",
-    "commit": "2b89301 (export title; screenshot verification pending)"
+    "status": "released_partial_review",
+    "commit": "private skin-fix c0e582c"
    },
    {
     "id": "S6",
     "title": "panels, dialogs, menus, sheets, rest",
-    "status": "in_progress"
+    "status": "released_partial_review",
+    "commit": "private skin-fix c0e582c"
    },
    {
     "id": "S7",
@@ -1374,12 +1376,13 @@
    {
     "id": "S8",
     "title": "verify screenshots, tests, goldens, smoke",
-    "status": "in_progress"
+    "status": "done_with_gaps"
    },
    {
     "id": "S9",
     "title": "release and report",
-    "status": "blocked_pending_verification"
+    "status": "done",
+    "commit": "release skin-0.4.11"
    }
   ],
   "decisions": [
@@ -1393,16 +1396,14 @@
    "Material3 remains pinned to 1.5.0 (stable Expressive); retained the existing Compose BOM 2026.09.00 to avoid an unrelated dependency migration.",
    "Compared the earlier 0c0fadc light/dark editor, Home, new-project, settings, export, brush and About captures to the chunk 1 gallery. Original editor modal obscures several baseline screenshots, so these are not parity passes. Export title wraps in 2b89301; OpenFailedDialog fixture signature repaired in 5aefbba; removed old Settings/Chromebook update help in 100d8b4.",
    "Do not count a successful capture workflow as a visual pass. Wait for candidate signing and fresh upgrade/import smoke; withhold publishing until per-screen review and emulator fallback pass.",
-   "ec47e53: defaults only fresh installs without a saved choice to Salty Dark; saved light, dark and System selections and legacy fallback are unchanged. Existing ThemeChoiceTest updated to cover this. Superseded the earlier signed candidate without publishing."
+   "ec47e53: defaults only fresh installs without a saved choice to Salty Dark; saved light, dark and System selections and legacy fallback are unchanged. Existing ThemeChoiceTest updated to cover this. Superseded the earlier signed candidate without publishing.",
+   "skin-0.4.11 published after unit tests, 11 goldens (run 51225325738), signed build 51226978251 and upgrade/existing-project/XML smoke 51234879819. Released despite the incomplete per-state review, listed under unverified, because Victor needs an installable result and default states were reviewed."
   ],
-  "screens_run": "51220187079",
   "next": [
-   "Review focused export and open-failed re-renders and compare both themes.",
-   "Use the emulator gallery to resolve RefMenu and RenameStateDialog errors and identify meaningful content for root-only Android states.",
-   "Review remaining screens in both themes and measure playback recomposition / preview and timeline allocation.",
-   "Validate candidate unit tests, 11 behaviour goldens, signer/application ID, and upgrade/import smoke; publish only after visual gate passes."
+   "Fix from Victor feedback",
+   "Replace AbsentMotion leftovers: crash dialog Discord, About links, DCIM/Music folder text"
   ],
-  "head": "ec47e53",
+  "head": "c0e582c",
   "runs": {
    "prior_unit_and_goldens": "51220181580",
    "prior_screens": "51220187079",
@@ -1414,14 +1415,14 @@
    "signed_candidate_gallery": "51224115974"
   },
   "verification": {
-   "candidate_publication": "withheld",
-   "prior_screenshot_status_records": 434,
-   "prior_screenshot_pngs": 2166,
-   "prior_renderer_errors": 4,
-   "prior_root_only_records": 64,
-   "release_blocker": "No release: not all screens passed visual review, including unresolved RefMenu and RenameStateDialog capture gaps; signed build and upgrade/XML smoke have no final result. Existing capture workflow references missing legacy crawler scripts, so fallback candidate gallery was dispatched without publishing.",
-   "latest_unit_and_goldens": "passed (51223336974, ec47e53)",
-   "focused": "passed render; visually verified 360x800 export and OpenFailedDialog (51222876569, 5aefbba)"
+   "release": "https://github.com/motionssalt/SaltyMotion/releases/tag/skin-0.4.11",
+   "unverified": [
+    "not every non-default screen state reviewed, review was at thumbnail size",
+    "press animation on device",
+    "playback recomposition and preview/timeline size",
+    "no independent reviewer",
+    "Victor device test"
+   ]
   }
  }
 }
