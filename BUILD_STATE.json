@@ -1392,7 +1392,8 @@
    "Private skin-fix 256cbbf: light tabs restyled, shared 4 dp panel/item shapes rounded, parity fixtures hide the missing-media popup in EditorScreen. chunk2-check 51205224310 passed. Editor panels reviewed (dark, 411x891) at 6c36a50; other sizes, themes and most non-editor screens not reviewed. Not released: the rule requires every screen to pass.",
    "Material3 remains pinned to 1.5.0 (stable Expressive); retained the existing Compose BOM 2026.09.00 to avoid an unrelated dependency migration.",
    "Compared the earlier 0c0fadc light/dark editor, Home, new-project, settings, export, brush and About captures to the chunk 1 gallery. Original editor modal obscures several baseline screenshots, so these are not parity passes. Export title wraps in 2b89301; OpenFailedDialog fixture signature repaired in 5aefbba; removed old Settings/Chromebook update help in 100d8b4.",
-   "Do not count a successful capture workflow as a visual pass. Wait for candidate signing and fresh upgrade/import smoke; withhold publishing until per-screen review and emulator fallback pass."
+   "Do not count a successful capture workflow as a visual pass. Wait for candidate signing and fresh upgrade/import smoke; withhold publishing until per-screen review and emulator fallback pass.",
+   "ec47e53: defaults only fresh installs without a saved choice to Salty Dark; saved light, dark and System selections and legacy fallback are unchanged. Existing ThemeChoiceTest updated to cover this. Superseded the earlier signed candidate without publishing."
   ],
   "screens_run": "51220187079",
   "next": [
@@ -1401,15 +1402,15 @@
    "Review remaining screens in both themes and measure playback recomposition / preview and timeline allocation.",
    "Validate candidate unit tests, 11 behaviour goldens, signer/application ID, and upgrade/import smoke; publish only after visual gate passes."
   ],
-  "head": "100d8b4",
+  "head": "ec47e53",
   "runs": {
    "prior_unit_and_goldens": "51220181580",
    "prior_screens": "51220187079",
    "export_and_dialog_screens": "51222876569",
    "emulator_gallery": "51222880212",
-   "candidate_unit_and_goldens": "51223066484",
-   "signed_unpublished_candidate": "51223070798",
-   "upgrade_and_xml_smoke": "51223149009"
+   "candidate_unit_and_goldens": "51223336974",
+   "signed_unpublished_candidate": "51223343088",
+   "upgrade_and_xml_smoke": "51223358408"
   },
   "verification": {
    "candidate_publication": "withheld",
