@@ -1,0 +1,72 @@
+# Baseline and head timed alternately on one emulator, so runner speed cancels out.
+name: chunk3-timing
+on:
+  workflow_dispatch:
+    inputs:
+      ref: {description: Head private commit SHA, required: true}
+      base: {description: Baseline private commit SHA, required: true}
+      rounds: {description: Alternating rounds, default: '8'}
+permissions: {contents: read}
+jobs:
+  timing:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env: {SOURCE_REPO: '${{ secrets.SOURCE_REPO }}'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21'}
+      - env: {SOURCE_DEPLOY_KEY: '${{ secrets.SOURCE_DEPLOY_KEY }}', SRC_REF: '${{ inputs.ref }}', GH_TOKEN: '${{ github.token }}'}
+        run: tools/ci/fetch_source.sh
+      - uses: actions/cache/restore@v4
+        id: skia
+        with:
+          path: ${{ runner.temp }}/src/third_party/skia
+          key: skia-95ee33d-compat-x64-v1
+      - name: SDK
+        run: yes | "$ANDROID_HOME"/cmdline-tools/latest/bin/sdkmanager 'platforms;android-37.0' 'build-tools;37.0.0' 'cmake;3.31.6' 'ndk;30.0.16248370' > /dev/null
+      - name: Skia (x86_64)
+        run: |
+          cd "$RUNNER_TEMP/src"; export ANDROID_NDK="$ANDROID_HOME/ndk/30.0.16248370"
+          tools/build_skia.sh compat-x64 > "$RUNNER_TEMP/skia.log" 2>&1 || { echo "FAILED: skia"; exit 1; }
+      - if: steps.skia.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/src/third_party/skia
+          key: skia-95ee33d-compat-x64-v1
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-c3x-${{ github.run_id }}
+          restore-keys: |
+            gradle-c3x-
+            gradle-c3-
+      - name: Debug APKs (head, then baseline)
+        env: {SOURCE_DEPLOY_KEY: '${{ secrets.SOURCE_DEPLOY_KEY }}', BASE_REF: '${{ inputs.base }}', GH_TOKEN: '${{ github.token }}'}
+        run: |
+          export PATH="$ANDROID_HOME/cmake/3.31.6/bin:$PATH"
+          build() {
+            cd "$RUNNER_TEMP/src"; rm -rf third_party/whisper.cpp/{models,examples,bindings} third_party/ncnn/{examples,benchmark,python,images}
+            ./gradlew --no-daemon --console=plain -PamAbi=x86_64 :app:assembleCompatDebug > "$RUNNER_TEMP/build-$1.log" 2>&1 || { echo "FAILED: build $1"; exit 1; }
+            cp android/build/outputs/apk/compat/debug/*.apk "$RUNNER_TEMP/$1.apk"; cd "$GITHUB_WORKSPACE"
+          }
+          build head
+          mv "$RUNNER_TEMP/src" "$RUNNER_TEMP/src-head"
+          SRC_REF="$BASE_REF" tools/ci/fetch_source.sh
+          rm -rf "$RUNNER_TEMP/src/third_party/skia"; cp -a "$RUNNER_TEMP/src-head/third_party/skia" "$RUNNER_TEMP/src/third_party/skia"
+          build base
+      - name: Alternate timing
+        run: |
+          set -o pipefail
+          tools/ci/boot_emulator.sh
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"
+          python3 tools/ci/chunk3_ab.py "$RUNNER_TEMP/base.apk" "$RUNNER_TEMP/head.apk" "$RUNNER_TEMP/src-head" "${{ inputs.rounds }}" | tee "$RUNNER_TEMP/ab.log"
+      - name: Store results privately
+        if: always()
+        env: {PRIVATE_LOG_KEY: '${{ secrets.PRIVATE_LOG_KEY }}', PRIVATE_BRANCH: ci-logs}
+        run: |
+          [ -f "$RUNNER_TEMP/ab.log" ] && tools/ci/push_private.sh "ci-logs/chunk3/$GITHUB_RUN_ID/ab.log" "$RUNNER_TEMP/ab.log" || true
