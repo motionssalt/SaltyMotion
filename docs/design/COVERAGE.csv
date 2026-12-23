@@ -1,0 +1,442 @@
+screen,variant,kind,baseline_status,design_contract,later_verification
+AboutPage,default,page,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+AboutScreen,default,screen,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+AccentPicker,default,hosts Dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+AddPopup,default,popup,catalogued at pin,Main · see SCREENS,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+AddToolsSheet,default,sheet,catalogued at pin,Tool/modal sheet · SmSheetShell,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+AddedCreatorMenu,default,menu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+AddedCreatorMenu,expanded=true,menu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+AddedCreatorMenu,shown=true,menu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+AddedEffectDialogs,default,dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+AddedEffectDialogs,showImport=false,dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+AiCutoutDialog,default,dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+AiEnhanceDialog,default,dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+AiGpuRow,default,hosts AppDialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+AiModelRows,default,hosts AppDialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+AiNoiseDialog,default,dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+AiProgressDialog,default,dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+AiRemoveDialog,default,dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+AiVideoDialog,default,dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+AnimationSheet-MotionSheets,default,sheet,catalogued at pin,Tool/modal sheet · SmSheetShell,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+AnimationSheet-MotionSheets-2,default,sheet,catalogued at pin,Tool/modal sheet · SmSheetShell,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+AppDialog,default,dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+Ask,default,hosts AppDialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+AudioEffectsPanel,default,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+AudioOnlyPage,default,page,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+AudioSettingsPage,default,page,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+AudioSettingsPage,hasAudio=true,page,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+AudioTab,default,tab,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+AxesTab,default,tab,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+BackupRows,default,hosts AppDialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+BeatLinkSheet,default,sheet,catalogued at pin,Tool/modal sheet · SmSheetShell,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+BeatMarkerSheet,default,sheet,catalogued at pin,Tool/modal sheet · SmSheetShell,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+BlendingPanel,default,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+BoneDynamicsSheet,default,sheet,catalogued at pin,Tool/modal sheet · SmSheetShell,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+BorderShadowPanel,default,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+BorderShadowTabs,default,tab,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+BorderTab,default,tab,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+BrowserBody,default,hosts AppDialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+BrushBrowser,default,hosts AppDialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+BundlePage,community=null,page,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+BundlePage,default,page,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+BundlePage,includeAddedEffects=false,page,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+BundlePage,preset=null,page,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+CameraBody,default,hosts AppDialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+CameraBody,mic=true,hosts AppDialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+CameraMovesSheet,default,sheet,catalogued at pin,Tool/modal sheet · SmSheetShell,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+CameraPanel,default,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+CameraScreen,default,screen,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+CameraSizeTab,default,tab,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+CaptionModelRow,default,hosts AppDialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+CaptionsSheet,default,sheet,catalogued at pin,Tool/modal sheet · SmSheetShell,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+CenteredPanel,default,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ChoiceList,below=true,hosts Popup,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ChoiceList,default,hosts Popup,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ClosedDialog,crash=null,dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ClosedDialog,default,dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ClosedDialog,outdated=null,dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ClosedDialog,recoveryTitle=null,dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+CodeScreen,default,screen,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ColliderOverlay,default,overlay,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ColorFillPanel,default,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ColorFillPanel,mediaTab=true,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ColourEditor,default,editor,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+CommunityBrowseControls,default,hosts DropdownMenu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+CommunityBrowseControls,sortable=false,hosts DropdownMenu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+CommunityItemSheet,count=null,sheet,catalogued at pin,Tool/modal sheet · SmSheetShell,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+CommunityItemSheet,default,sheet,catalogued at pin,Tool/modal sheet · SmSheetShell,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+CommunityItemSheet,thumb=null,sheet,catalogued at pin,Tool/modal sheet · SmSheetShell,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+CommunityItemsPage,byDay=true,page,catalogued at pin,Browser · SmBrowsePane,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+CommunityItemsPage,default,page,catalogued at pin,Browser · SmBrowsePane,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+CommunityPackBundleSheet,default,sheet,catalogued at pin,Tool/modal sheet · SmSheetShell,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+CommunityTab,default,tab,catalogued at pin,Browser · SmBrowsePane,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+CompressScreen,default,screen,catalogued at pin,Export/transfer · SmExportFlow + SmPageShell,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ConfirmScreen,default,screen,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ConfirmScreen,highPrecision=true,screen,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ConvertImageScreen,default,screen,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+CopyEffectsDialog,default,dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+CopyPasteMenu,below=true,menu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+CopyPasteMenu,default,menu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+CrashList,default,hosts AppDialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+CrashLogsScreen,default,screen,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+CrashReportDialog,default,dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+CropOverlay,default,overlay,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+CropOverlay,quad=null,overlay,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+CropPanel,default,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+CustomPanel,default,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+CustomPanel,enabled=true,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+CustomPanel,video=true,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+CustomizeQuickSheet,default,sheet,catalogued at pin,Tool/modal sheet · SmSheetShell,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+CustomizeToolsSheet,default,sheet,catalogued at pin,Tool/modal sheet · SmSheetShell,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+CutoutRows,default,hosts AppDialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+DaFontPanel,default,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+DaFontPanel,initial=null,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+DarkPanel,default,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+DeskDialog,default,dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+DeskDialog,outside=false,dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+DeskDialog,title=null,dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+DeskInspector,default,hosts Dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+DeskMenuPopup,default,popup,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+DeskMenuPopup,light=true,popup,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+DeskPopupMenu,default,menu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+DeskProject,default,hosts DeskDialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+DeskProjectPanel,default,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+DeskSavedSizes,default,hosts DropdownMenu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+DeskSelect,default,hosts DropdownMenu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+DeskSoundBrowser,default,hosts Dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+DeskTab-DeskHome,default,tab,catalogued at pin,Browser · SmBrowsePane,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+DeskTab-DeskHome,selected=true,tab,catalogued at pin,Browser · SmBrowsePane,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+DeskTab-DeskHome,tight=true,tab,catalogued at pin,Browser · SmBrowsePane,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+DeskTab-EffectBrowser,default,tab,catalogued at pin,Browser · SmBrowsePane,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+DeskTab-EffectBrowser,selected=true,tab,catalogued at pin,Browser · SmBrowsePane,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+DeskTypedValue,default,hosts Popup,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+DeskTypedValue,enabled=true,hosts Popup,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+DeskWorkspaceBody,default,hosts DeskDialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+DesktopTimelineMenu,default,menu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+DesktopTimelineRename,default,hosts AppDialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+DoneDialog,default,dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+DoneScreen,default,screen,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+DoneScreen,kind=Audio,screen,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+DoneScreen,kind=Frame,screen,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+DoneScreen,kind=FrameAs,screen,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+DoneScreen,kind=Gif,screen,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+DoneScreen,kind=Package,screen,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+DoneScreen,kind=Sequence,screen,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+DoneScreen,kind=Xml,screen,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+DoneScreen,saved=true,screen,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+DoneScreen,saving=true,screen,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+DoneScreen,staged=true,screen,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+DownloaderRow,default,hosts AppDialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+DownloaderScreen,default,screen,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+DrawingEditor,default,editor,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+Dropdown,default,hosts Popup,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+EasingPanel,default,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+EdgePanel,default,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+EditShapePanel,default,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+EditorBody,default,hosts AppDialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+EditorScreen,default,screen,catalogued at pin,Main · see SCREENS,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+EditorScreen,panel=Blending,screen,catalogued at pin,Main · see SCREENS,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+EditorScreen,panel=BorderShadow,screen,catalogued at pin,Main · see SCREENS,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+EditorScreen,panel=Camera,screen,catalogued at pin,Main · see SCREENS,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+EditorScreen,panel=ColorFill,screen,catalogued at pin,Main · see SCREENS,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+EditorScreen,panel=Crop,screen,catalogued at pin,Main · see SCREENS,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+EditorScreen,panel=Edge,screen,catalogued at pin,Main · see SCREENS,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+EditorScreen,panel=EditShape,screen,catalogued at pin,Main · see SCREENS,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+EditorScreen,panel=EditText,screen,catalogued at pin,Main · see SCREENS,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+EditorScreen,panel=Effects,screen,catalogued at pin,Main · see SCREENS,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+EditorScreen,panel=Frame,screen,catalogued at pin,Main · see SCREENS,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+EditorScreen,panel=Light,screen,catalogued at pin,Main · see SCREENS,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+EditorScreen,panel=Model,screen,catalogued at pin,Main · see SCREENS,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+EditorScreen,panel=MoveTransform,screen,catalogued at pin,Main · see SCREENS,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+EditorScreen,panel=Pose,screen,catalogued at pin,Main · see SCREENS,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+EditorScreen,panel=Speed,screen,catalogued at pin,Main · see SCREENS,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+EditorScreen,panel=SpriteController,screen,catalogued at pin,Main · see SCREENS,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+EditorScreen,panel=Textures,screen,catalogued at pin,Main · see SCREENS,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+EditorScreen,selected=audio,screen,catalogued at pin,Main · see SCREENS,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+EditorScreen,selected=camera,screen,catalogued at pin,Main · see SCREENS,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+EditorScreen,selected=drawing,screen,catalogued at pin,Main · see SCREENS,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+EditorScreen,selected=group,screen,catalogued at pin,Main · see SCREENS,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+EditorScreen,selected=image,screen,catalogued at pin,Main · see SCREENS,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+EditorScreen,selected=light,screen,catalogued at pin,Main · see SCREENS,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+EditorScreen,selected=model,screen,catalogued at pin,Main · see SCREENS,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+EditorScreen,selected=nullobj,screen,catalogued at pin,Main · see SCREENS,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+EditorScreen,selected=shape,screen,catalogued at pin,Main · see SCREENS,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+EditorScreen,selected=text,screen,catalogued at pin,Main · see SCREENS,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+EditorScreen,selected=video,screen,catalogued at pin,Main · see SCREENS,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+EffectsPanel,default,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ElementProperties,default,hosts AppDialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+EnhanceImageScreen,default,screen,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ExportScreen,default,screen,catalogued at pin,Main · see SCREENS,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ExportScreen,fromProjectList=true,screen,catalogued at pin,Main · see SCREENS,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ExportScreen,group=true,screen,catalogued at pin,Main · see SCREENS,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ExtractAudioScreen,default,screen,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+FaceOverlay,default,overlay,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+FacePanel,default,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+FillTab,active=true,tab,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+FillTab,default,tab,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+FillTab,enabled=true,tab,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+FillTabs,default,tab,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+FillTabs,media=true,tab,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+FontBrowser,default,hosts AppDialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+FormatPage,default,page,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+FormatPage,kind=Audio,page,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+FormatPage,kind=Frame,page,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+FormatPage,kind=FrameAs,page,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+FormatPage,kind=Gif,page,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+FormatPage,kind=Package,page,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+FormatPage,kind=Sequence,page,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+FormatPage,kind=Xml,page,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+FrameGrabScreen,default,screen,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+FramePanel,default,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+FreehandOverlay,default,overlay,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+FreehandPanel,default,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+FreehandPanel,wide=true,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+FullPage,default,page,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+GifScreen,default,screen,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+GradientPanel,default,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+GroupSettingsPanel,default,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+HelpDialog,default,dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+HelpScreen,default,screen,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+HoldName,default,hosts Popup,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+HomeScreen,default,screen,catalogued at pin,Main · see SCREENS,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+HomeScreen,dropEnabled=false,screen,catalogued at pin,Main · see SCREENS,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ImportDialog,default,dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+LanguageDialog,default,dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+LayerMenu,default,menu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+LayerPanel,default,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+LayerPanel,selected=audio,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+LayerPanel,selected=camera,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+LayerPanel,selected=drawing,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+LayerPanel,selected=group,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+LayerPanel,selected=image,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+LayerPanel,selected=light,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+LayerPanel,selected=model,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+LayerPanel,selected=nullobj,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+LayerPanel,selected=shape,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+LayerPanel,selected=text,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+LayerPanel,selected=video,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+LayerPointsOverlay,default,overlay,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+LayersPopup,default,popup,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+LegacyRotationTab,default,tab,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+LicencesPage,default,page,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+LightPanel,default,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+LinkCameraScan,default,hosts Dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+LockMenu,default,menu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+LoopSheet,default,sheet,catalogued at pin,Tool/modal sheet · SmSheetShell,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+LowMemoryNotice,default,hosts AppDialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+LowerPanels,default,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+LowerPanels,top=true,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+LowerPanels,transitionHere=false,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+MediaInfoDialog,default,dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+MediaInfoDialog,video=true,dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+MediaTab,default,tab,catalogued at pin,Browser · SmBrowsePane,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+Menu,default,menu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+Menu,open=true,menu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+MenuPopup,default,popup,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+MenuPopup,fit=true,popup,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+MergeScreen,default,screen,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+MissingMediaCheck,default,hosts AppDialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+MobileDataDialog,default,dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ModeTab,default,tab,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ModeTab,enabled=true,tab,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ModeTab,selected=true,tab,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ModelPanel,default,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+MotionSheet,default,sheet,catalogued at pin,Tool/modal sheet · SmSheetShell,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+MoveTransformPanel,default,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+MoveTransformPanel,turn=null,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+MovingDialog,default,dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+MultiParentMenu,below=true,menu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+MultiParentMenu,default,menu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+NewProjectSheet,default,sheet,catalogued at pin,Tool/modal sheet · SmSheetShell,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+NewProjectSheet,initialElement=true,sheet,catalogued at pin,Tool/modal sheet · SmSheetShell,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ObjectOverlay,default,overlay,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ObjectPage,default,page,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+OfferDialog,default,dialog,legacy only; reconcile,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+Onboarding,default,screen,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+Onboarding,includeCheck=false,screen,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+OpenFailedDialog,default,dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+OpenFailedDialog,outdated=null,dialog,legacy only; reconcile,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+OpeningOverlay,default,overlay,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+OverflowMenu,bezier=true,menu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+OverflowMenu,default,menu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+OverflowMenu,overshoot=true,menu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+PackMergeMenu,default,menu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+PackUpdateAlert,default,hosts AppDialog,legacy only; reconcile,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+Page,default,page,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+Page,section=Advanced,page,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+Page,section=Ai,page,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+Page,section=Backup,page,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+Page,section=Editor,page,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+Page,section=Help,page,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+Page,section=Language,page,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+Page,section=Playback,page,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+Page,section=Projects,page,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+Page,section=Tools,page,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+PaletteEditor,current=null,editor,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+PaletteEditor,default,editor,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+PaletteSheet,current=null,sheet,catalogued at pin,Tool/modal sheet · SmSheetShell,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+PaletteSheet,default,sheet,catalogued at pin,Tool/modal sheet · SmSheetShell,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ParentMenu,below=true,menu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ParentMenu,default,menu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+PasteStylePanel,default,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+PasteStylePopup,default,popup,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+PhoneScreen,default,screen,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+PhoneScreen,plain=true,screen,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+PhoneScreen,sheet=true,screen,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+PivotTab,default,tab,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+PlaybackControl,default,hosts DropdownMenu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+PlaybackControl,desktop=true,hosts DropdownMenu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+PointOverlay,default,overlay,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+PointPanel,default,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+PosePanel,default,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+PositionTab,default,tab,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+PresetSavedDialog,default,dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+PresetScreen,default,screen,catalogued at pin,Browser · SmBrowsePane,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+PresetShareScreen,default,screen,catalogued at pin,Export/transfer · SmExportFlow + SmPageShell,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+PreviewCopiesRow,default,hosts AppDialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+PreviewModePanel,default,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ProblemDialog,default,dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ProjectEffectsDialog,default,dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ProjectLinkDialog,default,dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ProjectSettingsPopup,default,popup,catalogued at pin,Main · see SCREENS,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ProjectToolsEditor,default,editor,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ProjectToolsEditor,vibrate=true,editor,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ProjectsPane,default,hosts AppDialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ProjectsPane,loaded=true,hosts AppDialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ProjectsPane,wide=true,hosts AppDialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+QualityRow,default,hosts DropdownMenu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+QualityRow,enabled=true,hosts DropdownMenu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+QualityRow,single=true,hosts DropdownMenu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+Question,dark=true,hosts AppDialog,legacy only; reconcile,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+Question,default,hosts AppDialog,legacy only; reconcile,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+QuickEditor,default,editor,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+RailBorderShadowTabs,default,tab,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+RecordSheet,default,sheet,catalogued at pin,Tool/modal sheet · SmSheetShell,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+RecordingKeyframeButton,default,hosts DropdownMenu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+RecordingKeyframeButton,enabled=false,hosts DropdownMenu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+RefMenu,default,menu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+RefMenu,expanded=true,menu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+RenameDialog,default,dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+RenamePresetDialog,default,dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+RenameStateDialog,default,dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ReportDialog,default,dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ReportDialog,live=false,dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ResolutionDropdown,default,hosts DropdownMenu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ResultPreview,default,hosts Dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+RiskDialog,ask=null,dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+RiskDialog,default,dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+RotationTab,default,tab,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+RunningPanel,default,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+RunningPanel,heat=Critical,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+RunningPanel,heat=Hot,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+RunningPanel,heat=Warm,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+RunningPanel,note=null,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+SafetyNotice,default,hosts Dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+SavedPage,default,page,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+SavedSizesButton,default,hosts Popup,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ScanScreen,default,screen,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+SendPermitted,default,hosts AppDialog,catalogued at pin,Export/transfer · SmExportFlow + SmPageShell,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+SendScreen,default,screen,catalogued at pin,Export/transfer · SmExportFlow + SmPageShell,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+SettingsDrawer,default,drawer,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+SettingsPage,default,page,catalogued at pin,Main · see SCREENS,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+SettingsPanel,default,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+SetupScreen,advancedOpen=true,screen,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+SetupScreen,default,screen,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+SetupScreen,locked=true,screen,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ShadowTab,default,tab,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ShapePages,default,page,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+SharedMediaDialog,default,dialog,catalogued at pin,Export/transfer · SmExportFlow + SmPageShell,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ShortcutMenuBox,action=CloseProject,hosts DropdownMenu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ShortcutMenuBox,action=Copy,hosts DropdownMenu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ShortcutMenuBox,action=Cut,hosts DropdownMenu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ShortcutMenuBox,action=Duplicate,hosts DropdownMenu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ShortcutMenuBox,action=Export,hosts DropdownMenu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ShortcutMenuBox,action=Paste,hosts DropdownMenu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ShortcutMenuBox,action=Quit,hosts DropdownMenu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ShortcutMenuBox,action=Redo,hosts DropdownMenu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ShortcutMenuBox,action=Save,hosts DropdownMenu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ShortcutMenuBox,action=Settings,hosts DropdownMenu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ShortcutMenuBox,action=Split,hosts DropdownMenu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ShortcutMenuBox,action=Undo,hosts DropdownMenu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ShortcutMenuBox,default,hosts DropdownMenu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+SidePanels,default,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+SidePanels,textEdit=true,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+SizeNameDialog,dark=true,dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+SizeNameDialog,default,dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+SizeTab,default,tab,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+SkewTab,default,tab,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+SlowmoModelGate,default,hosts AppDialog,catalogued at pin,Export/transfer · SmExportFlow + SmPageShell,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+SmoothSlowmoScreen,default,screen,catalogued at pin,Export/transfer · SmExportFlow + SmPageShell,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+SmoothUpdates,default,hosts AppDialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+SoundLibrary,allowed=true,hosts Dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+SoundLibrary,blocked=true,hosts Dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+SoundLibrary,busy=true,hosts Dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+SoundLibrary,default,hosts Dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+SpeedCurveEditor,default,editor,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+SpeedPanel,default,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+SpeedTabs,default,tab,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+SpeedTabs,locked=true,tab,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+SplitLayersScreen,default,screen,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+SplitLayersScreen,start=null,screen,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+SplitPartEditor,addMode=true,editor,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+SplitPartEditor,default,editor,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+SpriteControllerPanel,default,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+SpriteSheetDialog,default,dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+SquareDialog,default,dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+StretchSheet,default,sheet,catalogued at pin,Tool/modal sheet · SmSheetShell,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+StrokeTab,default,tab,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+StylePasteHost,default,hosts AppDialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+TabPage,default,page,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+TemplateEditor,default,editor,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+TemplatePage,default,page,catalogued at pin,Browser · SmBrowsePane,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+TemplatesTab,default,tab,catalogued at pin,Browser · SmBrowsePane,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+TemplatesTab,presetsOnly=true,tab,catalogued at pin,Browser · SmBrowsePane,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+TextEditor,default,editor,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+TextEditor,embedded=true,editor,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+TexturesPanel,default,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ThemeMaker,default,hosts Dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ThumbnailPicker,default,hosts Dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+TiltTab,default,tab,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+TiltTab,turn=null,tab,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ToolPage,default,page,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ToolPanel,default,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ToolReviewDialog,default,dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ToolSheet,bounded=true,sheet,catalogued at pin,Tool/modal sheet · SmSheetShell,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ToolSheet,closeButton=true,sheet,catalogued at pin,Tool/modal sheet · SmSheetShell,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ToolSheet,default,sheet,catalogued at pin,Tool/modal sheet · SmSheetShell,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ToolSheet,scrollable=false,sheet,catalogued at pin,Tool/modal sheet · SmSheetShell,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ToolVerificationWarning,default,hosts AppDialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ToolsTab,customizing=true,tab,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+ToolsTab,default,tab,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+TopTab,active=true,tab,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+TopTab,default,tab,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+TrackOverlay,default,overlay,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+TrackPanel,default,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+TransformControlsMenu,default,menu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+TransformMenu,default,menu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+TransformMenu,turn=null,menu,catalogued at pin,Anchored overlay · SmMenu,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+TransitionSheet-MotionSheets,default,sheet,catalogued at pin,Tool/modal sheet · SmSheetShell,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+TransitionSheet-MotionSheets-2,default,sheet,catalogued at pin,Tool/modal sheet · SmSheetShell,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+TrimScreen,default,screen,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+TurnTab,default,tab,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+TutorialPicker,default,hosts AppDialog,legacy only; reconcile,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+UpdateAskDialog,default,dialog,legacy only; reconcile,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+UpdateCard,default,hosts Dialog,legacy only; reconcile,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+UpdateDialog,default,dialog,legacy only; reconcile,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+UpdateFlowDialog,default,dialog,legacy only; reconcile,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+UserToolPanel,default,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+UserToolScreen,default,screen,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+UserToolScreen,panel=true,screen,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+UserToolScreen,project=null,screen,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+VideoPage,default,page,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+VideoPage,hasAudio=true,page,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+VideoPage,slow=true,page,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+VideoPage,use=null,page,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+VideoPage,warning=null,page,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+VoiceSheet,default,sheet,catalogued at pin,Tool/modal sheet · SmSheetShell,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+VolumePanel,default,panel,catalogued at pin,Editor/supporting pane · SmToolInspector + SmCanvasHost,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+WhatsNewDialog,default,dialog,catalogued at pin,Dialog · SmDialog,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+WorkingScreen,default,screen,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+WorkingScreen,phase=Confirm,screen,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+WorkingScreen,phase=Download,screen,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback
+WorkingScreen,phase=Work,screen,catalogued at pin,Page/preferences/navigation · SmPageShell + SmPreferenceGroup,Both themes; semantics/action parity and nonblank fixture or emulator fallback

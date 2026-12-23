@@ -17,7 +17,7 @@ Cross-route `SmFeedbackHost` replaces custom message pill presentation, not unre
 
 ### Complete coverage strategy
 
-`COVERAGE.csv` enumerates the union of public Chunk 1 catalogue and current private catalogue by screen/variant using **public IDs only** (private additions are tracked locally through inventory reconciliation, not published by name unless already public). This is a per-state design contract, not a claim all fixture states are currently reachable or individually illustrated. Each family is migrated and verified by the queue, including nested/conditional sheets and dialogs. Archive pre-change captures and semantics per case; the current capture workflow is not a substitute for state review.
+`COVERAGE.csv` lists all 441 public Chunk 1 screen/variant keys and cross-checks them against the 434 cases at the current source pin (431 match; 10 public-only; 3 current-only) (private additions are tracked locally through inventory reconciliation, not published by name unless already public). This is a per-state design contract, not a claim all fixture states are currently reachable or individually illustrated. Each family is migrated and verified by the queue, including nested/conditional sheets and dialogs. Archive pre-change captures and semantics per case; the current capture workflow is not a substitute for state review.
 
 | Secondary family | Arrangement, state, motion and theme contract |
 |---|---|
