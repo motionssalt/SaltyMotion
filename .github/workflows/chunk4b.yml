@@ -1,0 +1,58 @@
+# Chunk 4b: engine2 JVM tests, then its GL tests on an emulator against the float reference.
+name: chunk4b
+on:
+  workflow_dispatch:
+    inputs:
+      ref: {description: Private source commit SHA, required: true}
+permissions: {contents: read}
+jobs:
+  engine2:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env: {SOURCE_REPO: '${{ secrets.SOURCE_REPO }}'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21'}
+      - env: {SOURCE_DEPLOY_KEY: '${{ secrets.SOURCE_DEPLOY_KEY }}', SRC_REF: '${{ inputs.ref }}', GH_TOKEN: '${{ github.token }}'}
+        run: tools/ci/fetch_source.sh
+      - name: SDK
+        run: yes | "$ANDROID_HOME"/cmdline-tools/latest/bin/sdkmanager 'platforms;android-37.0' 'build-tools;37.0.0' > /dev/null
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-e2-${{ github.run_id }}
+          restore-keys: |
+            gradle-e2-
+            gradle-c3x-
+      - name: Reference fixtures
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq python3-pil python3-numpy > /dev/null
+          /usr/bin/python3 "$RUNNER_TEMP/src/tools/engine_ref/export_fixtures.py" "$RUNNER_TEMP/src/shared/engine2/build/fixtures"
+      - name: JVM tests and test APK
+        run: |
+          cd "$RUNNER_TEMP/src"
+          ./gradlew --no-daemon --console=plain :engine2:testDebugUnitTest :engine2:assembleDebugAndroidTest > "$RUNNER_TEMP/build.log" 2>&1 || { echo "FAILED: build or JVM tests"; exit 1; }
+          echo "OK: build and JVM tests"
+      - name: Device tests
+        run: |
+          tools/ci/boot_emulator.sh
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"
+          cd "$RUNNER_TEMP/src"
+          ./gradlew --no-daemon --console=plain :engine2:connectedDebugAndroidTest > "$RUNNER_TEMP/device.log" 2>&1 && rc=0 || rc=1
+          adb logcat -d -s engine2:I > "$RUNNER_TEMP/gates.txt"
+          grep -E 'GATE|PEAK' "$RUNNER_TEMP/gates.txt" | sed 's/.*engine2 *: //'
+          exit $rc
+      - name: Store logs privately
+        if: always()
+        env: {PRIVATE_LOG_KEY: '${{ secrets.PRIVATE_LOG_KEY }}', PRIVATE_BRANCH: ci-logs}
+        run: |
+          p="ci-logs/chunk4b/$GITHUB_RUN_ID"; out=()
+          for f in build.log device.log gates.txt; do
+            [ -s "$RUNNER_TEMP/$f" ] && { tail -c 150000 "$RUNNER_TEMP/$f" > "$RUNNER_TEMP/t-$f"; out+=("$p/$f" "$RUNNER_TEMP/t-$f"); }
+          done
+          [ ${#out[@]} -eq 0 ] || tools/ci/push_private.sh "${out[@]}"
