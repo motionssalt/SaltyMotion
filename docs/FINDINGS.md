@@ -1507,3 +1507,12 @@ Fix strategy: change what screens actually read (palette, type and corner scales
 - Q0 surprises: no SM effects and no high-pass effect exist in this source; engine runs on Vulkan (Graphite/Ganesh) as well as GL, so raw GLES 3.0 passes cannot share textures with Skia on Vulkan.
 - Decision: build the new engine as Skia runtime-shader passes with RGBA F16 linear intermediates, not raw GLES. Reason: works on every backend the app already uses. UNCONFIRMED until device run shows F16 is carried through image filters.
 - Baseline check dispatched: chunk3.yml run 51475673781 on 1bce876.
+
+## Chunk 4a, second session (2026-12-24)
+- Resumed: Q0 doc written, Q1 tests pushed (private 37822929); unit job of run 51476021126 passed (includes PathPenTest).
+- Decision: new engine = Skia runtime-shader image filters in an F16 layer. Reason: fits the existing filter graph, works on Vulkan and GL, no texture sharing with Skia. Fallback and pool are therefore per shader and Skia's cache.
+- Decision: large Gaussian radii use Skia's own blur on F16 linear input instead of a hand-written pyramid (Skia already downsamples large sigmas; a lazy-transform pyramid in image filters cannot be trusted to resample).
+- Decision: Light/Soft/Warm/Dark Glow stay classic (their strength constants are calibrated to gamma space; moving them would change the look of projects). Deep Glow is the glow/bloom part. High-pass: none added.
+- Decision: the debug switch applies at app start so no cached frame from the other engine can be shown.
+- Pushed private 53b163d (engine, switch, reference, test set, comparison job). Dispatched chunk4a.yml and chunk3.yml on it.
+- UNCONFIRMED until the run: it compiles; F16 reaches the filter intermediates; gates pass.
