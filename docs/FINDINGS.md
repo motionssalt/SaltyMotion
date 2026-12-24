@@ -1528,3 +1528,10 @@ Fix strategy: change what screens actually read (palette, type and corner scales
 - Resumed. Private branch `chunk4b` (7e91f08) holds the spec, float reference, 48 scene files and GLSL; no Android code. Q0/Q1 were still marked pending here.
 - Intent: (1) linearise media before filtering in linear mode, (2) a standalone `:engine2` Android library (GL core + compositor, no Skia, no native code) that the app does not yet depend on, with JVM tests and emulator tests.
 - Decision: standalone module first. Reason: it builds and tests without the Skia build, and cannot change the shipped app.
+
+### 2026-12-24 chunk4b second session, results
+- Private chunk4b f02bcafc. chunk4b.yml runs: 51561569056 (fixtures needed moderngl), 51561762852 and 51562488804 (75/76, color-dodge gamma max 3.0), 51563948269 (76/76 and all device tests pass). Logs: private ci-logs/chunk4b/<run>/.
+- 32F source scratch alone did not fix SwiftShader; texelFetch for pixel-aligned layers did (both kept). Both are decisions 4b-D4.
+- GLSL ES 3.00 sampler2D defaults to lowp: declare highp.
+- DEVIATION: RGBA32F used for three blend modes' source scratch.
+- Not finished: see docs/engine/CHUNK4B_REPORT.md. Next step is the evaluated-frame export from C++.
