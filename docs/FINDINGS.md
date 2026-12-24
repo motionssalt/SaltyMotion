@@ -1542,3 +1542,9 @@ Fix strategy: change what screens actually read (palette, type and corner scales
 - CI emulator reports 0 program binary formats, so binary reuse cannot be tested there.
 - Classic unit and device goldens on the branch: chunk3.yml run 51568209228 success.
 - Decision: no pre-release, because nothing user-visible uses the new engine. The chunk remains unfinished; nothing external blocks it.
+
+## 2026-12-24 — chunk4b fourth session
+- Resumed at private b17231fb. chunk4b-app run 51575676684 (not yet written up): 18/18 classic-closeness cases passed; golden_easing routed to engine2; golden_audit fell back on layer.group; media, shapes, styles and text fell back.
+- Intent: export opaque strokes and linear/radial gradients (private c96db94a) so golden_shapes can route to engine2.
+- Classic fact (styles.cpp DrawOne): a stroked layer that is translucent or blended is drawn into its own layer first; an opaque normal one is fill then stroke. Only the second case is exported; the first still falls back as deco.stroke. Stroke end caps (arrows etc.) and sweep gradients also fall back.
+- Classic fact (styles.cpp GradientShader): ramp is smoothstep between premultiplied ends, in the body path's bounds space. engine2 samples it at 33 stops because android.graphics blends stops unpremultiplied.
