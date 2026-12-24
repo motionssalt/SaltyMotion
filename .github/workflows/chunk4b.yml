@@ -46,13 +46,15 @@ jobs:
           ./gradlew --no-daemon --console=plain :engine2:connectedDebugAndroidTest > "$RUNNER_TEMP/device.log" 2>&1 && rc=0 || rc=1
           adb logcat -d -s engine2:I > "$RUNNER_TEMP/gates.txt"
           grep -E 'GATE|PEAK' "$RUNNER_TEMP/gates.txt" | sed 's/.*engine2 *: //'
+          x=$(find shared/engine2/build/outputs/androidTest-results -name '*.xml' | head -1)
+          [ -n "$x" ] && { grep -oE '<testcase name="[^"]*"|<failure' "$x" || true; cp "$x" "$RUNNER_TEMP/results.xml"; }
           exit $rc
       - name: Store logs privately
         if: always()
         env: {PRIVATE_LOG_KEY: '${{ secrets.PRIVATE_LOG_KEY }}', PRIVATE_BRANCH: ci-logs}
         run: |
           p="ci-logs/chunk4b/$GITHUB_RUN_ID"; out=()
-          for f in build.log device.log gates.txt; do
+          for f in build.log device.log gates.txt results.xml; do
             [ -s "$RUNNER_TEMP/$f" ] && { tail -c 150000 "$RUNNER_TEMP/$f" > "$RUNNER_TEMP/t-$f"; out+=("$p/$f" "$RUNNER_TEMP/t-$f"); }
           done
           [ ${#out[@]} -eq 0 ] || tools/ci/push_private.sh "${out[@]}"
