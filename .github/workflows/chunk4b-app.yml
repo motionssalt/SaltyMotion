@@ -1,0 +1,76 @@
+# Chunk 4b: real project frames through the classic engine and engine2, compared on an emulator.
+name: chunk4b-app
+on:
+  workflow_dispatch:
+    inputs:
+      ref: {description: Private source commit SHA, required: true}
+permissions: {contents: read}
+jobs:
+  device:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env: {SOURCE_REPO: '${{ secrets.SOURCE_REPO }}'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21'}
+      - env: {SOURCE_DEPLOY_KEY: '${{ secrets.SOURCE_DEPLOY_KEY }}', SRC_REF: '${{ inputs.ref }}', GH_TOKEN: '${{ github.token }}'}
+        run: tools/ci/fetch_source.sh
+      - uses: actions/cache/restore@v4
+        id: skia
+        with:
+          path: ${{ runner.temp }}/src/third_party/skia
+          key: skia-95ee33d-compat-x64-v1
+      - name: SDK
+        run: yes | "$ANDROID_HOME"/cmdline-tools/latest/bin/sdkmanager 'platforms;android-37.0' 'build-tools;37.0.0' 'cmake;3.31.6' 'ndk;30.0.16248370' > /dev/null
+      - name: Skia (x86_64)
+        run: |
+          cd "$RUNNER_TEMP/src"; export ANDROID_NDK="$ANDROID_HOME/ndk/30.0.16248370"
+          tools/build_skia.sh compat-x64 > "$RUNNER_TEMP/skia.log" 2>&1 || { echo "FAILED: skia"; exit 1; }
+      - if: steps.skia.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/src/third_party/skia
+          key: skia-95ee33d-compat-x64-v1
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-c3x-${{ github.run_id }}
+          restore-keys: |
+            gradle-c3x-
+            gradle-c3-
+      - name: Debug APK
+        run: |
+          cd "$RUNNER_TEMP/src"; export PATH="$ANDROID_HOME/cmake/3.31.6/bin:$PATH"
+          rm -rf third_party/whisper.cpp/{models,examples,bindings} third_party/ncnn/{examples,benchmark,python,images}
+          ./gradlew --no-daemon --console=plain -PamAbi=x86_64 :app:assembleCompatDebug > "$RUNNER_TEMP/build.log" 2>&1 || { echo "FAILED: build"; exit 1; }
+          cp android/build/outputs/apk/compat/debug/*.apk "$RUNNER_TEMP/debug.apk"
+      - name: Parser tests
+        run: |
+          cd "$RUNNER_TEMP/src"
+          ./gradlew --no-daemon --console=plain :engine2:testDebugUnitTest > "$RUNNER_TEMP/unit.log" 2>&1 || { echo "FAILED: unit"; exit 1; }
+      - name: Classic against engine2
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq python3-pil python3-numpy > /dev/null
+          tools/ci/boot_emulator.sh
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"
+          adb install -r -g "$RUNNER_TEMP/debug.apk" > /dev/null
+          mkdir -p "$RUNNER_TEMP/results"
+          /usr/bin/python3 "$RUNNER_TEMP/src/tools/chunk4b/device_frames.py" "$RUNNER_TEMP/results" > "$RUNNER_TEMP/results/check.log" 2>&1 && rc=0 || rc=1
+          tail -90 "$RUNNER_TEMP/results/check.log" | grep -E '\||^engine2|^done|FAILED' || true
+          exit $rc
+      - name: Store results privately
+        if: always()
+        env: {PRIVATE_LOG_KEY: '${{ secrets.PRIVATE_LOG_KEY }}', PRIVATE_BRANCH: ci-logs}
+        run: |
+          p="ci-logs/chunk4b-app/$GITHUB_RUN_ID"; out=()
+          [ -f "$RUNNER_TEMP/unit.log" ] && { tail -c 40000 "$RUNNER_TEMP/unit.log" > "$RUNNER_TEMP/u.log"; out+=("$p/unit.log" "$RUNNER_TEMP/u.log"); }
+          [ -f "$RUNNER_TEMP/build.log" ] && { tail -c 100000 "$RUNNER_TEMP/build.log" > "$RUNNER_TEMP/b.log"; out+=("$p/build.log" "$RUNNER_TEMP/b.log"); }
+          r="$RUNNER_TEMP/results"
+          for f in check.log logcat.txt; do [ -f "$r/$f" ] && out+=("$p/$f" "$r/$f"); done
+          for f in "$r"/frames/*; do [ -f "$f" ] && out+=("$p/frames/$(basename "$f")" "$f"); done
+          [ ${#out[@]} -eq 0 ] || tools/ci/push_private.sh "${out[@]}"
