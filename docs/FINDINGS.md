@@ -1499,3 +1499,7 @@ Fix strategy: change what screens actually read (palette, type and corner scales
 - Signed build 51461163144 failed twice resolving the Compose compiler plugin (likely Maven Central throttling). The central mirror init script plus a Gradle cache fixed it.
 - Released engine-seam-0.5.15 (build 51462929713; upgrade from skin-0.4.11, open project and XML import 51462974845). The smoke step that stores logs privately saved nothing for that run; the log was copied with fetch-log.yml.
 - Not verified: a real phone, pen drawing.
+
+## Chunk 4a (2026-12-24T00:43:10Z)
+
+- Started. Access to all three repos verified (HTTP 200). Prompt saved with the token redacted.
