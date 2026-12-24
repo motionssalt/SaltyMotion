@@ -1,0 +1,26 @@
+# Publish the signed chunk 4a APKs as a pre-release with the engine comparison page, after the upgrade test passed.
+name: publish-4a
+on:
+  workflow_dispatch:
+    inputs:
+      run: {description: Build run id holding the signed apks, required: true}
+      smoke_run: {description: smoke-upgrade run id that must have succeeded, required: true}
+      notes: {description: Release notes, required: true}
+permissions: {contents: write, actions: read}
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require a passing upgrade test
+        env: {GH_TOKEN: '${{ github.token }}', SMOKE: '${{ inputs.smoke_run }}'}
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SMOKE" --jq .conclusion)" = success
+      - uses: actions/download-artifact@v4
+        with: {name: apks, path: apks, run-id: '${{ inputs.run }}', github-token: '${{ github.token }}'}
+      - env: {GH_TOKEN: '${{ github.token }}', NOTES: '${{ inputs.notes }}'}
+        run: |
+          (cd apks && sha256sum -c SHA256SUMS.txt)
+          v=$(ls apks/*-universal.apk | sed -E 's/.*SaltyMotion-(.+)-universal\.apk/\1/')
+          gh release create "engine-quality-$v" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "Salty Motion engine-quality-$v" --notes "$NOTES" apks/*.apk apks/SHA256SUMS.txt reports/chunk4a/engine-comparison.html
