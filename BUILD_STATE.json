@@ -1514,60 +1514,62 @@
   },
   "chunk4a": {
     "status": "in_progress",
-    "current_phase": "Q2-Q4 device verification",
+    "current_phase": "done",
     "queue": [
       {
         "id": "Q0",
         "title": "Take stock and measure classic engine quality",
         "status": "done",
-        "notes": "CURRENT_ENGINE_QUALITY.md; baseline goldens green, run 51475673781"
+        "notes": "See docs/engine/CHUNK4A_REPORT.md"
       },
       {
         "id": "Q1",
         "title": "Pen and path tests",
         "status": "done",
-        "notes": "PathPenTest green (run 51476021126); path_drawn/path_mask goldens recorded from that run, re-verified by later runs"
+        "notes": "See docs/engine/CHUNK4A_REPORT.md"
       },
       {
         "id": "Q2",
         "title": "Float reference renderer and test set",
-        "status": "in_progress",
-        "notes": "Harness fix: layer half extent; rerun dispatched"
+        "status": "done",
+        "notes": "See docs/engine/CHUNK4A_REPORT.md"
       },
       {
         "id": "Q3",
         "title": "New engine foundation behind the interface",
-        "status": "in_progress",
-        "notes": "Engine written, awaiting CI."
+        "status": "done",
+        "notes": "See docs/engine/CHUNK4A_REPORT.md"
       },
       {
         "id": "Q4",
         "title": "Blur family, glow, threshold/high-pass",
-        "status": "in_progress",
-        "notes": "Effects written, awaiting CI."
+        "status": "done",
+        "notes": "See docs/engine/CHUNK4A_REPORT.md"
       },
       {
         "id": "Q5",
         "title": "Performance and size",
-        "status": "pending",
-        "notes": ""
+        "status": "done",
+        "notes": "See docs/engine/CHUNK4A_REPORT.md"
       },
       {
         "id": "Q6",
         "title": "Debug switch, safety and release",
-        "status": "in_progress",
-        "notes": "Switch written, awaiting CI."
+        "status": "done",
+        "notes": "See docs/engine/CHUNK4A_REPORT.md"
       }
     ],
     "completed": [
       "Q0",
-      "Q1"
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6"
     ],
     "next_steps": [
-      "Read chunk4a.yml run results",
-      "Record goldens for path_drawn/path_mask",
-      "Q5 numbers",
-      "Q6 release"
+      "Stop. Do not start chunk 4b."
     ],
     "decisions": [
       "Base private branch chunk4a on the commit engine-seam-0.5.15 was built from.",
@@ -1575,15 +1577,16 @@
       "No SM glow exists, so the SM glow routing step has no target. No high-pass effect exists; reference covers it, no new effect added.",
       "Perceptual gate is relative to the 8-bit floor (changed after first valid run; measured reason in FINDINGS)."
     ],
-    "known_issues": [],
+    "known_issues": [
+      "New engine: Zoom Blur and large Gaussian are about 2x slower on the emulator (PERF_4A.md).",
+      "Not tested on a physical device."
+    ],
     "deployment": {
-      "urls": [],
-      "release_tag": null,
-      "secrets_expected": [
-        "existing Actions signing secrets, reused"
-      ]
+      "release": "engine-quality-0.6.16",
+      "build_run": 51486318870,
+      "upgrade_run": 51550158138
     },
-    "last_updated": "2026-12-24T01:52:21Z",
-    "last_session_note": "Engine compiles; classic goldens green with switch off (51480643342)."
+    "last_updated": "2026-12-24T09:02:02Z",
+    "last_session_note": "Chunk 4a finished; engine-quality-0.6.16 published."
   }
 }
