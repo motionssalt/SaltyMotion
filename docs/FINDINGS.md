@@ -1492,3 +1492,10 @@ Fix strategy: change what screens actually read (palette, type and corner scales
 - Audit found audio export and demuxer/grabber with no seam switch. Added both (private 53e9f6d) with `SeamSwitchTest`. Codecs, audio FX, AI/tracking and compositing-on-its-own remain unswitchable; documented.
 - Writes outside commands are creation/import/migration only; documented in docs/COMMANDS.md.
 - Artifact blob downloads and job logs are blocked from the agent sandbox, so the earlier signed candidate (run 51319980722) could not be tied to a ref. Rebuilt from a known commit (run 51363636660).
+
+### Chunk 3, fourth session (release)
+- Review found one behaviour difference: RemoveEffectCommand and DuplicateEffectCommand did not pass `drawn = true` to `Scene.update`, unlike the old `editSelected` path. Fixed in private 1bce876 with a test. Checks run 51461156000 passed.
+- Same-emulator A/B (chunk3-timing.yml, run 51461159797, 8 rounds): export 6095 -> 6098 ms, frame median 6.78 -> 6.71 ms, p90 8.90 -> 8.19 ms. No slowdown; earlier gaps were runner noise. First rounds are slower for both while the emulator settles.
+- Signed build 51461163144 failed twice resolving the Compose compiler plugin (likely Maven Central throttling). The central mirror init script plus a Gradle cache fixed it.
+- Released engine-seam-0.5.15 (build 51462929713; upgrade from skin-0.4.11, open project and XML import 51462974845). The smoke step that stores logs privately saved nothing for that run; the log was copied with fetch-log.yml.
+- Not verified: a real phone, pen drawing.
