@@ -1517,3 +1517,4 @@ Fix strategy: change what screens actually read (palette, type and corner scales
 - Pushed private 53b163d (engine, switch, reference, test set, comparison job). Dispatched chunk4a.yml and chunk3.yml on it.
 - UNCONFIRMED until the run: it compiles; F16 reaches the filter intermediates; gates pass.
 - Q0 done (run 51475673781 green). Q1 done (run 51476021126 green; goldens recorded). chunk4a run 51477787147 failed: include path; fixed in 1884482, re-dispatched.
+- Run 51480639874 (a84e202): engine compiles, fallback frames equal classic, but all gates failed because the test layers were 2x (shape size is a half extent). Run 51480643342: all classic goldens green with switch off, incl. path goldens. Fixed scenes, re-dispatched.

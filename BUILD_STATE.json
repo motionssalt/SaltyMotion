@@ -1532,7 +1532,7 @@
         "id": "Q2",
         "title": "Float reference renderer and test set",
         "status": "in_progress",
-        "notes": "Reference, test set, gates written (53b163d). Classic-vs-reference table pending CI."
+        "notes": "Harness fix: layer half extent; rerun dispatched"
       },
       {
         "id": "Q3",
@@ -1582,7 +1582,7 @@
         "existing Actions signing secrets, reused"
       ]
     },
-    "last_updated": "2026-12-24T01:05:13Z",
-    "last_session_note": "Second session: engine and comparison job pushed (private 53b163d)."
+    "last_updated": "2026-12-24T01:33:33Z",
+    "last_session_note": "Engine compiles; classic goldens green with switch off (51480643342)."
   }
 }
