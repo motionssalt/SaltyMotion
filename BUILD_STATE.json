@@ -1519,8 +1519,8 @@
       {
         "id": "Q0",
         "title": "Take stock and measure classic engine quality",
-        "status": "pending",
-        "notes": ""
+        "status": "in_progress",
+        "notes": "Document written. Waiting for baseline run 51475673781."
       },
       {
         "id": "Q1",
@@ -1564,7 +1564,9 @@
       "Q0"
     ],
     "decisions": [
-      "Base private branch chunk4a on the commit engine-seam-0.5.15 was built from."
+      "Base private branch chunk4a on the commit engine-seam-0.5.15 was built from.",
+      "New engine uses Skia runtime-shader passes with F16 linear intermediates instead of raw GLES 3.0, because the app renders on Vulkan too.",
+      "No SM glow exists, so the SM glow routing step has no target. No high-pass effect exists; reference covers it, no new effect added."
     ],
     "known_issues": [],
     "deployment": {

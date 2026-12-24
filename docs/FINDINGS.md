@@ -1503,3 +1503,7 @@ Fix strategy: change what screens actually read (palette, type and corner scales
 ## Chunk 4a (2026-12-24T00:43:10Z)
 
 - Started. Access to all three repos verified (HTTP 200). Prompt saved with the token redacted.
+- Q0: classic engine is RGBA8888 sRGB, gamma-space blending, no dithering. See docs/engine/CURRENT_ENGINE_QUALITY.md.
+- Q0 surprises: no SM effects and no high-pass effect exist in this source; engine runs on Vulkan (Graphite/Ganesh) as well as GL, so raw GLES 3.0 passes cannot share textures with Skia on Vulkan.
+- Decision: build the new engine as Skia runtime-shader passes with RGBA F16 linear intermediates, not raw GLES. Reason: works on every backend the app already uses. UNCONFIRMED until device run shows F16 is carried through image filters.
+- Baseline check dispatched: chunk3.yml run 51475673781 on 1bce876.
