@@ -1572,7 +1572,8 @@
     "decisions": [
       "Base private branch chunk4a on the commit engine-seam-0.5.15 was built from.",
       "New engine uses Skia runtime-shader passes with F16 linear intermediates instead of raw GLES 3.0, because the app renders on Vulkan too.",
-      "No SM glow exists, so the SM glow routing step has no target. No high-pass effect exists; reference covers it, no new effect added."
+      "No SM glow exists, so the SM glow routing step has no target. No high-pass effect exists; reference covers it, no new effect added.",
+      "Perceptual gate is relative to the 8-bit floor (changed after first valid run; measured reason in FINDINGS)."
     ],
     "known_issues": [],
     "deployment": {
@@ -1582,7 +1583,7 @@
         "existing Actions signing secrets, reused"
       ]
     },
-    "last_updated": "2026-12-24T01:33:33Z",
+    "last_updated": "2026-12-24T01:52:21Z",
     "last_session_note": "Engine compiles; classic goldens green with switch off (51480643342)."
   }
 }
