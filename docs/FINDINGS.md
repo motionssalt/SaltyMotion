@@ -1523,3 +1523,8 @@ Fix strategy: change what screens actually read (palette, type and corner scales
 
 ## 2026-12-24 chunk4b start
 - Intent: Q0 spec, then reference (Q1), then GL core. Source main = private acb6acb (chunk4a). State lives in this public repo.
+
+## 2026-12-24 chunk4b, second session
+- Resumed. Private branch `chunk4b` (7e91f08) holds the spec, float reference, 48 scene files and GLSL; no Android code. Q0/Q1 were still marked pending here.
+- Intent: (1) linearise media before filtering in linear mode, (2) a standalone `:engine2` Android library (GL core + compositor, no Skia, no native code) that the app does not yet depend on, with JVM tests and emulator tests.
+- Decision: standalone module first. Reason: it builds and tests without the Skia build, and cannot change the shipped app.
