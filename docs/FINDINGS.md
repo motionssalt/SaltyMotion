@@ -1520,3 +1520,6 @@ Fix strategy: change what screens actually read (palette, type and corner scales
 - Run 51480639874 (a84e202): engine compiles, fallback frames equal classic, but all gates failed because the test layers were 2x (shape size is a half extent). Run 51480643342: all classic goldens green with switch off, incl. path goldens. Fixed scenes, re-dispatched.
 - CHANGED GATE after seeing run 51483469710: absolute OKLab 0.008 is unreachable near black (rounding the reference itself scores 0.0095 to 0.0137), so the gate is now excess over that floor <= 0.002. Radial banding (5.26) was real: switched to midpoint sampling, 2 taps per pixel.
 - FINAL: run 51486288384 all gates pass; goldens 51486316008; build 51486318870; upgrade 51550158138; published engine-quality-0.6.16 (pre-release). Include fixes were: relative include path, SkM44.h. Private main fast-forwarded with chunk4a.
+
+## 2026-12-24 chunk4b start
+- Intent: Q0 spec, then reference (Q1), then GL core. Source main = private acb6acb (chunk4a). State lives in this public repo.
