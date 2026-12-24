@@ -1535,3 +1535,10 @@ Fix strategy: change what screens actually read (palette, type and corner scales
 - GLSL ES 3.00 sampler2D defaults to lowp: declare highp.
 - DEVIATION: RGBA32F used for three blend modes' source scratch.
 - Not finished: see docs/engine/CHUNK4B_REPORT.md. Next step is the evaluated-frame export from C++.
+
+## 2026-12-24 — chunk4b third session
+- Added context-loss recovery, failure latch, program cache, shape/text rasteriser. chunk4b.yml run 51567575931: 13/13 device tests, 76/76 reference cases.
+- Dead end: run 51566260728 failed (opaque centre read 254 after resampling). Fixed in layer.frag; test unchanged.
+- CI emulator reports 0 program binary formats, so binary reuse cannot be tested there.
+- Classic unit and device goldens on the branch: chunk3.yml run 51568209228 success.
+- Decision: no pre-release, because nothing user-visible uses the new engine. The chunk remains unfinished; nothing external blocks it.
