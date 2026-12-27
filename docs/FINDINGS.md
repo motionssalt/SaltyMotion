@@ -1555,3 +1555,4 @@ Fix strategy: change what screens actually read (palette, type and corner scales
 - golden_shapes: the flat max 51 is 3 pixels near (941,710); large edge differences (max 203) are thin tips. Likely rasteriser coverage, unconfirmed.
 - Routing on goldens: easing and shapes go to engine2; audit=layer.group; media=deco.border,layer.media; styles=deco.border,deco.gradient,deco.shadow,deco.stroke; text=layer.media.
 - Seen in check.log: engine2 frame ms 339/137/253 (easing), 189/124/309 (shapes); peak 224 to 264 MB. Meaning of the three values unconfirmed. No performance work done.
+- chunk3.yml run 52084559854 (classic goldens, private 7e377c16): success.
