@@ -1596,3 +1596,9 @@ Fix strategy: change what screens actually read (palette, type and corner scales
 
 ## 2026-12-27 paused (usage limit)
 - resample_third unchanged in 52176505193: mipmap change ineffective, do not claim it. State and next steps in BUILD_STATE engine_opt.
+
+## 2026-12-27T22:45Z engine_opt fourth session (resume)
+- Root cause of the ineffective mipmap change: Skia `clean_sampling_for_constraint` (SkCanvas.cpp) drops mipmap sampling under kStrict_SrcRectConstraint, so even the classic <0.25 rule never used mipmaps. Fix: fast constraint when the source is the whole picture (improved paths only).
+- radial_text slower than classic partly because the radial filter declared a reach for zoom 2.5 over the whole screen (816 px on a 480 canvas); reach is now bounded by the actual zoom. Same pixels expected; gate run will confirm.
+- Copied compose.py, test_compositing.py, COMPOSITOR_SPEC.md and compositing scenes from branch chunk4b (commits 7e91f0863, 2de742d88, 145794bd3) to tools/engine_ref/chunk4b and testdata/engine_ref/compositing, unchanged. That compositor works in linear light; the measurement cases added to ref.py use gamma-space source-over because the classic look stays.
+- Signed build 52179819272 had been cancelled at the earlier pause; it must be rebuilt.
