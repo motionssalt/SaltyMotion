@@ -1578,3 +1578,7 @@ Fix strategy: change what screens actually read (palette, type and corner scales
 ## 2026-12-27T19:30Z O0-O5 first implementation pushed, CI dispatched
 - Private a9e93507368959f84178de9e34aac73578111e23. Dispatched chunk3 (unit + goldens), chunk4a (gates), bench.
 - Decisions: glows keep their own shader (gamma-calibrated constants) but their colour blur input is linear-light, in an F16 layer with dither. Improved paths default on; new pref safeRenderMode (old pref useNewEngine ignored). Scrub draws at half size. GPU cache budget RAM/24 in [128,256] MiB.
+
+## 2026-12-27T20:26Z gate run 52159983029 on a9e9350 (failed)
+- Fail: radial_text banding 2.24 (>2.0, caused by tap cut 2.0->1.25); soft_text max .237 mean .0032 band 4.9; warm_text band 2.45; light_text OKLab .0142; fail-mode mismatch on all 4 glow cases. dark_chart passes.
+- Perf: gauss_large 27.7 vs classic 17.1 ms (still slower); radial 252 vs 172; glow 80 vs 350; export glow 2877 vs 12043 ms. Unit job of chunk3 52159980034 passed.
