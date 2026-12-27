@@ -1582,3 +1582,7 @@ Fix strategy: change what screens actually read (palette, type and corner scales
 ## 2026-12-27T20:26Z gate run 52159983029 on a9e9350 (failed)
 - Fail: radial_text banding 2.24 (>2.0, caused by tap cut 2.0->1.25); soft_text max .237 mean .0032 band 4.9; warm_text band 2.45; light_text OKLab .0142; fail-mode mismatch on all 4 glow cases. dark_chart passes.
 - Perf: gauss_large 27.7 vs classic 17.1 ms (still slower); radial 252 vs 172; glow 80 vs 350; export glow 2877 vs 12043 ms. Unit job of chunk3 52159980034 passed.
+
+## 2026-12-27T20:56Z engine_opt resume (third session)
+- State found: private main 90c1dde97. Gate run 52166829566 fails only soft_text (band 2.04), warm_text (band 2.44), light_text (OKLab .0142). chunk3 goldens mismatch on blur/boxblur/directional/gaussian/softglow/deepglow/text_fx (before 90c1dde97). Bench 52159985604: preview/scrub record 0 frames (missed=30), run does not finish.
+- Intent: fix the three gates, fix the bench, re-run CI, then golden procedure and release.
