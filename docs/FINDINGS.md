@@ -1567,3 +1567,6 @@ Fix strategy: change what screens actually read (palette, type and corner scales
 - Q5 pending: Not started; only closeness test frames exist.
 - Q6 pending: Not started; raw emulator readings show 224-264 MB peak memory, not investigated.
 - Q7 pending: Not started: no switch, blendSpace field, upgrade test or release.
+
+## 2026-12-27 engine_opt start
+- PROMPT_12 saved (token redacted). Intent: O0, read existing bench/CI and the preview path, then measure.

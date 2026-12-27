@@ -1707,5 +1707,71 @@
   },
   "last_updated": "2026-12-27",
   "last_session_note": "STOPPED on Victor's instruction, 2026-12-27. Not finished. WORKS: engine2 standalone library and its tests; classic goldens green (run 52084559854, private 7e377c16); easing and shapes goldens render through engine2 in the test harness (shapes fails the closeness gate). DOES NOT WORK / NOT DONE: the app does not use engine2; no switch, release, comparisons or performance work; 3 closeness cases fail."
+ },
+ "engine_opt": {
+  "status": "in_progress",
+  "current_phase": "O0",
+  "queue": [
+   {
+    "id": "O0",
+    "title": "Take stock, benchmark harness, baseline",
+    "status": "in_progress",
+    "notes": ""
+   },
+   {
+    "id": "O1",
+    "title": "Finish effect accuracy",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "O2",
+    "title": "Slow cases from 4a",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "O3",
+    "title": "Preview and scrubbing speed",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "O4",
+    "title": "Compositor quality artifacts",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "O5",
+    "title": "Pre-render, cache and export",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "O6",
+    "title": "Make it normal, goldens, harden",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "O7",
+    "title": "Release",
+    "status": "pending",
+    "notes": ""
+   }
+  ],
+  "completed": [],
+  "next_steps": [
+   "Finish O0"
+  ],
+  "decisions": [],
+  "known_issues": [],
+  "deployment": {
+   "urls": [],
+   "release_tag": null
+  },
+  "last_updated": "2026-12-27",
+  "last_session_note": "started"
  }
 }
