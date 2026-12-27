@@ -1593,3 +1593,6 @@ Fix strategy: change what screens actually read (palette, type and corner scales
 - Goldens replaced by procedure (record run 52172687405). Mipmaps now also for Alight layers below half size. Drag over pre-render reads cache only.
 - Decision: the In/Out/Full/Go/Loop/Clear pre-render bar does not exist in this codebase; no new UI (deviation).
 - Dispatched chunk3, chunk4a, bench on 36be825663dbd2f2b64ed2ff61a4b77ca8d571db.
+
+## 2026-12-27 paused (usage limit)
+- resample_third unchanged in 52176505193: mipmap change ineffective, do not claim it. State and next steps in BUILD_STATE engine_opt.
