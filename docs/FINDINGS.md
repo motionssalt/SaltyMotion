@@ -1570,3 +1570,7 @@ Fix strategy: change what screens actually read (palette, type and corner scales
 
 ## 2026-12-27 engine_opt start
 - PROMPT_12 saved (token redacted). Intent: O0, read existing bench/CI and the preview path, then measure.
+
+## 2026-12-27T19:26Z engine_opt resume (second session)
+- Resumed O0. Run 52134096239 (first bench, green): export of the 60-frame effects clip took 370885 ms classic / 144999 ms improved on the emulator; no GPU counters.
+- Run 52150901801 (with preview/scrub/per-effect) was still running after 71 of 90 min; cancelled. Cause: per-effect preview/scrub/export too slow on SwiftShader. Next: shorter bench with incremental output.
