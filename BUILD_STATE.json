@@ -1590,56 +1590,56 @@
   "last_session_note": "Chunk 4a finished; engine-quality-0.6.16 published."
  },
  "chunk4b": {
-  "status": "in_progress",
+  "status": "stopped_by_owner",
   "current_phase": "Q4",
   "queue": [
    {
     "id": "Q0",
     "title": "Take stock, compositor spec",
     "status": "in_progress",
-    "notes": "Spec pushed (private chunk4b). Masks, text, stroke geometry and camera not fully traced."
+    "notes": "Spec pushed (private chunk4b). Masks, text, stroke geometry and camera not fully traced. Build of engine-quality-0.6.16 itself not separately re-verified."
    },
    {
     "id": "Q1",
     "title": "Reference compositor and gates",
     "status": "in_progress",
-    "notes": "Reference and 38 scenes x 2 spaces. Missing mask feather, text/shape bitmaps, classic-vs-reference table."
+    "notes": "Float reference, scenes and gates exist; engine2 passes its reference cases (run 52083103869). Missing mask feather, text/shape bitmaps, classic-vs-reference table."
    },
    {
     "id": "Q2",
     "title": "GL core",
     "status": "in_progress",
-    "notes": "13/13 device tests, 76/76 reference cases (run 51567575931). Context loss, failure latch, logging added. Program cache unverified (emulator has 0 formats). Engine interface and preview/export integration missing."
+    "notes": "GL core works on emulator. Program cache unverified. Chunk 3 engine interface and preview/export integration missing. NEW_ENGINE doc is NEW_ENGINE_4B.md."
    },
    {
     "id": "Q3",
     "title": "Sources",
     "status": "in_progress",
-    "notes": "Raw images, shape and text rasteriser tested on emulator. Missing image decode, video bridge, drawing layers, classic layout match, tiling."
+    "notes": "Raw images, shape and text rasteriser tested; solid and linear/radial shapes and strokes exported. Missing image decode, video bridge, text/media/drawing export, classic text layout match, tiling."
    },
    {
     "id": "Q4",
     "title": "Compositor and router",
     "status": "in_progress",
-    "notes": "Blend, opacity, transforms, clipping, mattes, simple groups, router logic. Not wired to the app."
+    "notes": "Blend, opacity, transforms, clipping, isolated stroke groups; harness routing only. Closeness 20/23 (run 52083105616): stroke, stroke_isolated, golden_shapes fail. No group layers, masks, Motion Tile. Not wired to the app."
    },
    {
     "id": "Q5",
     "title": "Quality comparison",
     "status": "pending",
-    "notes": ""
+    "notes": "Not started; only closeness test frames exist."
    },
    {
     "id": "Q6",
     "title": "Performance and size",
     "status": "pending",
-    "notes": ""
+    "notes": "Not started; raw emulator readings show 224-264 MB peak memory, not investigated."
    },
    {
     "id": "Q7",
     "title": "Switch, safety, release",
     "status": "pending",
-    "notes": ""
+    "notes": "Not started: no switch, blendSpace field, upgrade test or release."
    }
   ],
   "completed": [],
@@ -1706,6 +1706,6 @@
    ]
   },
   "last_updated": "2026-12-27",
-  "last_session_note": "NOT FINISHED, not externally blocked. Private branch chunk4b 7e377c160295fd07c8b7b705ad7635d88413b7d6. engine2 tests green (52083103869); closeness 20/23 (52083105616). Classic goldens green on this commit (52084559854)."
+  "last_session_note": "STOPPED on Victor's instruction, 2026-12-27. Not finished. WORKS: engine2 standalone library and its tests; classic goldens green (run 52084559854, private 7e377c16); easing and shapes goldens render through engine2 in the test harness (shapes fails the closeness gate). DOES NOT WORK / NOT DONE: the app does not use engine2; no switch, release, comparisons or performance work; 3 closeness cases fail."
  }
 }

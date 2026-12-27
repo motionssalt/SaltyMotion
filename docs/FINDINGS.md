@@ -1556,3 +1556,14 @@ Fix strategy: change what screens actually read (palette, type and corner scales
 - Routing on goldens: easing and shapes go to engine2; audit=layer.group; media=deco.border,layer.media; styles=deco.border,deco.gradient,deco.shadow,deco.stroke; text=layer.media.
 - Seen in check.log: engine2 frame ms 339/137/253 (easing), 189/124/309 (shapes); peak 224 to 264 MB. Meaning of the three values unconfirmed. No performance work done.
 - chunk3.yml run 52084559854 (classic goldens, private 7e377c16): success.
+
+## 2026-12-27 chunk4b stopped
+- STOPPED on Victor's instruction, 2026-12-27. Not finished. WORKS: engine2 standalone library and its tests; classic goldens green (run 52084559854, private 7e377c16); easing and shapes goldens render through engine2 in the test harness (shapes fails the closeness gate). DOES NOT WORK / NOT DONE: the app does not use engine2; no switch, release, comparisons or performance work; 3 closeness cases fail.
+- Q0 in_progress: Spec pushed (private chunk4b). Masks, text, stroke geometry and camera not fully traced. Build of engine-quality-0.6.16 itself not separately re-verified.
+- Q1 in_progress: Float reference, scenes and gates exist; engine2 passes its reference cases (run 52083103869). Missing mask feather, text/shape bitmaps, classic-vs-reference table.
+- Q2 in_progress: GL core works on emulator. Program cache unverified. Chunk 3 engine interface and preview/export integration missing. NEW_ENGINE doc is NEW_ENGINE_4B.md.
+- Q3 in_progress: Raw images, shape and text rasteriser tested; solid and linear/radial shapes and strokes exported. Missing image decode, video bridge, text/media/drawing export, classic text layout match, tiling.
+- Q4 in_progress: Blend, opacity, transforms, clipping, isolated stroke groups; harness routing only. Closeness 20/23 (run 52083105616): stroke, stroke_isolated, golden_shapes fail. No group layers, masks, Motion Tile. Not wired to the app.
+- Q5 pending: Not started; only closeness test frames exist.
+- Q6 pending: Not started; raw emulator readings show 224-264 MB peak memory, not investigated.
+- Q7 pending: Not started: no switch, blendSpace field, upgrade test or release.
