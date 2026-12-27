@@ -1,32 +1,31 @@
-# Chunk 4b report: NOT FINISHED
+# Chunk 4b report: NOT FINISHED (updated 2026-12-27)
 
 ## DEVIATIONS
-1. The chunk is incomplete: no item Q0 to Q7 meets its "Done when". Nothing external blocks it; this is unfinished work.
+1. The chunk is incomplete: no queue item meets its "Done when". Nothing external blocks it.
 2. RGBA32F source scratch for color-dodge, color-burn and vivid-light (the prompt says RGBA16F).
-3. The new engine is a standalone library. The app does not use it and it does not implement the chunk 3 engine interface.
+3. The app does not use the new engine yet; it does not implement the chunk 3 engine interface.
 4. No pre-release was published.
-No accuracy gate or tolerance was changed.
+No gate or tolerance was changed.
 
 ## Links
-No APK, release or comparison page. Source: private branch `chunk4b` (a8a292cdd).
-Runs: [new engine tests](https://github.com/motionssalt/SaltyMotion/actions/runs/51567575931), [classic goldens](https://github.com/motionssalt/SaltyMotion/actions/runs/51568209228).
+No APK, release or comparison page. Source: private branch `chunk4b` (7e377c160).
+Runs: [engine2 tests](https://github.com/motionssalt/SaltyMotion/actions/runs/52083103869), [classic vs engine2](https://github.com/motionssalt/SaltyMotion/actions/runs/52083105616).
 
 ## Coverage
-The compositor core handles 33 of 56 spec feature IDs. Shape and text rasterising exists but is not matched to classic. In the app: 0. No fallback reasons measured.
+In the shipped app: 0 features. In the test harness, 2 of 6 golden projects route to engine2 (easing, shapes). Fallbacks: audit: layer.group; media: deco.border, layer.media; styles: deco.border, deco.gradient, deco.shadow, deco.stroke; text: layer.media. The core feature count (33 of 56 spec IDs) is from an earlier session and was not recounted.
 
 ## Numbers
-Emulator (SwiftShader): 13 of 13 device tests; 76 of 76 reference cases in gamma and linear. No classic comparison, frame times or APK sizes.
+Classic-closeness (gamma): 20 of 23 cases pass. Failures: stroke, stroke_isolated (edge pixels), golden_shapes (3 flat pixels). Emulator memory peak 224 to 264 MB. No reference-error table, 1/10/40-layer timings or APK sizes.
 
 ## Not verified
-A real phone or GPU; program binary reuse; rasteriser closeness to classic; a signed release build or upgrade test.
+A real phone or GPU; classic goldens on the latest commit; signed build; upgrade test.
 
 ## Surprising
-- The C++ engine exposes no evaluated frame, so routing needs a new export first. This is the largest remaining piece.
-- Software filtering can return just under 1.0 for opaque texels, which dithering turns into 254.
-- The CI emulator offers no program binary formats.
+- A stroked layer that is blended or translucent is isolated by classic, so it has to be a group.
+- Memory peak is far higher than a shape frame should need.
 
 ## Next
-Frame export from C++; app integration and switch; masks, Motion Tile, groups; `blendSpace`; comparisons, performance, release.
+See `chunk4b.next_steps` in BUILD_STATE.json.
 
 ## Reminder
 Revoke or replace the GitHub token.

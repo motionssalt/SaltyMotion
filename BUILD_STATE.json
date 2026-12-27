@@ -1644,10 +1644,12 @@
   ],
   "completed": [],
   "next_steps": [
-   "Export an evaluated frame (draw list) from the C++ engine",
-   "Map it to engine2 layers; implement the chunk 3 interface; wire router and hidden switch",
-   "Masks, Motion Tile, group size; blendSpace field",
-   "Classic-vs-reference table, comparisons, performance, upgrade test, pre-release"
+   "Implement the chunk 3 engine interface for engine2 and wire router plus hidden 'New engine compositor' switch into preview",
+   "Groups (golden_audit falls back on layer.group), sweep gradient, borders, shadows, media, text",
+   "Masks, Motion Tile, parenting check, blendSpace field",
+   "stroke, stroke_isolated, golden_shapes closeness failures: rasteriser edge coverage differs from classic; fix without changing the gate",
+   "Investigate device memory peak 224-264 MB and frame times",
+   "Classic-vs-reference table, comparisons, PERF_4B.md, upgrade test, pre-release"
   ],
   "decisions": [
    {
@@ -1679,13 +1681,20 @@
     "id": "4b-D6",
     "decision": "No pre-release published",
     "reason": "The app does not use the new engine yet, so a release would contain nothing new for Victor"
+   },
+   {
+    "id": "4b-D7",
+    "decision": "A blended, translucent or clipped stroked layer is exported as an isolated group (B ... E)",
+    "reason": "Classic draws it into its own layer first (styles.cpp DrawOne, 'overlaps')"
    }
   ],
   "known_issues": [
    "No real GPU tested",
    "softpipe fails 15 half-float cases; SwiftShader passes all",
    "Program binary reuse unverified",
-   "Rasteriser not compared with classic text/shape output"
+   "Rasteriser not compared with classic text/shape output",
+   "Closeness gate fails: stroke (0.763% off), stroke_isolated (0.636%), limit 0.5%; golden_shapes flat max 51 on 3 pixels at a thin tip, limit 2.5. Gate unchanged",
+   "CI app run 52083105616: engine2 peak memory 224-264 MB, too high for the target; not investigated"
   ],
   "deployment": {
    "urls": [],
@@ -1696,7 +1705,7 @@
     "PRIVATE_LOG_KEY"
    ]
   },
-  "last_updated": "2026-12-24",
-  "last_session_note": "NOT FINISHED and not externally blocked. Private branch chunk4b a8a292cdd. Classic goldens green (run 51568209228)."
+  "last_updated": "2026-12-27",
+  "last_session_note": "NOT FINISHED, not externally blocked. Private branch chunk4b 7e377c160295fd07c8b7b705ad7635d88413b7d6. engine2 tests green (52083103869); closeness 20/23 (52083105616). Classic goldens not rerun on this commit."
  }
 }

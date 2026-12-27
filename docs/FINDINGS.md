@@ -1548,3 +1548,10 @@ Fix strategy: change what screens actually read (palette, type and corner scales
 - Intent: export opaque strokes and linear/radial gradients (private c96db94a) so golden_shapes can route to engine2.
 - Classic fact (styles.cpp DrawOne): a stroked layer that is translucent or blended is drawn into its own layer first; an opaque normal one is fill then stroke. Only the second case is exported; the first still falls back as deco.stroke. Stroke end caps (arrows etc.) and sweep gradients also fall back.
 - Classic fact (styles.cpp GradientShader): ramp is smoothstep between premultiplied ends, in the body path's bounds space. engine2 samples it at 33 stops because android.graphics blends stops unpremultiplied.
+
+## 2026-12-27 chunk4b fifth session
+- Private chunk4b 7e377c160295fd07c8b7b705ad7635d88413b7d6: isolated stroked layers export as groups (decision 4b-D7). Previous run 51637971323 written up here: 20/22, failed stroke and golden_shapes.
+- chunk4b.yml 52083103869: success. chunk4b-app.yml 52083105616: 20/23. New case stroke_isolated has flat max 1.0 and mean 0.0945, so interiors and compositing match; it fails only the edge-pixel share (0.636% > 0.5%), like stroke.
+- golden_shapes: the flat max 51 is 3 pixels near (941,710); large edge differences (max 203) are thin tips. Likely rasteriser coverage, unconfirmed.
+- Routing on goldens: easing and shapes go to engine2; audit=layer.group; media=deco.border,layer.media; styles=deco.border,deco.gradient,deco.shadow,deco.stroke; text=layer.media.
+- Seen in check.log: engine2 frame ms 339/137/253 (easing), 189/124/309 (shapes); peak 224 to 264 MB. Meaning of the three values unconfirmed. No performance work done.
