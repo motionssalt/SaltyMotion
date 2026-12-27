@@ -1586,3 +1586,10 @@ Fix strategy: change what screens actually read (palette, type and corner scales
 ## 2026-12-27T20:56Z engine_opt resume (third session)
 - State found: private main 90c1dde97. Gate run 52166829566 fails only soft_text (band 2.04), warm_text (band 2.44), light_text (OKLab .0142). chunk3 goldens mismatch on blur/boxblur/directional/gaussian/softglow/deepglow/text_fx (before 90c1dde97). Bench 52159985604: preview/scrub record 0 frames (missed=30), run does not finish.
 - Intent: fix the three gates, fix the bench, re-run CI, then golden procedure and release.
+
+## 2026-12-27T21:55Z third/fourth session results
+- Gates all pass (52170239991): glow failures were Skia downsampling aliasing; fixed with SteppedBlur.
+- Bench preview recorded nothing because no PreviewView was set; fixed (52170241831). Pre-render needs a live surface; fixed in 36be8256, re-running.
+- Goldens replaced by procedure (record run 52172687405). Mipmaps now also for Alight layers below half size. Drag over pre-render reads cache only.
+- Decision: the In/Out/Full/Go/Loop/Clear pre-render bar does not exist in this codebase; no new UI (deviation).
+- Dispatched chunk3, chunk4a, bench on 36be825663dbd2f2b64ed2ff61a4b77ca8d571db.
