@@ -1602,3 +1602,9 @@ Fix strategy: change what screens actually read (palette, type and corner scales
 - radial_text slower than classic partly because the radial filter declared a reach for zoom 2.5 over the whole screen (816 px on a 480 canvas); reach is now bounded by the actual zoom. Same pixels expected; gate run will confirm.
 - Copied compose.py, test_compositing.py, COMPOSITOR_SPEC.md and compositing scenes from branch chunk4b (commits 7e91f0863, 2de742d88, 145794bd3) to tools/engine_ref/chunk4b and testdata/engine_ref/compositing, unchanged. That compositor works in linear light; the measurement cases added to ref.py use gamma-space source-over because the classic look stays.
 - Signed build 52179819272 had been cancelled at the earlier pause; it must be rebuilt.
+
+## 2026-12-28 engine_opt released
+- 42 goldens replaced (record 52185048016, verify 52188673550 green); check script tools/chunk3/golden_review.py.
+- Signed build 52185050297, upgrade test 52188682249, publish 52191027110: engine-opt-0.8.19 (versionCode 90001901).
+- Decision: video GPU wait (copyFrame) and pre-render readback left as they are; no video bench, so a fence change could not be verified. Open items are in docs/engine/OPT_REPORT.md.
+- Lesson: source gh askpass before every private fetch or push; an earlier push silently failed otherwise.

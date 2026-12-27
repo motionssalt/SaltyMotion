@@ -57,3 +57,6 @@ new export effects ms=17768
 new peak_rss_mb=326
 new totals  : waits=20 wait_us=10301 read_bytes=905126400
 ```
+
+## Later figures (bench 52176507557, 2026-12-27)
+Pre-render now measured: 10 layers 18.2 ms, 40 layers 19.8 ms, effects 5586 ms per frame (old paths). Full after numbers: reports/engine_opt/PERF.md.
