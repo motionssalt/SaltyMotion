@@ -1630,3 +1630,6 @@ Intent: close the gaps in OPT_REPORT section 1: tinted Soft Glow gate, cropped-p
 - Results for 3db2f9b02: bench 52206951232 gaussianblur 31.0 vs classic 28.6 ms (was 39.3 vs 27.0); chunk4a 52206935127 FAILED gauss_text (linear max 0.040, was 0.015; OKLab 0.0062, was 0.0038). Downgrade smoke 52206788506 passed.
 - Decision: keep the output colour filter, restore the input linearise shader (private 3b720aecf80c685f38d63237d1c6ce6856909997). Reason (inferred, unconfirmed): the input colour filter is folded into Skia's blur downsample. Gates unchanged. Dispatched chunk4a, bench, chunk3 verify.
 - Mistake: a first commit failed (no git identity in the sandbox) and runs started on the old SHA; cancelled them.
+
+## 2026-12-28 sixth session: results for 3b720aecf
+- chunk4a 52308003599: all gates pass. chunk3 52308010260: unit ok; 4 Gaussian stills differed; replaced by procedure (GOLDEN_CHANGES.md), verify re-dispatched on private f3be90419f7a2309d9839fa721359647cbd61e69.

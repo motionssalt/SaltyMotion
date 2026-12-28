@@ -67,3 +67,13 @@ Reference: the same scene and engine with the photo pre-filtered to 400x300 (Lan
 | mask_clip_f30 | 0.00460 | 0.00269 | 0.555 | 0.181 |
 | stack_f0 | 0.00179 | 0.00104 | 0.506 | 0.181 |
 | stack_f30 | 0.00179 | 0.00104 | 0.506 | 0.181 |
+
+## 2026-12-28: four stills, Gaussian output encode by colour filter (private f3be90419f7a2309d9839fa721359647cbd61e69)
+Renders differ from the previous goldens by at most 2/255 (fx_gaussianblur) and 1/255 (text_fx). Old images: run 52188673550; new: run 52308010260 (private ci-logs).
+
+| golden (f0 and f30) | metric | previous golden | new | reference |
+|---|---|---|---|---|
+| fx_gaussianblur | linear max / mean | 0.0151 / 0.00287 | 0.0087 / 0.00080 | float reference, chunk4a runs 52194986896 and 52308003599 |
+| text_fx | linear mean | 0.00040727 | 0.00040716 | linear-light Gaussian of text_plain_f0 composited over the background |
+
+text_fx is closer only marginally; in the chunk4a table it is equal (0.0202 / 0.00036).
