@@ -1640,3 +1640,7 @@ Intent: close the gaps in OPT_REPORT section 1: tinted Soft Glow gate, cropped-p
 - Decision: video GPU wait unchanged (not shown to be the main cost).
 - 913d17b removed the 1 GiB disk cap. 18915c9 adds low-storage and orphan cleanup with tests (Clear and project close already called remove()).
 - 18915c9: unit+goldens 52398502682, gates 52398505561, build 52400119471, upgrade 52401723400, publish 52405621615: engine-opt-0.8.21.
+
+## 2026-12-28T23:56Z stabilise_and_sm: start
+- Access check: SaltyMotion, saltymotion-signing, forgebuild all HTTP 200. Latest release engine-opt-0.8.21. Source is private repo main; state and findings live in this public repo.
+- Decision: saved prompt copy has the token redacted (public repo).
