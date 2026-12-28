@@ -1616,3 +1616,8 @@ Intent: close the gaps in OPT_REPORT section 1: tinted Soft Glow gate, cropped-p
 - State found: private main a73cfe246, public 3a930ed. Runs on 3a930ed all green: chunk1-baseline 52194988877 (4 ABIs incl. x86_64), chunk4a 52194986896 (soft_tint passes: linear max 0.0045), bench 52195029691.
 - Measured (bench 52195029691, emulator): filter graph builds cost 9.8 ms over 480 chains in the whole run (about 20 us each), so caching graphs would gain nothing: skip. Gaussian still 39.3 vs classic 27.0 ms; zoom blur now 14.6 vs 17.4 ms (faster).
 - Found: chunk4a golden table showed fx_softglow new FURTHER from reference (linear max 0.33) since 52182187928. Cause: golden_ref.py built the reference from the classic (aliased) plain picture while the new engine mipmaps it; the test photo's grid lines counted as error. Not a render fault (images compared). Fixed to use the new engine's plain picture.
+
+## 2026-12-28 follow-up changes pushed (private 3db2f9b029f2d41320ba271d7e0a9ef369ade98f)
+- Gaussian: the sRGB<->linear conversions around the blur are now SkColorFilters, not runtime shader filters (two full-size passes fewer). Decision: keep only if bench shows it faster and gates pass.
+- Cropped pictures: mipmaps via fast constraint below half size (not sprites). Decision: chosen over a cut-out cache: no memory, works for uploaded textures; cost is that the edge filter reads a little of the same photo past the crop. New report-only case resample_crop.
+- Dispatched chunk4a, bench, chunk3 (record). Downgrade test: smoke-upgrade 52206788506 on build 52194988877.
