@@ -1611,3 +1611,8 @@ Fix strategy: change what screens actually read (palette, type and corner scales
 
 ## 2026-12-28 engine_opt follow-up round (owner: "finish what's left")
 Intent: close the gaps in OPT_REPORT section 1: tinted Soft Glow gate, cropped-picture mipmaps, x86_64 release APK, downgrade test, then the video/pre-render performance items.
+
+## 2026-12-28 engine_opt fifth session (resume of the follow-up round)
+- State found: private main a73cfe246, public 3a930ed. Runs on 3a930ed all green: chunk1-baseline 52194988877 (4 ABIs incl. x86_64), chunk4a 52194986896 (soft_tint passes: linear max 0.0045), bench 52195029691.
+- Measured (bench 52195029691, emulator): filter graph builds cost 9.8 ms over 480 chains in the whole run (about 20 us each), so caching graphs would gain nothing: skip. Gaussian still 39.3 vs classic 27.0 ms; zoom blur now 14.6 vs 17.4 ms (faster).
+- Found: chunk4a golden table showed fx_softglow new FURTHER from reference (linear max 0.33) since 52182187928. Cause: golden_ref.py built the reference from the classic (aliased) plain picture while the new engine mipmaps it; the test photo's grid lines counted as error. Not a render fault (images compared). Fixed to use the new engine's plain picture.
