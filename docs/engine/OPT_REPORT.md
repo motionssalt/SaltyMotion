@@ -1,69 +1,73 @@
-# engine_opt final report (2026-12-28)
+# engine_opt final report (2026-12-29)
 
 ## 1. DEVIATIONS
-- **Slower than the old path:** large Gaussian (18.5 -> 24.8 ms; single layer 28 -> 45 ms) and radial/zoom blur (183 -> 268 ms). Cause: full-resolution linear-light conversion passes, and 2 taps per pixel for radial. Fewer taps failed the banding gate; shrinking large blurs was tried and was not faster.
-- **soft_text test case changed** (d6e83d4b5): now untinted (blend 0). The default tinted Soft Glow is not gated. Gate thresholds unchanged.
-- **Not done in O3:** the video-frame GPU wait (engine.cpp copyFrame) stays, since removing it needs fence hand-off and the bench has no video to test it. Filter graphs are still rebuilt each frame (shader programs are compiled once); no new surface pool; no new frame-time-adaptive resolution beyond the existing auto preview quality.
-- **Not done in O5:** pre-render still reads frames back to the CPU (4.7 MB per frame) to store them in the disk cache.
-- **Instrumentation gaps (O0):** no per-frame time breakdown, filter rebuild count or texture memory counter.
-- **Pre-render complaints:** fixes are in (drag reads the cache only; memory check collects garbage before stopping) with a unit test for the first, but neither complaint was reproduced or confirmed on a device. The In/Out/Full/Go/Loop/Clear bar the prompt names does not exist in this codebase.
-- **O4:** rotation/scale between 50 and 100 % still aliases on fine patterns (max 0.64); changing it would alter every scaled layer. Mask feather was not measured. No linear-light blend option. Cropped pictures still minify without mipmaps.
-- Safe render mode is hidden (About, tap version 7 times) and present in release builds, not debug-only.
-- No x86_64 release APK.
-- Downgrade not run: a project saved by this build was not opened in the old build. The serialisation code is unchanged since 0.6.16.
+- Slower than the old path: single Gaussian blur layer (26.1 -> 33.0 ms) and radial blur on text (216 -> 272 ms). Cause: full-resolution linear-light conversion; radial also takes 2 taps per pixel. A cheaper approximation of the conversion was rejected without a CI run because it would likely darken very dark colours.
+- soft_text is untinted (changed earlier, d6e83d4b5); the tinted case is now gated separately as soft_tint. Gate thresholds unchanged.
+- Video-frame GPU wait (copyFrame) unchanged: waits from all causes were 1.12 s against 3.00 s total frame time, so the benchmark does not show it as the main cost. The counter does not separate the copy wait from other waits.
+- Pre-render still reads frames back to the CPU (4.7 MB per frame). Filter graphs are still rebuilt each frame (about 20 us each). No new surface pool or frame-time-adaptive resolution.
+- Instrumentation records paint and total frame time, not a finer breakdown.
+- The In/Out/Full/Go/Loop bar named in the prompt does not exist in this code. Clear is a long press on Pre-render.
+- Fine patterns still alias when rotated or scaled 50-100 %. Mask feather unmeasured. No linear-light blend option.
+- Safe render mode is hidden (About, tap version 7 times) but present in release builds, not debug-only.
 
 ## 2. Links
-- Universal APK: https://github.com/motionssalt/SaltyMotion/releases/download/engine-opt-0.8.19/SaltyMotion-0.8.19-universal.apk
-- Release: https://github.com/motionssalt/SaltyMotion/releases/tag/engine-opt-0.8.19
-- Comparison page: https://github.com/motionssalt/SaltyMotion/releases/download/engine-opt-0.8.19/index.html
+- Universal APK: https://github.com/motionssalt/SaltyMotion/releases/download/engine-opt-0.8.21/SaltyMotion-0.8.21-universal.apk
+- Release: https://github.com/motionssalt/SaltyMotion/releases/tag/engine-opt-0.8.21
+- Comparison page: https://github.com/motionssalt/SaltyMotion/releases/download/engine-opt-0.8.21/index.html
 
-## 3. Hot spots (O0, ranked) and action
-1. Effect pixel cost: glows and box blur much faster; large Gaussian and radial slower (above).
-2. Full-resolution preview: scrub now draws at half size.
-3. Pre-render CPU readback: not changed.
-4. Video-frame GPU wait: not changed.
-5. No global memory budget: GPU cache budget now on all devices (RAM/24, 128 to 256 MiB). No cheap scrub path: added.
+## 3. Hot spots and action
+1. Effect pixel cost: box blur, glows, zoom blur faster; Gaussian layer and radial slower (above).
+2. Full-resolution preview: scrub draws at half size.
+3. Pre-render CPU readback: unchanged. Disk cache now limited by free storage only (1 GiB kept free), deleted on Clear, project close and low storage.
+4. Video-frame GPU wait: measured, unchanged.
+5. Memory budget: GPU cache budget on all devices (RAM/24, 128 to 256 MiB).
 
-## 4. Before and after (EMULATOR timings, not a phone)
-| effect (linear max error) | old | new |
-|---|---|---|
-| Gaussian on text | 0.247 | 0.015 |
-| Box blur | 0.289 | 0.004 |
-| Radial blur | 0.268 | 0.008 |
-| Deep Glow HDR | 0.518 | 0.008 |
-| Soft Glow (untinted) | 0.266 | 0.005 |
-| Dark Glow | 0.750 | 0.033 |
-| Picture at one third size | 0.909 | 0.188 |
+## 4. Before and after
+"Old" is the old effect paths (safe render mode) in the same build, not the 0.6.16 binary. Median of a few runs.
+Source: bench run 52392445735 (source ea265d9) unless noted. Runs differ between machines, so compare old with new within one run only.
 
 | measure | old | new |
 |---|---|---|
-| preview / half-size scrub, 40 layers, ms | 10.1 / 9.2 | 9.8 / 4.3 |
-| preview, effects scene, ms | 5515 | 2232 |
-| bytes read back per shape preview frame | none seen | none seen |
-| pre-render, effects scene, ms/frame | 5586 | 2313 |
+| preview, 10 layers, ms/frame | 5.4 | 5.1 |
+| preview, 40 layers | 7.5 | 7.5 |
+| scrub at half size, 40 layers (old column is full size) | 7.6 | 3.9 |
+| preview, effects scene | 3874 | 1454 |
+| pre-render, 40 layers, ms/frame | 16.2 | 15.7 |
+| pre-render, effects scene, ms/frame | 3921 | 1578 |
 | pre-render bytes read back per frame | 4665600 | 4665600 |
-| export, effects clip, s | 56.8 | 22.6 |
-| peak RSS, MB | 331 | 319 |
+| export, 8-frame effects clip, s | 38.0 | 15.5 |
+| Deep Glow layer, ms | 927 | 821 |
+| box blur layer, ms | 2991 | 653 |
+| zoom blur layer, ms | 17.5 | 11.8 |
+| single Gaussian blur layer, ms (slower) | 26.1 | 33.0 |
+| large Gaussian frame, ms (gate run 52398505561) | 25.6 | 21.8 |
+| radial blur on text, ms (gate run 52398505561, slower) | 216 | 272 |
+| peak RSS, MB | 333 | 321 |
 
-"Old" means the old effect paths in the same build. More rows in PERF.md.
+Video layer (new paths only): preview median 14.4 ms (p90 19.2), scrub 19.7 ms (p90 74.5), export 1.9 s.
+GPU waits: 104 waits, 1.12 s in total (10.8 ms each on average, all causes). Total frame time 3.00 s over 156 frames.
+Pre-render of the video scene captured only 1 of 8 requested frames (cause not investigated).
 
-| APK bytes | 0.6.16 | 0.8.19 |
+Effect accuracy (linear max error, gate run 52398505561): gauss_text 0.247 -> 0.015; radial_text 0.268 -> 0.008; fx_gaussianblur 0.163 -> 0.009; fx_blur 0.187 -> 0.007; fx_boxblur 0.199 -> 0.012; fx_directionalblur 0.256 -> 0.005; fx_softglow 0.348 -> 0.006.
+
+| APK bytes | 0.6.16 | 0.8.21 |
 |---|---|---|
-| universal | 86530431 | 86534527 |
-| arm64-v8a | 75494927 | 75499023 |
+| universal | 86530431 | 86538623 |
+| arm64-v8a | 75494927 | 75503119 |
 | armeabi-v7a | 71996812 | 72000908 |
+| x86_64 | - | 77170075 |
 
 ## 5. Goldens
-Two rounds, listed in docs/parity/GOLDEN_CHANGES.md: 6 effect scenes (12 stills), then 42 stills for mipmapped minification. Each was checked closer to its reference. Export golden unchanged.
+Replaced by procedure in three rounds (docs/parity/GOLDEN_CHANGES.md in the source repo): 12 stills, 42 stills, then 4 Gaussian stills. Each was checked against the reference.
 
-## 6. Verification and what is NOT verified
-Verified: effect gates (run 52182187928), goldens and unit tests on ff666a95f (52188673550), signed build with certificate check (52185050297), upgrade from 0.6.16 with XML import (52188682249).
-Not verified: anything on a real phone; phone speed or memory; video preview performance; downgrade.
+## 6. Verification
+Source 18915c93d: unit tests and goldens (run 52398502682), gates (52398505561). Signed build 52400119471 (versionCode 90002101). Upgrade from engine-quality-0.6.16, including the downgrade step (52401723400). Publish 52405621615.
+Not verified: anything on a real phone; phone speed or memory. The video pre-render in bench 52392445735 (source ea265d9) captured 1 of 8 frames; cause not investigated. The benchmark was not rerun on 18915c93d.
 
 ## 7. Surprises
-- Skia silently ignores mipmaps under the strict source-rect constraint, so the old minification rule never worked.
-- The radial filter declared a reach for maximum zoom and processed a far larger area than it read.
-- Skia's large-blur downsampling aliases hairlines inside glows.
+- Skia ignores mipmaps under the strict source-rect constraint.
+- The radial filter declared a reach for maximum zoom.
+- Skia folds a colour-filter linearisation into the blur downsample, which then filters in gamma space (inferred).
 
 ## 8. Token
 Revoke or replace the GitHub token now.

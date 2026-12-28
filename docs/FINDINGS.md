@@ -1633,3 +1633,10 @@ Intent: close the gaps in OPT_REPORT section 1: tinted Soft Glow gate, cropped-p
 
 ## 2026-12-28 sixth session: results for 3b720aecf
 - chunk4a 52308003599: all gates pass. chunk3 52308010260: unit ok; 4 Gaussian stills differed; replaced by procedure (GOLDEN_CHANGES.md), verify re-dispatched on private f3be90419f7a2309d9839fa721359647cbd61e69.
+
+## 2026-12-29 engine_opt follow-up released
+- bench 52392445735 and gates 52392462815 (ea265d9) passed. Video: 104 waits, 1.12 s vs 3.00 s frame time; preview median 14.4 ms, scrub p90 74.5 ms; pre-render captured 1 of 8 frames (uninvestigated).
+- Gaussian layer 33.0 vs 26.1 ms classic; large Gaussian in gates 21.8 vs 25.6; radial text 272 vs 216.
+- Decision: video GPU wait unchanged (not shown to be the main cost).
+- 913d17b removed the 1 GiB disk cap. 18915c9 adds low-storage and orphan cleanup with tests (Clear and project close already called remove()).
+- 18915c9: unit+goldens 52398502682, gates 52398505561, build 52400119471, upgrade 52401723400, publish 52405621615: engine-opt-0.8.21.

@@ -1716,7 +1716,7 @@
     "id": "O0",
     "title": "Take stock, benchmark harness, baseline",
     "status": "done_with_gaps",
-    "notes": "Harness in CI, baseline pushed; missing per-frame breakdown, rebuild and texture counters"
+    "notes": "Harness in CI incl. video; paint/frame, readback and GPU cache counters (debug only)"
    },
    {
     "id": "O1",
@@ -1734,7 +1734,7 @@
     "id": "O3",
     "title": "Preview and scrubbing speed",
     "status": "done_with_gaps",
-    "notes": "Half-size scrub and cache budget; video GPU wait and graph rebuilds unchanged, see OPT_REPORT"
+    "notes": "Video benched; GPU wait not shown as main cost, unchanged"
    },
    {
     "id": "O4",
@@ -1746,7 +1746,7 @@
     "id": "O5",
     "title": "Pre-render, cache and export",
     "status": "done_with_gaps",
-    "notes": "Cache tests added; readback kept; complaints not confirmed on device"
+    "notes": "Cache limited by free storage, cleaned on Clear/close/low storage, tested; readback kept"
    },
    {
     "id": "O6",
@@ -1758,7 +1758,7 @@
     "id": "O7",
     "title": "Release",
     "status": "done",
-    "notes": "engine-opt-0.8.19 published, run 52191027110"
+    "notes": "engine-opt-0.8.21 published, run 52405621615"
    }
   ],
   "completed": [
@@ -1772,30 +1772,33 @@
    "O7"
   ],
   "next_steps": [
-   "Owner: try engine-opt-0.8.19 on the phone",
-   "Owner: revoke the GitHub token"
+   "Owner: try engine-opt-0.8.21 on the phone, incl. pre-render of a video project",
+   "Owner: revoke the GitHub token",
+   "Open: video pre-render captured 1 of 8 frames in bench"
   ],
   "decisions": [
    "Improved paths default; safeRenderMode hidden toggle",
    "Mipmaps below half size on improved paths (fast constraint, whole-picture source)",
    "Keep video GPU wait and pre-render readback: no way to verify a change safely here",
-   "Keep classic look for scaling 50-100 %"
+   "Keep classic look for scaling 50-100 %",
+   "Do not change the video GPU wait: benchmark does not show it as main cost",
+   "Disk cache budget = free storage minus 1 GiB; delete below 512 MiB free",
+   "Gaussian linearise approximation rejected (dark colour risk)"
   ],
   "known_issues": [
-   "Large Gaussian and radial blur slower than classic",
-   "Video frames wait on GPU in preview",
+   "Gaussian layer and radial blur slower than classic",
+   "Video frames wait on GPU",
    "Pre-render reads back to CPU",
+   "Video pre-render captured 1 of 8 frames in bench, uninvestigated",
    "Fine patterns alias when rotated or scaled 50-100 %",
    "Mask feather unmeasured",
-   "Default tinted Soft Glow not gated",
-   "No x86_64 release APK",
-   "Downgrade and real phone untested"
+   "Real phone untested"
   ],
   "deployment": {
    "urls": [
-    "https://github.com/motionssalt/SaltyMotion/releases/tag/engine-opt-0.8.19"
+    "https://github.com/motionssalt/SaltyMotion/releases/tag/engine-opt-0.8.21"
    ],
-   "release_tag": "engine-opt-0.8.19",
+   "release_tag": "engine-opt-0.8.21",
    "secrets_expected": [
     "SOURCE_REPO",
     "SOURCE_DEPLOY_KEY",
@@ -1806,7 +1809,7 @@
     "SALTY_KEY_ALIAS"
    ]
   },
-  "last_updated": "2026-12-28",
-  "last_session_note": "Released. Report: docs/engine/OPT_REPORT.md"
+  "last_updated": "2026-12-29",
+  "last_session_note": "Follow-up released. Report: docs/engine/OPT_REPORT.md"
  }
 }
