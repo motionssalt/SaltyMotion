@@ -1621,3 +1621,12 @@ Intent: close the gaps in OPT_REPORT section 1: tinted Soft Glow gate, cropped-p
 - Gaussian: the sRGB<->linear conversions around the blur are now SkColorFilters, not runtime shader filters (two full-size passes fewer). Decision: keep only if bench shows it faster and gates pass.
 - Cropped pictures: mipmaps via fast constraint below half size (not sprites). Decision: chosen over a cut-out cache: no memory, works for uploaded textures; cost is that the edge filter reads a little of the same photo past the crop. New report-only case resample_crop.
 - Dispatched chunk4a, bench, chunk3 (record). Downgrade test: smoke-upgrade 52206788506 on build 52194988877.
+
+## 2026-12-28 engine_opt sixth session
+- Results for 3db2f9b02: bench 52206951232 gaussianblur 31.0 vs classic 28.6 ms (was 39.3 vs 27.0); chunk4a 52206935127 FAILED gauss_text (linear max 0.040, was 0.015; OKLab 0.0062, was 0.0038). Downgrade smoke 52206788506 passed.
+- Decision: keep the output colour filter, restore the input linearise shader (private 3db2f9b029f2d41320ba271d7e0a9ef369ade98f). Reason (inferred, unconfirmed): the input colour filter is folded into Skia's blur downsample. Gates unchanged. Dispatched chunk4a, bench, chunk3 verify.
+
+## 2026-12-28 engine_opt sixth session
+- Results for 3db2f9b02: bench 52206951232 gaussianblur 31.0 vs classic 28.6 ms (was 39.3 vs 27.0); chunk4a 52206935127 FAILED gauss_text (linear max 0.040, was 0.015; OKLab 0.0062, was 0.0038). Downgrade smoke 52206788506 passed.
+- Decision: keep the output colour filter, restore the input linearise shader (private 3b720aecf80c685f38d63237d1c6ce6856909997). Reason (inferred, unconfirmed): the input colour filter is folded into Skia's blur downsample. Gates unchanged. Dispatched chunk4a, bench, chunk3 verify.
+- Mistake: a first commit failed (no git identity in the sandbox) and runs started on the old SHA; cancelled them.
