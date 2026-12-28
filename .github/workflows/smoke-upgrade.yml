@@ -39,6 +39,10 @@ jobs:
       - run: |
           set -o pipefail
           python3 tools/ci/smoke_upgrade.py old/*.apk apks/*-universal.apk 2>&1 | tee smoke.log
+      - name: Downgrade (the old build opens a project the new build saved)
+        run: |
+          set -o pipefail
+          python3 tools/ci/smoke_downgrade.py old/*.apk 2>&1 | tee -a smoke.log
       - name: Keep the log and screenshots privately
         if: always()
         continue-on-error: true

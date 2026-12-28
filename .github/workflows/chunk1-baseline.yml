@@ -36,7 +36,8 @@ jobs:
         id: skia
         with:
           path: ${{ runner.temp }}/src/third_party/skia
-          key: skia-95ee33d-compat-v1
+          key: skia-95ee33d-compat-v2
+          restore-keys: skia-95ee33d-compat-v1
       - name: SDK
         run: |
           yes | "$ANDROID_HOME"/cmdline-tools/latest/bin/sdkmanager 'platforms;android-37.0' 'build-tools;37.0.0' 'cmake;3.31.6' 'ndk;30.0.16248370' > /dev/null
@@ -59,13 +60,13 @@ jobs:
       - name: Skia (arm64, armv7)
         run: |
           cd "$RUNNER_TEMP/src"; export ANDROID_NDK="$ANDROID_HOME/ndk/30.0.16248370"
-          for f in compat compat32; do SECONDS=0; tools/build_skia.sh $f > "$RUNNER_TEMP/skia-$f.log" 2>&1 || { tail -30 "$RUNNER_TEMP/skia-$f.log"; exit 1; }; echo "skia $f: ${SECONDS}s"; done
+          for f in compat compat32 compat-x64; do SECONDS=0; tools/build_skia.sh $f > "$RUNNER_TEMP/skia-$f.log" 2>&1 || { tail -30 "$RUNNER_TEMP/skia-$f.log"; exit 1; }; echo "skia $f: ${SECONDS}s"; done
       - name: Save Skia
         if: steps.skia.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: ${{ runner.temp }}/src/third_party/skia
-          key: skia-95ee33d-compat-v1
+          key: skia-95ee33d-compat-v2
       - name: Release APKs
         run: |
           cd "$RUNNER_TEMP/src"; export PATH="$ANDROID_HOME/cmake/3.31.6/bin:$PATH"
@@ -76,6 +77,8 @@ jobs:
           b :app:assembleCompatRelease :app:assembleCompat32Release
           cp android/build/outputs/apk/compat/release/*-unsigned.apk "$RUNNER_TEMP/unsigned/arm64-v8a.apk"
           cp android/build/outputs/apk/compat32/release/*-unsigned.apk "$RUNNER_TEMP/unsigned/armeabi-v7a.apk"
+          b -PamAbi=x86_64 :app:assembleCompatRelease
+          cp android/build/outputs/apk/compat/release/*-unsigned.apk "$RUNNER_TEMP/unsigned/x86_64.apk"
           b -PsaltyUniversal=true :app:assembleCompatRelease
           cp android/build/outputs/apk/compat/release/*-unsigned.apk "$RUNNER_TEMP/unsigned/universal.apk"
       - name: Sign and verify
@@ -89,7 +92,7 @@ jobs:
           ks="$RUNNER_TEMP/k.p12"; trap 'rm -f "$ks"' EXIT
           printf '%s' "$KEYSTORE_B64" | base64 -d > "$ks"
           t="$ANDROID_HOME/build-tools/37.0.0"; mkdir -p "$RUNNER_TEMP/dist"
-          for abi in universal arm64-v8a armeabi-v7a; do
+          for abi in universal arm64-v8a armeabi-v7a x86_64; do
             out="$RUNNER_TEMP/dist/SaltyMotion-${{ inputs.ver_prefix }}.$GITHUB_RUN_NUMBER-$abi.apk"
             "$t/zipalign" -f -P 16 4 "$RUNNER_TEMP/unsigned/$abi.apk" "$RUNNER_TEMP/a.apk"
             "$t/apksigner" sign --ks "$ks" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KS_PASS --key-pass env:KEY_PASS \
