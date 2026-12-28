@@ -1644,3 +1644,5 @@ Intent: close the gaps in OPT_REPORT section 1: tinted Soft Glow gate, cropped-p
 ## 2026-12-28T23:56Z stabilise_and_sm: start
 - Access check: SaltyMotion, saltymotion-signing, forgebuild all HTTP 200. Latest release engine-opt-0.8.21. Source is private repo main; state and findings live in this public repo.
 - Decision: saved prompt copy has the token redacted (public repo).
+- 2026-12-28T23:58Z Root causes found by reading the code (not yet reproduced on a clip): (1) VideoDecoder sought to the previous keyframe whenever the playhead moved >1 s ahead, restarting long-GOP clips from the first frame (the ~3 s frames); (2) every new scrub position cancelled the decode in progress, so a slow clip never published a frame (stuck first frame); (3) the preview surface is resized on the UI thread while the view is drawn on the engine thread, and the existing size correction is switched off on OpenGL (canvas flash).
+- Fixes on private branch wip-stabilise 37439b31d with unit tests; chunk3 run dispatched.
