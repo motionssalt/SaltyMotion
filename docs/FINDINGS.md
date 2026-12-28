@@ -1608,3 +1608,6 @@ Fix strategy: change what screens actually read (palette, type and corner scales
 - Signed build 52185050297, upgrade test 52188682249, publish 52191027110: engine-opt-0.8.19 (versionCode 90001901).
 - Decision: video GPU wait (copyFrame) and pre-render readback left as they are; no video bench, so a fence change could not be verified. Open items are in docs/engine/OPT_REPORT.md.
 - Lesson: source gh askpass before every private fetch or push; an earlier push silently failed otherwise.
+
+## 2026-12-28 engine_opt follow-up round (owner: "finish what's left")
+Intent: close the gaps in OPT_REPORT section 1: tinted Soft Glow gate, cropped-picture mipmaps, x86_64 release APK, downgrade test, then the video/pre-render performance items.
