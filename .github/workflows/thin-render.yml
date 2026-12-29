@@ -1,0 +1,31 @@
+# Render the SM effect cases in the debug build of a thin-build run.
+name: thin-render
+on:
+  workflow_dispatch:
+    inputs:
+      run: {description: thin-build run id, required: true}
+      ref: {description: Private source ref holding sm-tests, required: true, default: wip-thin}
+permissions: {contents: read, actions: read}
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      SOURCE_REPO: ${{ secrets.SOURCE_REPO }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Check out source
+        env: {SOURCE_DEPLOY_KEY: '${{ secrets.SOURCE_DEPLOY_KEY }}', SRC_REF: '${{ inputs.ref }}', GH_TOKEN: '${{ github.token }}'}
+        run: tools/thin/fetch_source.sh
+      - uses: actions/download-artifact@v4
+        with: {name: debug-apk, path: debug, run-id: '${{ inputs.run }}', github-token: '${{ github.token }}'}
+      - run: pip install -q numpy pillow
+      - run: tools/ci/boot_emulator.sh
+      - name: Render
+        run: |
+          adb install -t debug/debug-x86_64.apk
+          python3 "$RUNNER_TEMP/src/sm-tests/render/render_tests.py" out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: renders, path: out}

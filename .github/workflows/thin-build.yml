@@ -92,6 +92,12 @@ jobs:
             g :app:assembleFossRelease -PamAbi=x86_64 && keep foss x86_64 || fail=1
             g :app:assembleCompatRelease -PamAbi=x86_64 && keep compat x86_64-compat || fail=1
           fi
+          if [ $fail = 0 ]; then
+            mkdir -p "$RUNNER_TEMP/debug"
+            g :app:assembleFossDebug -PamAbi=x86_64 && cp android/build/outputs/apk/foss/debug/*.apk "$RUNNER_TEMP/debug/debug-x86_64.apk" || fail=1
+            g :app:testFossDebugUnitTest --tests 'app.absentmotion.sm.*' || fail=1
+            python3 tools/sm/check_hooks.py || fail=1
+          fi
           if [ $fail != 0 ]; then
             echo "FAILED. Failing tasks:"; grep -oE '^> Task :[A-Za-z0-9:_-]+ FAILED' "$RUNNER_TEMP/gradle.log" || true
             exit 1
@@ -119,6 +125,8 @@ jobs:
           "$ANDROID_HOME/build-tools/37.0.0/aapt2" dump badging "$RUNNER_TEMP"/dist/*universal.apk | grep -E "^package|^native-code|^application-label:"
       - uses: actions/upload-artifact@v4
         with: {name: apks, path: '${{ runner.temp }}/dist'}
+      - uses: actions/upload-artifact@v4
+        with: {name: debug-apk, path: '${{ runner.temp }}/debug', retention-days: 5}
       - name: Keep the build log privately
         if: always()
         shell: bash
