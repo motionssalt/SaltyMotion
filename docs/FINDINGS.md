@@ -1663,3 +1663,7 @@ Intent: close the gaps in OPT_REPORT section 1: tinted Soft Glow gate, cropped-p
 - All SM effects exist in fork-era native code (classic-fork-history/main, base 5.6.0). Gaps found against PROMPT_14: Optics Reverse direction is inverted vs the given formula; Jaws/Ripple/Optics defaults change the picture; Timeslice has no time-spread control; Kinetic Text clamps progress and remaps delay (no overshoot). Fix while porting.
 - Fork pre-render/preview-bar changes are NOT ported (playback work is out of scope).
 - Decision: editor-only guide overlays (Ripple rings, Timeslice Show Slice) are dropped: they need engine.cpp hooks and are the likely source of the "leftover ring".
+
+## 2026-12-29 thin_variant: engine port pushed (private branch wip-thin)
+- C++ port + fixes in sm/cpp, sm/assets; g++ -fsyntax-only passes against Skia 95ee33d headers (engine.cpp not checked). Not yet built by NDK.
+- Decisions: editor guides removed; Kinetic Delay is seconds per unit; RGB Split Time Offset t means R -t, G 0, B +t; SM assets live in sm/assets (upstream effects index untouched).
