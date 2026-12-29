@@ -1820,8 +1820,8 @@
    {
     "id": "A0",
     "title": "Reproduce with real video, in CI",
-    "status": "in_progress",
-    "notes": "Clip generator tools/video, workflow video.yml; baseline on branch video-baseline vs main"
+    "status": "done",
+    "notes": "Runs 52482349195 (before) and 52482290631 (after); table in docs/engine/VIDEO_PLAYBACK_BASELINE.md"
    },
    {
     "id": "A1",
@@ -1850,8 +1850,8 @@
    {
     "id": "A5",
     "title": "Field diagnostics and checkpoint release",
-    "status": "pending",
-    "notes": ""
+    "status": "in_progress",
+    "notes": "Playback report merged (f27594fe8, tests 52484759286). Checkpoint so far is partial: stabilise-0.8.22"
    },
    {
     "id": "B0",
@@ -1928,8 +1928,7 @@
   ],
   "completed": [],
   "next_steps": [
-   "Read video.yml results, finish A0 table",
-   "A1 proxy fallback, A2 device test, A3, A4, A5, then B0-B11"
+   "A1: verify proxy path on device, then A2 device test, A3, A4, B0-B11"
   ],
   "decisions": [
    "Prompt copy is stored with the token redacted because this repo is public"
@@ -1942,7 +1941,7 @@
    "release_tag": "stabilise-0.8.22 (partial)",
    "secrets_expected": []
   },
-  "last_updated": "2026-12-29T08:31:58Z",
+  "last_updated": "2026-12-29T09:29:09Z",
   "last_session_note": "Started: access to all three repos verified."
  }
 }
