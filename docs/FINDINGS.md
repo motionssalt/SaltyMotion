@@ -1667,3 +1667,8 @@ Intent: close the gaps in OPT_REPORT section 1: tinted Soft Glow gate, cropped-p
 ## 2026-12-29 thin_variant: engine port pushed (private branch wip-thin)
 - C++ port + fixes in sm/cpp, sm/assets; g++ -fsyntax-only passes against Skia 95ee33d headers (engine.cpp not checked). Not yet built by NDK.
 - Decisions: editor guides removed; Kinetic Delay is seconds per unit; RGB Split Time Offset t means R -t, G 0, B +t; SM assets live in sm/assets (upstream effects index untouched).
+
+## 2026-12-29T20:20Z thin_variant: session 3
+- wip-thin lacked effect registration (index.json) and asset wiring: added SmHooks.effectKeys hook and sm/assets source dir.
+- Upstream 6.1.1 already stores a colour per marker (Timeline.kt MarkSheet, MarkColours, attribute `color`): Q11 needs no code.
+- New workflow thin-build.yml (Skia per variant, then signed APKs, build log to private ci-logs/thin-<run>.log). First run 52602122957.
