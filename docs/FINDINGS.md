@@ -1672,3 +1672,8 @@ Intent: close the gaps in OPT_REPORT section 1: tinted Soft Glow gate, cropped-p
 - wip-thin lacked effect registration (index.json) and asset wiring: added SmHooks.effectKeys hook and sm/assets source dir.
 - Upstream 6.1.1 already stores a colour per marker (Timeline.kt MarkSheet, MarkColours, attribute `color`): Q11 needs no code.
 - New workflow thin-build.yml (Skia per variant, then signed APKs, build log to private ci-logs/thin-<run>.log). First run 52602122957.
+
+## 2026-12-29T22:30Z thin_variant: session 4 (Claude, resume)
+- thin-build runs 52602122957, 52614569970, 52616404554 failed: `trails.h` not found from sm/cpp/history_picture.h. It is upstream's shared/cpp/trails.h; shared/cpp was not on the include path. Fixed in sm/cpp/sm.cmake (wip-thin). New run 52626079533.
+- Q12b written: docs/effect-guide/ (guide, abmfx_build.py, 3 examples) plus sm-tests/render/pack_test.py, run by thin-render. Not yet verified on an emulator. Motion Tile behaviour of packs is read from effects.cpp, not measured.
+- Optics: shader direction was already right; CPU reference in sm_math.h was still reversed. Fixed.
