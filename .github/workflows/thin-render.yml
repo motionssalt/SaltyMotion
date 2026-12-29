@@ -1,6 +1,10 @@
 # Render the SM effect cases in the debug build of a thin-build run.
 name: thin-render
 on:
+  workflow_call:
+    inputs:
+      run: {type: string, required: true}
+      ref: {type: string, required: true}
   workflow_dispatch:
     inputs:
       run: {description: thin-build run id, required: true}

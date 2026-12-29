@@ -2,11 +2,16 @@
 name: thin-build
 run-name: thin-build ${{ inputs.ref }}
 on:
+  workflow_call:
+    inputs:
+      ref: {type: string, required: true}
+      version_name: {type: string, required: true}
   workflow_dispatch:
     inputs:
       ref: {description: Private source ref, required: true, default: wip-thin}
       version_name: {description: versionName, required: true, default: 6.1.1-sm.1}
 permissions: {contents: read}
+# Also used as the build stage of thin-release.
 env:
   ANDROID_HOME: /opt/android-sdk
   ANDROID_NDK: /opt/android-sdk/ndk/30.0.16248370
