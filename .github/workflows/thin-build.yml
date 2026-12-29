@@ -135,7 +135,7 @@ jobs:
       - name: Keep the build log privately
         if: always()
         shell: bash
-        env: {PRIVATE_LOG_KEY: '${{ secrets.PRIVATE_LOG_KEY }}', PRIVATE_BRANCH: ci-logs}
+        env: {PRIVATE_LOG_KEY: '${{ secrets.PRIVATE_LOG_KEY }}', PRIVATE_BRANCH: ci-logs, GH_TOKEN: '${{ github.token }}'}
         run: |
           if [ -f "$RUNNER_TEMP/gradle.log" ]; then
             gh api meta --jq '.ssh_keys[] | "github.com " + .' > "$RUNNER_TEMP/known_hosts"

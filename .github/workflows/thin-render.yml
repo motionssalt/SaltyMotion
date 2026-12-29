@@ -33,3 +33,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: renders, path: out}
+      - name: Keep the renders privately
+        if: always()
+        continue-on-error: true
+        env: {PRIVATE_LOG_KEY: '${{ secrets.PRIVATE_LOG_KEY }}', PRIVATE_BRANCH: ci-logs}
+        run: |
+          out=(); for f in out/*.png out/report.json out/crash.txt out/*.logcat; do [ -f "$f" ] && out+=("render/$GITHUB_RUN_ID/$(basename "$f")" "$f"); done
+          [ ${#out[@]} -eq 0 ] || tools/ci/push_private.sh "${out[@]}"
