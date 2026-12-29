@@ -1820,20 +1820,20 @@
    {
     "id": "A0",
     "title": "Reproduce with real video, in CI",
-    "status": "pending",
-    "notes": ""
+    "status": "in_progress",
+    "notes": "Clip generator tools/video, workflow video.yml; baseline on branch video-baseline vs main"
    },
    {
     "id": "A1",
     "title": "Video pipeline cannot starve the preview",
-    "status": "pending",
-    "notes": ""
+    "status": "in_progress",
+    "notes": "Seek and scrub starvation fixed (329d7cefe). Proxy fallback and pooling still to do"
    },
    {
     "id": "A2",
     "title": "Canvas flash",
-    "status": "pending",
-    "notes": ""
+    "status": "in_progress",
+    "notes": "Frames held while surface resizes; unit tests. No presented-frame test on device yet"
    },
    {
     "id": "A3",
@@ -1928,18 +1928,21 @@
   ],
   "completed": [],
   "next_steps": [
-   "Read FINDINGS and engine reports, map the video preview path, write test-clip generator and emulator playback test"
+   "Read video.yml results, finish A0 table",
+   "A1 proxy fallback, A2 device test, A3, A4, A5, then B0-B11"
   ],
   "decisions": [
    "Prompt copy is stored with the token redacted because this repo is public"
   ],
   "known_issues": [],
   "deployment": {
-   "urls": [],
-   "release_tag": null,
+   "urls": [
+    "https://github.com/motionssalt/SaltyMotion/releases/tag/stabilise-0.8.22"
+   ],
+   "release_tag": "stabilise-0.8.22 (partial)",
    "secrets_expected": []
   },
-  "last_updated": "2026-12-28T23:56:48Z",
+  "last_updated": "2026-12-29T08:31:58Z",
   "last_session_note": "Started: access to all three repos verified."
  }
 }
