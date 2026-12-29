@@ -14,6 +14,7 @@ gh api meta --jq '.ssh_keys[] | "github.com " + .' > "$hosts"
   git -C "$src" submodule init
   git -C "$src" config submodule.third_party/FFamp.url https://github.com/Comett1225/FFamp.git
   git -C "$src" submodule update -q --depth 1
+  git -C "$src/third_party/ncnn" submodule update -q --init --depth 1 glslang
 } > "$RUNNER_TEMP/fetch.log" 2>&1 || { echo "FAILED: source checkout"; rm -f "$key"; exit 1; }
 git -C "$src" rev-parse HEAD > "$RUNNER_TEMP/source_sha"
 rm -rf "$key" "$src/.git"
