@@ -1654,3 +1654,12 @@ Intent: close the gaps in OPT_REPORT section 1: tinted Soft Glow gate, cropped-p
 - Latest upstream release: v6.1.1 (2026-12-28). Old rewrite line's newest: stabilise-0.8.22. No `reference-assets` release exists.
 - Fork-era SM implementations: private branch classic-fork-history/main (upstream 5.6.0 base): shared/cpp/salty/, shared/kotlin/app/absentmotion/salty/, tools/salty/.
 - Decision: the old rewrite queue (stabilise_and_sm) is superseded by PROMPT_14; left untouched in BUILD_STATE.
+
+## 2026-12-29T19:30Z thin_variant: resume (second session)
+- Previous session stopped after pushing the rebrand series to private `main` (bf80dafe); no CI build, no Q0 docs, no upstream branch. Resuming from there.
+- Highest earlier versionCode (read from every released APK): 90002201. New scheme: versionCode = 100000000 + minutes since 2026-01-01T00:00Z (monotonic across any workflow).
+- FFamp submodule URL is relative (`../FFamp.git`) and resolves to a repo that does not exist under motionssalt: CI overrides it to Comett1225/FFamp (public); no upstream file change.
+- No `reference-assets` release exists: Deep Glow Python reference renders are unavailable (DEVIATION; spec used instead).
+- All SM effects exist in fork-era native code (classic-fork-history/main, base 5.6.0). Gaps found against PROMPT_14: Optics Reverse direction is inverted vs the given formula; Jaws/Ripple/Optics defaults change the picture; Timeslice has no time-spread control; Kinetic Text clamps progress and remaps delay (no overshoot). Fix while porting.
+- Fork pre-render/preview-bar changes are NOT ported (playback work is out of scope).
+- Decision: editor-only guide overlays (Ripple rings, Timeslice Show Slice) are dropped: they need engine.cpp hooks and are the likely source of the "leftover ring".
