@@ -30,6 +30,7 @@ jobs:
         run: |
           adb install -t debug/debug-x86_64.apk
           python3 "$RUNNER_TEMP/src/sm-tests/render/render_tests.py" out
+          python3 "$RUNNER_TEMP/src/sm-tests/render/pack_test.py" out
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: renders, path: out}
