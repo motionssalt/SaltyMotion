@@ -1943,5 +1943,119 @@
   },
   "last_updated": "2026-12-29T09:29:09Z",
   "last_session_note": "Started: access to all three repos verified."
+ },
+ "thin_variant": {
+  "status": "in_progress",
+  "current_phase": "Q0",
+  "prompt": "docs/prompts/PROMPT_14_thin_variant.md",
+  "queue": [
+   {
+    "id": "Q0",
+    "title": "Take stock",
+    "status": "in_progress",
+    "notes": ""
+   },
+   {
+    "id": "Q1",
+    "title": "New base",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "Q2",
+    "title": "Regression suite",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "Q3",
+    "title": "Auto-update pipeline",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "Q4",
+    "title": "SM Timeslice",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "Q5",
+    "title": "SM RGB Split",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "Q6",
+    "title": "SM Jaws",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "Q7",
+    "title": "SM Ripple",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "Q8",
+    "title": "SM Optics Compensation",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "Q9",
+    "title": "SM Kinetic Text",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "Q10",
+    "title": "SM Text Explosion",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "Q11",
+    "title": "Marker colours",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "Q12",
+    "title": "SM Deep Glow",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "Q13",
+    "title": "Final integration and release",
+    "status": "pending",
+    "notes": ""
+   }
+  ],
+  "completed": [],
+  "next_steps": [
+   "Q0 inventory"
+  ],
+  "decisions": [
+   "Saved prompt copy has the token redacted (public repo)"
+  ],
+  "known_issues": [],
+  "deployment": {
+   "urls": [],
+   "release_tag": null,
+   "secrets_expected": [
+    "SOURCE_DEPLOY_KEY",
+    "SOURCE_REPO",
+    "PRIVATE_LOG_KEY",
+    "SALTY_KEYSTORE_B64",
+    "SALTY_KEYSTORE_PASSWORD",
+    "SALTY_KEY_ALIAS",
+    "SALTY_KEY_PASSWORD"
+   ]
+  },
+  "last_updated": "2026-12-29T14:19:30Z",
+  "last_session_note": "Started; access to all four repos verified."
  }
 }

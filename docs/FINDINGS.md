@@ -1648,3 +1648,9 @@ Intent: close the gaps in OPT_REPORT section 1: tinted Soft Glow gate, cropped-p
 - Fixes on private branch wip-stabilise 37439b31d with unit tests; chunk3 run dispatched.
 - 2026-12-29T08:31Z Tests 52414908828 and render checks 52414079518 passed; signed build 52415800659, upgrade test 52415875221 passed; published stabilise-0.8.22 (partial, run 52481895311).
 - 2026-12-29T09:29Z A0 done: see docs/engine/VIDEO_PLAYBACK_BASELINE.md. Scrub frames on long-GOP went 0 to 10, 4K 0 to 8, 1080p30 118 to 145. Still poor there, so proxies matter. Playback report merged.
+
+## 2026-12-29T14:19:30Z thin_variant (PROMPT_14): start
+- Access: SaltyMotion, saltymotion-signing, AbsentMotion, forgebuild all HTTP 200. git over HTTPS with GIT_ASKPASS.
+- Latest upstream release: v6.1.1 (2026-12-28). Old rewrite line's newest: stabilise-0.8.22. No `reference-assets` release exists.
+- Fork-era SM implementations: private branch classic-fork-history/main (upstream 5.6.0 base): shared/cpp/salty/, shared/kotlin/app/absentmotion/salty/, tools/salty/.
+- Decision: the old rewrite queue (stabilise_and_sm) is superseded by PROMPT_14; left untouched in BUILD_STATE.
