@@ -2070,7 +2070,7 @@
     "SALTY_KEY_PASSWORD"
    ]
   },
-  "last_updated": "2026-12-29T22:30:00Z",
-  "last_session_note": "Session 4: fixed include path, wrote effect guide; waiting on CI build."
+  "last_updated": "2026-12-30",
+  "last_session_note": "Base pre-release published; three pipeline simulations passed; final release sm-v6.1.1-1.0 being run via thin-release. Then: inspect gallery, save reference frames, verify Done-when items, PATCHES numbers, docs/THIN_VARIANT_REPORT.md."
  }
 }

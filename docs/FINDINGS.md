@@ -1688,3 +1688,9 @@ Intent: close the gaps in OPT_REPORT section 1: tinted Soft Glow gate, cropped-p
 ## 2026-12-30 session 5: pipeline simulations
 - (a) no new release: thin-sync 52649375195 success in 12 s.
 - (c) first try 52660682693 (base sim-broken, one hook removed): merge job passed although the hook check failed, because `... | die` exited only a subshell. Fixed in tools/thin/merge_upstream.sh (cancelled that run). The build step would still have failed it, so nothing could have been published.
+
+## 2026-12-30 session 5 (continued): release gates
+- Base pre-release base-v6.1.1-sm.1 published by run 52665073037 (contains the SM effects: deviation from the plain rebrand base).
+- Simulation (b) passed: 52730820913. Simulation (c) passed: 52661109352. Issues 1 and 2 were simulation issues, closed.
+- Final run 52741958348 published nothing: export test used an empty project; render test had an undefined name (REFERENCE); Soft Bloom and Cinematic Blue rendered corrupted while the 0.5 % change check accepted them. All three fixed; a new check rejects a Screen glow that darkens.
+- Probe 52759094095: Cinematic Blue at radius 80 with scatter 0.72 is correct; Soft Bloom with scatter 0 is blank. Cause taken to be filter layer size (not proven on a device). Decision: DeepGlowReach capped at 600 px (Default is 582). Effect: the faintest far tail of very large glows is trimmed.
