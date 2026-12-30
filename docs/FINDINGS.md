@@ -1684,3 +1684,7 @@ Intent: close the gaps in OPT_REPORT section 1: tinted Soft Glow gate, cropped-p
 ## 2026-12-30 session 5: render results and a coordinate bug
 - thin-render 52647923836: 9 of 10 effect cases passed identity/change; saltydeepglow with default parameters gave no still within 150 s (preview rendering failed after 84 s, VK error, swiftshader).
 - Bug seen in the stills: Jaws, Ripple and Optics were centred on (140,140) for a layer centred on (100,100). The SM hook passed the layer rectangle in device coordinates; filter space starts at the layer rectangle's corner. Fixed in shared/cpp/effects.cpp (hook line updated in sm/hooks.json). The old checks ("something changed") could not catch it; render_tests.py now checks position, zero-strength and end-of-animation identity, and Kinetic overshoot (progress 150).
+
+## 2026-12-30 session 5: pipeline simulations
+- (a) no new release: thin-sync 52649375195 success in 12 s.
+- (c) first try 52660682693 (base sim-broken, one hook removed): merge job passed although the hook check failed, because `... | die` exited only a subshell. Fixed in tools/thin/merge_upstream.sh (cancelled that run). The build step would still have failed it, so nothing could have been published.
