@@ -1694,3 +1694,7 @@ Intent: close the gaps in OPT_REPORT section 1: tinted Soft Glow gate, cropped-p
 - Simulation (b) passed: 52730820913. Simulation (c) passed: 52661109352. Issues 1 and 2 were simulation issues, closed.
 - Final run 52741958348 published nothing: export test used an empty project; render test had an undefined name (REFERENCE); Soft Bloom and Cinematic Blue rendered corrupted while the 0.5 % change check accepted them. All three fixed; a new check rejects a Screen glow that darkens.
 - Probe 52759094095: Cinematic Blue at radius 80 with scatter 0.72 is correct; Soft Bloom with scatter 0 is blank. Cause taken to be filter layer size (not proven on a device). Decision: DeepGlowReach capped at 600 px (Default is 582). Effect: the faintest far tail of very large glows is trimmed.
+
+## 2026-12-30 PROMPT_15 (fix round 1): start
+- Access: both repos HTTP 200. Source = private main (equals wip-thin, 791f923e6). Workflows live in this public repo (thin-build/render/release/sync). Last release base-v6.1.1-sm.1. No reference-assets release.
+- Decision: BUILD_STATE section is fix_round_1_thin (a fix_round_1 key from an older round exists and is kept). Saved prompt copy has the token redacted (public repo).
