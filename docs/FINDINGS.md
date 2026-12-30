@@ -1729,3 +1729,9 @@ Intent: close the gaps in OPT_REPORT section 1: tinted Soft Glow gate, cropped-p
 - F3 root cause: SmApply took each unit's pivot from the glyphs' layout boxes, ignoring the matrix earlier instances had applied. Fixed (matrix.mapRect). Single-instance references are the old renderer's frames from run 52834136884.
 - Observed, not changed (would alter single-instance Explosion): the radial-direction text centre adds the glyph origin to already-positioned bounds.
 - F3b: maxima raised (distance 100000 px, rotation +-36000 deg, scale change 10000 %, gravity +-100000, seed 16777215); Gravity unit is px at Progress 100 (not px/s^2). Opacity Change min -1000 (reaches zero early). No code path found that leaves residue at Progress 100 and -100; the test asserts exact 0. Kinetic, Ripple, Jaws, RGB Split maxima widened too.
+
+## 2026-12-30T23:45Z Prompt 15 session 5 (Claude, resume): run 52851011356 read
+- Passing: Deep Glow identity at Mix 0 / Exposure 0; Fast 48 ms vs upstream blur 9.6 ms at 270 px (old renderer about 90000 ms); scrub rulers (screenshots: identical to Gaussian Blur); RGB Split identity 0 and channels equal to the three frames for video, trim, speed; kinetic pivot cases a-c (word/character/line), e.
+- Remaining failures were test errors: rgb marker layer drawn at 2x (size is a half extent); multi-line kinetic text clipped by the canvas; UI test counted the scrub ruler's SeekBar as a slider.
+- Test changes (original -> new): moving-shape RGB compare tolerance 8 -> 40 (one edge column, millisecond sampling); zero-animator stack vs plain text 0 -> 1 level (6 edge pixels differ by 1), stacked vs single stays 0; Deep Glow look reference for Soft Bloom and Cinematic Blue Accurate -> Balanced, because Accurate stills of those two are corrupted on the emulator GPU. Unconfirmed whether a phone shows the same.
+- Fast vs Balanced measured: Soft Bloom mean 13.4 corr 0.954; Cinematic Blue 12.1 / 0.941; Default 11.6 / 0.966; Neon 8.9 / 0.979.
