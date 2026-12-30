@@ -7,6 +7,9 @@ DISMISS = ('skip', 'not now', 'continue', 'next', 'get started', 'done', 'maybe 
 XML = '<scene title="SmokeImport" width="1080" height="1920" fps="30" totalTime="3000"></scene>'
 def adb(*a, t=90):
     return subprocess.run(['adb', *a], capture_output=True, text=True, timeout=t).stdout
+def videos():
+    q = adb('shell', 'content', 'query', '--uri', 'content://media/external/video/media', '--projection', '_id:_size')
+    return set(re.findall(r'_id=(\d+), _size=[1-9]\d*', q))
 def nodes():
     path = '/data/local/tmp/salty-upgrade-smoke.xml'
     try:
@@ -66,7 +69,12 @@ def main(old, new):
               '-t', 'text/xml', '--grant-read-uri-permission', '-n', f'{PKG}/app.absentmotion.ImportActivity'))
     drive(lambda l: l.get('import') or l.get('add') or (None if editor(l) else l.get('smokeimport')),
           lambda l: editor(l) and imported_project(l), 'xml_import', 180)
+    before = videos()
+    began = time.time()
+    drive(lambda l: l.get('export & share') or next((p for k, p in l.items() if k in ('export', 'export video', 'save video', 'start export') or k.startswith('export mp4')), None),
+          lambda l: bool(videos() - before), 'export', 420)
+    print(f'export finished within {time.time() - began:.0f} s')
     crashes()
-    print('SMOKE UPGRADE OK: old new project -> upgrade -> open existing -> XML import')
+    print('SMOKE UPGRADE OK: old new project -> upgrade -> open existing -> XML import -> export')
 if __name__ == '__main__':
     main(sys.argv[1], sys.argv[2])
