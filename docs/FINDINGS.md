@@ -1722,3 +1722,10 @@ Intent: close the gaps in OPT_REPORT section 1: tinted Soft Glow gate, cropped-p
 - F4 ROOT CAUSE (confirmed by reading): the engine keeps other video frames in a per-layer store that only the Kotlin host can fill, and that host code (fork model/SmHistory.kt and its VideoLibrary call) was never ported to the thin base, so video channels all showed the current frame.
 - F4 decision: native RGB split reusing that store and upstream's own trail decode path (5 changed lines in VideoLibrary.trail, helper sm/kotlin SmHistory.kt), not hidden duplicate layers. Split/trimmed clips clamp the time shift at each clip's own first and last frame. Old Timeslice settings are not migrated onto upstream Time Slice (different meaning); they stay in the file and the effect is skipped.
 - Note: the queue says one item at a time; F2-F4 code was written while F1's CI runs were in progress. Items are marked done only after their tests pass, in order.
+
+## 2026-12-30T22:03:25Z Prompt 15 session 4 (Claude, resume)
+- Run 52834132915 bench (old Fast): 270 px preview Fast 1064 ms, Balanced 3055, Accurate 203874, upstream blur 11.5, plain 3.0; prefilter prefix alone 454 ms. Time barely changed between 270 and 1080 px.
+- Decision: Fast/Balanced rebuilt on Skia's built-in Blur/Blend with two small colour filters (no runtime-shader image filters); Fast now uses the ordinary 8-bit layer. Probes fast_f16 and f16_layer_only added.
+- F3 root cause: SmApply took each unit's pivot from the glyphs' layout boxes, ignoring the matrix earlier instances had applied. Fixed (matrix.mapRect). Single-instance references are the old renderer's frames from run 52834136884.
+- Observed, not changed (would alter single-instance Explosion): the radial-direction text centre adds the glyph origin to already-positioned bounds.
+- F3b: maxima raised (distance 100000 px, rotation +-36000 deg, scale change 10000 %, gravity +-100000, seed 16777215); Gravity unit is px at Progress 100 (not px/s^2). Opacity Change min -1000 (reaches zero early). No code path found that leaves residue at Progress 100 and -100; the test asserts exact 0. Kinetic, Ripple, Jaws, RGB Split maxima widened too.
