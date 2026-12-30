@@ -2117,7 +2117,9 @@
     "decisions": [
       "Section named fix_round_1_thin because a section fix_round_1 from an earlier round already exists and must not be replaced."
     ],
-    "known_issues": [],
+    "known_issues": [
+      "Acceptance gate outstanding: the Android emulator F1 baseline must finish and be recorded before changing rendering or starting F2. No operator input is required by the runs in progress."
+    ],
     "deployment": {
       "urls": [],
       "release_tag": null,
@@ -2132,6 +2134,6 @@
       ]
     },
     "last_updated": "2026-12-30",
-    "last_session_note": "F1 baseline build and emulator benchmark dispatched; no feature changes or release."
+    "last_session_note": "Local profile/release C++ syntax and benchmark parser checks passed. Android build and baseline benchmark still running; F1 is in progress, F2–F5 pending."
   }
 }
