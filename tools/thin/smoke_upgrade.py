@@ -4,7 +4,10 @@ import re, subprocess, sys, time, xml.etree.ElementTree as ET
 PKG = 'com.motionsalt.saltymotion'
 ACT = f'{PKG}/app.absentmotion.MainActivity'
 DISMISS = ('skip', 'not now', 'continue', 'next', 'get started', 'done', 'maybe later', 'close', 'ok', 'got it', 'no thanks')
-XML = '<scene title="SmokeImport" width="1080" height="1920" fps="30" totalTime="3000"></scene>'
+XML = ('<scene title="SmokeImport" width="1080" height="1920" fps="30" totalTime="1000">'
+       '<shape id="1" startTime="0" endTime="1000" s=".rect" fillType="color">'
+       '<transform><location value="540,960,0"/></transform><property name="size" type="vec2" value="300,300"/>'
+       '<fillColor value="#FFFF0000"/></shape></scene>')
 def adb(*a, t=90):
     return subprocess.run(['adb', *a], capture_output=True, text=True, timeout=t).stdout
 def videos():
