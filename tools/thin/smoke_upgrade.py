@@ -71,7 +71,7 @@ def main(old, new):
           lambda l: editor(l) and imported_project(l), 'xml_import', 180)
     before = videos()
     began = time.time()
-    drive(lambda l: l.get('export & share') or next((p for k, p in l.items() if k in ('export', 'export video', 'save video', 'start export') or k.startswith('export mp4')), None),
+    drive(lambda l: l.get('allow') or l.get('export & share') or next((p for k, p in l.items() if k in ('export', 'export video', 'save video', 'start export') or k.startswith('export mp4')), None),
           lambda l: bool(videos() - before), 'export', 420)
     print(f'export finished within {time.time() - began:.0f} s')
     crashes()
