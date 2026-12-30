@@ -8,14 +8,15 @@ on:
       tests: {description: Space separated scripts in sm-tests/render, required: true, default: render_tests.py}
 permissions: {contents: read}
 env:
-  ANDROID_HOME: /opt/android-sdk
-  ANDROID_NDK: /opt/android-sdk/ndk/30.0.16248370
   SOURCE_REPO: ${{ secrets.SOURCE_REPO }}
 jobs:
   build:
     runs-on: ubuntu-24.04
     container: debian:trixie
     timeout-minutes: 90
+    env:
+      ANDROID_HOME: /opt/android-sdk
+      ANDROID_NDK: /opt/android-sdk/ndk/30.0.16248370
     steps:
       - uses: actions/checkout@v4
       - run: tools/thin/setup.sh
