@@ -9,6 +9,7 @@ on:
     inputs:
       run: {description: thin-build run id, required: true}
       ref: {description: Private source ref holding sm-tests, required: true, default: wip-thin}
+      deep_glow_baseline: {description: Run only the instrumented Deep Glow baseline, type: boolean, default: false}
 permissions: {contents: read, actions: read}
 jobs:
   render:
@@ -22,11 +23,25 @@ jobs:
       - name: Check out source
         env: {SOURCE_DEPLOY_KEY: '${{ secrets.SOURCE_DEPLOY_KEY }}', SRC_REF: '${{ inputs.ref }}', GH_TOKEN: '${{ github.token }}'}
         run: tools/thin/fetch_source.sh
+      - name: Wait for the baseline APK
+        if: inputs.deep_glow_baseline
+        timeout-minutes: 38
+        env: {GH_TOKEN: '${{ github.token }}', BUILD_RUN: '${{ inputs.run }}'}
+        run: |
+          [[ "$BUILD_RUN" =~ ^[0-9]+$ ]]
+          gh run watch "$BUILD_RUN" --repo "$GITHUB_REPOSITORY" --interval 30 --exit-status
       - uses: actions/download-artifact@v4
         with: {name: debug-apk, path: debug, run-id: '${{ inputs.run }}', github-token: '${{ github.token }}'}
       - run: pip install -q numpy pillow
       - run: tools/ci/boot_emulator.sh
+      - name: Measure Deep Glow baseline
+        if: inputs.deep_glow_baseline
+        timeout-minutes: 39
+        run: |
+          adb install -t debug/debug-x86_64.apk
+          python3 -u "$RUNNER_TEMP/src/sm-tests/render/deep_glow_bench.py" out
       - name: Render
+        if: ${{ !inputs.deep_glow_baseline }}
         timeout-minutes: 80
         run: |
           set -o pipefail
