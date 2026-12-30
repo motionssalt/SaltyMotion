@@ -2081,8 +2081,8 @@
       {
         "id": "F1",
         "title": "SM Deep Glow speed",
-        "status": "pending",
-        "notes": ""
+        "status": "in_progress",
+        "notes": "Profiling the 791f923e6 baseline before changing the effect."
       },
       {
         "id": "F2",
@@ -2131,6 +2131,6 @@
       ]
     },
     "last_updated": "2026-12-30",
-    "last_session_note": "Started PROMPT_15."
+    "last_session_note": "Resumed Prompt 15. Both repositories and workflow reads returned HTTP 200. The reference-assets release returned HTTP 404."
   }
 }

@@ -1698,3 +1698,8 @@ Intent: close the gaps in OPT_REPORT section 1: tinted Soft Glow gate, cropped-p
 ## 2026-12-30 PROMPT_15 (fix round 1): start
 - Access: both repos HTTP 200. Source = private main (equals wip-thin, 791f923e6). Workflows live in this public repo (thin-build/render/release/sync). Last release base-v6.1.1-sm.1. No reference-assets release.
 - Decision: BUILD_STATE section is fix_round_1_thin (a fix_round_1 key from an older round exists and is kept). Saved prompt copy has the token redacted (public repo).
+
+## 2026-12-30 — Prompt 15 F1 profiling intent
+- Retained the existing fix_round_1_thin queue and redacted prompt archive. Both repositories and Actions metadata are readable (HTTP 200); reference-assets returned HTTP 404. No host front-end work is needed.
+- The named BUILD_PROMPT.md is absent in both checkouts. Use the checked-in thin workflows, BUILD.md, SYNC.md and FIX_PLAYBOOK.md as the source for the current build arrangement.
+- Before changing rendering, benchmark the existing F16 filter graph at quarter and full output sizes, compare it with a plain layer and upstream Gaussian Blur, and separate CPU graph construction from native still time. Shader compilation is statically cached in the source; runtime timing is still pending.
