@@ -1,0 +1,99 @@
+# Fast verification loop: debug x86_64 APK only (cached Skia), SM unit tests, then emulator scripts. Publishes nothing.
+name: thin-dev
+run-name: thin-dev ${{ inputs.ref }} ${{ inputs.tests }}
+on:
+  workflow_dispatch:
+    inputs:
+      ref: {description: Private source ref, required: true}
+      tests: {description: Space separated scripts in sm-tests/render, required: true, default: render_tests.py}
+permissions: {contents: read}
+env:
+  ANDROID_HOME: /opt/android-sdk
+  ANDROID_NDK: /opt/android-sdk/ndk/30.0.16248370
+  SOURCE_REPO: ${{ secrets.SOURCE_REPO }}
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    container: debian:trixie
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: tools/thin/setup.sh
+        shell: bash
+      - name: Check out source
+        shell: bash
+        env: {SOURCE_DEPLOY_KEY: '${{ secrets.SOURCE_DEPLOY_KEY }}', SRC_REF: '${{ inputs.ref }}', GH_TOKEN: '${{ github.token }}'}
+        run: tools/thin/fetch_source.sh
+      - name: Skia key
+        id: key
+        shell: bash
+        run: cd "$RUNNER_TEMP/src" && echo "hash=$(cat tools/build_skia.sh tools/build_gn.sh tools/skia-args.gn tools/skia_sync.py tools/skia-patches/* | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        id: cache
+        with:
+          path: ${{ runner.temp }}/skia.tar
+          key: thin-skia-x64-${{ steps.key.outputs.hash }}
+      - name: Build Skia
+        if: steps.cache.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/src"
+          tools/build_skia.sh x64 > "$RUNNER_TEMP/skia.log" 2>&1 || { tail -50 "$RUNNER_TEMP/skia.log"; exit 1; }
+          cd third_party/skia && tar --exclude=.git --exclude="out/android-x64/obj" -cf "$RUNNER_TEMP/skia.tar" .
+      - name: Build debug APK and run unit tests
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/src"
+          mkdir -p third_party/skia && tar -xf "$RUNNER_TEMP/skia.tar" -C third_party/skia
+          echo "org.gradle.java.home=$(dirname $(dirname $(readlink -f $(which javac))))" >> gradle.properties
+          mkdir -p "$RUNNER_TEMP/debug"; fail=0
+          g(){ ./gradlew --no-daemon --console=plain --continue "$@" >> "$RUNNER_TEMP/gradle.log" 2>&1; }
+          g :app:assembleFossDebug -PamAbi=x86_64 && cp android/build/outputs/apk/foss/debug/*.apk "$RUNNER_TEMP/debug/debug-x86_64.apk" || fail=1
+          g :app:testFossDebugUnitTest --tests 'app.absentmotion.sm.*' || fail=1
+          python3 tools/sm/check_hooks.py || fail=1
+          [ $fail = 0 ] || { grep -E "^e: |error:|FAILED|Test.*FAIL" "$RUNNER_TEMP/gradle.log" | head -40 > "$RUNNER_TEMP/errors.txt"; exit 1; }
+      - uses: actions/upload-artifact@v4
+        with: {name: debug-apk, path: '${{ runner.temp }}/debug', retention-days: 5}
+      - name: Keep the build log privately
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env: {PRIVATE_LOG_KEY: '${{ secrets.PRIVATE_LOG_KEY }}', PRIVATE_BRANCH: ci-logs, GH_TOKEN: '${{ github.token }}'}
+        run: |
+          gh api meta --jq '.ssh_keys[] | "github.com " + .' > "$RUNNER_TEMP/known_hosts"
+          tools/ci/push_private.sh "ci-logs/dev-$GITHUB_RUN_ID.log" "$RUNNER_TEMP/gradle.log"
+  emulator:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Check out source
+        env: {SOURCE_DEPLOY_KEY: '${{ secrets.SOURCE_DEPLOY_KEY }}', SRC_REF: '${{ inputs.ref }}', GH_TOKEN: '${{ github.token }}'}
+        run: tools/thin/fetch_source.sh
+      - uses: actions/download-artifact@v4
+        with: {name: debug-apk, path: debug}
+      - run: pip install -q numpy pillow
+      - run: tools/ci/boot_emulator.sh
+      - name: Run tests
+        timeout-minutes: 75
+        env: {TESTS: '${{ inputs.tests }}'}
+        run: |
+          mkdir -p out; adb install -t debug/debug-x86_64.apk; rc=0
+          for t in $TESTS; do
+            [[ "$t" =~ ^[a-z_]+\.py$ ]]
+            timeout 3000 python3 -u "$RUNNER_TEMP/src/sm-tests/render/$t" out 2>&1 | tee -a out/render.log || rc=1
+            [ ${PIPESTATUS[0]} = 0 ] || rc=1
+          done
+          exit $rc
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: renders, path: out}
+      - name: Keep the renders privately
+        if: always()
+        continue-on-error: true
+        env: {PRIVATE_LOG_KEY: '${{ secrets.PRIVATE_LOG_KEY }}', PRIVATE_BRANCH: ci-logs}
+        run: |
+          out=(); for f in out/*.png out/*.log out/*.json out/*.txt out/*.logcat out/*.xml; do [ -f "$f" ] && out+=("render/$GITHUB_RUN_ID/$(basename "$f")" "$f"); done
+          [ ${#out[@]} -eq 0 ] || tools/ci/push_private.sh "${out[@]}"
