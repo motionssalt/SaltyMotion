@@ -1677,3 +1677,6 @@ Intent: close the gaps in OPT_REPORT section 1: tinted Soft Glow gate, cropped-p
 - thin-build runs 52602122957, 52614569970, 52616404554 failed: `trails.h` not found from sm/cpp/history_picture.h. It is upstream's shared/cpp/trails.h; shared/cpp was not on the include path. Fixed in sm/cpp/sm.cmake (wip-thin). New run 52626079533.
 - Q12b written: docs/effect-guide/ (guide, abmfx_build.py, 3 examples) plus sm-tests/render/pack_test.py, run by thin-render. Not yet verified on an emulator. Motion Tile behaviour of packs is read from effects.cpp, not measured.
 - Optics: shader direction was already right; CPU reference in sm_math.h was still reversed. Fixed.
+
+## 2026-12-30 thin_variant: session 5 (Claude, resume)
+- thin-build 52626079533 succeeded. thin-render 52635158128: every case "no answer" because the app could not read adb-pushed XML (EACCES, seen in logcat; fixed in c9226dd4f). thin-render 52641534627 ran 34 min and kept no log. thin-render now tees render.log to private ci-logs and has a 30 min step limit.
