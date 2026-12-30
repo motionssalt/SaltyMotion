@@ -2082,7 +2082,7 @@
         "id": "F1",
         "title": "SM Deep Glow speed",
         "status": "in_progress",
-        "notes": "Profiling the 791f923e6 baseline before changing the effect."
+        "notes": "Native debug probes pushed to private fix-round-1-thin-f1 (9ac5af67e); runner at 4cbcfb378. Build 52815490456 and dependent emulator benchmark 52815616711 dispatched; baseline numbers not yet verified."
       },
       {
         "id": "F2",
@@ -2111,7 +2111,8 @@
     ],
     "completed": [],
     "next_steps": [
-      "F1: measure Deep Glow stages"
+      "Collect and record emulator baseline before changing Deep Glow rendering.",
+      "Repeat baseline with isolated allocation/readback timing if the stage-prefix results cannot identify the cause."
     ],
     "decisions": [
       "Section named fix_round_1_thin because a section fix_round_1 from an earlier round already exists and must not be replaced."
@@ -2131,6 +2132,6 @@
       ]
     },
     "last_updated": "2026-12-30",
-    "last_session_note": "Resumed Prompt 15. Both repositories and workflow reads returned HTTP 200. The reference-assets release returned HTTP 404."
+    "last_session_note": "F1 baseline build and emulator benchmark dispatched; no feature changes or release."
   }
 }
