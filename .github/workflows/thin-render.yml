@@ -13,7 +13,7 @@ permissions: {contents: read, actions: read}
 jobs:
   render:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 100
     env:
       SOURCE_REPO: ${{ secrets.SOURCE_REPO }}
     steps:
@@ -27,12 +27,12 @@ jobs:
       - run: pip install -q numpy pillow
       - run: tools/ci/boot_emulator.sh
       - name: Render
-        timeout-minutes: 30
+        timeout-minutes: 80
         run: |
           set -o pipefail
           mkdir -p out
           adb install -t debug/debug-x86_64.apk
-          { python3 -u "$RUNNER_TEMP/src/sm-tests/render/render_tests.py" out; a=$?; python3 -u "$RUNNER_TEMP/src/sm-tests/render/pack_test.py" out; b=$?; [ $a = 0 ] && [ $b = 0 ]; } 2>&1 | tee out/render.log
+          { a=0; b=0; python3 -u "$RUNNER_TEMP/src/sm-tests/render/render_tests.py" out || a=$?; python3 -u "$RUNNER_TEMP/src/sm-tests/render/pack_test.py" out || b=$?; [ $a = 0 ] && [ $b = 0 ]; } 2>&1 | tee out/render.log
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: renders, path: out}

@@ -1680,3 +1680,7 @@ Intent: close the gaps in OPT_REPORT section 1: tinted Soft Glow gate, cropped-p
 
 ## 2026-12-30 thin_variant: session 5 (Claude, resume)
 - thin-build 52626079533 succeeded. thin-render 52635158128: every case "no answer" because the app could not read adb-pushed XML (EACCES, seen in logcat; fixed in c9226dd4f). thin-render 52641534627 ran 34 min and kept no log. thin-render now tees render.log to private ci-logs and has a 30 min step limit.
+
+## 2026-12-30 session 5: render results and a coordinate bug
+- thin-render 52647923836: 9 of 10 effect cases passed identity/change; saltydeepglow with default parameters gave no still within 150 s (preview rendering failed after 84 s, VK error, swiftshader).
+- Bug seen in the stills: Jaws, Ripple and Optics were centred on (140,140) for a layer centred on (100,100). The SM hook passed the layer rectangle in device coordinates; filter space starts at the layer rectangle's corner. Fixed in shared/cpp/effects.cpp (hook line updated in sm/hooks.json). The old checks ("something changed") could not catch it; render_tests.py now checks position, zero-strength and end-of-animation identity, and Kinetic overshoot (progress 150).
