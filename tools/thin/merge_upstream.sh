@@ -18,19 +18,20 @@ if git merge-base --is-ancestor origin/upstream "$NEW_TAG"; then git push -q ori
 git checkout -q -B "sync/$NEW_TAG" "origin/$BASE_REF" || die "checkout of base ref" </dev/null
 if ! git merge -q --no-edit -m "sync: merge AbsentMotion $NEW_TAG [skip ci]" "$NEW_TAG" >/dev/null 2>&1; then
   files=$(git diff --name-only --diff-filter=U)
-  { echo "Conflicting files:"; for f in $files; do echo "- \`$f\`"; done; echo
+  { die "merge conflict"; } < <(
+    echo "Conflicting files:"; for f in $files; do echo "- \`$f\`"; done; echo
     echo "Matching entries in docs/PATCHES.md:"
     for f in $files; do python3 - "$f" <<'PY'
 import json, sys
 for h in json.load(open("sm/hooks.json")) if not open("sm/hooks.json").read().startswith("<<<") else []:
     if h["file"] == sys.argv[1]: print(f"- {h['file']} near `{h['near']}`")
 PY
-    done; } | die "merge conflict"
+    done)
 fi
 echo "$NEW_TAG" > docs/UPSTREAM_VERSION
 if ! python3 tools/sm/check_hooks.py > "$RUNNER_TEMP/hooks.txt" 2>&1; then
   # Name the upstream file and anchor only; never print private source in a public issue.
-  sed -nE "s/^missing hook in ([^ ]+) near '(.*)': .*/- \`\1\` near \`\2\` (see docs\/PATCHES.md)/p; /^invalid/p" "$RUNNER_TEMP/hooks.txt" | die "hook check"
+  die "hook check" < <(sed -nE "s/^missing hook in ([^ ]+) near '(.*)': .*/- \`\1\` near \`\2\` (see docs\/PATCHES.md)/p; /^invalid/p" "$RUNNER_TEMP/hooks.txt")
 fi
 tools/sm/export_patches.sh
 git add -A; git diff --cached --quiet || git commit -qm "sync: $NEW_TAG version and patches [skip ci]"
