@@ -19,6 +19,7 @@ jobs:
     permissions: {contents: read, issues: read}
     outputs:
       tag: ${{ steps.c.outputs.tag }}
+      version: ${{ steps.c.outputs.version }}
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
@@ -35,6 +36,7 @@ jobs:
           if [ -z "$NEW" ] && gh issue list --repo "$GITHUB_REPOSITORY" --state open --json title --jq '.[].title' | grep -qx "Upstream $new update failed"; then
             echo "Already reported."; exit 0; fi
           echo "tag=$new" >> "$GITHUB_OUTPUT"
+          echo "version=${new#v}" >> "$GITHUB_OUTPUT"
   merge:
     needs: check
     if: needs.check.outputs.tag != ''
@@ -54,7 +56,7 @@ jobs:
     uses: ./.github/workflows/thin-release.yml
     with:
       ref: sync/${{ needs.check.outputs.tag }}
-      version_name: ${{ needs.check.outputs.tag }}-sm.${{ github.run_number }}
+      version_name: ${{ needs.check.outputs.version }}-sm.${{ github.run_number }}
       tag: sm-${{ needs.check.outputs.tag }}-1.${{ github.run_number }}
       publish: ${{ !inputs.dry_run }}
     secrets: inherit
