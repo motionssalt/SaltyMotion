@@ -14,7 +14,7 @@ permissions: {contents: read, actions: read}
 jobs:
   render:
     runs-on: ubuntu-24.04
-    timeout-minutes: 100
+    timeout-minutes: 150
     env:
       SOURCE_REPO: ${{ secrets.SOURCE_REPO }}
     steps:
@@ -42,12 +42,13 @@ jobs:
           python3 -u "$RUNNER_TEMP/src/sm-tests/render/deep_glow_bench.py" out
       - name: Render
         if: ${{ !inputs.deep_glow_baseline }}
-        timeout-minutes: 80
+        timeout-minutes: 130
         run: |
           set -o pipefail
           mkdir -p out
           adb install -t debug/debug-x86_64.apk
-          { a=0; b=0; python3 -u "$RUNNER_TEMP/src/sm-tests/render/render_tests.py" out || a=$?; python3 -u "$RUNNER_TEMP/src/sm-tests/render/pack_test.py" out || b=$?; [ $a = 0 ] && [ $b = 0 ]; } 2>&1 | tee out/render.log
+          { rc=0; for t in render_tests pack_test deep_glow_look kinetic_test rgb_test ui_test deep_glow_bench; do
+              python3 -u "$RUNNER_TEMP/src/sm-tests/render/$t.py" out || { echo "SUITE FAILED: $t"; rc=1; }; done; [ $rc = 0 ]; } 2>&1 | tee out/render.log
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: renders, path: out}
