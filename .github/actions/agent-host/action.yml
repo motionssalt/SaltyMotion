@@ -1,0 +1,44 @@
+name: agent-host
+description: Private source in $RUNNER_TEMP/src and the sm-agent headless host in $RUNNER_TEMP/host.
+inputs:
+  ref: {description: Private source ref, required: true}
+  source-repo: {required: true}
+  source-key: {required: true}
+  host: {description: Build the headless host, default: 'true'}
+runs:
+  using: composite
+  steps:
+    - name: Check out private source
+      shell: bash
+      env: {SOURCE_REPO: '${{ inputs.source-repo }}', SOURCE_DEPLOY_KEY: '${{ inputs.source-key }}', SRC_REF: '${{ inputs.ref }}', GH_TOKEN: '${{ github.token }}'}
+      run: tools/thin/fetch_source.sh
+    - name: Packages
+      shell: bash
+      run: |
+        sudo apt-get update -qq >/dev/null
+        sudo apt-get install -y -qq nasm ninja-build clang libfontconfig-dev ffmpeg >/dev/null
+    - uses: actions/setup-java@v4
+      if: inputs.host == 'true'
+      with: {distribution: temurin, java-version: '21'}
+    - name: Cache keys
+      id: keys
+      shell: bash
+      run: |
+        src="$RUNNER_TEMP/src"
+        echo "skia=$(sed -n 's/^COMMIT=//p' $src/tools/build_skia.sh)-$(cat $src/linux/skia-args.gn | sha256sum | cut -c1-12)" >> "$GITHUB_OUTPUT"
+        echo "ffamp=$(cat $src/third_party/FFamp/third_party/build_linux.sh | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
+        echo "host=$(cd $src && find shared pc sm linux agent/host android/src/foss/assets third_party/FFamp/src -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -c1-24)" >> "$GITHUB_OUTPUT"
+    - uses: actions/cache@v4
+      if: inputs.host == 'true'
+      id: host
+      with: {path: '${{ runner.temp }}/host', key: 'agent-host-${{ steps.keys.outputs.host }}'}
+    - uses: actions/cache@v4
+      if: inputs.host == 'true' && steps.host.outputs.cache-hit != 'true'
+      with: {path: ~/skia-cache, key: 'agent-skia-${{ steps.keys.outputs.skia }}'}
+    - uses: actions/cache@v4
+      if: inputs.host == 'true' && steps.host.outputs.cache-hit != 'true'
+      with: {path: ~/ffamp-deps, key: 'agent-ffamp-${{ steps.keys.outputs.ffamp }}'}
+    - name: Build host
+      if: inputs.host == 'true' && steps.host.outputs.cache-hit != 'true'
+      shell: bash
+      run: tools/agent/build_host.sh

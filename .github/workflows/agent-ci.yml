@@ -1,0 +1,36 @@
+# Full test of the sm-agent tool, library and headless host against a private source ref.
+name: agent-ci
+run-name: agent-ci ${{ inputs.ref }}
+on:
+  workflow_dispatch:
+    inputs:
+      ref: {description: Private source ref, default: main}
+permissions: {contents: read}
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: ./.github/actions/agent-host
+        with: {ref: '${{ inputs.ref }}', source-repo: '${{ secrets.SOURCE_REPO }}', source-key: '${{ secrets.SOURCE_DEPLOY_KEY }}'}
+      - name: Test
+        run: |
+          mkdir -p "$RUNNER_TEMP/agent-logs"; cd "$RUNNER_TEMP/src"
+          export SMAGENT_HOST="$RUNNER_TEMP/host" SMAGENT_CI_OUT="$RUNNER_TEMP/agent-logs"
+          if [ -f agent/tests/ci.sh ]; then
+            bash agent/tests/ci.sh > "$SMAGENT_CI_OUT/test.log" 2>&1 && rc=0 || rc=$?
+          else
+            echo 'catalog' > "$SMAGENT_CI_OUT/test.log"
+            java -cp "$SMAGENT_HOST/lib/*" -Dam.assets="$SMAGENT_HOST/assets" -Dam.native="$SMAGENT_HOST/libamdesktop.so" -Dam.data="$RUNNER_TEMP/data" app.absentmotion.agenthost.MainKt catalog >> "$SMAGENT_CI_OUT/test.log" 2>&1 && rc=0 || rc=$?
+          fi
+          grep -E '^(OK|FAIL|SUMMARY)' "$SMAGENT_CI_OUT/test.log" | cut -c1-160 || true
+          echo "exit $rc"; exit $rc
+      - name: Keep logs privately
+        if: always()
+        continue-on-error: true
+        env: {PRIVATE_LOG_KEY: '${{ secrets.PRIVATE_LOG_KEY }}', SOURCE_REPO: '${{ secrets.SOURCE_REPO }}', PRIVATE_BRANCH: ci-logs}
+        run: |
+          out=(); for f in "$RUNNER_TEMP"/agent-logs/*; do [ -f "$f" ] && out+=("agent/$GITHUB_RUN_ID/$(basename "$f")" "$f"); done
+          [ ${#out[@]} -eq 0 ] || tools/ci/push_private.sh "${out[@]}"
