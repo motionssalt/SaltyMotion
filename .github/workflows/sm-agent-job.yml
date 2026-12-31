@@ -1,0 +1,53 @@
+# Runs one editing job (jobs/<id>/ in the private repo) with sm-agent and renders it. Outputs stay private,
+# on the private branch jobs-out. Creates no releases or tags and runs only this project's scripts.
+name: sm-agent-job
+run-name: sm-agent-job ${{ inputs.job }}
+on:
+  workflow_dispatch:
+    inputs:
+      job: {description: Job folder, e.g. jobs/example, required: true}
+      plan: {description: Plan file inside the job folder, default: plan.json}
+      ref: {description: Private source ref holding the job, default: main}
+      resolution: {description: Render short side (blank = project size), default: ''}
+permissions: {contents: read}
+jobs:
+  edit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: ./.github/actions/agent-host
+        with: {ref: '${{ inputs.ref }}', source-repo: '${{ secrets.SOURCE_REPO }}', source-key: '${{ secrets.SOURCE_DEPLOY_KEY }}'}
+      - name: Run job
+        env: {JOB: '${{ inputs.job }}', PLAN: '${{ inputs.plan }}', RES: '${{ inputs.resolution }}'}
+        run: |
+          [[ "$JOB" =~ ^jobs/[A-Za-z0-9_-][A-Za-z0-9._-]*$ && "$PLAN" =~ ^[A-Za-z0-9_-][A-Za-z0-9._-]*$ && "$RES" =~ ^[0-9]*$ ]] || { echo "FAIL bad job, plan or resolution"; exit 1; }
+          mkdir -p "$RUNNER_TEMP/out"; out="$RUNNER_TEMP/out"; cd "$RUNNER_TEMP/src"
+          export SMAGENT_HOST="$RUNNER_TEMP/host" SMAGENT_LIBRARY="$PWD/agent-library"
+          tool="$PWD/agent/sm-agent"
+          {
+            cd "$JOB"
+            [ ! -f prepare.sh ] || bash prepare.sh
+            "$tool" run "$PLAN" --log "$out/log.json" --json
+            final=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["output"])' "$PLAN")
+            "$tool" validate "$final" --json
+            cp "$final" "$out/final.ampkg"
+            start=$SECONDS
+            "$tool" render "$final" --out "$out/render.mp4" ${RES:+--resolution "$RES"} --json
+            echo "render_seconds $((SECONDS - start))"
+          } > "$out/job.log" 2>&1 && rc=0 || rc=$?
+          grep -E '^render_seconds' "$out/job.log" || true
+          [ $rc = 0 ] && echo "OK job" || echo "FAIL job (log is on the private jobs-out branch)"
+          exit $rc
+      - name: Store outputs privately
+        if: always()
+        env: {PRIVATE_LOG_KEY: '${{ secrets.PRIVATE_LOG_KEY }}', SOURCE_REPO: '${{ secrets.SOURCE_REPO }}', PRIVATE_BRANCH: jobs-out, JOB: '${{ inputs.job }}'}
+        run: |
+          id=$(basename "$JOB"); args=()
+          for f in "$RUNNER_TEMP"/out/*; do
+            [ -f "$f" ] || continue
+            if [ "$(stat -c %s "$f")" -ge 99000000 ]; then echo "FAIL $(basename "$f") is over GitHub's 100 MB file limit; lower the resolution"; continue; fi
+            args+=("jobs/$id/$GITHUB_RUN_ID/$(basename "$f")" "$f")
+          done
+          [ ${#args[@]} -eq 0 ] || tools/ci/push_private.sh "${args[@]}"
