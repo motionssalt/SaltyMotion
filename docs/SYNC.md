@@ -1,5 +1,5 @@
 # Automatic upstream sync
-`thin-sync` runs daily (05:23 UTC). Job `check` compares the latest AbsentMotion release with `docs/UPSTREAM_VERSION`; if equal it ends at once. Otherwise: merge the tag into private `main` on `sync/<tag>`, check hooks, build, render tests, upgrade smoke, publish a new pre-release, fast-forward `main`. Any failure publishes nothing, leaves `main` alone and opens the issue `Upstream <tag> update failed`.
+`thin-sync` runs daily (05:23 UTC). Job `check` compares the latest AbsentMotion release with `docs/UPSTREAM_VERSION`; if equal it ends at once. Otherwise: merge the tag into private `main` on `sync/<tag>`, check hooks and the agent control inventory, run `agent-ci` (tool, library, package round-trip on the merged source), build, render tests, upgrade smoke, publish a new pre-release, fast-forward `main`. Any failure publishes nothing, leaves `main` alone and opens the issue `Upstream <tag> update failed`.
 
 - Pause: Actions > thin-sync > Disable workflow (or `gh workflow disable thin-sync`).
 - Force or retry: run `thin-sync` with `new_tag` set. `dry_run` verifies without publishing.

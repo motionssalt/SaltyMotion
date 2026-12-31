@@ -33,6 +33,16 @@ if ! python3 tools/sm/check_hooks.py > "$RUNNER_TEMP/hooks.txt" 2>&1; then
   # Name the upstream file and anchor only; never print private source in a public issue.
   die "hook check" < <(sed -nE "s/^missing hook in ([^ ]+) near '(.*)': .*/- \`\1\` near \`\2\` (see docs\/PATCHES.md)/p; /^invalid/p" "$RUNNER_TEMP/hooks.txt")
 fi
+# sm-agent guard: a control used by a verb, preset or style must still exist; then keep the inventory current.
+if [ -f agent/tools/gen_inventory.py ]; then
+  inv="$RUNNER_TEMP/inventory"
+  python3 agent/tools/gen_inventory.py . "$inv" > "$RUNNER_TEMP/inventory.txt" 2>&1 || die "agent inventory generation (source layout changed)" </dev/null
+  if ! python3 agent/tools/check_inventory.py agent/inventory "$inv" agent-library >> "$RUNNER_TEMP/inventory.txt" 2>&1; then
+    # control ids are upstream names; who uses them is private and stays out of the public issue
+    die "agent inventory: a used control was removed or changed" < <(sed -n 's/^FAIL: \(.*\); used by .*/- \1/p' "$RUNNER_TEMP/inventory.txt")
+  fi
+  cp "$inv"/*.json agent/inventory/
+fi
 tools/sm/export_patches.sh
 git add -A; git diff --cached --quiet || git commit -qm "sync: $NEW_TAG version and patches [skip ci]"
 git push -q -f origin "sync/$NEW_TAG" 2>/dev/null || die "push of sync branch" </dev/null

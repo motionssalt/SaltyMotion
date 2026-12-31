@@ -50,8 +50,14 @@ jobs:
       - if: failure()
         uses: actions/upload-artifact@v4
         with: {name: merge-report, path: '${{ runner.temp }}/report.md'}
-  release:
+  agent:
     needs: [check, merge]
+    uses: ./.github/workflows/agent-ci.yml
+    with:
+      ref: sync/${{ needs.check.outputs.tag }}
+    secrets: inherit
+  release:
+    needs: [check, merge, agent]
     permissions: {contents: write, actions: read}
     uses: ./.github/workflows/thin-release.yml
     with:
@@ -76,7 +82,7 @@ jobs:
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qam "sync: upstream $NEW_TAG [skip ci]"
           git push -q
   report:
-    needs: [check, merge, release, finalize]
+    needs: [check, merge, agent, release, finalize]
     if: ${{ failure() && needs.check.outputs.tag != '' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5

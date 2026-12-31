@@ -6,3 +6,13 @@ Hand an agent: "Follow docs/FIX_PLAYBOOK.md in motionssalt/SaltyMotion for the o
 4. `python3 tools/sm/check_hooks.py`; if a hook line legitimately changed, update `sm/hooks.json` and PATCHES.md.
 5. Push the branch, run `thin-release` with `publish=false`. Never loosen a test or replace a reference frame without recording old value, new value, evidence and reason in docs/FINDINGS.md.
 6. When green: run `thin-release` with `publish=true` and a new tag, fast-forward private `main`, set `docs/UPSTREAM_VERSION` in both repos, close the issue. Never delete or overwrite releases.
+
+## When the agent tool breaks after an upstream update
+Failing step is in job `agent` or "agent inventory" of the merge. Logs: private branch `ci-logs`, `agent/<run id>/`.
+- Inventory check: a control used by a verb, preset or style vanished or changed type. Find its new name upstream, update the verb
+  (through the verb gate), or add a new preset next to the old one; never delete Victor's presets silently. Then commit the new
+  `agent/inventory/` (run `python3 agent/tools/gen_inventory.py . agent/inventory`).
+- Host overlay "anchor found 0 times": re-apply that edit in `agent/host/overlay.py` by meaning (desktop build only, not the app).
+- Host build error: compare upstream `linux/build.sh` and `pc/`; `agent/host/build.sh` wraps them.
+- Round-trip or preset render test: the package format or renderer changed; see `agent/tests/test_host.py`. Do not loosen
+  tolerances without recording old value, new value, evidence and reason in FINDINGS.

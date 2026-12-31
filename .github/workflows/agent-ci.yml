@@ -2,6 +2,9 @@
 name: agent-ci
 run-name: agent-ci ${{ inputs.ref }}
 on:
+  workflow_call:
+    inputs:
+      ref: {description: Private source ref, type: string, required: true}
   workflow_dispatch:
     inputs:
       ref: {description: Private source ref, default: main}
