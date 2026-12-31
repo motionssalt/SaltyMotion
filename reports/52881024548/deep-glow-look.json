@@ -1,0 +1,32 @@
+{
+ "Default/balanced": {
+  "mean_diff": 5.29,
+  "correlation": 0.992,
+  "light": 1.07
+ },
+ "Default/fast": {
+  "mean_diff": 11.22,
+  "correlation": 0.97,
+  "light": 1.04
+ },
+ "Soft Bloom/fast": {
+  "mean_diff": 13.36,
+  "correlation": 0.954,
+  "light": 1.03
+ },
+ "Cinematic Blue/fast": {
+  "mean_diff": 11.37,
+  "correlation": 0.97,
+  "light": 1.01
+ },
+ "Neon/balanced": {
+  "mean_diff": 7.5,
+  "correlation": 0.99,
+  "light": 1.07
+ },
+ "Neon/fast": {
+  "mean_diff": 12.09,
+  "correlation": 0.973,
+  "light": 1.06
+ }
+}
