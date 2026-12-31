@@ -28,7 +28,10 @@ jobs:
           tool="$PWD/agent/sm-agent"
           {
             cd "$JOB"
-            [ ! -f prepare.sh ] || bash prepare.sh
+            # no job-supplied scripts are ever executed; "synthetic": true asks for the project's own test inputs
+            if python3 -c 'import json,sys;sys.exit(0 if json.load(open("job.json")).get("synthetic") else 1)'; then
+              bash "$RUNNER_TEMP/src/agent/examples/amv/make_inputs.sh" inputs
+            fi
             "$tool" run "$PLAN" --log "$out/log.json" --json
             final=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["output"])' "$PLAN")
             "$tool" validate "$final" --json
