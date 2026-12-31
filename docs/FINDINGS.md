@@ -1752,3 +1752,10 @@ Intent: close the gaps in OPT_REPORT section 1: tinted Soft Glow gate, cropped-p
 - Minimal-touch verification: `patches/0001-hooks.patch` on `main` (before fix round 1) = 9 files, `+37 / -7`, 35 hooks. On `fix-round-1` / merged `main` = 10 files, `+49 / -13` (note: `docs/PATCHES.md` header states `-14`; actual patch diff line count excluding `---`/`+++` headers is `-13`), 46 checked hook lines (`+1` file: `VideoLibrary.kt`, `+11` hooks).
 - Private `main` in `motionssalt/saltymotion-signing` fast-forwarded `791f923e..af4daea1` to match the released `sm-v6.1.1-1.1` source revision.
 - Automatic update pipeline dry-run dispatched on `motionssalt/SaltyMotion`: `thin-sync` run `52978677792` (`current_tag=v6.1.0`, `new_tag=v6.1.1`, `base_ref=main`, `dry_run=true`). Jobs `check` and `merge` (`OK: sync/v6.1.1 pushed`, including `check_hooks.py` and `export_patches.sh`) succeeded; `release` (`publish=false`, full Skia/APK/render/smoke build) is running asynchronously.
+
+## 2026-12-31 agent_interface A0 (Claude, second session)
+- The attached prompt file's title line reads "PROMPT 15: ... fix round 1" but its body and file name are PROMPT_16 (agent interface). Built to the body.
+- Resumed: state section and prompt copy already existed (commit 2a9c123); no agent code had been written.
+- Private repo `saltymotion-signing` has GitHub Actions DISABLED (API: actions/permissions enabled=false). Decision: agent workflows live in the public front and fetch private source with the existing SOURCE_DEPLOY_KEY (same arrangement as thin-build). Private job outputs are pushed to the private repo, never uploaded as public artifacts.
+- Upstream ships a Linux desktop build (`pc/`, `linux/`) that compiles the SAME `shared/kotlin` (Scene loader/writer, Importer, Exporter) and `shared/cpp` engine, with `--render` and `--mcp` modes. Headless rendering candidate (b'), no emulator needed. It does not currently include `sm/` (no desktop hook), so the SM effects must be added by an overlay build.
+- FFamp submodule is public at `Comett1225/FFamp` (commit 1f6a0df).
