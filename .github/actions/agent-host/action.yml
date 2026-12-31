@@ -16,7 +16,7 @@ runs:
       shell: bash
       run: |
         sudo apt-get update -qq >/dev/null
-        sudo apt-get install -y -qq nasm ninja-build clang libfontconfig-dev ffmpeg >/dev/null
+        sudo apt-get install -y -qq nasm ninja-build clang libfontconfig-dev ffmpeg meson pkg-config cmake autoconf automake libtool yasm libva-dev libdrm-dev >/dev/null
     - uses: actions/setup-java@v4
       if: inputs.host == 'true'
       with: {distribution: temurin, java-version: '21'}
@@ -32,13 +32,25 @@ runs:
       if: inputs.host == 'true'
       id: host
       with: {path: '${{ runner.temp }}/host', key: 'agent-host-${{ steps.keys.outputs.host }}'}
-    - uses: actions/cache@v4
+    - uses: actions/cache/restore@v4
+      id: skia
       if: inputs.host == 'true' && steps.host.outputs.cache-hit != 'true'
       with: {path: ~/skia-cache, key: 'agent-skia-${{ steps.keys.outputs.skia }}'}
-    - uses: actions/cache@v4
+    - uses: actions/cache/restore@v4
+      id: ffamp
       if: inputs.host == 'true' && steps.host.outputs.cache-hit != 'true'
       with: {path: ~/ffamp-deps, key: 'agent-ffamp-${{ steps.keys.outputs.ffamp }}'}
     - name: Build host
       if: inputs.host == 'true' && steps.host.outputs.cache-hit != 'true'
       shell: bash
-      run: tools/agent/build_host.sh
+      run: |
+        rc=0; tools/agent/build_host.sh || rc=$?
+        [ -f "$HOME/skia-cache/skia/out/linux-x64/libskia.a" ] && echo HAVE_SKIA=1 >> "$GITHUB_ENV"
+        [ -f "$HOME/ffamp-deps/.done" ] && echo HAVE_FFAMP=1 >> "$GITHUB_ENV"
+        exit $rc
+    - uses: actions/cache/save@v4
+      if: always() && inputs.host == 'true' && steps.host.outputs.cache-hit != 'true' && steps.skia.outputs.cache-hit != 'true' && env.HAVE_SKIA == '1'
+      with: {path: ~/skia-cache, key: 'agent-skia-${{ steps.keys.outputs.skia }}'}
+    - uses: actions/cache/save@v4
+      if: always() && inputs.host == 'true' && steps.host.outputs.cache-hit != 'true' && steps.ffamp.outputs.cache-hit != 'true' && env.HAVE_FFAMP == '1'
+      with: {path: ~/ffamp-deps, key: 'agent-ffamp-${{ steps.keys.outputs.ffamp }}'}
