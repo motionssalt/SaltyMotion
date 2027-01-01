@@ -17,3 +17,11 @@
 - Renders layers with android.graphics.Canvas into ARGB_8888 bitmaps on the CPU (LayerCompositor), uploads to GL; FBOs are RGBA8. Effects (Deep Glow) have CPU paths with premultiplied/straight conversions.
 - Decision: reuse no code. CPU bitmap compositing and 8-bit buffers are exactly what a video engine must avoid. Ideas kept for later: proxy preview scaling, clamp to GL_MAX_TEXTURE_SIZE.
 - No LICENSE file; it is Victor's own code.
+
+## 2027-01-02 Versions (probed on Actions, workflow since removed)
+AGP 9.5.3, Gradle 9.9.4 is current, Kotlin 2.4.21/2.5.0, compose-bom 2026.12.00, material3 1.5.0 (stable), media3 1.11.2, navigation 2.10.2, activity 1.13.1, lifecycle 2.11.1, core 1.20.0. Runner has platforms android-34..37.2, build-tools 37.0.0, NDK 30.0.16248370, CMake 3.31.5.
+Job logs/artifacts are not reachable from the builder sandbox, so workflows push results to `ci-results-<name>` branches (tools/ci/push_results.sh).
+
+## 2027-01-02 Engine and CLI built locally
+- Mesa llvmpipe, EGL surfaceless platform, ES 3 context, RGBA16F renderable. engine-tests and tools/ci/test_cli.sh pass locally.
+- x264 ABR with `--bitrate 6M` on noisy 640x360 content gave 6.32 Mbps.

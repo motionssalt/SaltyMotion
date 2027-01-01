@@ -1,0 +1,43 @@
+# Render a project with the headless renderer. The video is an artifact (and optionally a release asset).
+name: render-job
+run-name: render ${{ inputs.project }}
+on:
+  workflow_dispatch:
+    inputs:
+      project: {description: Project file (path in this repo), default: samples/sample.json, required: true}
+      media_url: {description: "Optional https URL of a .zip with the media files", default: ""}
+      args: {description: "Extra renderer arguments, e.g. --crf 16 or --bitrate 20M --fps 60", default: ""}
+      release_tag: {description: "Optional: also publish as a pre-release with this new tag (must not exist)", default: ""}
+permissions: {contents: write}
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: tools/ci/linux_deps.sh
+      - run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release && cmake --build build
+      - name: Render
+        env: {PROJECT: '${{ inputs.project }}', MEDIA_URL: '${{ inputs.media_url }}', ARGS: '${{ inputs.args }}'}
+        run: |
+          set -euo pipefail
+          mkdir -p media out
+          if [ -n "$MEDIA_URL" ]; then
+            case "$MEDIA_URL" in https://*) ;; *) echo "media_url must be https"; exit 1;; esac
+            curl -sSfL --max-filesize 2000000000 -o media.zip "$MEDIA_URL"; unzip -q -j media.zip -d media
+          fi
+          if [ "$PROJECT" = samples/sample.json ] && [ -z "$MEDIA_URL" ]; then tools/render/make_sample_media.sh samples/media; fi
+          read -r -a extra <<< "$ARGS"
+          build/saltystudio-cli render "$PROJECT" -o out/render.mp4 --media-dir media "${extra[@]}" | tee out/render.txt
+          ffprobe -v error -show_entries stream=codec_name,profile,width,height,r_frame_rate,bit_rate -show_entries format=duration,bit_rate -of default=nw=1 out/render.mp4 | tee -a out/render.txt
+      - uses: actions/upload-artifact@v4
+        with: {name: render, path: out}
+      - name: Publish as pre-release (never overwrites)
+        if: inputs.release_tag != ''
+        env: {GH_TOKEN: '${{ github.token }}', TAG: '${{ inputs.release_tag }}'}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then echo "$TAG already exists"; exit 1; fi
+          gh release create "$TAG" --target "$GITHUB_SHA" --prerelease --latest=false --title "Render $TAG" --notes "Headless render." out/render.mp4
+      - name: Record the result
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: tools/ci/push_results.sh render out/

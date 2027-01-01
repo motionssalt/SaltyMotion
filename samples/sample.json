@@ -1,0 +1,20 @@
+{
+  "formatVersion": 1,
+  "name": "Sample",
+  "canvas": { "width": 640, "height": 360, "fps": 30, "background": "#101018" },
+  "media": [
+    { "id": "bars", "name": "bars.mp4", "path": "media/bars.mp4" },
+    { "id": "detail", "name": "detail.mp4", "path": "media/detail.mp4" }
+  ],
+  "tracks": [
+    { "id": "video1", "type": "video", "clips": [
+      { "id": "a", "mediaId": "bars", "start": 0, "in": 0, "out": 2 },
+      { "id": "b", "mediaId": "detail", "start": 2, "in": 0.5, "out": 2.5,
+        "effects": [ { "type": "brightness_contrast", "params": { "brightness": 0.08, "contrast": 0.2 } } ] }
+    ] },
+    { "id": "video2", "type": "video", "clips": [
+      { "id": "pip", "mediaId": "detail", "start": 1, "in": 0, "out": 2, "volume": 0,
+        "transform": { "x": 180, "y": -90, "scale": 0.35, "rotation": 8, "opacity": 0.85 } }
+    ] }
+  ]
+}

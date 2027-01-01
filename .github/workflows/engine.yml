@@ -1,0 +1,21 @@
+name: engine-linux
+on:
+  push: {branches: [main], paths: [engine/**, cli/**, CMakeLists.txt, samples/**, tools/**, .github/workflows/engine.yml]}
+  workflow_dispatch: {}
+permissions: {contents: write}
+concurrency: {group: engine-linux, cancel-in-progress: true}
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: tools/ci/linux_deps.sh
+      - name: Build and test
+        run: |
+          set -o pipefail
+          mkdir -p out
+          { cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release && cmake --build build && ctest --test-dir build --output-on-failure -V && tools/ci/test_cli.sh "$PWD/build/saltystudio-cli" "$PWD/out"; } 2>&1 | tee out/log.txt
+      - if: always()
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: tools/ci/push_results.sh engine out
