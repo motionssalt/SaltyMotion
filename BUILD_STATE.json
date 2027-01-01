@@ -2166,70 +2166,87 @@
   "last_session_note": "Session 6: verified run 52881024548 (sm-v6.1.1-1.1), fast-forwarded private main to af4daea1, saved reports/52881024548.md + screenshots, updated FINDINGS/FIX_ROUND_1_REPORT, dispatched thin-sync dry_run 52978677792 (check+merge green)."
  },
  "agent_interface": {
-  "status": "in_progress",
-  "current_phase": "verification",
+  "status": "complete",
+  "current_phase": "done",
   "prompt": "docs/prompts/PROMPT_16_agent_interface.md",
   "queue": [
    {
     "id": "A0",
     "title": "Map",
-    "status": "in_progress",
-    "notes": "built by an earlier session; being audited against Done when (resume 2027-01-01)"
+    "status": "done",
+    "notes": "AGENT_MAP.md with anchors, CI timings, inventory of 276 effects"
    },
    {
     "id": "A1",
     "title": "sm-agent tool",
-    "status": "in_progress",
-    "notes": "built by an earlier session; being audited against Done when (resume 2027-01-01)"
+    "status": "done",
+    "notes": "verbs, raw level, round trips; agent-ci 53068191492 green"
    },
    {
     "id": "A2",
     "title": "Extensibility and verb gate",
-    "status": "in_progress",
-    "notes": "built by an earlier session; being audited against Done when (resume 2027-01-01)"
+    "status": "done",
+    "notes": "gate green 53053342247, red 53053344247, protected 53053346382 (check is at gate time, not push)"
    },
    {
     "id": "A3",
     "title": "Library",
-    "status": "in_progress",
-    "notes": "built by an earlier session; being audited against Done when (resume 2027-01-01)"
+    "status": "done",
+    "notes": "synthetic presets and style; library validate passes; manifest and vault contract"
    },
    {
     "id": "A4",
     "title": "sm-agent-job workflow",
-    "status": "in_progress",
-    "notes": "built by an earlier session; being audited against Done when (resume 2027-01-01)"
+    "status": "done",
+    "notes": "sm-agent-job 53067026131 green from an audio+markers project with library presets"
    },
    {
     "id": "A5",
     "title": "Agent guide",
-    "status": "in_progress",
-    "notes": "built by an earlier session; being audited against Done when (resume 2027-01-01)"
+    "status": "done",
+    "notes": "guide commands run in CI from a clean checkout (ci.sh example step)"
    },
    {
     "id": "A6",
     "title": "Survive upstream updates, release",
-    "status": "in_progress",
-    "notes": "built by an earlier session; being audited against Done when (resume 2027-01-01)"
+    "status": "done",
+    "notes": "inventory guard tested; thin-sync dry run 53059839147 green; release agent-1.2.0; app unchanged"
    }
   ],
-  "completed": [],
+  "completed": [
+   "A0",
+   "A1",
+   "A2",
+   "A3",
+   "A4",
+   "A5",
+   "A6"
+  ],
   "next_steps": [
-   "check agent-ci and sm-agent-job on agent 1.2.0",
-   "check thin-sync dry run 53059839147",
-   "release agent-1.2.0",
-   "write report, findings, state"
+   "Victor: revoke the token; supply reference projects and explanations"
   ],
   "decisions": [
-   "Private source, agent tool, library and render workflows stay in saltymotion-signing unless its Actions minutes block; BUILD_STATE.json stays in the public repo where it already lives. Prompt copy stored with the token redacted."
+   "Private source, agent tool, library and render workflows stay in saltymotion-signing unless its Actions minutes block; BUILD_STATE.json stays in the public repo where it already lives. Prompt copy stored with the token redacted.",
+   "apply-preset --seed defaults to source (reference shake); own per clip",
+   "Split/loop follow the app: shake restarts at each layer start; not altered by the tool"
   ],
-  "known_issues": [],
+  "known_issues": [
+   "Private repo Actions disabled: protected paths are enforced at the gate, not on push",
+   "Release asset not attachable from sandbox: archive on branch agent-releases",
+   "No real reference projects yet; nothing verified on a phone"
+  ],
   "deployment": {
-   "urls": [],
-   "release_tag": null,
-   "secrets_expected": []
+   "urls": [
+    "https://github.com/motionssalt/saltymotion-signing/releases/tag/agent-1.2.0"
+   ],
+   "release_tag": "agent-1.2.0",
+   "secrets_expected": [
+    "SOURCE_REPO",
+    "SOURCE_DEPLOY_KEY",
+    "PRIVATE_LOG_KEY"
+   ]
   },
-  "last_updated": "2027-01-01T01:08:46Z",
-  "last_session_note": "Resume: A0-A6 code existed but state/findings/report were not recorded. Auditing; agent 1.2.0 fixes pushed; CI dispatched."
+  "last_updated": "2027-01-01T01:24:28Z",
+  "last_session_note": "All items verified and report written."
  }
 }

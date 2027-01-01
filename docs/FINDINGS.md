@@ -1765,3 +1765,10 @@ Intent: close the gaps in OPT_REPORT section 1: tinted Soft Glow gate, cropped-p
 - Surprise: the app seeds shake and particle noise from noiseId, else the layer id (shared/cpp/motion.cpp). Tool 1.1.0 did not record it, so split, loop, duplicate and presets changed the shake. Fixed in 1.2.0, mirroring model/LayerCopies.kt.
 - Also fixed in 1.2.0: sequence presets lost parenting and collided ids in groups; cut-to-markers segments jumped above overlays and ignored source speed; time-remap flattened a ramp running past the clip end.
 - Decision: apply-preset defaults to --seed source (same shake as the reference); --seed own per clip.
+
+## 2027-01-01T01:24Z agent_interface: verified and closed
+- agent-ci 53068191492 green (72 tests, host tests included). Earlier reds 53067024069 and 53067648786 were errors in my new split test (it assumed a shake continues across a split; the app times it from each layer's start).
+- sm-agent-job 53067026131 green; frames inspected: cuts on markers, shake, RGB fringe and loop present.
+- One-minute 1080x1920 render with one shake: 90, 88, 67, 72 s across four runs (4 CPUs, free public runner).
+- thin-sync dry run 53059839147: every job green, publish skipped.
+- Released agent-1.2.0 (private). Report: docs/AGENT_INTERFACE_REPORT.md.
