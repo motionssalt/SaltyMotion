@@ -1,0 +1,23 @@
+# One-off: attach the agent tool archive (branch agent-releases) to its private release.
+# Logs print only names and checksums. No artifact is uploaded.
+name: agent-attach-asset
+on: {workflow_dispatch: {}}
+permissions: {}
+jobs:
+  attach:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - env:
+          GH_TOKEN: ${{ secrets.SM_RELEASE_TOKEN }}
+          REPO: motionssalt/saltymotion-signing
+          VER: '1.2.0'
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          for f in "sm-agent-$VER.tar.gz" SHA256SUMS.txt; do
+            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$REPO/contents/agent-$VER/$f?ref=agent-releases" > "$f"
+          done
+          sha256sum -c SHA256SUMS.txt
+          gh release upload "agent-$VER" "sm-agent-$VER.tar.gz" SHA256SUMS.txt --repo "$REPO"
+          gh release view "agent-$VER" --repo "$REPO" --json assets --jq '.assets[] | "\(.name) \(.size)"'
