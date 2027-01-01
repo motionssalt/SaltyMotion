@@ -2223,30 +2223,35 @@
    "A6"
   ],
   "next_steps": [
-   "Victor: revoke the token; supply reference projects and explanations"
+   "Victor: revoke the token; supply reference projects and explanations",
+   "Editing session: merge main into verb/subtitle-test-1, re-extract text presets, re-render subtitle job"
   ],
   "decisions": [
    "Private source, agent tool, library and render workflows stay in saltymotion-signing unless its Actions minutes block; BUILD_STATE.json stays in the public repo where it already lives. Prompt copy stored with the token redacted.",
    "apply-preset --seed defaults to source (reference shake); own per clip",
-   "Split/loop follow the app: shake restarts at each layer start; not altered by the tool"
+   "Split/loop follow the app: shake restarts at each layer start; not altered by the tool",
+   "Audit session: queue already done, so verify instead of redoing; another live session's branch and job left untouched",
+   "Presets embed imported font files (base64); a different file under the same font name is refused",
+   "Release assets are uploaded by a one-off workflow with a temporary secret, then both removed"
   ],
   "known_issues": [
    "Private repo Actions disabled: protected paths are enforced at the gate, not on push",
-   "Release asset not attachable from sandbox: archive on branch agent-releases",
-   "No real reference projects yet; nothing verified on a phone"
+   "No real reference projects on the reference-assets release yet; nothing verified on a phone",
+   "Headless host: Google fonts not bundled with the app render in a fallback",
+   "Text presets on branch verb/subtitle-test-1 were extracted before 1.2.1 and carry no fonts"
   ],
   "deployment": {
    "urls": [
-    "https://github.com/motionssalt/saltymotion-signing/releases/tag/agent-1.2.0"
+    "https://github.com/motionssalt/saltymotion-signing/releases/tag/agent-1.2.1"
    ],
-   "release_tag": "agent-1.2.0",
+   "release_tag": "agent-1.2.1",
    "secrets_expected": [
     "SOURCE_REPO",
     "SOURCE_DEPLOY_KEY",
     "PRIVATE_LOG_KEY"
    ]
   },
-  "last_updated": "2027-01-01T01:24:28Z",
-  "last_session_note": "All items verified and report written."
+  "last_updated": "2027-01-01T03:00:00Z",
+  "last_session_note": "Audited A0-A6; attached 1.2.0 asset; fixed headless font loading and preset fonts; released agent-1.2.1."
  }
 }

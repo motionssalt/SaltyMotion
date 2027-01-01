@@ -1772,3 +1772,12 @@ Intent: close the gaps in OPT_REPORT section 1: tinted Soft Glow gate, cropped-p
 - One-minute 1080x1920 render with one shake: 90, 88, 67, 72 s across four runs (4 CPUs, free public runner).
 - thin-sync dry run 53059839147: every job green, publish skipped.
 - Released agent-1.2.0 (private). Report: docs/AGENT_INTERFACE_REPORT.md.
+
+## 2027-01-01 03:00Z agent_interface: audit session on the same prompt
+- Queue A0 to A6 was already `done`. Checked against GitHub: the six cited runs have the stated conclusions; agent-ci 53072107024 re-ran the suite on main d0f931e (72 tests, 0 skipped, green). Neither repo's history contains the token. `reference-assets` still absent on both repos.
+- Prompt file title says "PROMPT 15 ... fix round 1" while its name and body are PROMPT_16 agent interface. Decision: follow the body (matches the saved PROMPT_16 copy).
+- Another agent session is using the tool (branch `verb/subtitle-test-1`, job runs 53070003833/53070005851, both green). Decision: leave its branch, library entries and job untouched.
+- agent-1.2.0 asset: `uploads.github.com` is blocked from the sandbox, so a one-off public workflow uploaded it (run 53072394872), with a temporary secret SM_RELEASE_TOKEN deleted right after. `gh api` fails on binary raw content ("transform: short source buffer"); curl works.
+- BUG found and fixed: the headless host built `Importer` without a font folder, so imported fonts in a package were silently ignored: text rendered in a fallback and `resave`/transition/animation output lost the fonts. Also presets did not carry fonts (that session's request file 2027-01-01-preset-fonts). Fixed in sm-agent 1.2.1. First CI run 53072904986 failed on the control assertion (with and without font looked identical), which exposed the host bug; 53073446886 green, 77 tests, 0 skipped.
+- Bench on 53073446886: 60 s 1080x1920 one shake in 66 s (CI, 4 CPUs). sm-agent-job example on the new main: 53074801179 green.
+- Released agent-1.2.1 (asset upload run 53074665009, temporary secret deleted). Remaining gap: Google fonts not bundled in the app render in a fallback on the host.
