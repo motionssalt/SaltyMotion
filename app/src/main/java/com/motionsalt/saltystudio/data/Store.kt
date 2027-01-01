@@ -1,0 +1,48 @@
+package com.motionsalt.saltystudio.data
+
+import android.content.Context
+import android.net.Uri
+import com.motionsalt.saltystudio.model.ProjectDoc
+import java.io.File
+
+data class ProjectSummary(val id: String, val name: String, val modified: Long, val duration: Double, val broken: Boolean)
+
+/** Projects are plain JSON files in app storage, written atomically. */
+class ProjectStore(context: Context) {
+    private val dir = File(context.filesDir, "projects").apply { mkdirs() }
+    fun file(id: String) = File(dir, "$id.json")
+
+    fun list(): List<ProjectSummary> = (dir.listFiles { f -> f.extension == "json" } ?: emptyArray()).map { f ->
+        val doc = runCatching { ProjectDoc(f.readText()) }.getOrNull()
+        ProjectSummary(f.nameWithoutExtension, doc?.name ?: f.name, f.lastModified(), doc?.duration ?: 0.0, doc == null)
+    }.sortedByDescending { it.modified }
+
+    fun load(id: String): String = file(id).readText()
+
+    @Synchronized
+    fun save(id: String, doc: ProjectDoc) {
+        val tmp = File(dir, "$id.tmp")
+        tmp.writeText(doc.json)
+        check(tmp.renameTo(file(id))) { "Could not save the project" }
+    }
+
+    fun create(name: String, width: Int, height: Int): String {
+        val id = ProjectDoc.newId("p")
+        save(id, ProjectDoc.create(name, width, height))
+        return id
+    }
+
+    fun delete(id: String) { file(id).delete() }
+}
+
+enum class ThemeChoice { DARK, LIGHT, SYSTEM }
+
+class Prefs(context: Context) {
+    private val p = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
+    var theme: ThemeChoice
+        get() = runCatching { ThemeChoice.valueOf(p.getString("theme", null) ?: "DARK") }.getOrDefault(ThemeChoice.DARK)
+        set(value) = p.edit().putString("theme", value.name).apply()
+    var exportFolder: Uri?
+        get() = p.getString("exportFolder", null)?.let(Uri::parse)
+        set(value) = p.edit().putString("exportFolder", value?.toString()).apply()
+}

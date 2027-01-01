@@ -1,0 +1,130 @@
+# Build and unit test, run the emulator tests, then publish a signed release. Never overwrites a release.
+name: android
+on:
+  push: {branches: [main], paths: [app/**, engine/**, "*.gradle.kts", gradle.properties, .github/workflows/android.yml, tools/ci/**]}
+  workflow_dispatch: {}
+permissions: {contents: write}
+concurrency: {group: android, cancel-in-progress: true}
+env:
+  BUILD_NUMBER: ${{ github.run_number }}
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: "21"}
+      - uses: gradle/actions/setup-gradle@v4
+        with: {gradle-version: "9.9.4"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && tools/ci/android_media.sh
+      - name: Unit tests and APKs
+        run: |
+          set -o pipefail
+          mkdir -p out
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "build-tools;37.0.0" "ndk;30.0.16248370" "cmake;3.31.5" >/dev/null || true
+          gradle --no-daemon --console=plain -PbuildNumber=$BUILD_NUMBER testDebugUnitTest assembleDebug assembleDebugAndroidTest assembleRelease 2>&1 | tee out/gradle.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apks
+          path: |
+            app/build/outputs/apk
+            app/src/androidTest/assets
+      - if: always()
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          mkdir -p log; { grep -E "^e: |^w: .*rror|error:|FAILED|What went wrong|BUILD |Tests" out/gradle.log | head -150; echo ----; tail -80 out/gradle.log; } > log/build.txt
+          tools/ci/push_results.sh android-build log
+  device:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: apks, path: app}
+      - run: |
+          mkdir -p app/build/outputs && mv app/build/outputs/apk app/build/outputs/apk.tmp 2>/dev/null; true
+          if [ -d app/build/outputs/apk.tmp ]; then mv app/build/outputs/apk.tmp app/build/outputs/apk; fi
+          find app -name '*.apk' -o -name 'sample.json' | head -20
+      - run: tools/ci/linux_deps.sh && sudo apt-get install -y -qq python3-pil >/dev/null
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          cores: 4
+          ram-size: 4096M
+          disk-size: 6G
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: tools/ci/device_tests.sh
+      - if: always()
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: rm -f out/device/*.mp4.tmp; tools/ci/push_results.sh android-device out
+  release:
+    needs: [build, device]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: apks, path: dl}
+      - name: Sign and verify with the one release key
+        env:
+          KEYSTORE_B64: ${{ secrets.SALTY_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.SALTY_KEYSTORE_PASSWORD }}
+          KEY_PASS: ${{ secrets.SALTY_KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.SALTY_KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          tools_dir="$ANDROID_HOME/build-tools/37.0.0"
+          [ -x "$tools_dir/apksigner" ] || tools_dir=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          ks="$RUNNER_TEMP/release.p12"; trap 'rm -f "$ks"' EXIT
+          (umask 077; printf '%s' "$KEYSTORE_B64" | base64 -d > "$ks")
+          mkdir -p dist
+          for abi in universal arm64-v8a armeabi-v7a x86_64; do
+            in=$(find dl -name "app-$abi-release-unsigned.apk" | head -1); out="dist/SaltyStudio-0.1.$BUILD_NUMBER-$abi.apk"
+            "$tools_dir/apksigner" sign --ks "$ks" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KS_PASS --key-pass env:KEY_PASS \
+              --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled true --v4-signing-enabled false --out "$out" "$in"
+            got=$("$tools_dir/apksigner" verify --print-certs "$out" | sed -n 's/^.*certificate SHA-256 digest: //p' | sort -u)
+            [ "$got" = 9dc57845bf8dc0518bb8e435ac54b9a621e659723aa1d4d671b333b3e9cfa730 ] || { echo "certificate mismatch: $got"; exit 1; }
+          done
+          (cd dist && sha256sum *.apk > SHA256SUMS.txt)
+          "$tools_dir/aapt2" dump badging dist/*-universal.apk | grep -E "^package|^native-code|^application-label:" | tee badging.txt
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Launch the signed release build on an emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: tools/ci/release_smoke.sh
+      - name: Publish (never overwrites)
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          set -euo pipefail
+          tag="v0.1.0-$BUILD_NUMBER"
+          if gh release view "$tag" >/dev/null 2>&1; then echo "$tag already exists"; exit 1; fi
+          {
+            echo "Salty Studio 0.1.$BUILD_NUMBER (versionCode $BUILD_NUMBER)."
+            echo
+            echo "Install the arm64-v8a APK on most phones, or universal if unsure."
+            echo "Checks passed: engine and unit tests, emulator tests (back button, import, preview, export, Linux parity), release launch."
+            echo "Not tested on a real phone."
+          } > notes.md
+          gh release create "$tag" --target "$GITHUB_SHA" --title "Salty Studio 0.1.$BUILD_NUMBER" --notes-file notes.md dist/*.apk dist/SHA256SUMS.txt
+      - if: always()
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          mkdir -p rel; cp badging.txt smoke.txt smoke.png dist/SHA256SUMS.txt rel/ 2>/dev/null || true
+          tools/ci/push_results.sh android-release rel

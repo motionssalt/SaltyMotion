@@ -1,0 +1,210 @@
+package com.motionsalt.saltystudio.ui
+
+import android.app.Application
+import android.content.Intent
+import android.net.Uri
+import android.provider.DocumentsContract
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableDoubleStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import com.motionsalt.saltystudio.data.Prefs
+import com.motionsalt.saltystudio.data.ProjectStore
+import com.motionsalt.saltystudio.engine.NativeEngine
+import com.motionsalt.saltystudio.export.ExportCancelled
+import com.motionsalt.saltystudio.export.ExportReport
+import com.motionsalt.saltystudio.export.ExportSettings
+import com.motionsalt.saltystudio.export.Exporter
+import com.motionsalt.saltystudio.media.MediaProbe
+import com.motionsalt.saltystudio.media.ProxyManager
+import com.motionsalt.saltystudio.model.History
+import com.motionsalt.saltystudio.model.ProjectDoc
+import com.motionsalt.saltystudio.preview.PreviewController
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
+import java.util.concurrent.atomic.AtomicBoolean
+import kotlin.math.roundToInt
+
+sealed interface ExportState {
+    data object Idle : ExportState
+    data class Running(val progress: Float) : ExportState
+    data class Done(val report: ExportReport, val fileName: String) : ExportState
+    data class Failed(val message: String) : ExportState
+}
+
+class EditorViewModel(app: Application) : AndroidViewModel(app) {
+    private val store = ProjectStore(app)
+    val prefs = Prefs(app)
+    private var id: String? = null
+    private var history = History(ProjectDoc.create("Untitled"))
+    var doc by mutableStateOf(history.current); private set
+    var canUndo by mutableStateOf(false); private set
+    var canRedo by mutableStateOf(false); private set
+    var position by mutableDoubleStateOf(0.0); private set
+    var playing by mutableStateOf(false); private set
+    var selectedClip by mutableStateOf<String?>(null)
+    var loadError by mutableStateOf<String?>(null); private set
+    var playbackError by mutableStateOf<String?>(null); private set
+    var message by mutableStateOf<String?>(null)
+    var importing by mutableStateOf(false); private set
+    var export by mutableStateOf<ExportState>(ExportState.Idle); private set
+    private val cancel = AtomicBoolean(false)
+    private var autosave: Job? = null
+    private var dirty = false
+
+    private val proxies: ProxyManager = ProxyManager(app) { preview.setProject(doc, force = true) }
+    val preview: PreviewController = PreviewController(
+        app, { proxies.proxyFor(it) }, { position = it }, { playing = it }, { playbackError = it },
+    )
+    val proxiesPending get() = proxies.pending
+
+    fun open(projectId: String) {
+        if (id == projectId) return
+        id = projectId
+        val text = runCatching { store.load(projectId) }.getOrNull()
+        val problem = if (text == null) "The project file is missing." else NativeEngine.check(text)
+        if (problem != null) {
+            // Leave the file untouched: nothing is saved while loadError is set.
+            loadError = "This project cannot be opened: $problem"
+            return
+        }
+        history = History(ProjectDoc(text!!))
+        refresh(save = false)
+        doc.media.forEach { m ->
+            val info = m.info
+            if (info.has("width")) proxies.request(
+                m.uri,
+                com.motionsalt.saltystudio.media.MediaInfo(info.optInt("width"), info.optInt("height"), 0.0, 0.0, "", 0, 0, false),
+            )
+        }
+    }
+
+    private fun refresh(save: Boolean = true) {
+        doc = history.current
+        canUndo = history.canUndo
+        canRedo = history.canRedo
+        if (selectedClip != null && doc.clip(selectedClip!!) == null) selectedClip = null
+        playbackError = null
+        preview.setProject(doc)
+        if (save) {
+            dirty = true
+            autosave?.cancel()
+            autosave = viewModelScope.launch {
+                delay(600)
+                saveNow()
+            }
+        }
+    }
+
+    fun saveNow() {
+        val projectId = id ?: return
+        if (!dirty || loadError != null) return
+        runCatching { store.save(projectId, doc) }.onSuccess { dirty = false }.onFailure { message = "Could not save: ${it.message}" }
+    }
+
+    private fun change(next: ProjectDoc, mergeKey: String? = null) {
+        if (loadError != null) return
+        history.push(next, mergeKey)
+        refresh()
+    }
+
+    fun undo() { history.undo(); refresh() }
+    fun redo() { history.redo(); refresh() }
+    fun rename(name: String) { if (name.isNotBlank()) change(doc.rename(name.trim())) }
+    fun deleteClip(clipId: String) = change(doc.removeClip(clipId))
+    fun setEffectParam(clipId: String, param: String, value: Float) =
+        change(doc.setEffectParam(clipId, "brightness_contrast", param, value), mergeKey = "$clipId/$param")
+    fun endEffectDrag() = history.endMerge()
+
+    fun addToTimeline(mediaId: String) {
+        val duration = doc.media(mediaId)?.info?.optDouble("duration", 0.0) ?: return
+        if (duration > 0) change(doc.appendClip(mediaId, duration))
+    }
+
+    fun import(uris: List<Uri>) {
+        if (uris.isEmpty() || loadError != null) return
+        val context = getApplication<Application>()
+        importing = true
+        viewModelScope.launch {
+            val failures = mutableListOf<String>()
+            for (uri in uris) {
+                runCatching { context.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION) }
+                val result = withContext(Dispatchers.IO) {
+                    runCatching { MediaProbe.name(context, uri) to MediaProbe.read(context, uri) }
+                }
+                result.onSuccess { (name, info) ->
+                    var next = doc
+                    if (next.clips.isEmpty()) {
+                        // The first clip decides the canvas, capped at 4K.
+                        val scale = minOf(1.0, 3840.0 / maxOf(info.width, info.height))
+                        next = next.setCanvas(
+                            (info.width * scale / 2).roundToInt() * 2, (info.height * scale / 2).roundToInt() * 2,
+                            info.fps.roundToInt().coerceIn(1, 60).toDouble(),
+                        )
+                    }
+                    val mediaId = ProjectDoc.newId("m")
+                    change(next.addMedia(mediaId, name, uri.toString(), info.toJson()).appendClip(mediaId, info.duration))
+                    if (info.hdr) message = "$name is HDR. Colours may look different: HDR is not supported yet."
+                    proxies.request(uri.toString(), info)
+                }.onFailure { failures += "${MediaProbe.name(context, uri)}: ${it.message}" }
+            }
+            if (failures.isNotEmpty()) message = failures.joinToString("\n")
+            importing = false
+        }
+    }
+
+    fun startExport(settings: ExportSettings) {
+        if (export is ExportState.Running) return
+        val context = getApplication<Application>()
+        val folder = prefs.exportFolder ?: run { export = ExportState.Failed("Choose a folder first."); return }
+        preview.pause()
+        saveNow()
+        cancel.set(false)
+        export = ExportState.Running(0f)
+        val snapshot = doc
+        viewModelScope.launch {
+            export = withContext(Dispatchers.Default) {
+                val temp = File(context.cacheDir, "export.mp4")
+                var target: Uri? = null
+                try {
+                    var last = 0f
+                    val report = Exporter.export(context, snapshot, settings, temp, { p ->
+                        if (p - last >= 0.01f || p == 1f) {
+                            last = p
+                            viewModelScope.launch { if (export is ExportState.Running) export = ExportState.Running(p) }
+                        }
+                    }, cancel::get)
+                    val name = snapshot.name.replace(Regex("[^\\p{L}\\p{N} _-]"), "_").ifBlank { "video" } + ".mp4"
+                    val parent = DocumentsContract.buildDocumentUriUsingTree(folder, DocumentsContract.getTreeDocumentId(folder))
+                    target = DocumentsContract.createDocument(context.contentResolver, parent, "video/mp4", name)
+                        ?: error("The folder cannot be written to.")
+                    context.contentResolver.openOutputStream(target, "w")!!.use { out -> temp.inputStream().use { it.copyTo(out) } }
+                    ExportState.Done(report, name)
+                } catch (e: ExportCancelled) {
+                    ExportState.Idle
+                } catch (e: Throwable) {
+                    target?.let { runCatching { DocumentsContract.deleteDocument(context.contentResolver, it) } }
+                    ExportState.Failed(e.message ?: "Export failed (${e.javaClass.simpleName}).")
+                } finally {
+                    temp.delete()
+                }
+            }
+        }
+    }
+
+    fun cancelExport() = cancel.set(true)
+    fun clearExport() { if (export !is ExportState.Running) export = ExportState.Idle }
+
+    override fun onCleared() {
+        saveNow()
+        cancel.set(true)
+        proxies.cancel()
+        preview.release()
+    }
+}

@@ -1,0 +1,1 @@
+-keep class com.motionsalt.saltystudio.engine.NativeEngine { *; }
