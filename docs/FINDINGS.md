@@ -1801,3 +1801,9 @@ Full table reports/tracker/bench-emulator-53119266911.md; summary reports/tracke
 - The old numbers flatter the old tracker: the benchmark gives it a tinted colour picture.
 - Thresholds (bench.cpp --check): Balanced/Max <1 px median, scale <2 % (2.5 % on blur/noise/occlusion cases), rotation <1 deg, lost <3 %; Low <3 px/3 %/2 deg/8 % lost; Low on the pole-over-object case <8 px/5 %. All pass. The Low/partial relaxation was set by the previous session before first publication; Low there measures 6.4 px at 1080p.
 - All results are synthetic clips. No real footage is available in reference-assets (unchecked until the release step).
+
+## 2027-01-01T10:32:19Z object tracker + vault, resume session
+- App build errors (run 53119659034) fixed. Run 53120973706: UI reached Track but tracking never ran. ROOT CAUSE: JNI symbols said app_absentmotion_sm_SmTracker, class is in sm.track; LinkageError shows "Motion tracking is unavailable". Regression cover: sm-tests/render/track_test.py. Test also drew the video 2x (layer size is a half extent).
+- SaltVault: four secrets already present in the public repo (names checked only). Live round trip run 53125514443: ensure-space, put, ls, search, get (hash), mv, rm all ok.
+- Layout run 53125662042 failed with FLOOD_WAIT_793 inside IndexConflictError. Each mkdir rewrites the pinned index. Fix: parse it, skip existing folders, 25 s pacing.
+- Decisions OT-D5..D8 (DEVIATIONS from T5: no public summary of names, no public artifacts, staging deleted by wrapper not workflow).

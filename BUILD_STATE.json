@@ -2275,7 +2275,7 @@
     "id": "T2",
     "title": "Implement",
     "status": "in_progress",
-    "notes": "Victor's extra requirement (2027-01-01): selection box must be movable and resizable, with a Track button; tracking must not start on finger lift."
+    "notes": "Victor's extra requirement (2027-01-01): selection box must be movable and resizable, with a Track button; tracking must not start on finger lift. Fixed: Kotlin imports/C++ namespace; JNI names did not match package sm.track (library calls failed, app said tracking unavailable). Emulator test re-run."
    },
    {
     "id": "T3",
@@ -2292,8 +2292,8 @@
    {
     "id": "T5",
     "title": "SaltVault wiring",
-    "status": "pending",
-    "notes": ""
+    "status": "in_progress",
+    "notes": "Merged to private main (agent-ci 53122900540 green, 92 tests). Live selftest 53125514443 green. Layout hit FLOOD_WAIT_793 wrapped in IndexConflictError (root cause: retry missed it); fixed, paced; re-run pending. sm-agent-job sandbox change not yet run."
    },
    {
     "id": "T6",
@@ -2322,6 +2322,26 @@
     "id": "OT-D4",
     "decision": "CI results are read from the private ci-logs branch.",
     "reason": "The builder sandbox cannot resolve the GitHub artifact/log blob host."
+   },
+   {
+    "id": "OT-D5",
+    "decision": "Vault listings/files return via private branch jobs-out; public summary and artifact carry ids, sizes, hashes, counts only.",
+    "reason": "The front repo is public, so run summaries and artifacts are world readable."
+   },
+   {
+    "id": "OT-D6",
+    "decision": "put: wrapper passes a short-lived signed URL of the private staging asset and deletes the asset after a verified put.",
+    "reason": "The public workflow has only a git deploy key for the private repo; avoids storing a user token as a secret."
+   },
+   {
+    "id": "OT-D7",
+    "decision": "get hands back files up to 50 MB through jobs-out, not a workflow artifact.",
+    "reason": "Public artifacts would leak vault files."
+   },
+   {
+    "id": "OT-D8",
+    "decision": "sm-agent-job runs job/agent code as an unprivileged user with empty environment.",
+    "reason": "Otherwise it could alter what the later secret-bearing step executes."
    }
   ],
   "secrets_expected": [
@@ -2330,6 +2350,6 @@
    "TELEGRAM_API_ID",
    "TELEGRAM_API_HASH"
   ],
-  "last_updated": "2027-01-01T09:36:06Z"
+  "last_updated": "2027-01-01T10:32:19Z"
  }
 }
