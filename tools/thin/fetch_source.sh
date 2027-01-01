@@ -3,7 +3,7 @@
 # Env: SOURCE_DEPLOY_KEY SOURCE_REPO SRC_REF GH_TOKEN
 set -euo pipefail
 umask 077
-key="$RUNNER_TEMP/read_key"; hosts="$RUNNER_TEMP/known_hosts"; src="$RUNNER_TEMP/src"
+key="$RUNNER_TEMP/read_key"; hosts="$RUNNER_TEMP/known_hosts"; src="${SRC_DIR:-$RUNNER_TEMP/src}"
 printf '%s\n' "$SOURCE_DEPLOY_KEY" > "$key"
 gh api meta --jq '.ssh_keys[] | "github.com " + .' > "$hosts"
 {

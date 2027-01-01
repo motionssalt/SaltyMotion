@@ -11,38 +11,91 @@ on:
       resolution: {description: Render short side (blank = project size), default: ''}
 permissions: {contents: read}
 jobs:
+  # Does the job use the vault? Vault jobs share one queue: only one client may hold the Telegram session.
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs: {vault: '${{ steps.check.outputs.vault }}'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Check out the job
+        env: {SOURCE_REPO: '${{ secrets.SOURCE_REPO }}', SOURCE_DEPLOY_KEY: '${{ secrets.SOURCE_DEPLOY_KEY }}', SRC_REF: '${{ inputs.ref }}', GH_TOKEN: '${{ github.token }}'}
+        run: tools/thin/fetch_source.sh
+      - id: check
+        env: {JOB: '${{ inputs.job }}'}
+        run: |
+          [[ "$JOB" =~ ^jobs/[A-Za-z0-9_-][A-Za-z0-9._-]*$ ]] || { echo "FAIL bad job"; exit 1; }
+          python3 -c 'import json,sys;v=json.load(open(sys.argv[1])).get("vault") or {};print("vault="+("true" if v.get("fetch") or v.get("store") else "false"))' "$RUNNER_TEMP/src/$JOB/job.json" >> "$GITHUB_OUTPUT"
   edit:
+    needs: plan
     runs-on: ubuntu-24.04
     timeout-minutes: 300
+    concurrency:
+      group: ${{ needs.plan.outputs.vault == 'true' && 'saltvault' || format('sm-agent-job-{0}', github.run_id) }}
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
       - uses: ./.github/actions/agent-host
         with: {ref: '${{ inputs.ref }}', source-repo: '${{ secrets.SOURCE_REPO }}', source-key: '${{ secrets.SOURCE_DEPLOY_KEY }}'}
-      - name: Run job
+      # Vault steps use only tools/vault from the private MAIN branch. Job and agent code runs as another user with
+      # an empty environment, so it can neither read a secret nor alter what the later secret step executes.
+      - name: Check out the vault scripts (private main) and the client
+        if: needs.plan.outputs.vault == 'true'
+        env: {SOURCE_REPO: '${{ secrets.SOURCE_REPO }}', SOURCE_DEPLOY_KEY: '${{ secrets.SOURCE_DEPLOY_KEY }}', SRC_REF: main, GH_TOKEN: '${{ github.token }}'}
+        run: |
+          export SRC_DIR="$RUNNER_TEMP/vaultsrc"; tools/thin/fetch_source.sh
+      - name: Download the SaltVault client
+        if: needs.plan.outputs.vault == 'true'
+        env: {SALTVAULT_URL: '${{ secrets.SALTVAULT_URL }}', SALTVAULT_API_KEY: '${{ secrets.SALTVAULT_API_KEY }}'}
+        run: '"$RUNNER_TEMP/vaultsrc/tools/vault/install_client.sh" download'
+      - name: Install the client
+        if: needs.plan.outputs.vault == 'true'
+        run: '"$RUNNER_TEMP/vaultsrc/tools/vault/install_client.sh" install'
+      - name: Fetch from the vault
+        if: needs.plan.outputs.vault == 'true'
+        env:
+          SALTVAULT_URL: ${{ secrets.SALTVAULT_URL }}
+          SALTVAULT_API_KEY: ${{ secrets.SALTVAULT_API_KEY }}
+          TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+          JOB: ${{ inputs.job }}
+        run: |
+          "$RUNNER_TEMP/vaultenv/bin/python" "$RUNNER_TEMP/vaultsrc/tools/vault/vault_job.py" fetch "$RUNNER_TEMP/src/$JOB/job.json" "$RUNNER_TEMP/src/$JOB" "$RUNNER_TEMP/vaultwork" | tee -a "$RUNNER_TEMP/vault.txt"
+          exit ${PIPESTATUS[0]}
+      - name: Run job (sandboxed user, no secrets)
         env: {JOB: '${{ inputs.job }}', PLAN: '${{ inputs.plan }}', RES: '${{ inputs.resolution }}'}
         run: |
           [[ "$JOB" =~ ^jobs/[A-Za-z0-9_-][A-Za-z0-9._-]*$ && "$PLAN" =~ ^[A-Za-z0-9_-][A-Za-z0-9._-]*$ && "$RES" =~ ^[0-9]*$ ]] || { echo "FAIL bad job, plan or resolution"; exit 1; }
-          mkdir -p "$RUNNER_TEMP/out"; out="$RUNNER_TEMP/out"; cd "$RUNNER_TEMP/src"
-          export SMAGENT_HOST="$RUNNER_TEMP/host" SMAGENT_LIBRARY="$PWD/agent-library"
-          tool="$PWD/agent/sm-agent"
-          {
-            cd "$JOB"
-            # no job-supplied scripts are ever executed; "synthetic": true asks for the project's own test inputs
-            if python3 -c 'import json,sys;sys.exit(0 if json.load(open("job.json")).get("synthetic") else 1)'; then
-              bash "$RUNNER_TEMP/src/agent/examples/amv/make_inputs.sh" inputs
-            fi
-            "$tool" run "$PLAN" --log "$out/log.json" --json
-            final=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["output"])' "$PLAN")
-            "$tool" validate "$final" --json
-            cp "$final" "$out/final.ampkg"
-            start=$SECONDS
-            "$tool" render "$final" --out "$out/render.mp4" ${RES:+--resolution "$RES"} --json
-            echo "render_seconds $((SECONDS - start))"
-          } > "$out/job.log" 2>&1 && rc=0 || rc=$?
-          grep -E '^render_seconds' "$out/job.log" || true
+          sudo useradd -m smjob
+          sudo mkdir -p /srv/job/out && sudo cp -a "$RUNNER_TEMP/src" "$RUNNER_TEMP/host" /srv/job/ && sudo chown -R smjob: /srv/job
+          java_home=$JAVA_HOME
+          sudo -u smjob env -i HOME=/home/smjob PATH="$java_home/bin:/usr/local/bin:/usr/bin:/bin" JAVA_HOME="$java_home" LANG=C.UTF-8 \
+            bash /srv/job/src/agent/tools/run_job.sh /srv/job "$JOB" "$PLAN" "$RES" && rc=0 || rc=$?
+          sudo pkill -KILL -u smjob || true
+          mkdir -p "$RUNNER_TEMP/out"
+          for f in job.log log.json final.ampkg render.mp4; do
+            if sudo test -f "/srv/job/out/$f" && ! sudo test -L "/srv/job/out/$f"; then sudo install -o "$USER" -m 644 "/srv/job/out/$f" "$RUNNER_TEMP/out/$f"; fi
+          done
+          grep -E '^render_seconds' "$RUNNER_TEMP/out/job.log" || true
           [ $rc = 0 ] && echo "OK job" || echo "FAIL job (log is on the private jobs-out branch)"
           exit $rc
+      - name: Store to the vault
+        if: needs.plan.outputs.vault == 'true'
+        env:
+          SALTVAULT_URL: ${{ secrets.SALTVAULT_URL }}
+          SALTVAULT_API_KEY: ${{ secrets.SALTVAULT_API_KEY }}
+          TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+          JOB: ${{ inputs.job }}
+        run: |
+          "$RUNNER_TEMP/vaultenv/bin/python" "$RUNNER_TEMP/vaultsrc/tools/vault/vault_job.py" store "$RUNNER_TEMP/src/$JOB/job.json" "$RUNNER_TEMP/out" "$RUNNER_TEMP/vaultwork" "$RUNNER_TEMP/out/vault.json" | tee -a "$RUNNER_TEMP/vault.txt"
+          exit ${PIPESTATUS[0]}
+      - name: Vault summary
+        if: always() && needs.plan.outputs.vault == 'true'
+        run: |
+          { echo '### vault'; echo '```'; cat "$RUNNER_TEMP/vault.txt" 2>/dev/null || echo none; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Store outputs privately
         if: always()
         env: {PRIVATE_LOG_KEY: '${{ secrets.PRIVATE_LOG_KEY }}', SOURCE_REPO: '${{ secrets.SOURCE_REPO }}', PRIVATE_BRANCH: jobs-out, JOB: '${{ inputs.job }}'}
