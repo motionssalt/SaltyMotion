@@ -16,3 +16,14 @@ Failing step is in job `agent` or "agent inventory" of the merge. Logs: private 
 - Host build error: compare upstream `linux/build.sh` and `pc/`; `agent/host/build.sh` wraps them.
 - Round-trip or preset render test: the package format or renderer changed; see `agent/tests/test_host.py`. Do not loosen
   tolerances without recording old value, new value, evidence and reason in FINDINGS.
+
+## When upstream changes the Object Tracker
+Integration (a): upstream's effect, panel and saved `<facepath>` stay; `sm/` does the following and the path writing.
+- A hook in `editor/FaceTrack.kt`, `editor/ObjectTrack.kt`, `DrawingEditor.kt`, `FaceEditor.kt`, `scene.cpp` or `motion.cpp`
+  fails: re-apply by meaning (private docs/PATCHES.md, "Object Tracker hooks"; design in docs/tracker/).
+- `assets/effects/objecttrack.json` conflicts: keep upstream's new parameters and re-add `trackPosition`, `trackScale`,
+  `trackRotation`, `precision`.
+- Upstream replaces its tracker or changes the path format: keep old projects rendering first (`legacy_track.py`), then
+  decide whether `sm/` still routes it. Do not refresh the legacy reference pictures to make the test pass.
+- Tests in the suite: `track_test.py`, `legacy_track.py` (jobs `render`), `sm-tests/track` bench with speed limits,
+  `SmTrackTest` (unit).
