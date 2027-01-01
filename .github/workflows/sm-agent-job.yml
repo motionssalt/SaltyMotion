@@ -69,10 +69,10 @@ jobs:
         run: |
           [[ "$JOB" =~ ^jobs/[A-Za-z0-9_-][A-Za-z0-9._-]*$ && "$PLAN" =~ ^[A-Za-z0-9_-][A-Za-z0-9._-]*$ && "$RES" =~ ^[0-9]*$ ]] || { echo "FAIL bad job, plan or resolution"; exit 1; }
           sudo useradd -m smjob
-          sudo mkdir -p /srv/job/out && sudo cp -a "$RUNNER_TEMP/src" "$RUNNER_TEMP/host" /srv/job/ && sudo chown -R smjob: /srv/job
+          sudo mkdir -p /srv/job/out && sudo cp -a "$RUNNER_TEMP/src" "$RUNNER_TEMP/host" tools/agent/run_job.sh /srv/job/ && sudo chown -R smjob: /srv/job
           java_home=$JAVA_HOME
           sudo -u smjob env -i HOME=/home/smjob PATH="$java_home/bin:/usr/local/bin:/usr/bin:/bin" JAVA_HOME="$java_home" LANG=C.UTF-8 \
-            bash /srv/job/src/agent/tools/run_job.sh /srv/job "$JOB" "$PLAN" "$RES" && rc=0 || rc=$?
+            bash /srv/job/run_job.sh /srv/job "$JOB" "$PLAN" "$RES" && rc=0 || rc=$?
           sudo pkill -KILL -u smjob || true
           mkdir -p "$RUNNER_TEMP/out"
           for f in job.log log.json final.ampkg render.mp4; do
