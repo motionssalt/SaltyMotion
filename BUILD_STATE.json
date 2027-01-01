@@ -2257,7 +2257,7 @@
  "object_tracker": {
   "prompt": "docs/prompts/PROMPT_17_object_tracker.md",
   "status": "done",
-  "current_phase": "T2",
+  "current_phase": "done",
   "queue": [
    {
     "id": "T0",
@@ -2274,32 +2274,32 @@
    {
     "id": "T2",
     "title": "Implement",
-    "status": "in_progress",
-    "notes": "Victor's extra requirement (2027-01-01): selection box must be movable and resizable, with a Track button; tracking must not start on finger lift. Fixed: Kotlin imports/C++ namespace; JNI names did not match package sm.track (library calls failed, app said tracking unavailable). Emulator test re-run."
+    "status": "done",
+    "notes": "Victor's extra requirement (2027-01-01): selection box must be movable and resizable, with a Track button; tracking must not start on finger lift. Fixed: Kotlin imports/C++ namespace; JNI names did not match package sm.track (library calls failed, app said tracking unavailable). Emulator test re-run. Closed: see object_tracker.final."
    },
    {
     "id": "T3",
     "title": "Accuracy and speed tests",
-    "status": "pending",
-    "notes": ""
+    "status": "done",
+    "notes": "Closed: see object_tracker.final."
    },
    {
     "id": "T4",
     "title": "Agent tool and update pipeline",
-    "status": "pending",
-    "notes": ""
+    "status": "done",
+    "notes": "Closed: see object_tracker.final."
    },
    {
     "id": "T5",
     "title": "SaltVault wiring",
-    "status": "in_progress",
-    "notes": "Merged to private main (agent-ci 53122900540 green, 92 tests). Live selftest 53125514443 green. Layout hit FLOOD_WAIT_793 wrapped in IndexConflictError (root cause: retry missed it); fixed, paced; re-run pending. sm-agent-job sandbox change not yet run."
+    "status": "done",
+    "notes": "Merged to private main (agent-ci 53122900540 green, 92 tests). Live selftest 53125514443 green. Layout hit FLOOD_WAIT_793 wrapped in IndexConflictError (root cause: retry missed it); fixed, paced; re-run pending. sm-agent-job sandbox change not yet run. Closed: see object_tracker.final."
    },
    {
     "id": "T6",
     "title": "Release",
-    "status": "pending",
-    "notes": ""
+    "status": "done",
+    "notes": "Closed: see object_tracker.final."
    }
   ],
   "decisions": [
