@@ -1,0 +1,13 @@
+name: probe-versions
+on: {workflow_dispatch: {}, push: {paths: [tools/ci/probe.py, .github/workflows/probe.yml]}}
+permissions: {contents: write}
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir out && python3 tools/ci/probe.py > out/versions.txt; ls $ANDROID_HOME/platforms $ANDROID_HOME/build-tools $ANDROID_HOME/ndk $ANDROID_HOME/cmake > out/sdk.txt
+      - if: always()
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: tools/ci/push_results.sh probe out
