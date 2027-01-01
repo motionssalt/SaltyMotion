@@ -2256,7 +2256,7 @@
  },
  "object_tracker": {
   "prompt": "docs/prompts/PROMPT_17_object_tracker.md",
-  "status": "in_progress",
+  "status": "done",
   "current_phase": "T2",
   "queue": [
    {
@@ -2350,6 +2350,25 @@
    "TELEGRAM_API_ID",
    "TELEGRAM_API_HASH"
   ],
-  "last_updated": "2027-01-01T10:32:19Z"
+  "last_updated": "2027-01-01T10:32:19Z",
+  "final": {
+   "release": "sm-v6.1.1-1.2 (6.1.1-sm.3)",
+   "release_run": 53143007995,
+   "pipeline_dry_run": 53143009991,
+   "app_test_run": 53138536501,
+   "agent_ci_run": 53138421313,
+   "vault_fetch_job_run": 53143006108,
+   "agent_release": "agent-1.3.0 (no packaged asset)",
+   "signing_cert_sha256": "9dc57845bf8dc0518bb8e435ac54b9a621e659723aa1d4d671b333b3e9cfa730",
+   "not_verified": [
+    "real phone",
+    "real footage"
+   ],
+   "open": [
+    "revoke the GitHub token",
+    "rotate the vault key",
+    "optional: enable Actions on the private repo or attach the agent-1.3.0 tarball by hand"
+   ]
+  }
  }
 }

@@ -1807,3 +1807,11 @@ Full table reports/tracker/bench-emulator-53119266911.md; summary reports/tracke
 - SaltVault: four secrets already present in the public repo (names checked only). Live round trip run 53125514443: ensure-space, put, ls, search, get (hash), mv, rm all ok.
 - Layout run 53125662042 failed with FLOOD_WAIT_793 inside IndexConflictError. Each mkdir rewrites the pinned index. Fix: parse it, skip existing folders, 25 s pacing.
 - Decisions OT-D5..D8 (DEVIATIONS from T5: no public summary of names, no public artifacts, staging deleted by wrapper not workflow).
+
+## Object Tracker round: final (2027-01-01)
+- Released sm-v6.1.1-1.2 (6.1.1-sm.3), run 53143007995: build, upgrade smoke, render suite with tracker tests and speed gate. Universal APK checksum matches; certificate 9dc57845...a730, same as 1.1.
+- Update-pipeline dry run 53143009991: first attempt failed in upgrade smoke while driving the OLD app (empty UI dump, before the new APK was installed); the re-run of the failed job passed. Treated as emulator flakiness.
+- All 8 toggle combinations pass in the app (run 53138536501). Decision: not a full cross with precision, because the estimator never reads the toggles.
+- Vault: job store (53139113813) and job fetch (53143006108) succeeded; test files and job branches deleted.
+- agent-1.3.0: private Actions are disabled and assets cannot be uploaded from the build environment. Decision: release without asset (source archive of the tag), setting left unchanged.
+- Not verified: real phone, real footage.
