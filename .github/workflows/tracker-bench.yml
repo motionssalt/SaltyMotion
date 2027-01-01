@@ -1,0 +1,31 @@
+# Object tracker accuracy and speed on the emulator (synthetic clips). Publishes numbers only.
+name: tracker-bench
+run-name: tracker-bench ${{ inputs.ref }} old=${{ inputs.old }}
+on:
+  workflow_dispatch:
+    inputs:
+      ref: {description: Private source ref, required: true, default: object-tracker}
+      old: {description: Also measure the previous NanoTrack tracker, type: boolean, default: true}
+permissions: {contents: read}
+jobs:
+  bench:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      SOURCE_REPO: ${{ secrets.SOURCE_REPO }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Check out source
+        env: {SOURCE_DEPLOY_KEY: '${{ secrets.SOURCE_DEPLOY_KEY }}', SRC_REF: '${{ inputs.ref }}', GH_TOKEN: '${{ github.token }}'}
+        run: tools/thin/fetch_source.sh
+      - run: tools/ci/boot_emulator.sh
+      - name: Benchmark
+        timeout-minutes: 60
+        env: {OLD: '${{ inputs.old }}'}
+        run: |
+          flag=(); [ "$OLD" = true ] && flag=(--old)
+          bash "$RUNNER_TEMP/src/sm-tests/track/ci_emulator.sh" out "${flag[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: tracker-bench, path: out/bench.md}
