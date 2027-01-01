@@ -1781,3 +1781,8 @@ Intent: close the gaps in OPT_REPORT section 1: tinted Soft Glow gate, cropped-p
 - BUG found and fixed: the headless host built `Importer` without a font folder, so imported fonts in a package were silently ignored: text rendered in a fallback and `resave`/transition/animation output lost the fonts. Also presets did not carry fonts (that session's request file 2027-01-01-preset-fonts). Fixed in sm-agent 1.2.1. First CI run 53072904986 failed on the control assertion (with and without font looked identical), which exposed the host bug; 53073446886 green, 77 tests, 0 skipped.
 - Bench on 53073446886: 60 s 1080x1920 one shake in 66 s (CI, 4 CPUs). sm-agent-job example on the new main: 53074801179 green.
 - Released agent-1.2.1 (asset upload run 53074665009, temporary secret deleted). Remaining gap: Google fonts not bundled in the app render in a fallback on the host.
+
+
+## 2027-01-01T08:57:44Z object_tracker: start
+- Prompt 17 saved (credentials redacted; public repo). File name says PROMPT_17, header says PROMPT 15: filed as 17 (PROMPT_15 is fix round 1).
+- PAT check: both project repos GET 200 with push permission.
