@@ -98,3 +98,10 @@ jobs:
         run: |
           out=(); for f in out/*.png out/*.log out/*.json out/*.txt out/*.logcat out/*.xml; do [ -f "$f" ] && out+=("render/$GITHUB_RUN_ID/$(basename "$f")" "$f"); done
           [ ${#out[@]} -eq 0 ] || tools/ci/push_private.sh "${out[@]}"
+      - name: Keep the results privately
+        if: always()
+        env: {PRIVATE_LOG_KEY: '${{ secrets.PRIVATE_LOG_KEY }}', PRIVATE_BRANCH: ci-logs, GH_TOKEN: '${{ github.token }}', SOURCE_REPO: '${{ secrets.SOURCE_REPO }}'}
+        run: |
+          gh api meta --jq '.ssh_keys[] | "github.com " + .' > "$RUNNER_TEMP/known_hosts"
+          args=(); for f in out/*.txt out/*.log out/track_*.png out/*_saved.xml out/legacy*.png; do [ -f "$f" ] && args+=("dev/$GITHUB_RUN_ID/$(basename "$f")" "$f"); done
+          [ ${#args[@]} -eq 0 ] || tools/ci/push_private.sh "${args[@]}"
