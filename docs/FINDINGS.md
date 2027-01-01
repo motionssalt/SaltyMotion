@@ -1793,3 +1793,11 @@ Intent: close the gaps in OPT_REPORT section 1: tinted Soft Glow gate, cropped-p
 - Old tracker map: UI FaceEditor.ObjectOverlay (drag, tracks on release) -> FaceTrack.followInClip -> editor/ObjectTrack.followObject -> NanoTrack (shared/cpp/faces/nanotrack.cpp) on RGB <=640. Result = <facepath src="pts,x,y,size"> under the effect; facePath() builds per-frame "path" t,x,y,size (Gaussian smoothing, simplifyKeys); engine motion.cpp FaceTrack() applies position+zoom. No rotation anywhere.
 - Suspected upstream bug (unconfirmed on a device): the old object tracker reads the decoder's unrotated picture and never applies media orientation (the face tracker does), so rotated phone clips would be tracked in the wrong coordinates.
 - Decision OT-D2: integration (a). Decision OT-D4: CI logs/results via private ci-logs branch (artifact blob host unreachable here).
+
+## 2027-01-01T09:36:06Z object tracker: baseline and new tracker, measured (run 53119266911, emulator, not a phone)
+Full table reports/tracker/bench-emulator-53119266911.md; summary reports/tracker/summary.md.
+- Old tracker root causes of poor quality: single-object box regression from a 127/255 px template (jitter of several px on every case, 5-15 % size error), no rotation output, no sub-pixel stage; under a partial occluder it drifts by up to 130 px (p95).
+- Old tracker root causes of slowness: two CNN passes per frame on the CPU (~16-20 ms on the emulator) plus a Kotlin full-picture YUV->RGB conversion and batches of RGB frames held in memory.
+- The old numbers flatter the old tracker: the benchmark gives it a tinted colour picture.
+- Thresholds (bench.cpp --check): Balanced/Max <1 px median, scale <2 % (2.5 % on blur/noise/occlusion cases), rotation <1 deg, lost <3 %; Low <3 px/3 %/2 deg/8 % lost; Low on the pole-over-object case <8 px/5 %. All pass. The Low/partial relaxation was set by the previous session before first publication; Low there measures 6.4 px at 1080p.
+- All results are synthetic clips. No real footage is available in reference-assets (unchecked until the release step).

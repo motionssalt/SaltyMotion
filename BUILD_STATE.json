@@ -2257,24 +2257,24 @@
  "object_tracker": {
   "prompt": "docs/prompts/PROMPT_17_object_tracker.md",
   "status": "in_progress",
-  "current_phase": "T0",
+  "current_phase": "T2",
   "queue": [
    {
     "id": "T0",
     "title": "Investigate and measure old tracker",
-    "status": "in_progress",
-    "notes": ""
+    "status": "done",
+    "notes": "Map and baseline in FINDINGS and reports/tracker/."
    },
    {
     "id": "T1",
     "title": "Design and decide",
-    "status": "pending",
-    "notes": ""
+    "status": "done",
+    "notes": "(a); corners + pyramidal LK + RANSAC similarity + template alignment + re-acquisition."
    },
    {
     "id": "T2",
     "title": "Implement",
-    "status": "pending",
+    "status": "in_progress",
     "notes": "Victor's extra requirement (2027-01-01): selection box must be movable and resizable, with a Track button; tracking must not start on finger lift."
    },
    {
@@ -2330,6 +2330,6 @@
    "TELEGRAM_API_ID",
    "TELEGRAM_API_HASH"
   ],
-  "last_updated": "2027-01-01T09:27:19Z"
+  "last_updated": "2027-01-01T09:36:06Z"
  }
 }
