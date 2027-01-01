@@ -1759,3 +1759,9 @@ Intent: close the gaps in OPT_REPORT section 1: tinted Soft Glow gate, cropped-p
 - Private repo `saltymotion-signing` has GitHub Actions DISABLED (API: actions/permissions enabled=false). Decision: agent workflows live in the public front and fetch private source with the existing SOURCE_DEPLOY_KEY (same arrangement as thin-build). Private job outputs are pushed to the private repo, never uploaded as public artifacts.
 - Upstream ships a Linux desktop build (`pc/`, `linux/`) that compiles the SAME `shared/kotlin` (Scene loader/writer, Importer, Exporter) and `shared/cpp` engine, with `--render` and `--mcp` modes. Headless rendering candidate (b'), no emulator needed. It does not currently include `sm/` (no desktop hook), so the SM effects must be added by an overlay build.
 - FFamp submodule is public at `Comett1225/FFamp` (commit 1f6a0df).
+
+## 2027-01-01T01:08Z agent_interface resume (Claude, third session)
+- Found A0-A6 implemented in the private repo (up to d3a058520) and workflows in this repo, but state stuck at A0 and no report. Auditing instead of rebuilding.
+- Surprise: the app seeds shake and particle noise from noiseId, else the layer id (shared/cpp/motion.cpp). Tool 1.1.0 did not record it, so split, loop, duplicate and presets changed the shake. Fixed in 1.2.0, mirroring model/LayerCopies.kt.
+- Also fixed in 1.2.0: sequence presets lost parenting and collided ids in groups; cut-to-markers segments jumped above overlays and ignored source speed; time-remap flattened a ramp running past the clip end.
+- Decision: apply-preset defaults to --seed source (same shake as the reference); --seed own per clip.

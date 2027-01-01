@@ -2167,54 +2167,59 @@
  },
  "agent_interface": {
   "status": "in_progress",
-  "current_phase": "A0",
+  "current_phase": "verification",
   "prompt": "docs/prompts/PROMPT_16_agent_interface.md",
   "queue": [
    {
     "id": "A0",
     "title": "Map",
     "status": "in_progress",
-    "notes": "mapping upstream code"
+    "notes": "built by an earlier session; being audited against Done when (resume 2027-01-01)"
    },
    {
     "id": "A1",
     "title": "sm-agent tool",
-    "status": "pending",
-    "notes": ""
+    "status": "in_progress",
+    "notes": "built by an earlier session; being audited against Done when (resume 2027-01-01)"
    },
    {
     "id": "A2",
     "title": "Extensibility and verb gate",
-    "status": "pending",
-    "notes": ""
+    "status": "in_progress",
+    "notes": "built by an earlier session; being audited against Done when (resume 2027-01-01)"
    },
    {
     "id": "A3",
     "title": "Library",
-    "status": "pending",
-    "notes": ""
+    "status": "in_progress",
+    "notes": "built by an earlier session; being audited against Done when (resume 2027-01-01)"
    },
    {
     "id": "A4",
     "title": "sm-agent-job workflow",
-    "status": "pending",
-    "notes": ""
+    "status": "in_progress",
+    "notes": "built by an earlier session; being audited against Done when (resume 2027-01-01)"
    },
    {
     "id": "A5",
     "title": "Agent guide",
-    "status": "pending",
-    "notes": ""
+    "status": "in_progress",
+    "notes": "built by an earlier session; being audited against Done when (resume 2027-01-01)"
    },
    {
     "id": "A6",
     "title": "Survive upstream updates, release",
-    "status": "pending",
-    "notes": ""
+    "status": "in_progress",
+    "notes": "built by an earlier session; being audited against Done when (resume 2027-01-01)"
    }
   ],
   "completed": [],
-  "next_steps": [],
+  "next_steps": [
+   "check agent-ci and sm-agent-job on agent 1.2.0",
+   "check thin-sync dry run 53059839147",
+   "release agent-1.2.0",
+   "write report, findings, state"
+  ],
   "decisions": [
    "Private source, agent tool, library and render workflows stay in saltymotion-signing unless its Actions minutes block; BUILD_STATE.json stays in the public repo where it already lives. Prompt copy stored with the token redacted."
   ],
@@ -2224,7 +2229,7 @@
    "release_tag": null,
    "secrets_expected": []
   },
-  "last_updated": "2026-12-31T16:23:38Z",
-  "last_session_note": "Started PROMPT_16"
+  "last_updated": "2027-01-01T01:08:46Z",
+  "last_session_note": "Resume: A0-A6 code existed but state/findings/report were not recorded. Auditing; agent 1.2.0 fixes pushed; CI dispatched."
  }
 }
