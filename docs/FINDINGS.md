@@ -1786,3 +1786,10 @@ Intent: close the gaps in OPT_REPORT section 1: tinted Soft Glow gate, cropped-p
 ## 2027-01-01T08:57:44Z object_tracker: start
 - Prompt 17 saved (credentials redacted; public repo). File name says PROMPT_17, header says PROMPT 15: filed as 17 (PROMPT_15 is fix round 1).
 - PAT check: both project repos GET 200 with push permission.
+
+## 2027-01-01T09:27:19Z object tracker (PROMPT 17), resume session
+- Resumed after an earlier session that left sm/cpp/track + sm-tests/track on private branch object-tracker and tracker-bench run 53118125439 (succeeded).
+- New requirement from Victor: the box must be adjustable (move/resize) and tracking starts from a Track button (OT-D3).
+- Old tracker map: UI FaceEditor.ObjectOverlay (drag, tracks on release) -> FaceTrack.followInClip -> editor/ObjectTrack.followObject -> NanoTrack (shared/cpp/faces/nanotrack.cpp) on RGB <=640. Result = <facepath src="pts,x,y,size"> under the effect; facePath() builds per-frame "path" t,x,y,size (Gaussian smoothing, simplifyKeys); engine motion.cpp FaceTrack() applies position+zoom. No rotation anywhere.
+- Suspected upstream bug (unconfirmed on a device): the old object tracker reads the decoder's unrotated picture and never applies media orientation (the face tracker does), so rotated phone clips would be tracked in the wrong coordinates.
+- Decision OT-D2: integration (a). Decision OT-D4: CI logs/results via private ci-logs branch (artifact blob host unreachable here).

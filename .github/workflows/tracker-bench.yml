@@ -26,6 +26,9 @@ jobs:
         run: |
           flag=(); [ "$OLD" = true ] && flag=(--old)
           bash "$RUNNER_TEMP/src/sm-tests/track/ci_emulator.sh" out "${flag[@]}"
-      - uses: actions/upload-artifact@v4
+      - name: Keep the numbers privately
         if: always()
-        with: {name: tracker-bench, path: out/bench.md}
+        env: {PRIVATE_LOG_KEY: '${{ secrets.PRIVATE_LOG_KEY }}', PRIVATE_BRANCH: ci-logs, GH_TOKEN: '${{ github.token }}'}
+        run: |
+          gh api meta --jq '.ssh_keys[] | "github.com " + .' > "$RUNNER_TEMP/known_hosts"
+          [ -f out/bench.md ] && tools/ci/push_private.sh "tracker/$GITHUB_RUN_ID/bench.md" out/bench.md
