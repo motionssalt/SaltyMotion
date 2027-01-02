@@ -93,7 +93,7 @@ void main() {
     vec3 under = vec3(0.0);
     if (uBackdrop == 1) {
         ivec2 cell = ivec2(gl_FragCoord.xy) / 16;
-        under = vec3(((cell.x + cell.y) & 1) == 0 ? 0.32 : 0.46);
+        under = vec3(((cell.x + cell.y) & 1) == 0 ? 0.6 : 0.4);
     }
     outColor = vec4(clamp(c.rgb + under * (1.0 - c.a) + d, 0.0, 1.0), 1.0);
 }

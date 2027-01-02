@@ -191,6 +191,14 @@ class Round2Test {
             if (Color.red(p) > 128) 1 else 0
         }
         assertTrue("two shades of grey: $seen", seen.toSet().size == 2)
+        // The clip must still be drawn over the checkerboard, in the middle of the portrait canvas.
+        compose.waitUntil(15_000) {
+            val now = instrumentation.uiAutomation.takeScreenshot()
+            (1..20).any { i ->
+                val p = now.getPixel((canvas.left + canvas.width * i / 21).toInt(), (canvas.top + canvas.height * 0.47f).toInt())
+                abs(Color.red(p) - Color.blue(p)) > 60
+            }
+        }
     }
 
     @Test fun galleryOverlaysCloseOnBack() {

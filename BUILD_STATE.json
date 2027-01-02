@@ -186,5 +186,96 @@
   "decisions": [
    "L0: baseline screenshots reused from round 1 emulator run; image/text/audio layers could not exist in round 1"
   ]
+ },
+ "round_2b": {
+  "status": "in_progress",
+  "current_item": "Q0",
+  "queue": [
+   {
+    "id": "Q0",
+    "title": "Baseline and failing emulator run",
+    "status": "in_progress",
+    "notes": ""
+   },
+   {
+    "id": "Q1",
+    "title": "Editor structure fixes",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "Q2",
+    "title": "Flat layers, reorder, thumbnails, waveforms",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "Q3",
+    "title": "Layer settings and editing options",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "Q4",
+    "title": "New/Project settings sheets",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "Q5",
+    "title": "Version history",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "Q6",
+    "title": "Home and Settings",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "Q7",
+    "title": "Pre-render and pre-export",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "Q8",
+    "title": "Export system",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "Q9",
+    "title": "Fast frame-by-frame export",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "Q10",
+    "title": "Headless CLI and project format",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "Q11",
+    "title": "Regression tests and signed release",
+    "status": "pending",
+    "notes": ""
+   }
+  ],
+  "completed": [],
+  "next_steps": [
+   "Verify Q0 on Actions",
+   "Q1"
+  ],
+  "decisions": [
+   "Reference source: public Comett1225/AbsentMotion (Apache-2.0); legacy-saltymotion holds no app source"
+  ],
+  "known_issues": [
+   "Nothing tested on a real phone"
+  ],
+  "last_updated": "2027-01-02",
+  "last_session_note": "Already-built round 2: format 3 engine done; flat layers partial; pre-render/pre-export not started; export types partial"
  }
 }

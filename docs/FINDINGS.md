@@ -90,3 +90,10 @@ Job logs/artifacts are not reachable from the builder sandbox, so workflows push
   The released v0.2.0-8 app already writes a different "2" (tracks). Decision: the layers format is formatVersion 3, with a 2->3 step.
 - BUILD_STATE round_2 statuses were stale (LIB, L1, L7 partly done but listed pending). Corrected after verification.
 - Locally: engine ctest, test_cli.sh and test_cli_v2.sh pass. Install deps without sudo: `sed 's/sudo //' tools/ci/linux_deps.sh | bash`.
+
+## 2027-01-02 Round 2b: Q0 root cause of emulator run 53290717985
+- 26/27 passed. Only transparentBackgroundFromSettings failed: "two shades of grey: all 0".
+- Root cause: the wip-round2 engine merge changed the preview checkerboard from 0.6/0.4 to 0.32/0.46. Both are now darker than
+  mid grey, and the pale board of the released app was lost. Not caused by the layer UI. Fix: restore 0.6/0.4. The device test is the regression test.
+- Seen in the failing screenshot: the 16:9 clip was not drawn on the portrait canvas. Added an assertion for it to that test.
+- Reference for COPY items: github.com/Comett1225/AbsentMotion (public, Apache-2.0). legacy-saltymotion has docs/workflows only.
