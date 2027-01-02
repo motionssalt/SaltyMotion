@@ -1,4 +1,7 @@
 package com.motionsalt.saltystudio.ui
+import com.motionsalt.saltystudio.media.Thumbnails
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.graphics.asImageBitmap
 import kotlin.math.floor
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onSizeChanged
@@ -94,6 +97,16 @@ fun Timeline(
                 scroll = (scroll + speed.coerceIn(-1f, 1f) * row / 8f).coerceIn(0f, maxScroll())
                 move(id, rowAt(fingerY).coerceIn(0, maxOf(0, current.layers.lastIndex)))
             }
+        }
+    }
+
+    val context = LocalContext.current
+    var thumbnails by remember { mutableIntStateOf(0) }  // bumps when a frame arrives, to redraw
+    val sources = doc.layers.filter { it.kind == "video" }.mapNotNull { c -> doc.media(c.mediaId)?.uri?.takeIf { it.isNotEmpty() }?.let { Triple(it, c.inPoint, c.outPoint) } }
+    LaunchedEffect(sources) {
+        for ((uri, from, to) in sources) {
+            val indices = ((from / Thumbnails.STEP).toInt()..(to / Thumbnails.STEP).toInt()).toList().take(120)
+            Thumbnails.load(context, uri, indices) { thumbnails++ }
         }
     }
 
@@ -220,6 +233,24 @@ fun Timeline(
                     val origin = Offset(left + 1f, top + 2.dp.toPx())
                     val area = Size(maxOf(2f, right - left - 2f), row - 4.dp.toPx())
                     drawRoundRect(colors.accentContainer, origin, area, CornerRadius(8.dp.toPx()), alpha = alpha)
+                    val uri = doc.media(c.mediaId)?.uri.orEmpty()
+                    if (c.kind == "video" && uri.isNotEmpty() && thumbnails >= 0) {
+                        val tile = row - 4.dp.toPx()
+                        clipRect(maxOf(origin.x, 0f), origin.y, minOf(origin.x + area.width, size.width), origin.y + area.height) {
+                            var tx = origin.x + maxOf(0f, floor(-origin.x / tile)) * tile
+                            while (tx < minOf(origin.x + area.width, size.width)) {
+                                val source = c.inPoint + (tx - origin.x) / pps * c.speed
+                                Thumbnails.get(uri, (source / Thumbnails.STEP).toInt())?.let { bitmap ->
+                                    val side = minOf(bitmap.width, bitmap.height)
+                                    drawImage(
+                                        bitmap.asImageBitmap(), IntOffset((bitmap.width - side) / 2, (bitmap.height - side) / 2), IntSize(side, side),
+                                        IntOffset(tx.toInt(), origin.y.toInt()), IntSize(tile.toInt(), tile.toInt()), alpha = alpha * 0.75f,
+                                    )
+                                }
+                                tx += tile
+                            }
+                        }
+                    }
                     if (c.id in selection) drawRoundRect(colors.highlight, origin, area, CornerRadius(8.dp.toPx()), style = Stroke(2.5.dp.toPx()))
                     val textLeft = maxOf(left, PILL.dp.toPx()) + 8.dp.toPx()
                     if (right - textLeft > 8.dp.toPx()) clipRect(textLeft, top, right - 4.dp.toPx(), top + row) {

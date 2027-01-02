@@ -189,25 +189,25 @@
  },
  "round_2b": {
   "status": "in_progress",
-  "current_item": "Q1",
+  "current_item": "Q2",
   "queue": [
    {
     "id": "Q0",
     "title": "Baseline and failing emulator run",
-    "status": "in_progress",
-    "notes": "Fix pushed e5d0d56; verification run with Q1 commit"
+    "status": "done",
+    "notes": "Root cause: checker shades changed in engine merge. Verified run 53296441293 (28/28)"
    },
    {
     "id": "Q1",
     "title": "Editor structure fixes",
-    "status": "in_progress",
-    "notes": "Code and tests written; awaiting Actions"
+    "status": "done",
+    "notes": "Verified run 53296441293; screenshots docs/screenshots/round2b/Q1*.png"
    },
    {
     "id": "Q2",
     "title": "Flat layers, reorder, thumbnails, waveforms",
     "status": "in_progress",
-    "notes": "Flat list, handle/row reorder, pill select written. Thumbnails, waveforms, lock, colour not done"
+    "notes": "Done and verified: flat list, handle/row reorder, undo. Thumbnails awaiting CI. Not done: audio layers+waveform, lock, colour swatch, multi-select drag test"
    },
    {
     "id": "Q3",
@@ -219,13 +219,13 @@
     "id": "Q4",
     "title": "New/Project settings sheets",
     "status": "pending",
-    "notes": ""
+    "notes": "Not started"
    },
    {
     "id": "Q5",
     "title": "Version history",
-    "status": "pending",
-    "notes": ""
+    "status": "in_progress",
+    "notes": "Store, sheet, triggers written; awaiting CI"
    },
    {
     "id": "Q6",
@@ -264,10 +264,15 @@
     "notes": ""
    }
   ],
-  "completed": [],
-  "next_steps": [
-   "Verify Q0 on Actions",
+  "completed": [
+   "Q0",
    "Q1"
+  ],
+  "next_steps": [
+   "Check CI for Q5+thumbnails",
+   "Q8 default folders",
+   "Q4 sheets",
+   "Q3 layer settings"
   ],
   "decisions": [
    "Reference source: public Comett1225/AbsentMotion (Apache-2.0); legacy-saltymotion holds no app source"
