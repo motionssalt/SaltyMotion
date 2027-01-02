@@ -1,5 +1,6 @@
 package com.motionsalt.saltystudio
 
+import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.geometry.Offset
 import android.graphics.Color
 import android.os.SystemClock
@@ -166,6 +167,24 @@ class Round2Test {
         saved { it.safeZones }
         screenshot("sheet_project_advanced")
         back("sheet_PROJECT", "editor")
+    }
+
+    @Test fun customSizeLimitsAndColourPicker() {
+        open()
+        tap("project_settings")
+        compose.onNodeWithTag("aspect_custom").performScrollTo().performClick()
+        compose.await("customSize")
+        compose.onNodeWithTag("canvas_width").performTextReplacement("8")
+        compose.onNodeWithText("OK").performClick()
+        compose.await("customSize")  // out of range: stays open
+        compose.onNodeWithTag("canvas_width").performTextReplacement("640")
+        compose.onNodeWithTag("canvas_height").performTextReplacement("360")
+        compose.onNodeWithText("OK").performClick()
+        saved { it.width == 640 && it.height == 360 }
+        compose.onNodeWithTag("background").performScrollTo().performClick()
+        tap("bg_custom")
+        compose.await("customColour")
+        screenshot("colour_picker")
     }
 
     @Test fun newProjectSheetShapes() {

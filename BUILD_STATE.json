@@ -219,7 +219,7 @@
     "id": "Q4",
     "title": "New/Project settings sheets",
     "status": "in_progress",
-    "notes": "Sheets and colour sliders written; awaiting CI"
+    "notes": "Sheets verified 53300275925 (31/31); clear icon fix and custom size/colour picker UI test awaiting CI. Sheet has no X close button (back/swipe closes)"
    },
    {
     "id": "Q5",
@@ -270,7 +270,7 @@
    "Q5"
   ],
   "next_steps": [
-   "Check CI for Q4",
+   "Check CI",
    "Q8 default folders and export types",
    "Q6",
    "Q3",

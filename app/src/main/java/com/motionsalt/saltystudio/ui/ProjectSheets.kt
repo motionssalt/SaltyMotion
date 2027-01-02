@@ -94,7 +94,7 @@ fun NewProjectSheet(suggested: String, onDismiss: () -> Unit, onCreate: (String,
     SaltySheet("New project", "newProjectSheet", onDismiss) {
         Row {
             SaltyTextField(name, { name = it }, "Name", Modifier.weight(1f).testTag("project_name"))
-            IconAction(com.motionsalt.saltystudio.R.drawable.ic_remove, "Clear name", { name = "" }, Modifier.testTag("clear_name"))
+            IconAction(com.motionsalt.saltystudio.R.drawable.ic_close, "Clear name", { name = "" }, Modifier.testTag("clear_name"))
         }
         CanvasFields(c.width, c.height, c.fps, c.background, { w, h -> c.width = w; c.height = h }, { c.fps = it }, { c.background = it })
         SaltyText("Timeline style", kind = TextKind.LABEL)
