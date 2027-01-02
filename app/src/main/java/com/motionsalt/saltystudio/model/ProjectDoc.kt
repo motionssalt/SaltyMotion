@@ -10,6 +10,7 @@ data class Clip(
     val start: Double, val inPoint: Double, val outPoint: Double, val speed: Double, val volume: Float,
     val effects: Map<String, Map<String, Float>>,
     val kind: String = "video", val name: String = "", val hidden: Boolean = false, val muted: Boolean = false,
+    val locked: Boolean = false, val color: Int? = null,
 ) {
     val duration get() = (outPoint - inPoint) / speed
     val end get() = start + duration
@@ -88,6 +89,7 @@ class ProjectDoc(source: String) {
                 e.getString("type") to params.keys().asSequence().associateWith { params.getDouble(it).toFloat() }
             },
             c.optString("kind", "video"), c.optString("name"), c.optBoolean("hidden"), c.optBoolean("muted"),
+            c.optBoolean("locked"), c.optString("color").takeIf { it.isNotEmpty() }?.let { parseColor(it, 0xFF808080.toInt()) },
         )
     }
 
@@ -249,6 +251,20 @@ class ProjectDoc(source: String) {
 
     private fun layerEdit(id: String, block: (JSONObject) -> Unit) = edit { root ->
         root.array("layers").objects().filter { it.getString("id") == id }.forEach(block)
+    }
+
+    /** A sound layer starting at [time]. */
+    fun addAudio(mediaId: String, duration: Double, time: Double, layerId: String = newId("c")) = edit { root ->
+        root.array("layers").put(
+            JSONObject().put("id", layerId).put("kind", "audio").put("name", media(mediaId)?.name.orEmpty())
+                .put("mediaId", mediaId).put("start", time).put("in", 0.0).put("out", duration),
+        )
+    }
+
+    fun setLocked(id: String, locked: Boolean) = layerEdit(id) { it.put("locked", locked) }
+    /** The clip bar colour; null returns to the theme colour. */
+    fun setLayerColor(id: String, argb: Int?) = layerEdit(id) {
+        if (argb == null) it.remove("color") else it.put("color", formatColor(argb))
     }
 
     fun setHidden(id: String, hidden: Boolean) = layerEdit(id) { it.put("hidden", hidden) }

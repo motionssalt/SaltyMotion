@@ -47,6 +47,9 @@ All new fields are optional, so a version 1 file needs no rewriting (the app sta
 Tracks and categories are gone. Opening a version 1 or 2 file turns every clip into its own layer, in the same stacking order; the track's
 `type` becomes the layer's `kind`, its `hidden` and `muted` move to the layer, and the media name becomes the layer name. Other clip fields are kept.
 
+Layers may also carry `locked` (boolean; the app refuses to cut, trim or delete a locked layer) and `color` (`#RRGGBB`, timeline bar colour).
+Both are editor-only: rendering ignores them.
+
 ## Command line
 `saltystudio-cli render | frame --time S | sequence [--from S --to S --fps F --scale K] | audio [--rate HZ --audio-bitrate N] | info | validate`.
 The input may be a project JSON file or a project package (zip with `manifest.json`, `project.json`, `media/`). `info` prints settings, layers and markers as JSON.

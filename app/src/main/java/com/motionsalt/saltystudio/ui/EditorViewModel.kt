@@ -152,7 +152,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
         preview.pause()
         preview.seek(skipTarget(doc.markers, position, direction, doc.fps, doc.duration), true)
     }
-    fun selectAll() { selection = doc.layers.map { it.id }.toSet() }
+    fun selectAll() { selection = doc.layers.filter { !it.locked }.map { it.id }.toSet() }
     fun duplicateSelection() { change(doc.duplicateLayers(selection)); selection = emptySet() }
     fun copySelection() {
         copied = doc.copyLayers(selection)
@@ -216,9 +216,13 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
         selectedClip = id
     }
 
+    fun toggleLock(id: String) { doc.clip(id)?.let { change(doc.setLocked(id, !it.locked)) } }
+    fun setLayerColor(id: String, argb: Int?) = change(doc.setLayerColor(id, argb))
+
     fun addToTimeline(mediaId: String) {
         val duration = doc.media(mediaId)?.info?.optDouble("duration", 0.0) ?: return
-        if (duration > 0) change(doc.appendClip(mediaId, duration))
+        if (duration <= 0) return
+        change(if (doc.media(mediaId)?.info?.optInt("width") == 0) doc.addAudio(mediaId, duration, position) else doc.appendClip(mediaId, duration))
     }
 
     fun import(uris: List<Uri>) {
@@ -235,9 +239,11 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
                 result.onSuccess { (name, info) ->
                     val next = doc
                     val mediaId = ProjectDoc.newId("m")
-                    change(next.addMedia(mediaId, name, uri.toString(), info.toJson()).appendClip(mediaId, info.duration))
+                    val added = next.addMedia(mediaId, name, uri.toString(), info.toJson())
+                    val sound = info.width == 0
+                    change(if (sound) added.addAudio(mediaId, info.duration, position) else added.appendClip(mediaId, info.duration))
                     if (info.hdr) message = "$name is HDR. Colours may look different: HDR is not supported yet."
-                    proxies.request(uri.toString(), info)
+                    if (!sound) proxies.request(uri.toString(), info)
                 }.onFailure { failures += "${MediaProbe.name(context, uri)}: ${it.message}" }
             }
             if (failures.isNotEmpty()) message = failures.joinToString("\n")

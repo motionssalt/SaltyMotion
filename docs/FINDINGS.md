@@ -136,3 +136,8 @@ Job logs/artifacts are not reachable from the builder sandbox, so workflows push
 ## 2027-01-02 Round 2b, new session (Claude, claude.ai sandbox)
 - Resumed from BUILD_STATE (current Q3). The brief copy in docs has the token redacted; history checked, no token in it.
 - Order for this session: self-contained items first (Q2 remainder, Q9, Q7, Q10) because the Q3 remainder is the largest.
+
+## 2027-01-02 Q2 remainder (intent + decisions)
+- Added: audio import (audio-only files probe as width 0), audio layer at the playhead, waveform (50 peaks/s, cached), lock, clip colour.
+- Decision: lock and colour live in the layer menu of the selected layer. Locked layers are skipped by Select all, split, trim, delete.
+- Mitigation for the intermittent empty paused preview: re-attach surface and seek up to 5 times while a video lane has no frame. Root cause still unknown.

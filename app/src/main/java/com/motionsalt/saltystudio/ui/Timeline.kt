@@ -1,5 +1,6 @@
 package com.motionsalt.saltystudio.ui
 import com.motionsalt.saltystudio.media.Thumbnails
+import com.motionsalt.saltystudio.media.Waveforms
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.graphics.asImageBitmap
 import kotlin.math.floor
@@ -109,6 +110,9 @@ fun Timeline(
             Thumbnails.load(context, uri, indices) { thumbnails++ }
         }
     }
+
+    val sounds = doc.layers.filter { it.kind == "audio" }.mapNotNull { doc.media(it.mediaId)?.uri?.takeIf { u -> u.isNotEmpty() } }.distinct()
+    LaunchedEffect(sounds) { for (uri in sounds) { Waveforms.load(context, uri); thumbnails++ } }
 
     val here = markerAt(doc.markers, position, doc.fps)?.let { Color(it.color) }
     Box(modifier.onSizeChanged { height = it.height }) {
@@ -232,7 +236,7 @@ fun Timeline(
                 if (right >= 0 && left <= size.width) {
                     val origin = Offset(left + 1f, top + 2.dp.toPx())
                     val area = Size(maxOf(2f, right - left - 2f), row - 4.dp.toPx())
-                    drawRoundRect(colors.accentContainer, origin, area, CornerRadius(8.dp.toPx()), alpha = alpha)
+                    drawRoundRect(c.color?.let { Color(it) } ?: colors.accentContainer, origin, area, CornerRadius(8.dp.toPx()), alpha = alpha)
                     val uri = doc.media(c.mediaId)?.uri.orEmpty()
                     if (c.kind == "video" && uri.isNotEmpty() && thumbnails >= 0) {
                         val tile = row - 4.dp.toPx()
@@ -251,6 +255,18 @@ fun Timeline(
                             }
                         }
                     }
+                    if (c.kind == "audio" && thumbnails >= 0) Waveforms.get(uri)?.let { peaks ->
+                        val step = 3.dp.toPx()
+                        var wx = maxOf(origin.x, 0f)
+                        val end = minOf(origin.x + area.width, size.width)
+                        while (wx < end) {
+                            val from = c.inPoint + (wx - left) / pps * c.speed
+                            val half = Waveforms.peakBetween(peaks, from, from + step / pps * c.speed) * area.height / 2
+                            val mid = origin.y + area.height / 2
+                            drawLine(colors.onAccentContainer, Offset(wx, mid - maxOf(half, 1f)), Offset(wx, mid + maxOf(half, 1f)), 2.dp.toPx(), alpha = alpha * 0.7f)
+                            wx += step
+                        }
+                    }
                     if (c.id in selection) drawRoundRect(colors.highlight, origin, area, CornerRadius(8.dp.toPx()), style = Stroke(2.5.dp.toPx()))
                     val textLeft = maxOf(left, PILL.dp.toPx()) + 8.dp.toPx()
                     if (right - textLeft > 8.dp.toPx()) clipRect(textLeft, top, right - 4.dp.toPx(), top + row) {
@@ -266,6 +282,11 @@ fun Timeline(
                 drawOval(colors.onSurface, Offset(eye.x - 8.dp.toPx(), eye.y - 5.dp.toPx()), Size(16.dp.toPx(), 10.dp.toPx()), alpha, Stroke(1.5.dp.toPx()))
                 drawCircle(colors.onSurface, 2.5.dp.toPx(), eye, alpha)
                 if (c.hidden) drawLine(colors.onSurface, eye + Offset(-8.dp.toPx(), 7.dp.toPx()), eye + Offset(8.dp.toPx(), -7.dp.toPx()), 2.dp.toPx())
+                if (c.locked) {
+                    val at = Offset(36.dp.toPx(), top + 8.dp.toPx())
+                    drawCircle(colors.highlight, 3.dp.toPx(), at, style = Stroke(1.5.dp.toPx()))
+                    drawRect(colors.highlight, at + Offset(-4.dp.toPx(), 1.dp.toPx()), Size(8.dp.toPx(), 6.dp.toPx()))
+                }
                 val kind = when (c.kind) { "audio" -> "A"; "text" -> "T"; "image" -> "I"; else -> "V" }
                 drawText(measurer, kind, Offset(32.dp.toPx(), top + row / 2 - 7.dp.toPx()), TextStyle(color = colors.muted, fontSize = 11.sp))
                 if (c.id == lifted) drawRect(colors.highlight, Offset(0f, top), Size(size.width, row), alpha = 0.18f)

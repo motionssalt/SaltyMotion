@@ -22,6 +22,7 @@ private fun ProjectDoc.each(ids: Set<String>, block: (JSONObject) -> Unit) = rew
 /** True when [time] is strictly inside the layer, at least one frame from both ends. */
 private fun ProjectDoc.canCut(id: String, time: Double): Boolean {
     val c = clip(id) ?: return false
+    if (c.locked) return false
     return time > c.start + 0.5 / fps && time < c.end - 0.5 / fps
 }
 
@@ -55,7 +56,7 @@ fun ProjectDoc.trimLayers(ids: Set<String>, time: Double, atStart: Boolean): Pro
 }
 
 fun ProjectDoc.removeLayers(ids: Set<String>) = rewrite { layers ->
-    JSONArray().apply { layers.list().filter { it.getString("id") !in ids }.forEach { put(it) } }
+    JSONArray().apply { layers.list().filter { it.getString("id") !in ids || it.optBoolean("locked") }.forEach { put(it) } }
 }
 
 fun ProjectDoc.renameLayer(id: String, name: String) = each(setOf(id)) { it.put("name", name) }

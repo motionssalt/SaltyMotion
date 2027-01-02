@@ -30,6 +30,14 @@ object MediaProbe {
 
     private fun MediaFormat.int(key: String, def: Int) = if (containsKey(key)) getInteger(key) else def
 
+    private fun audioInfo(ex: MediaExtractor, tracks: Int): MediaInfo {
+        val f = (0 until ex.trackCount).map { ex.getTrackFormat(it) }
+            .first { it.getString(MediaFormat.KEY_MIME)?.startsWith("audio/") == true }
+        val duration = if (f.containsKey(MediaFormat.KEY_DURATION)) f.getLong(MediaFormat.KEY_DURATION) / 1e6 else 0.0
+        if (duration <= 0) throw UnreadableMediaException("This file is damaged or incomplete.")
+        return MediaInfo(0, 0, 0.0, duration, f.getString(MediaFormat.KEY_MIME)!!, tracks, 0, false)
+    }
+
     fun read(context: Context, uri: Uri): MediaInfo {
         val ex = MediaExtractor()
         try {
@@ -43,7 +51,8 @@ object MediaProbe {
                 if (mime.startsWith("video/") && video == null) { video = f; videoTrack = i }
                 if (mime.startsWith("audio/")) audio++
             }
-            val f = video ?: throw UnreadableMediaException("This file has no video.")
+            if (video == null && audio > 0) return audioInfo(ex, audio)
+            val f = video ?: throw UnreadableMediaException("This file has no video or sound.")
             val mime = f.getString(MediaFormat.KEY_MIME)!!
             if (android.media.MediaCodecList(android.media.MediaCodecList.REGULAR_CODECS)
                     .codecInfos.none { c -> !c.isEncoder && c.supportedTypes.any { it.equals(mime, true) } }

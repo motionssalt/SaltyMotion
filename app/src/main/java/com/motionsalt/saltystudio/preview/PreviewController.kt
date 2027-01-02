@@ -144,7 +144,23 @@ class PreviewController(
             queueRender()
         }
         seek(time.coerceIn(0.0, next.duration), exact = true)
+        main.removeCallbacks(redraw)
+        main.postDelayed(redraw, 700)
+        redraws = 0
     }
+
+    // A paused preview has been seen to stay empty now and then: ask again while a picture is still missing.
+    private var redraws = 0
+    private val redraw: Runnable = Runnable {
+        if (playing) return@Runnable
+        val missing = lanes.values.filter { it.video && !it.hasFrame && it.timeline.indexAt(time) >= 0 }
+        if (missing.isEmpty()) return@Runnable
+        Log.w(TAG, "no frame yet for ${missing.size} lane(s), seeking again")
+        missing.forEach { lane -> lane.surface?.let { lane.player.setVideoSurface(it) } }
+        seek(time, exact = true)
+        if (++redraws < 5) main.postDelayed(redrawAgain, 700)
+    }
+    private val redrawAgain = Runnable { redraw.run() }
 
     private fun load(track: Track, project: ProjectDoc, force: Boolean) {
         val lane = lanes.getOrPut(track.id) { createLane(track.id, track.type == "video" && !track.hidden) }
@@ -395,6 +411,8 @@ class PreviewController(
     }
 
     fun release() {
+        main.removeCallbacks(redraw)
+        main.removeCallbacks(redrawAgain)
         pause()
         synchronized(lanesForGl) { lanesForGl.clear() }
         lanes.values.toList().forEach { releaseLane(it) }
