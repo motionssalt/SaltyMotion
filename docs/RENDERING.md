@@ -1,0 +1,22 @@
+# Headless rendering
+
+## Build (Ubuntu 24.04)
+    tools/ci/linux_deps.sh
+    cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release && cmake --build build
+
+## Commands
+    saltystudio-cli validate project.json
+    saltystudio-cli effects
+    saltystudio-cli render project.json -o out.mp4 [--crf N | --bitrate N[k|M]] [--width W --height H] [--fps F] [--media-dir DIR]
+    saltystudio-cli frame project.json --time T -o frame.png [--media-dir DIR]
+
+## For an AI agent
+1. Edit the JSON (PROJECT_FORMAT.md), then `validate`.
+2. Check single moments with `frame` before a full render.
+3. Render locally, or run the `render-job` workflow: inputs `project` (path in the repo), `media_url` (https zip, optional), `args`, `release_tag` (optional, new tag only). The video is the `render` artifact.
+4. Phone projects store `uri`; on Linux set `path` or pass `--media-dir` with files named like `media[].name`.
+
+Do not commit private media to this public repository, and note that a `media_url` is visible in the run.
+
+## Parity with Android
+`tools/ci/parity.py` compares engine frames from the Android emulator with CLI frames of `samples/sample.json` at 0.5, 1.5, 2.5 and 3.5 s. Tolerance: mean channel difference at most 4/255, and at most 16/255 anywhere after a 9 px box blur (decoders differ in chroma upsampling on hard edges). Measured values are in FINDINGS.md. The emulator uses a software GPU, so this does not prove parity on a real phone GPU.
