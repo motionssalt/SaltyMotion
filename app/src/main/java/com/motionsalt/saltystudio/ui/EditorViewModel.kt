@@ -19,6 +19,7 @@ import com.motionsalt.saltystudio.export.ExportSettings
 import com.motionsalt.saltystudio.export.Exporter
 import com.motionsalt.saltystudio.media.MediaProbe
 import com.motionsalt.saltystudio.media.ProxyManager
+import com.motionsalt.saltystudio.model.skipTarget
 import com.motionsalt.saltystudio.model.Grid
 import com.motionsalt.saltystudio.model.History
 import com.motionsalt.saltystudio.model.Marker
