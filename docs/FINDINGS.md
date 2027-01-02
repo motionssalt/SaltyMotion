@@ -40,3 +40,7 @@ Job logs/artifacts are not reachable from the builder sandbox, so workflows push
 - dark screenshot test raced the activity launch (No compose hierarchies): exists() now returns false then.
 - Parity mean 1.29-1.46. Blurred max 17-121 came only from chroma on hard edges: luma area over 16 is 0.00% on all frames. Criteria changed to mean/luma area/colour area with negative controls (see RENDERING.md). Reason: the old single-pixel maximum could not separate chroma upsampling from real errors.
 - Playback on this run: 1.01x clock, 23 fps, 32 ms per frame on a software GPU, 0 dropped.
+
+## 2027-01-02 00:50 Third emulator run (53222993435): 18 of 19
+- Parity passes on all four frames with the new criteria.
+- dark screenshot tour: back was pressed before the New project dialog had opened, so it left the app from Home (correct app behaviour). The test now waits for the dialog.
