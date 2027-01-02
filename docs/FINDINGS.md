@@ -50,3 +50,8 @@ Job logs/artifacts are not reachable from the builder sandbox, so workflows push
 - render-job 53225894639: sample rendered, 640x360 30 fps 120 frames, High, crf 18, render step about 5 s.
 - Engine CLI bitrate test: asked 6000000, got 6821072.
 - Universal APK listed x86 (from dependencies) with no engine for it: excluded lib/x86.
+
+## 2027-01-02 Round 2 start (new session)
+- Access: git over HTTPS with GIT_ASKPASS reading the token from the builder's private upload (never written elsewhere); REST with curl reading the header from stdin. `GET /repos/motionssalt/saltystudio` = 200, push = true.
+- docs/BUILD_PROMPT_ROUND2.md is the round 2 brief with the token line redacted.
+- The builder sandbox cannot reach dl.google.com/maven.google.com, so Android compiles and tests run on Actions; engine and CLI are built locally.

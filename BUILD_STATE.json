@@ -100,5 +100,89 @@
   ]
  },
  "last_updated": "2027-01-02T00:57:26Z",
- "last_session_note": "All queue items verified; x86 packaging fix pushed, its release pending"
+ "last_session_note": "All queue items verified; x86 packaging fix pushed, its release pending",
+ "round_2": {
+  "status": "in_progress",
+  "queue": [
+   {
+    "id": "L0",
+    "title": "Read, map and baseline",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "LIB",
+    "title": "Component library and standard bottom sheet",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "L1",
+    "title": "Centre the preview, editor structure",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "L2",
+    "title": "Control bar",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "L3",
+    "title": "Play button states and hold menu",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "L4",
+    "title": "Pre-render",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "L5",
+    "title": "Pre-export",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "L6",
+    "title": "Layers without categories, content faces",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "L7",
+    "title": "Project canvas settings",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "L8",
+    "title": "Export system, default folders",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "L9",
+    "title": "Frame-by-frame export and 1080p fallback",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "L10",
+    "title": "Headless renderer and format",
+    "status": "pending",
+    "notes": ""
+   },
+   {
+    "id": "L11",
+    "title": "Regression, release, report",
+    "status": "pending",
+    "notes": ""
+   }
+  ],
+  "decisions": []
+ }
 }
