@@ -19,17 +19,19 @@ fun ControlBar(vm: EditorViewModel, modifier: Modifier = Modifier) {
     var playMenu by remember { mutableStateOf(false) }
     val here = markerAt(doc.markers, vm.position, doc.fps)
     BarSurface(modifier.fillMaxWidth().testTag("control_bar")) {
-        Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-            IconAction(R.drawable.ic_grid, if (doc.grid.on) "Hide grid" else "Show grid", { vm.setGrid(doc.grid.copy(on = !doc.grid.on)) }, Modifier.testTag("grid_toggle"), active = doc.grid.on)
-            SaltyButton(doc.previewRes.label, vm::cyclePreviewRes, Modifier.testTag("preview_res"), ButtonKind.TEXT)
-            Box {
+        // Every control has a share of the width, so nothing is pushed off a narrow screen.
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            val slot = Modifier.weight(1f)
+            IconAction(R.drawable.ic_grid, if (doc.grid.on) "Hide grid" else "Show grid", { vm.setGrid(doc.grid.copy(on = !doc.grid.on)) }, slot.testTag("grid_toggle"), active = doc.grid.on)
+            ValueAction(doc.previewRes.label, "Preview resolution ${doc.previewRes.label}", vm::cyclePreviewRes, slot.testTag("preview_res"))
+            Box(slot, Alignment.Center) {
                 HoldIconAction(R.drawable.ic_marker, "Add marker, hold for colours", vm::addMarker, { markerMenu = true }, Modifier.testTag("marker"), tint = here?.let { Color(it.color) })
                 val entries = MARKER_COLORS.map { (name, argb) -> MenuEntry(name, "marker_$name", icon = null) { vm.pickMarkerColor(argb) } } +
                     MenuEntry("Remove marker here", "marker_remove", enabled = here != null) { here?.let(vm::removeMarker) }
                 SaltyMenu(markerMenu, { markerMenu = false }, entries, "marker_menu")
             }
-            RepeatIconAction(R.drawable.ic_skip_previous, "Previous frame", { vm.step(-1) }, Modifier.testTag("prev_frame"))
-            Box {
+            RepeatIconAction(R.drawable.ic_skip_previous, "Previous frame", { vm.step(-1) }, slot.testTag("prev_frame"))
+            Box(Modifier.weight(1.4f), Alignment.Center) {
                 val icon = when {
                     vm.playing && doc.loop -> R.drawable.ic_loop_pause
                     vm.playing -> R.drawable.ic_pause
@@ -40,9 +42,9 @@ fun ControlBar(vm: EditorViewModel, modifier: Modifier = Modifier) {
                 PlayButton(icon, label, { if (vm.playing) vm.preview.pause() else vm.preview.play() }, { playMenu = true }, Modifier.testTag("play"))
                 SaltyMenu(playMenu, { playMenu = false }, listOf(MenuEntry(if (doc.loop) "Loop: on" else "Loop: off", "menu_loop") { vm.toggleLoop() }), "play_menu")
             }
-            RepeatIconAction(R.drawable.ic_skip_next, "Next frame", { vm.step(1) }, Modifier.testTag("next_frame"))
-            IconAction(R.drawable.ic_undo, "Undo", vm::undo, Modifier.testTag("undo"), enabled = vm.canUndo)
-            IconAction(R.drawable.ic_redo, "Redo", vm::redo, Modifier.testTag("redo"), enabled = vm.canRedo)
+            RepeatIconAction(R.drawable.ic_skip_next, "Next frame", { vm.step(1) }, slot.testTag("next_frame"))
+            IconAction(R.drawable.ic_undo, "Undo", vm::undo, slot.testTag("undo"), enabled = vm.canUndo)
+            IconAction(R.drawable.ic_redo, "Redo", vm::redo, slot.testTag("redo"), enabled = vm.canRedo)
         }
     }
 }
@@ -52,11 +54,11 @@ fun ControlBar(vm: EditorViewModel, modifier: Modifier = Modifier) {
 fun TimelineHeader(vm: EditorViewModel, zoom: Float, onZoom: (Float) -> Unit, onGridPanel: () -> Unit, onDebug: () -> Unit) {
     Row(Modifier.fillMaxWidth().padding(horizontal = Space.s), verticalAlignment = Alignment.CenterVertically) {
         HoldText("${timecode(vm.position)} / ${timecode(vm.doc.duration)}", onDebug, Modifier.weight(1f).testTag("timecode"))
-        IconAction(R.drawable.ic_tune, "Grid settings", onGridPanel, Modifier.testTag("grid_panel"))
+        IconAction(R.drawable.ic_tune, "Grid settings", onGridPanel, Modifier.testTag("grid_panel"), compact = true)
         SaltyIcon(R.drawable.ic_zoom, "Preview zoom")
-        IconAction(R.drawable.ic_remove, "Zoom out", { onZoom((zoom / 1.25f).coerceAtLeast(MIN_ZOOM)) }, Modifier.testTag("zoom_out"))
+        IconAction(R.drawable.ic_remove, "Zoom out", { onZoom((zoom / 1.25f).coerceAtLeast(MIN_ZOOM)) }, Modifier.testTag("zoom_out"), compact = true)
         SaltyText("${(zoom * 100).toInt()}%", Modifier.testTag("zoom_value"), TextKind.CODE)
-        IconAction(R.drawable.ic_add, "Zoom in", { onZoom((zoom * 1.25f).coerceAtMost(MAX_ZOOM)) }, Modifier.testTag("zoom_in"))
-        IconAction(R.drawable.ic_fit, "Fit", { onZoom(1f) }, Modifier.testTag("zoom_fit"))
+        IconAction(R.drawable.ic_add, "Zoom in", { onZoom((zoom * 1.25f).coerceAtMost(MAX_ZOOM)) }, Modifier.testTag("zoom_in"), compact = true)
+        IconAction(R.drawable.ic_fit, "Fit", { onZoom(1f) }, Modifier.testTag("zoom_fit"), compact = true)
     }
 }

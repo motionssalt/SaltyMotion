@@ -1,6 +1,8 @@
 package com.motionsalt.saltystudio
 
+import android.graphics.Color
 import android.os.SystemClock
+import kotlin.math.abs
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onNodeWithTag
@@ -152,7 +154,27 @@ class Round2Test {
         tap("play")
     }
 
+    /** No control may be cut off, on the narrowest screen tried here. */
+    @Test fun controlsFitANarrowPhone() {
+        try {
+            device.executeShellCommand("wm density 540")
+            open()
+            SystemClock.sleep(600)
+            val width = bounds("control_bar").width
+            for (tag in listOf("grid_toggle", "preview_res", "marker", "prev_frame", "play", "next_frame", "undo", "redo", "zoom_fit")) {
+                val b = bounds(tag)
+                log("geometry.txt", "narrow $tag ${b.left}..${b.right} of $width")
+                assertTrue(tag, b.left >= 0 && b.right <= width + 1 && b.width > 20)
+            }
+            screenshot("control_bar_narrow")
+        } finally {
+            device.executeShellCommand("wm density reset")
+        }
+    }
+
     @Test fun transparentBackgroundFromSettings() {
+        // A portrait canvas leaves background visible above the 16:9 clip.
+        ProjectStore(app).save(id, doc().chooseCanvas(1080, 1920, 30.0))
         open()
         tap("project_settings")
         compose.onNodeWithTag("color_transparent").performScrollTo().performClick()
@@ -160,6 +182,15 @@ class Round2Test {
         screenshot("sheet_project_settings")
         back("sheet_PROJECT", "editor")
         screenshot("transparent_preview")
+        // Near the top of the canvas only the checkerboard can be showing: light or dark grey.
+        val canvas = compose.onNodeWithTag("canvas", useUnmergedTree = true).fetchSemanticsNode().boundsInWindow
+        val shot = instrumentation.uiAutomation.takeScreenshot()
+        val seen = (1..40).map { i ->
+            val p = shot.getPixel((canvas.left + canvas.width * i / 41).toInt(), (canvas.top + canvas.height * 0.08f).toInt())
+            assertTrue("pixel ${Integer.toHexString(p)}", abs(Color.red(p) - Color.blue(p)) < 8)
+            if (Color.red(p) > 128) 1 else 0
+        }
+        assertTrue("two shades of grey: $seen", seen.toSet().size == 2)
     }
 
     @Test fun galleryOverlaysCloseOnBack() {

@@ -15,6 +15,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
@@ -26,6 +27,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonGroupDefaults
@@ -63,10 +65,10 @@ fun SaltyButton(label: String, onClick: () -> Unit, modifier: Modifier = Modifie
 @Composable
 fun IconAction(
     icon: Int, description: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true,
-    active: Boolean = false, activeColor: Color? = null,
+    active: Boolean = false, activeColor: Color? = null, compact: Boolean = false,
 ) {
     val tint = if (active) activeColor ?: MaterialTheme.colorScheme.primary else LocalContentColor.current
-    IconButton(onClick = onClick, modifier = modifier, enabled = enabled) { SaltyIcon(icon, description, tint = tint) }
+    IconButton(onClick = onClick, modifier = if (compact) modifier.size(32.dp) else modifier, enabled = enabled) { SaltyIcon(icon, description, tint = tint) }
 }
 
 /** An icon button that also reacts to a long press. */
@@ -155,4 +157,15 @@ fun PlayButton(icon: Int, description: String, onClick: () -> Unit, onHold: () -
             SaltyIcon(it, description, tint = colors.onPrimary)
         }
     }
+}
+
+/** A short text value that cycles on tap, narrow enough for bars. */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+fun ValueAction(value: String, description: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Box(
+        modifier.height(40.dp).combinedClickable(onClick = onClick, role = Role.Button)
+            .semantics { contentDescription = description },
+        Alignment.Center,
+    ) { Text(value, maxLines = 1, softWrap = false, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary) }
 }

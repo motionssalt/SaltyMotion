@@ -77,3 +77,8 @@ Job logs/artifacts are not reachable from the builder sandbox, so workflows push
 - Engine alpha modes: over black (video), checkerboard (preview), keep (stills). CLI gained `info` and `sequence`. engine-tests and test_cli.sh pass locally.
 - Decision: "default marker colour" means a new project starts with the default; a changed colour stays with that project, also across app restarts.
 - Decision: the play menu only lists Loop until Pre-render (L4) and Pre-export (L5) exist, to avoid dead entries.
+
+## 2027-01-02 CI run 53287043647 (2a56bdc): 25/25 emulator tests, parity pass
+- Canvas centre offset at most 0.5 px for 5 shapes at 3 densities (geometry.txt).
+- Screenshot review found: redo clipped on a narrow screen (density 520) and the transparency screenshot had no visible background.
+  Fixed with weighted control-bar slots and new tests controlsFitANarrowPhone and a checkerboard pixel check.

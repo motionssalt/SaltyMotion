@@ -66,5 +66,5 @@ fun DebugLabel(text: String, modifier: Modifier = Modifier) {
 @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 fun HoldText(text: String, onHold: () -> Unit, modifier: Modifier = Modifier) {
-    SaltyText(text, modifier.combinedClickable(onClick = {}, onLongClick = onHold), TextKind.CODE)
+    SaltyText(text, modifier.combinedClickable(onClick = {}, onLongClick = onHold), TextKind.CODE, maxLines = 1)
 }
