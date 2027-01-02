@@ -1,0 +1,14 @@
+{
+  "formatVersion": 3,
+  "name": "V2 \"quoted\"",
+  "duration": 2.000000,
+  "canvas": {"width": 320, "height": 180, "fps": 25, "background": "#00000000"},
+  "layers": [
+    {"id": "v", "kind": "video", "name": "", "start": 0.000000, "end": 2.000000, "hidden": false},
+    {"id": "i", "kind": "image", "name": "", "start": 0.000000, "end": 2.000000, "hidden": false},
+    {"id": "t", "kind": "text", "name": "", "start": 0.000000, "end": 2.000000, "hidden": false}
+  ],
+  "markers": [
+    {"time": 0.500000, "color": "#ff5252", "label": "beat"}
+  ]
+}

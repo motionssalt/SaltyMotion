@@ -1,0 +1,1 @@
+bitrate requested 6000000 got 6813406

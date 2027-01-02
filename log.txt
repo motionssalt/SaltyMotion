@@ -1,0 +1,185 @@
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found PkgConfig: /usr/bin/pkg-config (found version "1.8.1")
+-- Checking for modules 'egl;glesv2'
+--   Found egl, version 1.5
+--   Found glesv2, version 3.2
+-- Checking for modules 'libavformat;libavcodec;libavutil;libswscale;libswresample'
+--   Found libavformat, version 60.16.100
+--   Found libavcodec, version 60.31.102
+--   Found libavutil, version 58.29.100
+--   Found libswscale, version 7.5.100
+--   Found libswresample, version 4.12.100
+-- Configuring done (1.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/runner/work/saltystudio/saltystudio/build
+[0/2] Re-checking globbed directories...
+[1/11] Generating gen/font_data.h
+[2/11] Building CXX object engine/CMakeFiles/saltyengine.dir/src/effect_registry.cpp.o
+[3/11] Building CXX object engine/CMakeFiles/saltyengine.dir/effects/brightness_contrast.cpp.o
+[4/11] Building CXX object engine/CMakeFiles/saltyengine.dir/src/renderer.cpp.o
+[5/11] Building CXX object CMakeFiles/engine-tests.dir/engine/tests/test_main.cpp.o
+[6/11] Building CXX object CMakeFiles/saltystudio-cli.dir/cli/main.cpp.o
+[7/11] Building CXX object engine/CMakeFiles/saltyengine.dir/src/text.cpp.o
+In file included from /home/runner/work/saltystudio/saltystudio/engine/src/text.cpp:6:
+/home/runner/work/saltystudio/saltystudio/engine/third_party/stb_truetype.h:4964:15: warning: ‘int stbtt_CompareUTF8toUTF16_bigendian(const char*, int, const char*, int)’ defined but not used [-Wunused-function]
+ 4964 | STBTT_DEF int stbtt_CompareUTF8toUTF16_bigendian(const char *s1, int len1, const char *s2, int len2)
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/saltystudio/saltystudio/engine/third_party/stb_truetype.h:4959:15: warning: ‘int stbtt_FindMatchingFont(const unsigned char*, const char*, int)’ defined but not used [-Wunused-function]
+ 4959 | STBTT_DEF int stbtt_FindMatchingFont(const unsigned char *fontdata, const char *name, int flags)
+      |               ^~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/saltystudio/saltystudio/engine/third_party/stb_truetype.h:4949:15: warning: ‘int stbtt_GetNumberOfFonts(const unsigned char*)’ defined but not used [-Wunused-function]
+ 4949 | STBTT_DEF int stbtt_GetNumberOfFonts(const unsigned char *data)
+      |               ^~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/saltystudio/saltystudio/engine/third_party/stb_truetype.h:4937:15: warning: ‘int stbtt_BakeFontBitmap(const unsigned char*, int, float, unsigned char*, int, int, int, int, stbtt_bakedchar*)’ defined but not used [-Wunused-function]
+ 4937 | STBTT_DEF int stbtt_BakeFontBitmap(const unsigned char *data, int offset,
+      |               ^~~~~~~~~~~~~~~~~~~~
+/home/runner/work/saltystudio/saltystudio/engine/third_party/stb_truetype.h:4824:23: warning: ‘const char* stbtt_GetFontNameString(const stbtt_fontinfo*, int*, int, int, int, int)’ defined but not used [-Wunused-function]
+ 4824 | STBTT_DEF const char *stbtt_GetFontNameString(const stbtt_fontinfo *font, int *length, int platformID, int encodingID, int languageID, int nameID)
+      |                       ^~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/saltystudio/saltystudio/engine/third_party/stb_truetype.h:4767:16: warning: ‘void stbtt_FreeSDF(unsigned char*, void*)’ defined but not used [-Wunused-function]
+ 4767 | STBTT_DEF void stbtt_FreeSDF(unsigned char *bitmap, void *userdata)
+      |                ^~~~~~~~~~~~~
+/home/runner/work/saltystudio/saltystudio/engine/third_party/stb_truetype.h:4762:27: warning: ‘unsigned char* stbtt_GetCodepointSDF(const stbtt_fontinfo*, float, int, int, unsigned char, float, int*, int*, int*, int*)’ defined but not used [-Wunused-function]
+ 4762 | STBTT_DEF unsigned char * stbtt_GetCodepointSDF(const stbtt_fontinfo *info, float scale, int codepoint, int padding, unsigned char onedge_value, float pixel_dist_scale, int *width, int *height, int *xoff, int *yoff)
+      |                           ^~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/saltystudio/saltystudio/engine/third_party/stb_truetype.h:4363:16: warning: ‘void stbtt_GetPackedQuad(const stbtt_packedchar*, int, int, int, float*, float*, stbtt_aligned_quad*, int)’ defined but not used [-Wunused-function]
+ 4363 | STBTT_DEF void stbtt_GetPackedQuad(const stbtt_packedchar *chardata, int pw, int ph, int char_index, float *xpos, float *ypos, stbtt_aligned_quad *q, int align_to_integer)
+      |                ^~~~~~~~~~~~~~~~~~~
+/home/runner/work/saltystudio/saltystudio/engine/third_party/stb_truetype.h:4350:16: warning: ‘void stbtt_GetScaledFontVMetrics(const unsigned char*, int, float, float*, float*, float*)’ defined but not used [-Wunused-function]
+ 4350 | STBTT_DEF void stbtt_GetScaledFontVMetrics(const unsigned char *fontdata, int index, float size, float *ascent, float *descent, float *lineGap)
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/saltystudio/saltystudio/engine/third_party/stb_truetype.h:4338:15: warning: ‘int stbtt_PackFontRange(stbtt_pack_context*, const unsigned char*, int, float, int, int, stbtt_packedchar*)’ defined but not used [-Wunused-function]
+ 4338 | STBTT_DEF int stbtt_PackFontRange(stbtt_pack_context *spc, const unsigned char *fontdata, int font_index, float font_size,
+      |               ^~~~~~~~~~~~~~~~~~~
+/home/runner/work/saltystudio/saltystudio/engine/third_party/stb_truetype.h:4005:16: warning: ‘void stbtt_PackSetSkipMissingCodepoints(stbtt_pack_context*, int)’ defined but not used [-Wunused-function]
+ 4005 | STBTT_DEF void stbtt_PackSetSkipMissingCodepoints(stbtt_pack_context *spc, int skip)
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/saltystudio/saltystudio/engine/third_party/stb_truetype.h:3995:16: warning: ‘void stbtt_PackSetOversampling(stbtt_pack_context*, unsigned int, unsigned int)’ defined but not used [-Wunused-function]
+ 3995 | STBTT_DEF void stbtt_PackSetOversampling(stbtt_pack_context *spc, unsigned int h_oversample, unsigned int v_oversample)
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/saltystudio/saltystudio/engine/third_party/stb_truetype.h:3989:16: warning: ‘void stbtt_PackEnd(stbtt_pack_context*)’ defined but not used [-Wunused-function]
+ 3989 | STBTT_DEF void stbtt_PackEnd  (stbtt_pack_context *spc)
+      |                ^~~~~~~~~~~~~
+/home/runner/work/saltystudio/saltystudio/engine/third_party/stb_truetype.h:3957:15: warning: ‘int stbtt_PackBegin(stbtt_pack_context*, unsigned char*, int, int, int, int, void*)’ defined but not used [-Wunused-function]
+ 3957 | STBTT_DEF int stbtt_PackBegin(stbtt_pack_context *spc, unsigned char *pixels, int pw, int ph, int stride_in_bytes, int padding, void *alloc_context)
+      |               ^~~~~~~~~~~~~~~
+/home/runner/work/saltystudio/saltystudio/engine/third_party/stb_truetype.h:3859:16: warning: ‘void stbtt_GetBakedQuad(const stbtt_bakedchar*, int, int, int, float*, float*, stbtt_aligned_quad*, int)’ defined but not used [-Wunused-function]
+ 3859 | STBTT_DEF void stbtt_GetBakedQuad(const stbtt_bakedchar *chardata, int pw, int ph, int char_index, float *xpos, float *ypos, stbtt_aligned_quad *q, int opengl_fillrule)
+      |                ^~~~~~~~~~~~~~~~~~
+/home/runner/work/saltystudio/saltystudio/engine/third_party/stb_truetype.h:3802:16: warning: ‘void stbtt_MakeCodepointBitmap(const stbtt_fontinfo*, unsigned char*, int, int, int, float, float, int)’ defined but not used [-Wunused-function]
+ 3802 | STBTT_DEF void stbtt_MakeCodepointBitmap(const stbtt_fontinfo *info, unsigned char *output, int out_w, int out_h, int out_stride, float scale_x, float scale_y, int codepoint)
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/saltystudio/saltystudio/engine/third_party/stb_truetype.h:3797:26: warning: ‘unsigned char* stbtt_GetCodepointBitmap(const stbtt_fontinfo*, float, float, int, int*, int*, int*, int*)’ defined but not used [-Wunused-function]
+ 3797 | STBTT_DEF unsigned char *stbtt_GetCodepointBitmap(const stbtt_fontinfo *info, float scale_x, float scale_y, int codepoint, int *width, int *height, int *xoff, int *yoff)
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/saltystudio/saltystudio/engine/third_party/stb_truetype.h:3787:16: warning: ‘void stbtt_MakeCodepointBitmapSubpixelPrefilter(const stbtt_fontinfo*, unsigned char*, int, int, int, float, float, float, float, int, int, float*, float*, int)’ defined but not used [-Wunused-function]
+ 3787 | STBTT_DEF void stbtt_MakeCodepointBitmapSubpixelPrefilter(const stbtt_fontinfo *info, unsigned char *output, int out_w, int out_h, int out_stride, float scale_x, float scale_y, float shift_x, float shift_y, int oversample_x, int oversample_y, float *sub_x, float *sub_y, int codepoint)
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/saltystudio/saltystudio/engine/third_party/stb_truetype.h:3753:26: warning: ‘unsigned char* stbtt_GetGlyphBitmap(const stbtt_fontinfo*, float, float, int, int*, int*, int*, int*)’ defined but not used [-Wunused-function]
+ 3753 | STBTT_DEF unsigned char *stbtt_GetGlyphBitmap(const stbtt_fontinfo *info, float scale_x, float scale_y, int glyph, int *width, int *height, int *xoff, int *yoff)
+      |                          ^~~~~~~~~~~~~~~~~~~~
+/home/runner/work/saltystudio/saltystudio/engine/third_party/stb_truetype.h:2749:16: warning: ‘void stbtt_GetCodepointBitmapBox(const stbtt_fontinfo*, int, float, float, int*, int*, int*, int*)’ defined but not used [-Wunused-function]
+ 2749 | STBTT_DEF void stbtt_GetCodepointBitmapBox(const stbtt_fontinfo *font, int codepoint, float scale_x, float scale_y, int *ix0, int *iy0, int *ix1, int *iy1)
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/saltystudio/saltystudio/engine/third_party/stb_truetype.h:2711:15: warning: ‘int stbtt_GetCodepointSVG(const stbtt_fontinfo*, int, const char**)’ defined but not used [-Wunused-function]
+ 2711 | STBTT_DEF int stbtt_GetCodepointSVG(const stbtt_fontinfo *info, int unicode_codepoint, const char **svg)
+      |               ^~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/saltystudio/saltystudio/engine/third_party/stb_truetype.h:2672:16: warning: ‘void stbtt_FreeShape(const stbtt_fontinfo*, stbtt_vertex*)’ defined but not used [-Wunused-function]
+ 2672 | STBTT_DEF void stbtt_FreeShape(const stbtt_fontinfo *info, stbtt_vertex *v)
+      |                ^~~~~~~~~~~~~~~
+/home/runner/work/saltystudio/saltystudio/engine/third_party/stb_truetype.h:2652:16: warning: ‘void stbtt_GetFontBoundingBox(const stbtt_fontinfo*, int*, int*, int*, int*)’ defined but not used [-Wunused-function]
+ 2652 | STBTT_DEF void stbtt_GetFontBoundingBox(const stbtt_fontinfo *info, int *x0, int *y0, int *x1, int *y1)
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/saltystudio/saltystudio/engine/third_party/stb_truetype.h:2641:16: warning: ‘int stbtt_GetFontVMetricsOS2(const stbtt_fontinfo*, int*, int*, int*)’ defined but not used [-Wunused-function]
+ 2641 | STBTT_DEF int  stbtt_GetFontVMetricsOS2(const stbtt_fontinfo *info, int *typoAscent, int *typoDescent, int *typoLineGap)
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/saltystudio/saltystudio/engine/third_party/stb_truetype.h:2332:15: warning: ‘int stbtt_GetKerningTable(const stbtt_fontinfo*, stbtt_kerningentry*, int)’ defined but not used [-Wunused-function]
+ 2332 | STBTT_DEF int stbtt_GetKerningTable(const stbtt_fontinfo *info, stbtt_kerningentry* table, int table_length)
+      |               ^~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/saltystudio/saltystudio/engine/third_party/stb_truetype.h:2317:16: warning: ‘int stbtt_GetKerningTableLength(const stbtt_fontinfo*)’ defined but not used [-Wunused-function]
+ 2317 | STBTT_DEF int  stbtt_GetKerningTableLength(const stbtt_fontinfo *info)
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/saltystudio/saltystudio/engine/third_party/stb_truetype.h:1646:15: warning: ‘int stbtt_IsGlyphEmpty(const stbtt_fontinfo*, int)’ defined but not used [-Wunused-function]
+ 1646 | STBTT_DEF int stbtt_IsGlyphEmpty(const stbtt_fontinfo *info, int glyph_index)
+      |               ^~~~~~~~~~~~~~~~~~
+/home/runner/work/saltystudio/saltystudio/engine/third_party/stb_truetype.h:1641:15: warning: ‘int stbtt_GetCodepointBox(const stbtt_fontinfo*, int, int*, int*, int*, int*)’ defined but not used [-Wunused-function]
+ 1641 | STBTT_DEF int stbtt_GetCodepointBox(const stbtt_fontinfo *info, int codepoint, int *x0, int *y0, int *x1, int *y1)
+      |               ^~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/saltystudio/saltystudio/engine/third_party/stb_truetype.h:1589:15: warning: ‘int stbtt_GetCodepointShape(const stbtt_fontinfo*, int, stbtt_vertex**)’ defined but not used [-Wunused-function]
+ 1589 | STBTT_DEF int stbtt_GetCodepointShape(const stbtt_fontinfo *info, int unicode_codepoint, stbtt_vertex **vertices)
+      |               ^~~~~~~~~~~~~~~~~~~~~~~
+[8/11] Building CXX object engine/CMakeFiles/saltyengine.dir/src/project.cpp.o
+/home/runner/work/saltystudio/saltystudio/engine/src/project.cpp: In function ‘void salty::{anonymous}::parse(const nlohmann::json_abi_v3_12_0::json&, salty::Project&)’:
+/home/runner/work/saltystudio/saltystudio/engine/src/project.cpp:123:21: warning: possibly dangling reference to a temporary [-Wdangling-reference]
+  123 |         const json& c = object(doc.at("canvas"), "canvas");
+      |                     ^
+/home/runner/work/saltystudio/saltystudio/engine/src/project.cpp:123:31: note: the temporary was destroyed at the end of the full expression ‘salty::{anonymous}::object((*(const nlohmann::json_abi_v3_12_0::json*)(& doc.nlohmann::json_abi_v3_12_0::basic_json<>::at<const char (&)[7]>("canvas"))), std::__cxx11::basic_string<char>(((const char*)"canvas"), std::allocator<char>()))’
+  123 |         const json& c = object(doc.at("canvas"), "canvas");
+      |                         ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/saltystudio/saltystudio/engine/src/project.cpp:167:25: warning: possibly dangling reference to a temporary [-Wdangling-reference]
+  167 |             const json& tr = object(c.at("transform"), w + ".transform");
+      |                         ^~
+/home/runner/work/saltystudio/saltystudio/engine/src/project.cpp:167:36: note: the temporary was destroyed at the end of the full expression ‘salty::{anonymous}::object((* &(& c)->nlohmann::json_abi_v3_12_0::basic_json<>::at<const char (&)[10]>("transform")), std::operator+(const __cxx11::basic_string<_CharT, _Traits, _Allocator>&, const _CharT*) [with _CharT = char; _Traits = char_traits<char>; _Alloc = allocator<char>](((const char*)".transform")))’
+  167 |             const json& tr = object(c.at("transform"), w + ".transform");
+      |                              ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/saltystudio/saltystudio/engine/src/project.cpp:182:29: warning: possibly dangling reference to a temporary [-Wdangling-reference]
+  182 |                 const json& ps = object(e.at("params"), w + ".params");
+      |                             ^~
+/home/runner/work/saltystudio/saltystudio/engine/src/project.cpp:182:40: note: the temporary was destroyed at the end of the full expression ‘salty::{anonymous}::object((* &(& e)->nlohmann::json_abi_v3_12_0::basic_json<>::at<const char (&)[7]>("params")), std::operator+(const __cxx11::basic_string<_CharT, _Traits, _Allocator>&, const _CharT*) [with _CharT = char; _Traits = char_traits<char>; _Alloc = allocator<char>](((const char*)".params")))’
+  182 |                 const json& ps = object(e.at("params"), w + ".params");
+      |                                  ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[9/11] Linking CXX executable engine-tests
+[10/11] Linking CXX executable saltystudio-cli
+Internal ctest changing into directory: /home/runner/work/saltystudio/saltystudio/build
+UpdateCTestConfiguration  from :/home/runner/work/saltystudio/saltystudio/build/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/home/runner/work/saltystudio/saltystudio/build/DartConfiguration.tcl
+Test project /home/runner/work/saltystudio/saltystudio/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: engine
+
+1: Test command: /home/runner/work/saltystudio/saltystudio/build/engine-tests "/home/runner/work/saltystudio/saltystudio/engine/tests/golden"
+1: Working Directory: /home/runner/work/saltystudio/saltystudio/build
+1: Test timeout computed to be: 10000000
+1: i420 worst error 1
+1: float pipeline: 1, renderer: llvmpipe (LLVM 20.1.2, 256 bits)
+1: all engine tests passed
+1/1 Test #1: engine ...........................   Passed    0.59 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.63 sec
+ok: 4.000 s, 640x360 @ 30 fps
+frame 0/120
+frame 60/120
+wrote /home/runner/work/saltystudio/saltystudio/out/sample.mp4: 640x360, 30.000 fps, 120 frames, crf 18
+frame 0/120
+frame 60/120
+wrote /home/runner/work/saltystudio/saltystudio/out/noise.mp4: 640x360, 30.000 fps, 120 frames, bitrate 6000000
+bitrate requested 6000000 got 6813406
+frame 0/240
+frame 60/240
+frame 120/240
+frame 180/240
+wrote /home/runner/work/saltystudio/saltystudio/out/hd.mp4: 1280x720, 60.000 fps, 240 frames, crf 20
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0x55e52c838700] moov atom not found
+saltystudio-cli: cannot open /tmp/tmp.Tn4Zfoh1lG/media/bad.mp4: Invalid data found when processing input
+saltystudio-cli: media 'n' not found (set its "path" or use --media-dir)
+saltystudio-cli: this project was made by a newer version (formatVersion 4)
+cli tests passed
+wrote 10 frames to /home/runner/work/saltystudio/saltystudio/out/v2/seq
+wrote /home/runner/work/saltystudio/saltystudio/out/v2/a.m4a: 48000 Hz, 96000 samples
+wrote /home/runner/work/saltystudio/saltystudio/out/v2/a.wav: 44100 Hz, 88200 samples
+frame 0/50
+wrote /home/runner/work/saltystudio/saltystudio/out/v2/video.mp4: 320x180, 25.000 fps, 50 frames, crf 18
+cli v2 tests passed
