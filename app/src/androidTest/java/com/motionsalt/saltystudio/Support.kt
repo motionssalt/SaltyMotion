@@ -47,7 +47,9 @@ fun projectWith(name: String, vararg media: String): String {
     return id
 }
 
-fun ComposeTestRule.exists(tag: String) = onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+// Throws while an activity is still launching and has no composition yet; that counts as "not there".
+fun ComposeTestRule.exists(tag: String) =
+    runCatching { onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }.getOrDefault(false)
 
 fun ComposeTestRule.await(tag: String, present: Boolean = true, timeout: Long = 15_000) {
     waitUntil(timeout) { exists(tag) == present }

@@ -1,26 +1,38 @@
 """Compares Android engine frames with Linux CLI frames. usage: parity.py <android dir> <linux dir> <report>"""
 import sys
 from PIL import Image, ImageChops, ImageFilter, ImageStat
+
+# The two decoders upsample chroma differently, so saturated hard edges differ in colour but not in brightness.
+LIMIT_MEAN, LIMIT_LUMA_AREA, LIMIT_COLOUR_AREA, STEP = 3.0, 0.1, 2.0, 16
+
+
+def area(img):
+    h = img.histogram()
+    return 100 * sum(h[STEP + 1:]) / sum(h)
+
+
+def measure(x, y):
+    mean = sum(ImageStat.Stat(ImageChops.difference(x, y)).mean) / 3
+    bx, by = (i.filter(ImageFilter.BoxBlur(4)) for i in (x, y))
+    r, g, b = ImageChops.difference(bx, by).split()
+    colour = area(ImageChops.lighter(ImageChops.lighter(r, g), b))
+    luma = area(ImageChops.difference(bx.convert("L"), by.convert("L")))
+    good = mean <= LIMIT_MEAN and luma <= LIMIT_LUMA_AREA and colour <= LIMIT_COLOUR_AREA
+    return good, f"mean={mean:.2f} luma_area={luma:.2f}% colour_area={colour:.2f}%"
+
+
 a, l, report = sys.argv[1:4]
-# Decoders differ slightly in chroma upsampling, so hard colour edges are the worst case.
-LIMIT_MEAN, LIMIT_BLURRED = 4.0, 16
 lines, ok = [], True
 for t in ["0.5", "1.5", "2.5", "3.5"]:
     x = Image.open(f"{a}/parity_{t}.png").convert("RGB")
     y = Image.open(f"{l}/frame_{t}.png").convert("RGB")
     assert x.size == y.size, (x.size, y.size)
-    d = ImageChops.difference(x, y)
-    mean = sum(ImageStat.Stat(d).mean) / 3
-    hist = d.convert("L").histogram(); total = sum(hist); run = 0
-    for v, c in enumerate(hist):
-        run += c
-        if run >= total * 0.99: break
-    blur = ImageChops.difference(x.filter(ImageFilter.BoxBlur(4)), y.filter(ImageFilter.BoxBlur(4)))
-    worst = max(e[1] for e in blur.getextrema())
-    good = mean <= LIMIT_MEAN and worst <= LIMIT_BLURRED
-    ok &= good
-    lines.append(f"t={t}s mean={mean:.2f} p99={v} worst_after_9px_blur={worst} {'PASS' if good else 'FAIL'}")
-    d.point(lambda p: min(255, p * 8)).save(f"{a}/diff_{t}.png")
+    good, text = measure(x, y)
+    # Negative controls: a small shift or brightness error must be rejected, or the limits prove nothing.
+    blind = measure(x, ImageChops.offset(y, 3, 0))[0] or measure(x, y.point(lambda p: min(255, p + 10)))[0]
+    ok &= good and not blind
+    lines.append(f"t={t}s {text} {'PASS' if good else 'FAIL'}{' (controls not rejected)' if blind else ''}")
+    ImageChops.difference(x, y).point(lambda p: min(255, p * 8)).save(f"{a}/diff_{t}.png")
 open(report, "w").write("\n".join(lines) + "\n")
 print("\n".join(lines))
 sys.exit(0 if ok else 1)

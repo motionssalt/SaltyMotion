@@ -34,3 +34,9 @@ Job logs/artifacts are not reachable from the builder sandbox, so workflows push
 - exportFromTheSheetThroughStorageAccess expected 640x360, but the test project canvas is 1280x720: test bug.
 - Parity failed (mean 4.3-6.1, blurred max up to 121). Same frame, geometry and effects; flat colours show a BT.601/BT.709 matrix mismatch, e.g. Android (16,210,186) vs Linux (0,190,187). The emulator external-texture conversion ignores the 709 tag. Parity media now BT.601. OPEN (unconfirmed): behaviour on real phones with BT.709 sources.
 - Emulator numbers: 1080p (540p proxy) playback clock 0.95x real time, 7 fps and 80 ms per frame (software GPU), 0 dropped, max drift 5 ms; after scrub 1 dropped, drift 24 ms. Proxy of 8 s 1080p took 13.2 s. Export 720p30 asked 8.0 Mbit/s, measured 8.39. The emulator encoder caps at 12 Mbit/s and has no High profile.
+
+## 2027-01-02 00:40 Second emulator run (53221800860): 18 of 19 passed
+- Back-navigation suite, import, export (including SAF sheet export) all pass.
+- dark screenshot test raced the activity launch (No compose hierarchies): exists() now returns false then.
+- Parity mean 1.29-1.46. Blurred max 17-121 came only from chroma on hard edges: luma area over 16 is 0.00% on all frames. Criteria changed to mean/luma area/colour area with negative controls (see RENDERING.md). Reason: the old single-pixel maximum could not separate chroma upsampling from real errors.
+- Playback on this run: 1.01x clock, 23 fps, 32 ms per frame on a software GPU, 0 dropped.
