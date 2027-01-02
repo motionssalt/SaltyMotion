@@ -84,22 +84,26 @@ object Exporter {
     private const val TAG = "SaltyExport"
     private const val MIME = MediaFormat.MIMETYPE_VIDEO_AVC
 
-    private data class Encoder(val name: String, val caps: MediaCodecInfo.CodecCapabilities)
+    private data class Encoder(val name: String, val caps: MediaCodecInfo.CodecCapabilities) {
+        // Nullable since SDK 37; an AVC video encoder always has both.
+        val video get() = checkNotNull(caps.videoCapabilities) { "Encoder $name reports no video capabilities" }
+        val control get() = checkNotNull(caps.encoderCapabilities) { "Encoder $name reports no encoder capabilities" }
+    }
 
     private fun pickEncoder(w: Int, h: Int, fps: Int): Encoder {
         val all = MediaCodecList(MediaCodecList.REGULAR_CODECS).codecInfos
             .filter { info -> info.isEncoder && info.supportedTypes.any { it.equals(MIME, true) } }
             .map { Encoder(it.name, it.getCapabilitiesForType(MIME)) }
         // Hardware encoders are listed first by Android; take the first that can do this size.
-        return all.firstOrNull { it.caps.videoCapabilities.areSizeAndRateSupported(w, h, fps.toDouble()) }
-            ?: all.firstOrNull { it.caps.videoCapabilities.isSizeSupported(w, h) }
+        return all.firstOrNull { it.video.areSizeAndRateSupported(w, h, fps.toDouble()) }
+            ?: all.firstOrNull { it.video.isSizeSupported(w, h) }
             ?: throw IOException("This phone cannot encode ${w}x$h. Choose a smaller resolution.")
     }
 
     private fun configure(encoder: Encoder, s: ExportSettings): Triple<MediaCodec, Int, String> {
-        val bitrate = s.bitrate.coerceIn(encoder.caps.videoCapabilities.bitrateRange.lower, encoder.caps.videoCapabilities.bitrateRange.upper)
+        val bitrate = s.bitrate.coerceIn(encoder.video.bitrateRange.lower, encoder.video.bitrateRange.upper)
         val cq = s.mode == QualityMode.CONSTANT_QUALITY &&
-            encoder.caps.encoderCapabilities.isBitrateModeSupported(MediaCodecInfo.EncoderCapabilities.BITRATE_MODE_CQ)
+            encoder.control.isBitrateModeSupported(MediaCodecInfo.EncoderCapabilities.BITRATE_MODE_CQ)
         val high = encoder.caps.profileLevels.filter { it.profile == MediaCodecInfo.CodecProfileLevel.AVCProfileHigh }.maxByOrNull { it.level }
         fun format(withProfile: Boolean) = MediaFormat.createVideoFormat(MIME, s.width, s.height).apply {
             setInteger(MediaFormat.KEY_COLOR_FORMAT, MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface)
@@ -110,7 +114,7 @@ object Exporter {
             setInteger(MediaFormat.KEY_COLOR_TRANSFER, MediaFormat.COLOR_TRANSFER_SDR_VIDEO)
             if (cq) {
                 setInteger(MediaFormat.KEY_BITRATE_MODE, MediaCodecInfo.EncoderCapabilities.BITRATE_MODE_CQ)
-                setInteger(MediaFormat.KEY_QUALITY, s.quality.coerceIn(encoder.caps.encoderCapabilities.qualityRange.lower, encoder.caps.encoderCapabilities.qualityRange.upper))
+                setInteger(MediaFormat.KEY_QUALITY, s.quality.coerceIn(encoder.control.qualityRange.lower, encoder.control.qualityRange.upper))
             } else {
                 setInteger(MediaFormat.KEY_BITRATE_MODE, MediaCodecInfo.EncoderCapabilities.BITRATE_MODE_VBR)
             }
@@ -120,7 +124,7 @@ object Exporter {
                 setInteger(MediaFormat.KEY_LEVEL, high.level)
             }
         }
-        Log.i(TAG, "encoder ${encoder.name}: bitrate range ${encoder.caps.videoCapabilities.bitrateRange}, high profile ${high != null}, CQ $cq")
+        Log.i(TAG, "encoder ${encoder.name}: bitrate range ${encoder.video.bitrateRange}, high profile ${high != null}, CQ $cq")
         for (withProfile in listOf(true, false)) {
             val codec = MediaCodec.createByCodecName(encoder.name)
             try {
