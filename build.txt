@@ -1,0 +1,89 @@
+w: file:///home/runner/work/saltystudio/saltystudio/app/src/androidTest/java/com/motionsalt/saltystudio/BackNavigationTest.kt:27:27 'fun <reified A : ComponentActivity> createAndroidComposeRule(effectContext: CoroutineContext = ...): AndroidComposeTestRule<ActivityScenarioRule<A>, A>' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createAndroidComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+w: file:///home/runner/work/saltystudio/saltystudio/app/src/androidTest/java/com/motionsalt/saltystudio/ExportAndParityTest.kt:69:29 'fun <reified A : ComponentActivity> createAndroidComposeRule(effectContext: CoroutineContext = ...): AndroidComposeTestRule<ActivityScenarioRule<A>, A>' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createAndroidComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+w: file:///home/runner/work/saltystudio/saltystudio/app/src/androidTest/java/com/motionsalt/saltystudio/ImportAndPreviewTest.kt:37:29 'fun <reified A : ComponentActivity> createAndroidComposeRule(effectContext: CoroutineContext = ...): AndroidComposeTestRule<ActivityScenarioRule<A>, A>' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createAndroidComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+w: file:///home/runner/work/saltystudio/saltystudio/app/src/androidTest/java/com/motionsalt/saltystudio/LayerStateUiTest.kt:24:27 'fun <reified A : ComponentActivity> createAndroidComposeRule(effectContext: CoroutineContext = ...): AndroidComposeTestRule<ActivityScenarioRule<A>, A>' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createAndroidComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+w: file:///home/runner/work/saltystudio/saltystudio/app/src/androidTest/java/com/motionsalt/saltystudio/LayerToolsTest.kt:24:27 'fun <reified A : ComponentActivity> createAndroidComposeRule(effectContext: CoroutineContext = ...): AndroidComposeTestRule<ActivityScenarioRule<A>, A>' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createAndroidComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+w: file:///home/runner/work/saltystudio/saltystudio/app/src/androidTest/java/com/motionsalt/saltystudio/Round2Test.kt:30:27 'fun <reified A : ComponentActivity> createAndroidComposeRule(effectContext: CoroutineContext = ...): AndroidComposeTestRule<ActivityScenarioRule<A>, A>' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createAndroidComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+w: file:///home/runner/work/saltystudio/saltystudio/app/src/androidTest/java/com/motionsalt/saltystudio/ScreenshotTest.kt:18:29 'fun createEmptyComposeRule(effectContext: CoroutineContext = ...): ComposeTestRule' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createEmptyComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+BUILD SUCCESSFUL in 2m 24s
+----
+> Task :app:generateReleaseResources FROM-CACHE
+> Task :app:checkReleaseDuplicateClasses
+> Task :app:packageReleaseResources FROM-CACHE
+> Task :app:processReleaseNavigationResources FROM-CACHE
+> Task :app:parseReleaseLocalResources FROM-CACHE
+> Task :app:generateReleaseRFile FROM-CACHE
+> Task :app:javaPreCompileRelease FROM-CACHE
+> Task :design:bundleLibCompileToJarRelease
+> Task :design:prepareReleaseArtProfile
+> Task :app:mergeReleaseNativeDebugMetadata
+> Task :app:mergeReleaseArtProfile
+> Task :design:writeReleaseAarMetadata
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:compileReleaseNavigationResources FROM-CACHE
+> Task :app:checkReleaseAarMetadata
+> Task :app:mergeReleaseResources FROM-CACHE
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease FROM-CACHE
+> Task :design:extractDeepLinksRelease FROM-CACHE
+> Task :design:processReleaseManifest FROM-CACHE
+> Task :app:processReleaseMainManifest
+> Task :app:processReleaseManifest
+> Task :design:mapReleaseSourceSetPaths
+> Task :design:compileReleaseLibraryResources FROM-CACHE
+> Task :app:extractProguardFiles
+> Task :design:bundleLibRuntimeToJarRelease
+> Task :app:processReleaseManifestForPackage
+> Task :design:compressReleaseJavaRes FROM-CACHE
+> Task :app:mergeReleaseStartupProfile
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :design:generateReleaseAssets UP-TO-DATE
+> Task :design:mergeReleaseAssets
+> Task :app:mergeReleaseAssets
+> Task :app:compressReleaseAssets FROM-CACHE
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:collectReleaseDependencies
+> Task :app:sdkReleaseDependencyData
+> Task :app:writeReleaseAppMetadata
+> Task :app:writeReleaseSigningConfigVersions
+> Task :design:stripReleaseDebugSymbols NO-SOURCE
+> Task :design:checkReleaseAarMetadata
+> Task :design:copyReleaseJniLibsProjectAndLocalJars
+> Task :design:extractDeepLinksForAarRelease FROM-CACHE
+> Task :design:extractReleaseAnnotations FROM-CACHE
+> Task :design:mergeReleaseConsumerProguardFiles
+> Task :design:mergeReleaseJavaResource
+> Task :design:mergeReleaseResources FROM-CACHE
+> Task :design:syncReleaseLibJars FROM-CACHE
+> Task :design:bundleReleaseAar
+> Task :design:verifyReleaseResources FROM-CACHE
+> Task :design:assembleRelease
+> Task :app:processReleaseResources
+
+> Task :app:compileReleaseKotlin
+w: file:///home/runner/work/saltystudio/saltystudio/app/src/main/java/com/motionsalt/saltystudio/ui/Timeline.kt:141:33 Condition is always 'true'.
+w: file:///home/runner/work/saltystudio/saltystudio/app/src/main/java/com/motionsalt/saltystudio/ui/Timeline.kt:205:51 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Clip'.
+w: file:///home/runner/work/saltystudio/saltystudio/app/src/main/java/com/motionsalt/saltystudio/ui/Timeline.kt:206:57 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Clip'.
+
+> Task :app:compileReleaseJavaWithJavac
+> Task :app:mergeReleaseGeneratedProguardFiles
+> Task :app:compressReleaseJavaRes FROM-CACHE
+> Task :app:mergeReleaseJavaResource
+> Task :app:expandReleaseArtProfileWildcards
+> Task :app:produceReleaseComposeMapping
+> Task :app:reportReleaseComposeMappingErrors
+> Task :app:minifyReleaseWithR8
+> Task :app:mergeReleaseComposeMapping
+> Task :app:convertShrunkResourcesToBinaryRelease
+> Task :app:compileReleaseArtProfile
+> Task :app:optimizeReleaseResources
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:assembleRelease
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798901942024.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/saltystudio/saltystudio/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 2m 24s
+233 actionable tasks: 139 executed, 94 from cache
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.4/userguide/configuration_cache_enabling.html
