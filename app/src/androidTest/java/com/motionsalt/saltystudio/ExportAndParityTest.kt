@@ -203,4 +203,17 @@ class ParityTest {
             org.junit.Assert.assertEquals(Math.round(doc.duration * 30).toInt(), report.frames)
         }
     }
+
+    /** The second codec route, forced. */
+    @Test fun softwareHevcRoute() {
+        cleanApp()
+        val id = projectWith("Hevc", "bars.mp4")
+        val doc = ProjectDoc(ProjectStore(app).load(id))
+        org.junit.Assume.assumeTrue(Exporter.probe().contains("software HEVC"))
+        val out = java.io.File(outDir, "hevc.mp4")
+        val report = Exporter.export(app, doc, ExportSettings(640, 360, 30, 4_000_000), out, {}, { false }, allowHardware = false, only = "video/hevc")
+        log("export.txt", "forced HEVC route: ${report.route} ${report.encoder}, ${report.frames} frames, ${out.length()} bytes")
+        org.junit.Assert.assertEquals("software HEVC", report.route)
+        org.junit.Assert.assertEquals(Math.round(doc.duration * 30).toInt(), report.frames)
+    }
 }
