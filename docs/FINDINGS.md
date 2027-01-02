@@ -115,3 +115,4 @@ Job logs/artifacts are not reachable from the builder sandbox, so workflows push
   Project package = zip of project.json + media/; Home has an Import button. READ_MEDIA_* is asked on first export; a refusal does not block.
 - No Android SDK in this sandbox (dl.google.com is not reachable), so GitHub Actions is the compiler and test runner.
 - Git access that works: clone/push over HTTPS with a credential helper reading an environment variable.
+- Result: re-run of 53302106626 passed completely (device + release). The 0.29x reading was flaky; the test now takes the best of three.
