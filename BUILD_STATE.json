@@ -2,20 +2,103 @@
  "project": "Salty Studio",
  "repo": "motionssalt/saltystudio",
  "goal": "Own Android video editing app with a shared native engine and a headless Linux renderer",
- "status": "in_progress",
- "current_phase": "S0",
+ "status": "complete",
+ "current_phase": "done",
  "queue": [
-  {"id":"S0","title":"Research and decisions","status":"in_progress","notes":""},
-  {"id":"S1","title":"Repo, build, signed release","status":"in_progress","notes":"takeover done"},
-  {"id":"S2","title":"App skeleton","status":"pending","notes":""},
-  {"id":"S3","title":"Back navigation","status":"pending","notes":""},
-  {"id":"S4","title":"Import and preview","status":"pending","notes":""},
-  {"id":"S5","title":"Engine and project format","status":"pending","notes":""},
-  {"id":"S6","title":"Export, headless, parity","status":"pending","notes":""},
-  {"id":"S7","title":"Release and report","status":"pending","notes":""}
+  {
+   "id": "S0",
+   "title": "Research and decisions",
+   "status": "done",
+   "notes": "docs/ARCHITECTURE.md holds decisions with reasons; Salty Graphics read (nothing reused). AbsentMotion was not inspected: layout follows common mobile-editor convention."
+  },
+  {
+   "id": "S1",
+   "title": "Repo, build, signed release",
+   "status": "done",
+   "notes": "Repos renamed, legacy branch and tag kept, existing signing key reused; release workflow published v0.1.0-6, certificate matched old releases, launched on emulator; Linux build passes."
+  },
+  {
+   "id": "S2",
+   "title": "App skeleton",
+   "status": "done",
+   "notes": "All screens and sheets; three themes; docs/screenshots reviewed (emulator run 53224343530)."
+  },
+  {
+   "id": "S3",
+   "title": "Back navigation",
+   "status": "done",
+   "notes": "BackNavigationTest passes on the emulator (run 53224343530, 19/19 in the whole suite)."
+  },
+  {
+   "id": "S4",
+   "title": "Import and preview",
+   "status": "done",
+   "notes": "Import, play, scrub, error cases pass on emulator. 1080p via proxy: 1.01x clock, 0 dropped in playback, 4 after scrub, drift up to 81 ms, about 21 fps on software GPU. Not checked on hardware."
+  },
+  {
+   "id": "S5",
+   "title": "Engine and project format",
+   "status": "done",
+   "notes": "Format documented; engine golden tests pass (engine run 53222993378); save/reload/autosave covered by emulator tests."
+  },
+  {
+   "id": "S6",
+   "title": "Export, headless, parity",
+   "status": "done",
+   "notes": "720p30 export asked 8.0 Mbit/s, measured 8.39 (emulator encoder: max 12 Mbit/s, no High profile). render-job run 53225894639 rendered the sample (render step about 5 s for 120 frames at 640x360). Parity passes (mean 1.29-1.46)."
+  },
+  {
+   "id": "S7",
+   "title": "Release and report",
+   "status": "done",
+   "notes": "v0.1.0-6 published; docs/README.md written."
+  }
  ],
- "completed": [], "next_steps": ["scaffold engine, app, workflows"], "decisions": [], "known_issues": [],
- "deployment": {"urls": [], "release_tag": "", "secrets_expected": ["SALTY_KEYSTORE_B64","SALTY_KEYSTORE_PASSWORD","SALTY_KEY_ALIAS","SALTY_KEY_PASSWORD"]},
- "last_updated": "2027-01-02T00:00:00Z",
- "last_session_note": "takeover finished"
+ "completed": [
+  "S0",
+  "S1",
+  "S2",
+  "S3",
+  "S4",
+  "S5",
+  "S6",
+  "S7"
+ ],
+ "next_steps": [
+  "Victor: test on a real phone",
+  "Victor: revoke or replace the GitHub token"
+ ],
+ "decisions": [
+  "OpenGL ES 3.0 engine, RGBA16F with 8-bit fallback, sRGB premultiplied, dithered output",
+  "ExoPlayer per track into SurfaceTexture for preview; own MediaCodec loop for export",
+  "540p short-GOP proxies",
+  "JSON project format with formatVersion",
+  "minSdk 26, targetSdk 36, compileSdk 37.2, Material3 1.5.0",
+  "Salty Studio icon taken from the private Salty Motion source (legacy branch holds no app source)",
+  "Layout re-implemented from common convention; no code or assets from AbsentMotion",
+  "Parity limits: mean <=3, luma area <=0.1%, colour area <=2%, with negative controls",
+  "Parity and test clips tagged BT.601 because the emulator ignores BT.709",
+  "x86 libraries excluded from APKs"
+ ],
+ "known_issues": [
+  "Nothing tested on a real phone",
+  "BT.709 colour on real phones unverified: emulator decodes 709 clips with the 601 matrix",
+  "Export bitrate can undershoot on simple content (asked 9, measured 4.7 Mbit/s, VBR)",
+  "CLI --bitrate 6M measured 6.82 Mbit/s on noisy content",
+  "Text, Audio, Speed panels and licenses list are placeholders"
+ ],
+ "deployment": {
+  "urls": [
+   "https://github.com/motionssalt/saltystudio/releases/tag/v0.1.0-6"
+  ],
+  "release_tag": "v0.1.0-6",
+  "secrets_expected": [
+   "SALTY_KEYSTORE_B64",
+   "SALTY_KEYSTORE_PASSWORD",
+   "SALTY_KEY_ALIAS",
+   "SALTY_KEY_PASSWORD"
+  ]
+ },
+ "last_updated": "2027-01-02T00:57:26Z",
+ "last_session_note": "All queue items verified; x86 packaging fix pushed, its release pending"
 }

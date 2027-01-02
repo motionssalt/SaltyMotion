@@ -44,3 +44,9 @@ Job logs/artifacts are not reachable from the builder sandbox, so workflows push
 ## 2027-01-02 00:50 Third emulator run (53222993435): 18 of 19
 - Parity passes on all four frames with the new criteria.
 - dark screenshot tour: back was pressed before the New project dialog had opened, so it left the app from Home (correct app behaviour). The test now waits for the dialog.
+
+## 2027-01-02 01:00 Release and render-job
+- android run 53224343530: 19/19 emulator tests, parity pass, release v0.1.0-6 published (certificate 9dc578... matched).
+- render-job 53225894639: sample rendered, 640x360 30 fps 120 frames, High, crf 18, render step about 5 s.
+- Engine CLI bitrate test: asked 6000000, got 6821072.
+- Universal APK listed x86 (from dependencies) with no engine for it: excluded lib/x86.
