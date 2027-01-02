@@ -2,6 +2,10 @@
 # Runs on the booted emulator: install, run every instrumented test, collect output, check parity.
 set -uo pipefail
 mkdir -p out/device
+# A slow CI emulator raises "launcher isn't responding" dialogs that swallow back presses and cover screenshots.
+adb shell settings put global hide_error_dialogs 1
+adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null
+adb shell am force-stop com.google.android.apps.nexuslauncher
 adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
 adb install -t -g app/build/outputs/apk/debug/app-x86_64-debug.apk || exit 1

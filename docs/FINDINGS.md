@@ -28,3 +28,9 @@ Job logs/artifacts are not reachable from the builder sandbox, so workflows push
 
 ## 2027-01-02 00:05 New session: resume
 - The first android run (53219730945, 6b98668) failed in checkDebugAarMetadata: Compose 1.13.1 needs compileSdk >= 37.1. Set compileSdk 37.2 (runner has it). targetSdk stays 36.
+
+## 2027-01-02 00:25 First emulator run (53220219311): 12 of 19 failed
+- All back-button and most screenshot failures: a "Pixel Launcher isn't responding" dialog on top of the app swallowed every back press. Fix: hide_error_dialogs=1 and restart the launcher before tests.
+- exportFromTheSheetThroughStorageAccess expected 640x360, but the test project canvas is 1280x720: test bug.
+- Parity failed (mean 4.3-6.1, blurred max up to 121). Same frame, geometry and effects; flat colours show a BT.601/BT.709 matrix mismatch, e.g. Android (16,210,186) vs Linux (0,190,187). The emulator external-texture conversion ignores the 709 tag. Parity media now BT.601. OPEN (unconfirmed): behaviour on real phones with BT.709 sources.
+- Emulator numbers: 1080p (540p proxy) playback clock 0.95x real time, 7 fps and 80 ms per frame (software GPU), 0 dropped, max drift 5 ms; after scrub 1 dropped, drift 24 ms. Proxy of 8 s 1080p took 13.2 s. Export 720p30 asked 8.0 Mbit/s, measured 8.39. The emulator encoder caps at 12 Mbit/s and has no High profile.

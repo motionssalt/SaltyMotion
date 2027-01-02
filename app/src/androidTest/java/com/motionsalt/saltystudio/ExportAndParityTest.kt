@@ -82,7 +82,7 @@ class ExportTest {
         screenshot("sheet_export_done")
         val p = probe(out)
         log("export.txt", "sheet export with defaults: $p, ${out.length()} bytes")
-        assertEquals(640 to 360, p.width to p.height)
+        assertEquals(1280 to 720, p.width to p.height)  // defaults to the project canvas
         assertEquals(180, p.frames)
         assertTrue(p.audio)
     }
