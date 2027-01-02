@@ -34,7 +34,7 @@ fun ExportPanel(vm: EditorViewModel) {
                 val r = state.report
                 SaltyText(
                     "Saved ${state.fileName}\n${r.width} x ${r.height}, measured %.1f Mbit/s (asked %.0f), %s, %s".format(
-                        r.videoBitrate / 1e6, r.requestedBitrate / 1e6, r.mode, r.encoder,
+                        r.videoBitrate / 1e6, r.requestedBitrate / 1e6, r.mode, "${r.route}, ${r.encoder}, %.1f fps".format(r.frames / r.seconds.coerceAtLeast(0.001)),
                     ),
                     Modifier.testTag("export_done"), tone = Tone.ACCENT,
                 )

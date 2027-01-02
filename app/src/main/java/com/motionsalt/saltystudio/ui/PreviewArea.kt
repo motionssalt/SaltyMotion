@@ -82,12 +82,13 @@ fun PreviewArea(vm: EditorViewModel, zoom: Float, onZoom: (Float) -> Unit, debug
 @Composable
 private fun DebugOverlay(vm: EditorViewModel, modifier: Modifier) {
     var text by remember { mutableStateOf("") }
+    val encoders = remember { com.motionsalt.saltystudio.export.Exporter.probe() }
     LaunchedEffect(Unit) {
         while (true) {
             val s = vm.preview.stats
             text = "render %.0f fps, %.1f ms\nvideo frames %d, dropped %d\ndrift max %d ms, proxies queued %d\n%s".format(
                 s.renderFps, s.renderMs, s.videoFrames, s.droppedFrames, s.maxDriftMs, vm.proxiesPending, s.decoder,
-            )
+            ) + "\n" + encoders
             delay(500)
         }
     }

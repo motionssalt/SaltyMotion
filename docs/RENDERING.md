@@ -25,3 +25,10 @@ Do not commit private media to this public repository, and note that a `media_ur
 `saltystudio-cli info project.json` prints JSON with duration, canvas settings and markers.
 `saltystudio-cli sequence project.json -o DIR` writes `frame_000000.png` onwards with alpha; `frame` also keeps alpha.
 Render output to MP4 is opaque (over black).
+
+## Android export routes (round 2)
+`export/Routes.kt` orders the encoders that support the requested size: hardware H.264, hardware HEVC, software H.264, software
+HEVC. A failed route deletes its partial file and the next is tried. All routes take the GPU surface directly, so there is no
+frame read-back. Software encoders are the ones Android ships (no bundled library, no licence change). Their limit: Google's
+software H.264 encoder usually caps near 12 Mbit/s and may lack High profile, so 1080p works but cannot reach the 20 Mbit/s
+default. The encoder list is shown in the debug overlay (hold the timecode).

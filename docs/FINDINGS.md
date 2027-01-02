@@ -82,3 +82,5 @@ Job logs/artifacts are not reachable from the builder sandbox, so workflows push
 - Canvas centre offset at most 0.5 px for 5 shapes at 3 densities (geometry.txt).
 - Screenshot review found: redo clipped on a narrow screen (density 520) and the transparency screenshot had no visible background.
   Fixed with weighted control-bar slots and new tests controlsFitANarrowPhone and a checkerboard pixel check.
+- Decision (L9, partial): use Android's built-in software encoders as the fallback instead of building OpenH264. Reason: same
+  surface pipeline, no native dependency or licence question. Revisit if the 12 Mbit/s cap is not enough on Victor's phone.

@@ -142,4 +142,26 @@ class ParityTest {
             egl.release()
         }
     }
+    /** A phone without a 1080p hardware encoder must still export real 1080p. */
+    @Test fun fullHdWithoutHardwareEncoder() {
+        cleanApp()
+        val id = projectWith("Full HD", "bars.mp4")
+        val doc = ProjectDoc(ProjectStore(app).load(id))
+        log("export.txt", Exporter.probe())
+        for ((w, h) in listOf(1920 to 1080, 1080 to 1920)) {
+            val out = java.io.File(outDir, "fhd_${w}x$h.mp4")
+            val report = Exporter.export(app, doc, ExportSettings(w, h, 30, 12_000_000), out, {}, { false }, allowHardware = false, only = "video/avc")
+            val format = android.media.MediaExtractor().run {
+                setDataSource(out.path)
+                val f = (0 until trackCount).map { getTrackFormat(it) }.first { it.getString(android.media.MediaFormat.KEY_MIME)!!.startsWith("video/") }
+                release()
+                f
+            }
+            log("export.txt", "forced software route ${w}x$h: ${report.route} ${report.encoder}, ${report.frames} frames in ${report.seconds} s, ${report.videoBitrate} bit/s, ${out.length()} bytes")
+            org.junit.Assert.assertEquals(w, format.getInteger(android.media.MediaFormat.KEY_WIDTH))
+            org.junit.Assert.assertEquals(h, format.getInteger(android.media.MediaFormat.KEY_HEIGHT))
+            org.junit.Assert.assertEquals("software H.264", report.route)
+            org.junit.Assert.assertEquals(Math.round(doc.duration * 30).toInt(), report.frames)
+        }
+    }
 }

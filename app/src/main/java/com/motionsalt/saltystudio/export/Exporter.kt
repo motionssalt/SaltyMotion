@@ -8,6 +8,7 @@ import android.media.MediaExtractor
 import android.media.MediaFormat
 import android.media.MediaMuxer
 import android.net.Uri
+import android.os.Build
 import android.opengl.GLES20
 import android.util.Log
 import com.motionsalt.saltystudio.engine.EglCore
@@ -22,7 +23,7 @@ class ExportCancelled : Exception("Export cancelled")
 
 data class ExportReport(
     val width: Int, val height: Int, val frames: Int, val videoBitrate: Long, val requestedBitrate: Int,
-    val encoder: String, val mode: String, val seconds: Double,
+    val encoder: String, val mode: String, val seconds: Double, val route: String = "",
 )
 
 /** Renders the project at a time with the engine, decoding originals. Create and use on one thread. */
@@ -82,30 +83,36 @@ class OffscreenRenderer(private val context: Context, private val doc: ProjectDo
 /** Blocking export to a local file. Call from a background thread. */
 object Exporter {
     private const val TAG = "SaltyExport"
-    private const val MIME = MediaFormat.MIMETYPE_VIDEO_AVC
-
-    private data class Encoder(val name: String, val caps: MediaCodecInfo.CodecCapabilities) {
+    private data class Encoder(val info: EncoderInfo, val caps: MediaCodecInfo.CodecCapabilities) {
+        val name get() = info.name
         // Nullable since SDK 37; an AVC video encoder always has both.
         val video get() = checkNotNull(caps.videoCapabilities) { "Encoder $name reports no video capabilities" }
         val control get() = checkNotNull(caps.encoderCapabilities) { "Encoder $name reports no encoder capabilities" }
     }
 
-    private fun pickEncoder(w: Int, h: Int, fps: Int): Encoder {
-        val all = MediaCodecList(MediaCodecList.REGULAR_CODECS).codecInfos
-            .filter { info -> info.isEncoder && info.supportedTypes.any { it.equals(MIME, true) } }
-            .map { Encoder(it.name, it.getCapabilitiesForType(MIME)) }
-        // Hardware encoders are listed first by Android; take the first that can do this size.
-        return all.firstOrNull { it.video.areSizeAndRateSupported(w, h, fps.toDouble()) }
-            ?: all.firstOrNull { it.video.isSizeSupported(w, h) }
-            ?: throw IOException("This phone cannot encode ${w}x$h. Choose a smaller resolution.")
+    private fun encoders(w: Int, h: Int): List<Encoder> =
+        MediaCodecList(MediaCodecList.REGULAR_CODECS).codecInfos.filter { it.isEncoder }.flatMap { codec ->
+            listOf(AVC, HEVC).filter { mime -> codec.supportedTypes.any { it.equals(mime, true) } }.map { mime ->
+                val caps = codec.getCapabilitiesForType(mime)
+                val hardware = if (Build.VERSION.SDK_INT >= 29) !codec.isSoftwareOnly
+                else !codec.name.startsWith("OMX.google.") && !codec.name.startsWith("c2.android.")
+                Encoder(EncoderInfo(codec.name, mime, hardware, caps.videoCapabilities?.isSizeSupported(w, h) == true), caps)
+            }
+        }
+
+    /** One line per encoder, for the debug overlay and the log. */
+    fun probe(): String = encoders(1920, 1080).joinToString("\n") {
+        val v = it.video
+        "${routeName(it.info)} ${it.name}: ${v.supportedWidths.upper}x${v.supportedHeights.upper}, " +
+            "1080p ${if (it.info.fitsSize) "yes" else "no"}, up to ${v.bitrateRange.upper / 1_000_000} Mbit/s"
     }
 
     private fun configure(encoder: Encoder, s: ExportSettings): Triple<MediaCodec, Int, String> {
         val bitrate = s.bitrate.coerceIn(encoder.video.bitrateRange.lower, encoder.video.bitrateRange.upper)
         val cq = s.mode == QualityMode.CONSTANT_QUALITY &&
             encoder.control.isBitrateModeSupported(MediaCodecInfo.EncoderCapabilities.BITRATE_MODE_CQ)
-        val high = encoder.caps.profileLevels.filter { it.profile == MediaCodecInfo.CodecProfileLevel.AVCProfileHigh }.maxByOrNull { it.level }
-        fun format(withProfile: Boolean) = MediaFormat.createVideoFormat(MIME, s.width, s.height).apply {
+        val high = encoder.caps.profileLevels.filter { encoder.info.mime == AVC && it.profile == MediaCodecInfo.CodecProfileLevel.AVCProfileHigh }.maxByOrNull { it.level }
+        fun format(withProfile: Boolean) = MediaFormat.createVideoFormat(encoder.info.mime, s.width, s.height).apply {
             setInteger(MediaFormat.KEY_COLOR_FORMAT, MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface)
             setInteger(MediaFormat.KEY_FRAME_RATE, s.fps)
             setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, 1)
@@ -140,9 +147,41 @@ object Exporter {
         throw IOException("The video encoder rejected these settings.")
     }
 
-    fun export(context: Context, doc: ProjectDoc, settings: ExportSettings, out: File, progress: (Float) -> Unit, cancelled: () -> Boolean): ExportReport {
+    /**
+     * Exports with the first route that works. [allowHardware] false behaves like a phone whose hardware
+     * cannot encode this size; [only] restricts the codec (both are for tests).
+     */
+    fun export(
+        context: Context, doc: ProjectDoc, settings: ExportSettings, out: File, progress: (Float) -> Unit,
+        cancelled: () -> Boolean, allowHardware: Boolean = true, only: String? = null,
+    ): ExportReport {
+        if (Math.round(doc.duration * settings.fps) < 1) throw IOException("The timeline is empty.")
+        val all = encoders(settings.width, settings.height)
+        Log.i(TAG, "probe:\n${probe()}")
+        val routes = planRoutes(all.map { it.info }, allowHardware, only)
+        var last: Throwable? = null
+        for (route in routes) {
+            try {
+                return exportWith(all.first { it.info == route }, context, doc, settings, out, progress, cancelled)
+            } catch (e: ExportCancelled) {
+                throw e
+            } catch (e: Exception) {
+                Log.w(TAG, "route ${routeName(route)} ${route.name} failed", e)
+                out.delete()
+                last = e
+            }
+        }
+        throw IOException(
+            if (last == null) "This phone cannot encode ${settings.width}x${settings.height}. Choose a smaller resolution."
+            else "Export failed on every encoder: ${last.message}", last,
+        )
+    }
+
+    private fun exportWith(
+        encoder: Encoder, context: Context, doc: ProjectDoc, settings: ExportSettings, out: File,
+        progress: (Float) -> Unit, cancelled: () -> Boolean,
+    ): ExportReport {
         val frames = Math.round(doc.duration * settings.fps).toInt()
-        if (frames < 1) throw IOException("The timeline is empty.")
         val audioFile = File(context.cacheDir, "export-audio.m4a")
         val started = System.currentTimeMillis()
         var egl: EglCore? = null
@@ -153,7 +192,6 @@ object Exporter {
         var ok = false
         try {
             val hasAudio = AudioMix.encode(context, doc, audioFile, cancelled)
-            val encoder = pickEncoder(settings.width, settings.height, settings.fps)
             val (c, bitrate, mode) = configure(encoder, settings)
             codec = c
             val input = c.createInputSurface()
@@ -227,7 +265,7 @@ object Exporter {
             val duration = frames.toDouble() / settings.fps
             return ExportReport(
                 settings.width, settings.height, written, (bytes * 8 / duration).toLong(), bitrate, encoder.name, mode,
-                (System.currentTimeMillis() - started) / 1000.0,
+                (System.currentTimeMillis() - started) / 1000.0, routeName(encoder.info),
             ).also { Log.i(TAG, it.toString()) }
         } finally {
             runCatching { renderer?.close() }
