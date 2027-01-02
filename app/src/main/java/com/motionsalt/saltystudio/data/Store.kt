@@ -1,7 +1,7 @@
 package com.motionsalt.saltystudio.data
 
 import android.content.Context
-import android.net.Uri
+import com.motionsalt.saltystudio.export.ProjectPackage
 import com.motionsalt.saltystudio.model.ProjectDoc
 import java.io.File
 
@@ -35,7 +35,28 @@ class ProjectStore(context: Context) {
         return id
     }
 
-    fun delete(id: String) { file(id).delete() }
+    fun delete(id: String) {
+        file(id).delete()
+        File(imports, id).deleteRecursively()
+    }
+
+    private val imports = File(context.filesDir, "imported")
+
+    /** Opens a project package as a new project; its media is copied into app storage. */
+    fun importPackage(context: Context, uri: android.net.Uri): String {
+        val id = ProjectDoc.newId("p")
+        val media = File(imports, id)
+        try {
+            val json = context.contentResolver.openInputStream(uri)!!.use { input ->
+                ProjectPackage.read(input, media) { android.net.Uri.fromFile(it).toString() }
+            }
+            save(id, ProjectDoc(json))
+        } catch (e: Throwable) {
+            media.deleteRecursively()
+            throw e
+        }
+        return id
+    }
 }
 
 enum class ThemeChoice { DARK, LIGHT, SYSTEM }
@@ -54,7 +75,4 @@ class Prefs(context: Context) {
         while (p.contains("preset:$unique")) unique = "$name ${n++}"
         p.edit().putString("preset:$unique", style).apply()
     }
-    var exportFolder: Uri?
-        get() = p.getString("exportFolder", null)?.let(Uri::parse)
-        set(value) = p.edit().putString("exportFolder", value?.toString()).apply()
 }

@@ -112,7 +112,7 @@ private class ClipAudio(context: Context, uri: Uri, private val clip: Clip) : Au
 
 object AudioMix {
     /** Writes the mixed audio of [doc] to [out] as AAC. Returns false if the project is silent. */
-    fun encode(context: Context, doc: ProjectDoc, out: File, cancelled: () -> Boolean): Boolean {
+    fun encode(context: Context, doc: ProjectDoc, out: File, cancelled: () -> Boolean, bitrate: Int = 192_000): Boolean {
         val audible = doc.tracks.filter { !it.muted && !it.hidden }.flatMap { it.clips }.filter { c ->
             c.volume > 0 && (doc.media(c.mediaId)?.info?.optInt("audioTracks", 0) ?: 0) > 0
         }
@@ -121,7 +121,7 @@ object AudioMix {
         val sources = HashMap<String, ClipAudio>()
         val format = MediaFormat.createAudioFormat(MediaFormat.MIMETYPE_AUDIO_AAC, RATE, 2).apply {
             setInteger(MediaFormat.KEY_AAC_PROFILE, MediaCodecInfo.CodecProfileLevel.AACObjectLC)
-            setInteger(MediaFormat.KEY_BIT_RATE, 192_000)
+            setInteger(MediaFormat.KEY_BIT_RATE, bitrate)
             setInteger(MediaFormat.KEY_MAX_INPUT_SIZE, 16_384)
         }
         val encoder = MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_AUDIO_AAC)

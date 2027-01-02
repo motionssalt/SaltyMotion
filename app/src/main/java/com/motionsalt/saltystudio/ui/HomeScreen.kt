@@ -1,5 +1,7 @@
 package com.motionsalt.saltystudio.ui
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -13,6 +15,9 @@ import com.motionsalt.saltystudio.data.ProjectStore
 import com.motionsalt.saltystudio.data.ProjectSummary
 import com.motionsalt.saltystudio.design.*
 import com.motionsalt.saltystudio.model.ProjectDoc
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @Composable
 fun HomeScreen(onOpen: (String) -> Unit, onSettings: () -> Unit) {
@@ -22,9 +27,18 @@ fun HomeScreen(onOpen: (String) -> Unit, onSettings: () -> Unit) {
     var creating by remember { mutableStateOf(false) }
     var history by remember { mutableStateOf<ProjectSummary?>(null) }
     var deleting by remember { mutableStateOf<ProjectSummary?>(null) }
+    val scope = rememberCoroutineScope()
+    var importError by remember { mutableStateOf<String?>(null) }
+    val importer = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) scope.launch {
+            val result = withContext(Dispatchers.IO) { runCatching { store.importPackage(context, uri) } }
+            projects = store.list()
+            importError = result.exceptionOrNull()?.let { it.message ?: "That package could not be opened." }
+        }
+    }
     SaltyScreen(
         "home", "Salty Studio", onBack = null,
-        actions = { IconAction(R.drawable.ic_settings, "Settings", onSettings, Modifier.testTag("openSettings")) },
+        actions = { SaltyButton("Import", { importer.launch(arrayOf("application/zip", "application/octet-stream")) }, Modifier.testTag("importPackage"), ButtonKind.TEXT); IconAction(R.drawable.ic_settings, "Settings", onSettings, Modifier.testTag("openSettings")) },
         fab = { SaltyFab("New project", R.drawable.ic_add, { creating = true }, Modifier.testTag("newProject")) },
     ) { padding ->
         if (projects.isEmpty()) {
@@ -44,6 +58,9 @@ fun HomeScreen(onOpen: (String) -> Unit, onSettings: () -> Unit) {
                 }
             }
         }
+    }
+    importError?.let { message ->
+        SaltyDialog("Import failed", "importError", "OK", { importError = null }, { importError = null }) { SaltyText(message) }
     }
     if (creating) NewProjectSheet(
         suggested = "Project ${projects.size + 1}",

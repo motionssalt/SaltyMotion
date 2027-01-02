@@ -3,7 +3,6 @@ package com.motionsalt.saltystudio.ui
 import android.app.Application
 import android.content.Intent
 import android.net.Uri
-import android.provider.DocumentsContract
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -14,9 +13,9 @@ import com.motionsalt.saltystudio.data.Prefs
 import com.motionsalt.saltystudio.data.ProjectStore
 import com.motionsalt.saltystudio.engine.NativeEngine
 import com.motionsalt.saltystudio.export.ExportCancelled
-import com.motionsalt.saltystudio.export.ExportReport
-import com.motionsalt.saltystudio.export.ExportSettings
-import com.motionsalt.saltystudio.export.Exporter
+import com.motionsalt.saltystudio.export.ExportJobs
+import com.motionsalt.saltystudio.export.ExportRequest
+import com.motionsalt.saltystudio.export.ExportResult
 import com.motionsalt.saltystudio.media.MediaProbe
 import com.motionsalt.saltystudio.media.ProxyManager
 import com.motionsalt.saltystudio.model.skipTarget
@@ -39,7 +38,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 sealed interface ExportState {
     data object Idle : ExportState
     data class Running(val progress: Float) : ExportState
-    data class Done(val report: ExportReport, val fileName: String) : ExportState
+    data class Done(val result: ExportResult) : ExportState
     data class Failed(val message: String) : ExportState
 }
 
@@ -225,10 +224,9 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun startExport(settings: ExportSettings) {
+    fun startExport(request: ExportRequest) {
         if (export is ExportState.Running) return
         val context = getApplication<Application>()
-        val folder = prefs.exportFolder ?: run { export = ExportState.Failed("Choose a folder first."); return }
         preview.pause()
         saveNow()
         snapshot()
@@ -237,29 +235,19 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
         val snapshot = doc
         viewModelScope.launch {
             export = withContext(Dispatchers.Default) {
-                val temp = File(context.cacheDir, "export.mp4")
-                var target: Uri? = null
                 try {
                     var last = 0f
-                    val report = Exporter.export(context, snapshot, settings, temp, { p ->
+                    ExportState.Done(ExportJobs.run(context, snapshot, request, { p ->
                         if (p - last >= 0.01f || p == 1f) {
                             last = p
                             viewModelScope.launch { if (export is ExportState.Running) export = ExportState.Running(p) }
                         }
-                    }, cancel::get)
-                    val name = snapshot.name.replace(Regex("[^\\p{L}\\p{N} _-]"), "_").ifBlank { "video" } + ".mp4"
-                    val parent = DocumentsContract.buildDocumentUriUsingTree(folder, DocumentsContract.getTreeDocumentId(folder))
-                    target = DocumentsContract.createDocument(context.contentResolver, parent, "video/mp4", name)
-                        ?: error("The folder cannot be written to.")
-                    context.contentResolver.openOutputStream(target, "w")!!.use { out -> temp.inputStream().use { it.copyTo(out) } }
-                    ExportState.Done(report, name)
+                    }, cancel::get))
                 } catch (e: ExportCancelled) {
                     ExportState.Idle
                 } catch (e: Throwable) {
-                    target?.let { runCatching { DocumentsContract.deleteDocument(context.contentResolver, it) } }
+                    android.util.Log.w("SaltyExport", "export failed", e)
                     ExportState.Failed(e.message ?: "Export failed (${e.javaClass.simpleName}).")
-                } finally {
-                    temp.delete()
                 }
             }
         }

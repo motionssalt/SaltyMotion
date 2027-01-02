@@ -4,15 +4,17 @@ import android.graphics.Bitmap
 import android.media.MediaExtractor
 import android.media.MediaFormat
 import android.net.Uri
-import android.provider.DocumentsContract
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.motionsalt.saltystudio.data.Prefs
 import com.motionsalt.saltystudio.data.ProjectStore
+import com.motionsalt.saltystudio.export.ExportJobs
+import com.motionsalt.saltystudio.export.ExportKind
+import com.motionsalt.saltystudio.export.ExportRequest
+import com.motionsalt.saltystudio.export.ExportResult
 import com.motionsalt.saltystudio.engine.EglCore
 import com.motionsalt.saltystudio.export.ExportCancelled
 import com.motionsalt.saltystudio.export.ExportSettings
@@ -65,12 +67,19 @@ private fun probe(file: File): Probe {
 class ExportTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
 
-    @Test fun exportFromTheSheetThroughStorageAccess() {
+    /** Copies the export out of its public folder so it can be inspected. */
+    private fun fetch(result: ExportResult): File {
+        val file = File(outDir, "export_" + result.kind.name.lowercase() + "." + result.kind.extension)
+        app.contentResolver.openInputStream(result.preview)!!.use { input -> file.outputStream().use { input.copyTo(it) } }
+        return file
+    }
+
+    @Test fun exportFromTheSheetIntoTheFixedFolder() {
         cleanApp()
+        for (p in listOf("READ_MEDIA_VIDEO", "READ_MEDIA_IMAGES", "READ_MEDIA_AUDIO")) {
+            instrumentation.uiAutomation.grantRuntimePermission(app.packageName, "android.permission.$p")
+        }
         projectWith("Sheet export", "bars.mp4", "detail.mp4")
-        Prefs(app).exportFolder = DocumentsContract.buildTreeDocumentUri("com.motionsalt.saltystudio.testdocs", "root")
-        val out = File(app.cacheDir, "testdocs/Sheet export.mp4")
-        out.delete()
         compose.activityRule.scenario.recreate()
         compose.onNodeWithText("Sheet export").performClick()
         compose.await("editor")
@@ -80,11 +89,41 @@ class ExportTest {
         compose.onNodeWithTag("start_export").performScrollTo().performClick()
         compose.await("export_done", timeout = 300_000)
         screenshot("sheet_export_done")
-        val p = probe(out)
-        log("export.txt", "sheet export with defaults: $p, ${out.length()} bytes")
-        assertEquals(1280 to 720, p.width to p.height)  // defaults to the project canvas
-        assertEquals(180, p.frames)
-        assertTrue(p.audio)
+        compose.onNodeWithTag("export_preview").assertExists()
+        compose.onNodeWithTag("export_share").assertExists()
+    }
+
+    @Test fun everyTypeLandsInItsFolderAndOpens() {
+        cleanApp()
+        val doc = ProjectDoc(ProjectStore(app).load(projectWith("Types", "bars.mp4")))
+        val video = ExportSettings(320, 180, 10, 2_000_000)
+        val frames = Math.round(doc.duration * 10).toInt()
+        for (kind in ExportKind.entries) {
+            val result = ExportJobs.run(app, doc, ExportRequest(kind, video, time = 0.5), {}, { false })
+            val file = fetch(result)
+            log("export.txt", "$kind -> ${result.folder}/${result.name}: ${file.length()} bytes, ${result.detail}")
+            assertTrue(result.folder.startsWith(kind.folder))
+            assertTrue(file.length() > 0)
+            when (kind) {
+                ExportKind.VIDEO -> assertEquals(frames, probe(file).frames)
+                ExportKind.AUDIO -> android.media.MediaExtractor().run {
+                    setDataSource(file.path)
+                    assertTrue(getTrackFormat(0).getString(MediaFormat.KEY_MIME)!!.startsWith("audio/"))
+                    release()
+                }
+                ExportKind.FRAME, ExportKind.SEQUENCE, ExportKind.GIF -> {
+                    val image = android.graphics.BitmapFactory.decodeFile(file.path)
+                    assertEquals(320 to 180, image.width to image.height)
+                }
+                ExportKind.PACKAGE -> {
+                    val id = ProjectStore(app).importPackage(app, result.preview)
+                    val copy = ProjectDoc(ProjectStore(app).load(id))
+                    assertEquals(doc.duration, copy.duration, 1e-6)
+                    assertTrue(File(copy.media.single().path).isFile)
+                }
+            }
+            if (kind != ExportKind.SEQUENCE) app.contentResolver.delete(result.preview, null, null)
+        }
     }
 
     @Test fun bitrateAndResolutionMatchTheRequest() {

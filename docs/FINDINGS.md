@@ -106,3 +106,12 @@ Job logs/artifacts are not reachable from the builder sandbox, so workflows push
 - Reorder there: rows move live while held, edge auto-scroll, a selected block moves together, one undo step.
 - Decision: holding the time tag picks a colour; it recolours the marker under the playhead and sets the colour for new ones.
   The debug overlay moved from holding the timecode to holding the grid button.
+
+## 2027-01-02 Round 2b session (Claude): CI run 53302106626 and Q8 design
+- The only failure (31/32) was importPlayScrubAndAutosave: clock read 0.29x while the same run's stats showed 104 frames, 1 dropped,
+  drift 26 ms. Re-ran the failed job to tell a flaky emulator measurement from a regression (result logged below when known).
+- Q8 decisions: fixed folders through MediaStore (public-directory fallback below API 29), no folder chooser, SAF folder setting removed.
+  PNG sequence goes into its own subfolder. GIF uses our own writer (fixed 6x7x6 palette, ordered dithering), no new dependency.
+  Project package = zip of project.json + media/; Home has an Import button. READ_MEDIA_* is asked on first export; a refusal does not block.
+- No Android SDK in this sandbox (dl.google.com is not reachable), so GitHub Actions is the compiler and test runner.
+- Git access that works: clone/push over HTTPS with a credential helper reading an environment variable.

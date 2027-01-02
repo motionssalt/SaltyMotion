@@ -36,7 +36,7 @@ class OffscreenRenderer(private val context: Context, private val doc: ProjectDo
         NativeEngine.setProject(engine, doc.json.toByteArray())?.let { throw IOException(it.decodeToString()) }
     }
 
-    fun draw(t: Double, width: Int, height: Int, fbo: Int, flipY: Boolean) {
+    fun draw(t: Double, width: Int, height: Int, fbo: Int, flipY: Boolean, alpha: Int = NativeEngine.ALPHA_OVER_BLACK) {
         NativeEngine.clearFrames(engine)
         for (track in doc.tracks) {
             if (track.type != "video" || track.hidden) continue
@@ -52,11 +52,11 @@ class OffscreenRenderer(private val context: Context, private val doc: ProjectDo
                 }
             }
         }
-        NativeEngine.render(engine, t, width, height, fbo, flipY)?.let { throw IOException(it.decodeToString()) }
+        NativeEngine.render(engine, t, width, height, fbo, flipY, alpha)?.let { throw IOException(it.decodeToString()) }
     }
 
     /** Reads a frame back as RGBA, top row first. For tests and parity checks, never for preview. */
-    fun readFrame(t: Double, width: Int, height: Int): ByteBuffer {
+    fun readFrame(t: Double, width: Int, height: Int, alpha: Int = NativeEngine.ALPHA_OVER_BLACK): ByteBuffer {
         val ids = IntArray(2)
         GLES20.glGenRenderbuffers(1, ids, 0)
         GLES20.glBindRenderbuffer(GLES20.GL_RENDERBUFFER, ids[0])
@@ -64,7 +64,7 @@ class OffscreenRenderer(private val context: Context, private val doc: ProjectDo
         GLES20.glGenFramebuffers(1, ids, 1)
         GLES20.glBindFramebuffer(GLES20.GL_FRAMEBUFFER, ids[1])
         GLES20.glFramebufferRenderbuffer(GLES20.GL_FRAMEBUFFER, GLES20.GL_COLOR_ATTACHMENT0, GLES20.GL_RENDERBUFFER, ids[0])
-        draw(t, width, height, ids[1], true)
+        draw(t, width, height, ids[1], true, alpha)
         val pixels = ByteBuffer.allocateDirect(width * height * 4).order(ByteOrder.nativeOrder())
         GLES20.glBindFramebuffer(GLES20.GL_FRAMEBUFFER, ids[1])
         GLES20.glReadPixels(0, 0, width, height, GLES20.GL_RGBA, GLES20.GL_UNSIGNED_BYTE, pixels)
