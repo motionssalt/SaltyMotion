@@ -116,3 +116,10 @@ Job logs/artifacts are not reachable from the builder sandbox, so workflows push
 - No Android SDK in this sandbox (dl.google.com is not reachable), so GitHub Actions is the compiler and test runner.
 - Git access that works: clone/push over HTTPS with a credential helper reading an environment variable.
 - Result: re-run of 53302106626 passed completely (device + release). The 0.29x reading was flaky; the test now takes the best of three.
+
+## 2027-01-02 CI run 53305506015 (Q8, 55ad): all six export types verified on the emulator
+- Two failures of 33. (1) BackNavigationTest still tapped the removed "Export folder" row: fixed with Q6. (2) transparentBackgroundFromSettings:
+  checkerboard correct but the paused clip never appeared at 0:00 (device/transparent_preview.png). It passed in 53302106626.
+  Suspected race: the video surface attaches after ExoPlayer.prepare(). Added a seek after setVideoSurface. CAUSE NOT CONFIRMED.
+- Q6 decisions: Material Color Utilities (Apache-2.0, commit 8423f34a) vendored into :design for HCT palettes; FAB label "New" opens
+  New project / Import; Device info and Help are dialogs in Settings; About is listed as "App info".

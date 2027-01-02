@@ -189,7 +189,7 @@
  },
  "round_2b": {
   "status": "in_progress",
-  "current_item": "Q4",
+  "current_item": "Q6",
   "queue": [
    {
     "id": "Q0",
@@ -218,8 +218,8 @@
    {
     "id": "Q4",
     "title": "New/Project settings sheets",
-    "status": "in_progress",
-    "notes": "Sheets verified 53300275925 (31/31); clear icon fix and custom size/colour picker UI test awaiting CI. Sheet has no X close button (back/swipe closes)"
+    "status": "done",
+    "notes": "Sheets verified on emulator (32/32 in run 53302106626 rerun). No X close button: back/swipe closes"
    },
    {
     "id": "Q5",
@@ -230,8 +230,8 @@
    {
     "id": "Q6",
     "title": "Home and Settings",
-    "status": "pending",
-    "notes": ""
+    "status": "in_progress",
+    "notes": "Implemented; awaiting CI. Screenshots not yet saved to docs/screenshots"
    },
    {
     "id": "Q7",
@@ -242,8 +242,8 @@
    {
     "id": "Q8",
     "title": "Export system",
-    "status": "pending",
-    "notes": ""
+    "status": "in_progress",
+    "notes": "All six types verified on emulator (run 53305506015). PNG/GIF export preview shows first frame"
    },
    {
     "id": "Q9",
@@ -267,13 +267,12 @@
   "completed": [
    "Q0",
    "Q1",
+   "Q4",
    "Q5"
   ],
   "next_steps": [
    "Check CI",
-   "Q8 default folders and export types",
-   "Q6",
-   "Q3",
+   "Q3 layer editing",
    "rest of Q2",
    "Q7",
    "Q9",

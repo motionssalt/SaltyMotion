@@ -199,7 +199,12 @@ class PreviewController(
             lane.surfaceTexture = st
             val surface = Surface(st)
             lane.surface = surface
-            main.post { if (!lane.released) lane.player.setVideoSurface(surface) }
+            main.post {
+                if (lane.released) return@post
+                lane.player.setVideoSurface(surface)
+                // The surface arrives after prepare(); ask for the picture again so a paused preview is never left empty.
+                lane.player.seekTo(lane.player.currentMediaItemIndex, lane.player.currentPosition)
+            }
         }
         return lane
     }
