@@ -189,7 +189,7 @@
  },
  "round_2b": {
   "status": "in_progress",
-  "current_item": "Q2",
+  "current_item": "Q4",
   "queue": [
    {
     "id": "Q0",
@@ -207,7 +207,7 @@
     "id": "Q2",
     "title": "Flat layers, reorder, thumbnails, waveforms",
     "status": "in_progress",
-    "notes": "Done and verified: flat list, handle/row reorder, undo. Thumbnails awaiting CI. Not done: audio layers+waveform, lock, colour swatch, multi-select drag test"
+    "notes": "Flat list, reorder, undo, thumbnails verified (53298558913). Left: audio layers+waveform, lock, colour swatch, multi-select drag test"
    },
    {
     "id": "Q3",
@@ -218,14 +218,14 @@
    {
     "id": "Q4",
     "title": "New/Project settings sheets",
-    "status": "pending",
-    "notes": "Not started"
+    "status": "in_progress",
+    "notes": "Sheets and colour sliders written; awaiting CI"
    },
    {
     "id": "Q5",
     "title": "Version history",
-    "status": "in_progress",
-    "notes": "Store, sheet, triggers written; awaiting CI"
+    "status": "done",
+    "notes": "Verified run 53298558913 (29/29). UI test covers save only; restore covered by unit test"
    },
    {
     "id": "Q6",
@@ -266,13 +266,19 @@
   ],
   "completed": [
    "Q0",
-   "Q1"
+   "Q1",
+   "Q5"
   ],
   "next_steps": [
-   "Check CI for Q5+thumbnails",
-   "Q8 default folders",
-   "Q4 sheets",
-   "Q3 layer settings"
+   "Check CI for Q4",
+   "Q8 default folders and export types",
+   "Q6",
+   "Q3",
+   "rest of Q2",
+   "Q7",
+   "Q9",
+   "Q10",
+   "Q11"
   ],
   "decisions": [
    "Reference source: public Comett1225/AbsentMotion (Apache-2.0); legacy-saltymotion holds no app source"
