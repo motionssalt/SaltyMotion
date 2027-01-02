@@ -63,7 +63,7 @@ class Round2ModelTest {
     @Test fun versionOneProjectsMigrate() {
         val old = """{"formatVersion":1,"name":"o","canvas":{"width":640,"height":360,"fps":30,"background":"#000000"},"media":[],"tracks":[],"custom":1}"""
         val d = ProjectDoc(old)
-        assertTrue(d.json.contains("\"formatVersion\": 2"))
+        assertTrue(d.json.contains("\"formatVersion\": 3"))
         assertTrue("an empty old project still takes the first clip's size", d.autoCanvas)
         assertTrue(d.json.contains("custom"))
         assertFalse(d.chooseCanvas(100, 100, 24.0).autoCanvas)
@@ -76,5 +76,33 @@ class Round2ModelTest {
         assertEquals(PreviewRes.AUTO, r.previewRes)
         assertTrue(r.loop)
         assertEquals(0, r.background)
+    }
+
+    @Test fun tracksBecomeLayersInStackingOrder() {
+        val old = """{"formatVersion":2,"name":"o","media":[{"id":"m","name":"a.mp4"}],"tracks":[
+            {"id":"v1","type":"video","clips":[{"id":"a","mediaId":"m","start":0,"in":0,"out":2,"custom":7},{"id":"b","mediaId":"m","start":2,"in":0,"out":2}]},
+            {"id":"v2","type":"video","hidden":true,"clips":[{"id":"p","mediaId":"m","start":1,"in":0,"out":1}]},
+            {"id":"a1","type":"audio","muted":true,"clips":[{"id":"s","mediaId":"m","start":0,"in":0,"out":3}]}]}"""
+        val d = ProjectDoc(old)
+        assertEquals(listOf("a", "b", "p", "s"), d.layers.map { it.id })
+        assertFalse(d.json.contains("\"tracks\""))
+        assertTrue(d.json.contains("\"custom\": 7"))
+        assertEquals("a.mp4", d.layers[0].name)
+        assertTrue(d.layers[2].hidden)
+        assertTrue(d.layers[3].muted)
+        assertEquals("sequential layers share a lane, hidden ones have none", listOf(listOf("a", "b"), listOf("s")), d.tracks.map { t -> t.clips.map { it.id } })
+        assertEquals(0f, d.tracks[1].clips[0].volume, 0f)
+        assertEquals(d.json, ProjectDoc(d.json).json)
+    }
+
+    @Test fun duplicateAndVisibility() {
+        val d = ProjectDoc.create("d").addMedia("m", "a.mp4", "content://a", org.json.JSONObject())
+            .appendClip("m", 2.0, "a").appendClip("m", 2.0, "b").duplicateLayer("a", "a2")
+        assertEquals(listOf("a", "a2", "b"), d.layers.map { it.id })
+        assertEquals(0.0, d.clip("a2")!!.start, 1e-9)
+        assertEquals("overlapping copies need two lanes", 2, d.tracks.size)
+        val hidden = d.setHidden("a2", true)
+        assertEquals(1, hidden.tracks.size)
+        assertTrue(ProjectDoc(hidden.json).clip("a2")!!.hidden)
     }
 }

@@ -9,6 +9,7 @@ data class Clip(
     val id: String, val mediaId: String, val trackId: String,
     val start: Double, val inPoint: Double, val outPoint: Double, val speed: Double, val volume: Float,
     val effects: Map<String, Map<String, Float>>,
+    val kind: String = "video", val name: String = "", val hidden: Boolean = false, val muted: Boolean = false,
 ) {
     val duration get() = (outPoint - inPoint) / speed
     val end get() = start + duration
@@ -16,6 +17,7 @@ data class Clip(
 
 data class MediaItemRef(val id: String, val name: String, val uri: String, val path: String, val info: JSONObject)
 
+/** A playback lane derived from the layers: layers of one kind that never overlap, so they can share a decoder. Not saved. */
 data class Track(val id: String, val type: String, val muted: Boolean, val hidden: Boolean, val clips: List<Clip>)
 
 /**
@@ -26,13 +28,25 @@ class ProjectDoc(source: String) {
     val json: String
     private val root = JSONObject(source)
 
-    // Version 1 -> 2 only added optional fields, but round 1 always let the first clip size the canvas.
+    // Versions 1 and 2 had tracks of clips; version 3 has one list of layers (the same step as the engine's).
     init {
-        json = if (root.optInt("formatVersion", FORMAT_VERSION) == 1) {
-            root.put("formatVersion", FORMAT_VERSION)
-            if (root.optJSONArray("tracks").objects().all { it.optJSONArray("clips").objects().isEmpty() }) {
+        val version = root.optInt("formatVersion", FORMAT_VERSION)
+        json = if (version in 1 until FORMAT_VERSION) {
+            val tracks = root.optJSONArray("tracks").objects()
+            if (version == 1 && tracks.all { it.optJSONArray("clips").objects().isEmpty() }) {
                 root.optJSONObject("canvas")?.put("auto", true)
             }
+            val names = root.optJSONArray("media").objects().associate { it.optString("id") to it.optString("name") }
+            val layers = JSONArray()
+            for (t in tracks) for (c in t.optJSONArray("clips").objects()) {
+                c.put("kind", t.optString("type", "video"))
+                if (t.optBoolean("hidden")) c.put("hidden", true)
+                if (t.optBoolean("muted")) c.put("muted", true)
+                if (!c.has("name")) c.put("name", names[c.optString("mediaId")].orEmpty())
+                layers.put(c)
+            }
+            root.remove("tracks")
+            root.put("layers", layers).put("formatVersion", FORMAT_VERSION)
             root.toString(2)
         } else source
     }
@@ -60,28 +74,27 @@ class ProjectDoc(source: String) {
         MediaItemRef(it.getString("id"), it.optString("name"), it.optString("uri"), it.optString("path"), it.optJSONObject("info") ?: JSONObject())
     }
 
-    val tracks: List<Track> = root.optJSONArray("tracks").objects().map { t ->
-        val trackId = t.getString("id")
-        Track(
-            trackId, t.optString("type", "video"), t.optBoolean("muted"), t.optBoolean("hidden"),
-            t.optJSONArray("clips").objects().map { c ->
-                Clip(
-                    c.getString("id"), c.getString("mediaId"), trackId,
-                    c.optDouble("start", 0.0), c.optDouble("in", 0.0), c.optDouble("out", 0.0), c.optDouble("speed", 1.0),
-                    c.optDouble("volume", 1.0).toFloat(),
-                    c.optJSONArray("effects").objects().filter { it.optBoolean("enabled", true) }.associate { e ->
-                        val params = e.optJSONObject("params") ?: JSONObject()
-                        e.getString("type") to params.keys().asSequence().associateWith { params.getDouble(it).toFloat() }
-                    },
-                )
-            }.sortedBy { it.start },
+    /** Bottom of the picture first. */
+    val layers: List<Clip> = root.optJSONArray("layers").objects().map { c ->
+        Clip(
+            c.getString("id"), c.optString("mediaId"), "",
+            c.optDouble("start", 0.0), c.optDouble("in", 0.0), c.optDouble("out", 0.0), c.optDouble("speed", 1.0),
+            c.optDouble("volume", 1.0).toFloat(),
+            c.optJSONArray("effects").objects().filter { it.optBoolean("enabled", true) }.associate { e ->
+                val params = e.optJSONObject("params") ?: JSONObject()
+                e.getString("type") to params.keys().asSequence().associateWith { params.getDouble(it).toFloat() }
+            },
+            c.optString("kind", "video"), c.optString("name"), c.optBoolean("hidden"), c.optBoolean("muted"),
         )
     }
 
-    val clips: List<Clip> get() = tracks.flatMap { it.clips }
-    val duration: Double get() = clips.maxOfOrNull { it.end } ?: 0.0
+    /** Visible video and audio layers packed into as few lanes as possible. A muted layer plays at volume 0. */
+    val tracks: List<Track> = lanes(layers)
+
+    val clips: List<Clip> get() = layers
+    val duration: Double get() = layers.maxOfOrNull { it.end } ?: 0.0
     fun media(id: String) = media.firstOrNull { it.id == id }
-    fun clip(id: String) = clips.firstOrNull { it.id == id }
+    fun clip(id: String) = layers.firstOrNull { it.id == id }
 
     private fun edit(block: (JSONObject) -> Unit): ProjectDoc {
         val copy = JSONObject(json)
@@ -133,52 +146,61 @@ class ProjectDoc(source: String) {
         it.array("media").put(JSONObject().put("id", id).put("name", name).put("uri", uri).put("info", info))
     }
 
-    /** Appends a clip at the end of the first video track. */
+    /** Adds a video layer on top, starting where the last video layer ends. */
     fun appendClip(mediaId: String, sourceDuration: Double, clipId: String = newId("c")) = edit { root ->
-        val tracks = root.array("tracks")
-        val track = tracks.objects().firstOrNull { it.optString("type", "video") == "video" }
-            ?: JSONObject().put("id", "video1").put("type", "video").also { tracks.put(it) }
-        val clips = track.array("clips")
-        val end = clips.objects().maxOfOrNull {
-            it.optDouble("start", 0.0) + (it.optDouble("out") - it.optDouble("in", 0.0)) / it.optDouble("speed", 1.0)
-        } ?: 0.0
-        clips.put(JSONObject().put("id", clipId).put("mediaId", mediaId).put("start", end).put("in", 0.0).put("out", sourceDuration))
+        val end = layers.filter { it.kind == "video" }.maxOfOrNull { it.end } ?: 0.0
+        root.array("layers").put(
+            JSONObject().put("id", clipId).put("kind", "video").put("name", media(mediaId)?.name.orEmpty())
+                .put("mediaId", mediaId).put("start", end).put("in", 0.0).put("out", sourceDuration),
+        )
     }
 
-    /** Removes a clip and closes the gap behind it on its track. */
+    /** Removes a layer; later layers of the same lane move back to close the gap. */
     fun removeClip(clipId: String): ProjectDoc {
         val gone = clip(clipId) ?: return this
+        val followers = tracks.firstOrNull { t -> t.clips.any { it.id == clipId } }?.clips
+            ?.filter { it.start >= gone.end - 1e-6 }?.map { it.id }?.toSet().orEmpty()
         return edit { root ->
-            for (t in root.array("tracks").objects()) {
-                val clips = t.optJSONArray("clips") ?: continue
-                val list = clips.objects()
-                if (list.none { it.getString("id") == clipId }) continue
-                val kept = JSONArray()
-                for (c in list) {
-                    if (c.getString("id") == clipId) continue
-                    val start = c.optDouble("start", 0.0)
-                    if (start >= gone.end - 1e-6) c.put("start", maxOf(0.0, start - gone.duration))
-                    kept.put(c)
-                }
-                t.put("clips", kept)
+            val kept = JSONArray()
+            for (c in root.array("layers").objects()) {
+                if (c.getString("id") == clipId) continue
+                if (c.getString("id") in followers) c.put("start", maxOf(0.0, c.optDouble("start", 0.0) - gone.duration))
+                kept.put(c)
             }
+            root.put("layers", kept)
         }
     }
 
-    fun setEffectParam(clipId: String, effect: String, param: String, value: Float) = edit { root ->
-        for (t in root.array("tracks").objects()) for (c in t.optJSONArray("clips").objects()) {
-            if (c.getString("id") != clipId) continue
-            val effects = c.array("effects")
-            val fx = effects.objects().firstOrNull { it.getString("type") == effect }
-                ?: JSONObject().put("type", effect).also { effects.put(it) }
-            val params = fx.optJSONObject("params") ?: JSONObject().also { fx.put("params", it) }
-            params.put(param, value.toDouble())
-            fx.put("enabled", true)
+    /** Copies a layer, unchanged in time, directly above the original. */
+    fun duplicateLayer(id: String, copyId: String = newId("c")): ProjectDoc {
+        if (clip(id) == null) return this
+        return edit { root ->
+            val out = JSONArray()
+            for (c in root.array("layers").objects()) {
+                out.put(c)
+                if (c.getString("id") == id) out.put(JSONObject(c.toString()).put("id", copyId))
+            }
+            root.put("layers", out)
         }
+    }
+
+    private fun layerEdit(id: String, block: (JSONObject) -> Unit) = edit { root ->
+        root.array("layers").objects().filter { it.getString("id") == id }.forEach(block)
+    }
+
+    fun setHidden(id: String, hidden: Boolean) = layerEdit(id) { it.put("hidden", hidden) }
+
+    fun setEffectParam(clipId: String, effect: String, param: String, value: Float) = layerEdit(clipId) { c ->
+        val effects = c.array("effects")
+        val fx = effects.objects().firstOrNull { it.getString("type") == effect }
+            ?: JSONObject().put("type", effect).also { effects.put(it) }
+        val params = fx.optJSONObject("params") ?: JSONObject().also { fx.put("params", it) }
+        params.put(param, value.toDouble())
+        fx.put("enabled", true)
     }
 
     companion object {
-        const val FORMAT_VERSION = 2
+        const val FORMAT_VERSION = 3
 
         fun newId(prefix: String) = prefix + UUID.randomUUID().toString().take(8)
 
@@ -189,9 +211,25 @@ class ProjectDoc(source: String) {
             JSONObject().put("formatVersion", FORMAT_VERSION).put("name", name)
                 .put("canvas", JSONObject().put("width", w).put("height", h).put("fps", fps).put("background", formatColor(background)).put("auto", auto))
                 .put("media", JSONArray())
-                .put("tracks", JSONArray().put(JSONObject().put("id", "video1").put("type", "video").put("clips", JSONArray())))
+                .put("layers", JSONArray())
                 .toString(2),
         )
+    }
+}
+
+private fun lanes(layers: List<Clip>): List<Track> {
+    val out = mutableListOf<Pair<String, MutableList<Clip>>>()
+    for (layer in layers) {
+        if (layer.hidden || (layer.kind != "video" && layer.kind != "audio")) continue
+        val lane = out.firstOrNull { (kind, clips) ->
+            kind == layer.kind && clips.none { layer.start < it.end - 1e-4 && it.start < layer.end - 1e-4 }
+        } ?: (layer.kind to mutableListOf<Clip>()).also { out.add(it) }
+        lane.second.add(layer)
+    }
+    return out.mapIndexed { i, (kind, clips) ->
+        val id = "$kind$i"
+        Track(id, kind, muted = false, hidden = false, clips = clips.sortedBy { it.start }
+            .map { it.copy(trackId = id, volume = if (it.muted) 0f else it.volume) })
     }
 }
 

@@ -68,6 +68,7 @@ fun EditorScreen(projectId: String, onBack: () -> Unit) {
                 onScrub = { vm.preview.seek(it) },
                 onScrubEnd = vm.preview::endScrub,
                 onSelect = { vm.selectedClip = it },
+                onToggleVisible = vm::toggleLayerVisible,
                 modifier = Modifier.fillMaxWidth().height(160.dp),
             )
             ToolBar(vm.selectedClip != null) { panel = it }
@@ -142,5 +143,6 @@ private fun ClipProperties(vm: EditorViewModel) {
         SaltyText("$label  %+d".format((value * 100).toInt()), kind = TextKind.LABEL)
         SaltySlider(value, { vm.setEffectParam(clip.id, id, it) }, Modifier.testTag("slider_$id"), -1f..1f, vm::endEffectDrag)
     }
+    SaltyButton("Duplicate layer", { vm.duplicateClip(clip.id) }, Modifier.testTag("duplicate_layer"), ButtonKind.OUTLINED)
     SaltyButton("Delete clip", { vm.deleteClip(clip.id) }, Modifier.testTag("delete_clip"), ButtonKind.OUTLINED)
 }

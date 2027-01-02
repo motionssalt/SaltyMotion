@@ -141,6 +141,12 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
     fun redo() { history.redo(); refresh() }
     fun rename(name: String) { if (name.isNotBlank()) change(doc.rename(name.trim())) }
     fun deleteClip(clipId: String) = change(doc.removeClip(clipId))
+    fun duplicateClip(clipId: String) {
+        val copy = ProjectDoc.newId("c")
+        change(doc.duplicateLayer(clipId, copy))
+        selectedClip = copy
+    }
+    fun toggleLayerVisible(id: String) { doc.clip(id)?.let { change(doc.setHidden(id, !it.hidden)) } }
     fun setEffectParam(clipId: String, param: String, value: Float) =
         change(doc.setEffectParam(clipId, "brightness_contrast", param, value), mergeKey = "$clipId/$param")
     fun endEffectDrag() = history.endMerge()

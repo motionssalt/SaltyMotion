@@ -30,22 +30,25 @@ import com.motionsalt.saltystudio.model.markerAt
 import kotlin.math.abs
 import kotlin.math.ceil
 
-/** Fixed centre playhead: drag to scrub, pinch to zoom, tap a clip to select it. */
+/**
+ * One row per layer, top layer first. Fixed centre playhead: drag sideways to scrub, up or down to scroll the
+ * layers, pinch to zoom, tap a clip to select it, tap a row's left pill to show or hide the layer.
+ */
 @Composable
 fun Timeline(
     doc: ProjectDoc, position: Double, selected: String?,
     onScrubStart: () -> Unit, onScrub: (Double) -> Unit, onScrubEnd: () -> Unit, onSelect: (String?) -> Unit,
+    onToggleVisible: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var pxPerSecond by remember { mutableFloatStateOf(0f) }
+    var scroll by remember { mutableFloatStateOf(0f) }
+    val toggle by rememberUpdatedState(onToggleVisible)
     val now by rememberUpdatedState(position)
     val current by rememberUpdatedState(doc)
     val measurer = rememberTextMeasurer()
     val colors = Salty.colors
-    val videoRows = doc.tracks.filter { it.type == "video" }.asReversed()
-    // Placeholder rows for tracks that later prompts will wire up.
-    val rows: List<Pair<String, String?>> = videoRows.map { "Video" to it.id } + listOf("Text" to null) +
-        (doc.tracks.filter { it.type == "audio" }.map { "Audio" to it.id }.ifEmpty { listOf("Audio" to null) })
+    val rows = doc.layers.asReversed()
 
     Canvas(
         modifier.testTag("timeline").semantics { contentDescription = "Timeline" }.pointerInput(Unit) {
@@ -55,6 +58,9 @@ fun Timeline(
                 var travelled = 0f
                 var scrubbing = false
                 var zoomed = false
+                var scrolling = false
+                var travelledY = 0f
+                fun maxScroll() = maxOf(0f, current.layers.size * ROW.dp.toPx() - (size.height - RULER.dp.toPx()))
                 var time = now
                 while (true) {
                     val event = awaitPointerEvent(PointerEventPass.Main)
@@ -66,7 +72,13 @@ fun Timeline(
                     }
                     val pan = event.calculatePan().x
                     travelled += abs(pan)
-                    if (!scrubbing && !zoomed && travelled > viewConfiguration.touchSlop) {
+                    val panY = event.calculatePan().y
+                    travelledY += abs(panY)
+                    if (!scrubbing && !scrolling && !zoomed && travelledY > viewConfiguration.touchSlop && travelledY > travelled) {
+                        scrolling = true
+                    }
+                    if (scrolling) scroll = (scroll - panY).coerceIn(0f, maxScroll())
+                    if (!scrubbing && !scrolling && !zoomed && travelled > viewConfiguration.touchSlop) {
                         scrubbing = true
                         time = now
                         onScrubStart()
@@ -78,11 +90,15 @@ fun Timeline(
                     event.changes.forEach { if (it.positionChanged()) it.consume() }
                 }
                 if (scrubbing) onScrubEnd()
-                else if (!zoomed) {
-                    val t = now + (down.position.x - size.width / 2) / pxPerSecond
-                    val row = ((down.position.y - RULER.dp.toPx()) / ROW.dp.toPx()).toInt()
-                    val tracks = current.tracks.filter { it.type == "video" }.asReversed()
-                    onSelect(tracks.getOrNull(row)?.clips?.firstOrNull { t >= it.start && t < it.end }?.id)
+                else if (!zoomed && !scrolling) {
+                    val y = down.position.y - RULER.dp.toPx()
+                    if (y < 0) return@awaitEachGesture
+                    val layer = current.layers.asReversed().getOrNull(((y + scroll.coerceAtMost(maxScroll())) / ROW.dp.toPx()).toInt())
+                    if (layer != null && down.position.x < PILL.dp.toPx()) toggle(layer.id)
+                    else {
+                        val t = now + (down.position.x - size.width / 2) / pxPerSecond
+                        onSelect(layer?.takeIf { t >= it.start && t < it.end }?.id)
+                    }
                 }
             }
         },
@@ -107,27 +123,38 @@ fun Timeline(
             drawRect(Color(m.color), Offset(mx - 3.dp.toPx(), ruler - 9.dp.toPx()), Size(6.dp.toPx(), 9.dp.toPx()))
         }
         val here = markerAt(doc.markers, position, doc.fps)?.let { Color(it.color) }
-        rows.forEachIndexed { i, (label, trackId) ->
-            val top = ruler + i * row
-            drawRoundRect(colors.row, Offset(0f, top + 2.dp.toPx()), Size(size.width, row - 4.dp.toPx()), CornerRadius(6.dp.toPx()))
-            val clips = doc.tracks.firstOrNull { it.id == trackId }?.clips.orEmpty()
-            if (clips.isEmpty()) {
-                drawText(measurer, "$label track", Offset(8.dp.toPx(), top + row / 2 - 7.dp.toPx()), TextStyle(color = colors.outline, fontSize = 11.sp))
-            }
-            for (c in clips) {
+        val offset = scroll.coerceIn(0f, maxOf(0f, rows.size * row - (size.height - ruler)))
+        if (rows.isEmpty()) {
+            drawText(measurer, "Add media to create a layer", Offset(8.dp.toPx(), ruler + 12.dp.toPx()), TextStyle(color = colors.muted, fontSize = 12.sp))
+        }
+        clipRect(0f, ruler, size.width, size.height) {
+            rows.forEachIndexed { i, c ->
+                val top = ruler + i * row - offset
+                if (top + row < ruler || top > size.height) return@forEachIndexed
+                val alpha = if (c.hidden) 0.4f else 1f
                 val left = x(c.start)
                 val right = x(c.end)
-                if (right < 0 || left > size.width) continue
-                val origin = Offset(left + 1f, top + 2.dp.toPx())
-                val area = Size(maxOf(2f, right - left - 2f), row - 4.dp.toPx())
-                drawRoundRect(colors.accentContainer, origin, area, CornerRadius(8.dp.toPx()))
-                if (c.id == selected) drawRoundRect(colors.highlight, origin, area, CornerRadius(8.dp.toPx()), style = Stroke(2.5.dp.toPx()))
-                clipRect(left + 6.dp.toPx(), top, maxOf(left + 6.dp.toPx(), right - 4.dp.toPx()), top + row) {
-                    drawText(
-                        measurer, doc.media(c.mediaId)?.name.orEmpty(), Offset(maxOf(left, 0f) + 8.dp.toPx(), top + row / 2 - 7.dp.toPx()),
-                        TextStyle(color = colors.onAccentContainer, fontSize = 11.sp), maxLines = 1,
-                    )
+                if (right >= 0 && left <= size.width) {
+                    val origin = Offset(left + 1f, top + 2.dp.toPx())
+                    val area = Size(maxOf(2f, right - left - 2f), row - 4.dp.toPx())
+                    drawRoundRect(colors.accentContainer, origin, area, CornerRadius(8.dp.toPx()), alpha = alpha)
+                    if (c.id == selected) drawRoundRect(colors.highlight, origin, area, CornerRadius(8.dp.toPx()), style = Stroke(2.5.dp.toPx()))
+                    val textLeft = maxOf(left, PILL.dp.toPx()) + 8.dp.toPx()
+                    if (right - textLeft > 8.dp.toPx()) clipRect(textLeft, top, right - 4.dp.toPx(), top + row) {
+                        drawText(
+                            measurer, c.name.ifEmpty { doc.media(c.mediaId)?.name ?: c.kind }, Offset(textLeft, top + row / 2 - 7.dp.toPx()),
+                            TextStyle(color = colors.onAccentContainer, fontSize = 11.sp), maxLines = 1,
+                        )
+                    }
                 }
+                // The pill: an eye (struck through when hidden) and the kind of content.
+                drawRoundRect(colors.row, Offset(2.dp.toPx(), top + 4.dp.toPx()), Size((PILL - 4).dp.toPx(), row - 8.dp.toPx()), CornerRadius(row / 2))
+                val eye = Offset(17.dp.toPx(), top + row / 2)
+                drawOval(colors.onSurface, Offset(eye.x - 8.dp.toPx(), eye.y - 5.dp.toPx()), Size(16.dp.toPx(), 10.dp.toPx()), alpha, Stroke(1.5.dp.toPx()))
+                drawCircle(colors.onSurface, 2.5.dp.toPx(), eye, alpha)
+                if (c.hidden) drawLine(colors.onSurface, eye + Offset(-8.dp.toPx(), 7.dp.toPx()), eye + Offset(8.dp.toPx(), -7.dp.toPx()), 2.dp.toPx())
+                val kind = when (c.kind) { "audio" -> "A"; "text" -> "T"; "image" -> "I"; else -> "V" }
+                drawText(measurer, kind, Offset(32.dp.toPx(), top + row / 2 - 7.dp.toPx()), TextStyle(color = colors.muted, fontSize = 11.sp))
             }
         }
         drawLine(here ?: colors.onSurface, Offset(centre, 0f), Offset(centre, size.height), 2.dp.toPx())
@@ -137,3 +164,4 @@ fun Timeline(
 
 private const val RULER = 20
 private const val ROW = 44
+private const val PILL = 48
