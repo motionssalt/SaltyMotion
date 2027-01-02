@@ -1,0 +1,12 @@
+720p30 asked 8000000: measured 8410455, Probe(width=1280, height=720, bitrate=8410455, frames=120, audio=false, profile=65536), encoder c2.android.avc.encoder, bitrate, 13.924 s
+VIDEO -> Movies/Salty Studio/Types.mp4: 85745 bytes, 320 x 180, measured 0.0 Mbit/s (asked 2), bitrate, software H.264, c2.android.avc.encoder, 14.9 fps
+AUDIO -> Music/Salty Studio/Types.m4a: 74926 bytes, AAC, 192 kbit/s
+FRAME -> Pictures/Salty Studio/Types.png: 2592 bytes, 320 x 180
+SEQUENCE -> Pictures/Salty Studio/Types 1798901302328/30 frames: 2653 bytes, 320 x 180 at 10 fps
+GIF -> Pictures/Salty Studio/Types.gif: 133521 bytes, 320 x 180, 30 frames at 10 fps
+PACKAGE -> Documents/Salty Studio/Types.zip: 50571 bytes, Project and media
+software H.264 c2.android.avc.encoder: 2048x2048, 1080p yes, up to 12 Mbit/s
+software H.264 OMX.google.h264.encoder: 2048x2048, 1080p yes, up to 12 Mbit/s
+software HEVC c2.android.hevc.encoder: 512x512, 1080p no, up to 10 Mbit/s
+forced software route 1920x1080: software H.264 c2.android.avc.encoder, 90 frames in 9.797 s, 995744 bit/s, 448330 bytes
+forced software route 1080x1920: software H.264 c2.android.avc.encoder, 90 frames in 5.811 s, 564877 bit/s, 286755 bytes

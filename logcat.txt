@@ -1,0 +1,235 @@
+01-02 14:46:31.995  3238  3238 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 14:46:32.000  3238  3238 I AndroidRuntime: Using default boot image
+01-02 14:46:32.000  3238  3238 I AndroidRuntime: Leaving lock profiling enabled
+01-02 14:46:32.262  3238  3238 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+01-02 14:46:37.442  1852  1852 I ExoPlayerImpl: Init 4e9922b [AndroidXMedia3/1.0.0-alpha03] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:46:44.341  3321  3321 I ExoPlayerImpl: Init 596d5f2 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:46:45.223  3321  3321 W SaltyPreview: no frame yet for 1 lane(s), seeking again
+01-02 14:46:46.463  3321  4416 I MediaCodec: rendring output error -32
+01-02 14:46:46.762  3321  3321 W SaltyPreview: no frame yet for 1 lane(s), seeking again
+01-02 14:46:48.278  3321  3321 W SaltyPreview: no frame yet for 1 lane(s), seeking again
+01-02 14:46:49.389  3321  3321 W SaltyPreview: no frame yet for 1 lane(s), seeking again
+01-02 14:46:50.156  3321  3321 W SaltyPreview: no frame yet for 1 lane(s), seeking again
+01-02 14:47:00.555  3321  3321 I ExoPlayerImpl: Release 596d5f2 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor]
+01-02 14:47:23.183  3321  3321 I ExoPlayerImpl: Init a50edb8 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:47:24.033  3321  3321 W SaltyPreview: no frame yet for 1 lane(s), seeking again
+01-02 14:47:50.026  3321  3321 I ExoPlayerImpl: Release a50edb8 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor]
+01-02 14:48:03.042  3321  3640 I SaltyExport: probe:
+01-02 14:48:03.042  3321  3640 I SaltyExport: software H.264 c2.android.avc.encoder: 2048x2048, 1080p yes, up to 12 Mbit/s
+01-02 14:48:03.042  3321  3640 I SaltyExport: software H.264 OMX.google.h264.encoder: 2048x2048, 1080p yes, up to 12 Mbit/s
+01-02 14:48:03.042  3321  3640 I SaltyExport: software HEVC c2.android.hevc.encoder: 512x512, 1080p no, up to 10 Mbit/s
+01-02 14:48:03.044  3321  3640 I SaltyExport: encoder c2.android.avc.encoder: bitrate range [1, 12000000], high profile false, CQ false
+01-02 14:48:16.966  3321  3640 I SaltyExport: ExportReport(width=1280, height=720, frames=120, videoBitrate=8410454, requestedBitrate=8000000, encoder=c2.android.avc.encoder, mode=bitrate, seconds=13.924, route=software H.264)
+01-02 14:48:17.012  3321  3640 I SaltyTest: 720p30 asked 8000000: measured 8410455, Probe(width=1280, height=720, bitrate=8410455, frames=120, audio=false, profile=65536), encoder c2.android.avc.encoder, bitrate, 13.924 s
+01-02 14:48:18.567  3321  3640 I SaltyExport: probe:
+01-02 14:48:18.567  3321  3640 I SaltyExport: software H.264 c2.android.avc.encoder: 2048x2048, 1080p yes, up to 12 Mbit/s
+01-02 14:48:18.567  3321  3640 I SaltyExport: software H.264 OMX.google.h264.encoder: 2048x2048, 1080p yes, up to 12 Mbit/s
+01-02 14:48:18.567  3321  3640 I SaltyExport: software HEVC c2.android.hevc.encoder: 512x512, 1080p no, up to 10 Mbit/s
+01-02 14:48:19.323  3321  3640 I SaltyExport: encoder c2.android.avc.encoder: bitrate range [1, 12000000], high profile false, CQ false
+01-02 14:48:20.585  3321  3640 I SaltyExport: ExportReport(width=320, height=180, frames=30, videoBitrate=28850, requestedBitrate=2000000, encoder=c2.android.avc.encoder, mode=bitrate, seconds=2.018, route=software H.264)
+01-02 14:48:20.653  3321  3640 I SaltyTest: VIDEO -> Movies/Salty Studio/Types.mp4: 85745 bytes, 320 x 180, measured 0.0 Mbit/s (asked 2), bitrate, software H.264, c2.android.avc.encoder, 14.9 fps
+01-02 14:48:21.205  3321  3640 I SaltyTest: AUDIO -> Music/Salty Studio/Types.m4a: 74926 bytes, AAC, 192 kbit/s
+01-02 14:48:22.287  3321  3640 I SaltyTest: FRAME -> Pictures/Salty Studio/Types.png: 2592 bytes, 320 x 180
+01-02 14:48:24.487  3321  3640 I SaltyTest: SEQUENCE -> Pictures/Salty Studio/Types 1798901302328/30 frames: 2653 bytes, 320 x 180 at 10 fps
+01-02 14:48:27.538  3321  3640 I SaltyTest: GIF -> Pictures/Salty Studio/Types.gif: 133521 bytes, 320 x 180, 30 frames at 10 fps
+01-02 14:48:27.585  3321  3640 I SaltyTest: PACKAGE -> Documents/Salty Studio/Types.zip: 50571 bytes, Project and media
+01-02 14:48:28.835  3321  3640 I SaltyExport: probe:
+01-02 14:48:28.835  3321  3640 I SaltyExport: software H.264 c2.android.avc.encoder: 2048x2048, 1080p yes, up to 12 Mbit/s
+01-02 14:48:28.835  3321  3640 I SaltyExport: software H.264 OMX.google.h264.encoder: 2048x2048, 1080p yes, up to 12 Mbit/s
+01-02 14:48:28.835  3321  3640 I SaltyExport: software HEVC c2.android.hevc.encoder: 512x512, 1080p no, up to 10 Mbit/s
+01-02 14:48:29.312  3321  3640 I SaltyExport: encoder c2.android.avc.encoder: bitrate range [1, 12000000], high profile false, CQ false
+01-02 14:48:32.421  3321  3321 I ExoPlayerImpl: Init 3d7e609 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:48:33.214  3321  3321 W SaltyPreview: no frame yet for 1 lane(s), seeking again
+01-02 14:48:36.133  3321  4119 I SaltyExport: probe:
+01-02 14:48:36.133  3321  4119 I SaltyExport: software H.264 c2.android.avc.encoder: 2048x2048, 1080p yes, up to 12 Mbit/s
+01-02 14:48:36.133  3321  4119 I SaltyExport: software H.264 OMX.google.h264.encoder: 2048x2048, 1080p yes, up to 12 Mbit/s
+01-02 14:48:36.133  3321  4119 I SaltyExport: software HEVC c2.android.hevc.encoder: 512x512, 1080p no, up to 10 Mbit/s
+01-02 14:48:37.674  3321  4119 I SaltyExport: encoder c2.android.avc.encoder: bitrate range [1, 12000000], high profile false, CQ false
+01-02 14:48:56.111  3321  4119 I SaltyExport: ExportReport(width=1280, height=720, frames=180, videoBitrate=4727182, requestedBitrate=9000000, encoder=c2.android.avc.encoder, mode=bitrate, seconds=19.977, route=software H.264)
+01-02 14:48:58.684  3321  3321 I ExoPlayerImpl: Release 3d7e609 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor]
+01-02 14:48:59.901  3321  3321 I ExoPlayerImpl: Init 1910a96 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:48:59.914  3321  7957 E ExoPlayerImplInternal: Playback error
+01-02 14:48:59.914  3321  7957 E ExoPlayerImplInternal:   androidx.media3.exoplayer.ExoPlaybackException: Source error
+01-02 14:48:59.914  3321  7957 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.handleIoException(ExoPlayerImplInternal.java:1021)
+01-02 14:48:59.914  3321  7957 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:993)
+01-02 14:48:59.914  3321  7957 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:102)
+01-02 14:48:59.914  3321  7957 E ExoPlayerImplInternal:       at android.os.Looper.loopOnce(Looper.java:205)
+01-02 14:48:59.914  3321  7957 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:294)
+01-02 14:48:59.914  3321  7957 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:67)
+01-02 14:48:59.914  3321  7957 E ExoPlayerImplInternal:   Caused by: androidx.media3.datasource.FileDataSource$FileDataSourceException: java.io.FileNotFoundException: /data/user/0/com.motionsalt.saltystudio/cache/bars.mp4: open failed: ENOENT (No such file or directory)
+01-02 14:48:59.914  3321  7957 E ExoPlayerImplInternal:       at androidx.media3.datasource.FileDataSource.openLocalFile(FileDataSource.java:203)
+01-02 14:48:59.914  3321  7957 E ExoPlayerImplInternal:       at androidx.media3.datasource.FileDataSource.open(FileDataSource.java:113)
+01-02 14:48:59.914  3321  7957 E ExoPlayerImplInternal:       at androidx.media3.datasource.DefaultDataSource.open(DefaultDataSource.java:277)
+01-02 14:48:59.914  3321  7957 E ExoPlayerImplInternal:       at androidx.media3.datasource.StatsDataSource.open(StatsDataSource.java:89)
+01-02 14:48:59.914  3321  7957 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.source.ProgressiveMediaPeriod$ExtractingLoadable.load(ProgressiveMediaPeriod.java:1298)
+01-02 14:48:59.914  3321  7957 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.upstream.Loader$LoadTask.run(Loader.java:453)
+01-02 14:48:59.914  3321  7957 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-02 14:48:59.914  3321  7957 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-02 14:48:59.914  3321  7957 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:1012)
+01-02 14:48:59.914  3321  7957 E ExoPlayerImplInternal:   Caused by: java.io.FileNotFoundException: /data/user/0/com.motionsalt.saltystudio/cache/bars.mp4: open failed: ENOENT (No such file or directory)
+01-02 14:48:59.914  3321  7957 E ExoPlayerImplInternal:       at libcore.io.IoBridge.open(IoBridge.java:574)
+01-02 14:48:59.914  3321  7957 E ExoPlayerImplInternal:       at java.io.RandomAccessFile.<init>(RandomAccessFile.java:289)
+01-02 14:48:59.914  3321  7957 E ExoPlayerImplInternal:       at java.io.RandomAccessFile.<init>(RandomAccessFile.java:152)
+01-02 14:48:59.914  3321  7957 E ExoPlayerImplInternal:       at androidx.media3.datasource.FileDataSource.openLocalFile(FileDataSource.java:183)
+01-02 14:48:59.914  3321  7957 E ExoPlayerImplInternal:       ... 8 more
+01-02 14:48:59.914  3321  7957 E ExoPlayerImplInternal:   Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+01-02 14:48:59.914  3321  7957 E ExoPlayerImplInternal:       at libcore.io.Linux.open(Native Method)
+01-02 14:48:59.914  3321  7957 E ExoPlayerImplInternal:       at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+01-02 14:48:59.914  3321  7957 E ExoPlayerImplInternal:       at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+01-02 14:48:59.914  3321  7957 E ExoPlayerImplInternal:       at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+01-02 14:48:59.914  3321  7957 E ExoPlayerImplInternal:       at android.app.ActivityThread$AndroidOs.open(ActivityThread.java:8063)
+01-02 14:48:59.914  3321  7957 E ExoPlayerImplInternal:       at libcore.io.IoBridge.open(IoBridge.java:560)
+01-02 14:48:59.914  3321  7957 E ExoPlayerImplInternal:       ... 11 more
+01-02 14:49:00.609  3321  3321 W SaltyPreview: no frame yet for 1 lane(s), seeking again
+01-02 14:49:01.312  3321  3321 W SaltyPreview: no frame yet for 1 lane(s), seeking again
+01-02 14:49:01.954  3321  3321 I ExoPlayerImpl: Release 1910a96 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor]
+01-02 14:49:04.661  3321  3321 I ExoPlayerImpl: Init d86e5ea [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:49:12.219  3321  3321 I ExoPlayerImpl: Release d86e5ea [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor]
+01-02 14:49:22.559  3321  3321 I ExoPlayerImpl: Init c6d009a [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:49:22.641  3321  3321 I ExoPlayerImpl: Init 7c4fbb [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:49:36.127  3321  8066 I ExoPlayerImpl: Release 7c4fbb [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.transformer, media3.effect]
+01-02 14:49:36.155  3321  3321 I SaltyProxy: proxy 960x540 made in 13575 ms
+01-02 14:49:47.109  3321  3640 I SaltyTest: 1080p playback (proxy), attempt 1: clock speed 0.99 x real time; render 9 fps, 146.5 ms;video frames 115, dropped 0;drift max 22 ms, proxies queued 0;c2.goldfish.h264.decoder;software H.264 c2.android.avc.encoder: 2048x2048, 1080p yes, up to 12 Mbit/s;software H.264 OMX.google.h264.encoder: 2048x2048, 1080p yes, up to 12 Mbit/s;software HEVC c2.android.hevc.encoder: 512x512, 1080p no, up to 10 Mbit/s
+01-02 14:49:51.410  3321  3640 I SaltyTest: after scrub: render 9 fps, 48.9 ms;video frames 123, dropped 4;drift max 22 ms, proxies queued 0;c2.goldfish.h264.decoder;software H.264 c2.android.avc.encoder: 2048x2048, 1080p yes, up to 12 Mbit/s;software H.264 OMX.google.h264.encoder: 2048x2048, 1080p yes, up to 12 Mbit/s;software HEVC c2.android.hevc.encoder: 512x512, 1080p no, up to 10 Mbit/s
+01-02 14:49:52.683  3321  3321 I ExoPlayerImpl: Release c6d009a [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.transformer, media3.effect]
+01-02 14:49:53.627  3321  3321 I ExoPlayerImpl: Init 10044fd [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:49:53.633  3321  3321 I ExoPlayerImpl: Init ba816b5 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:49:54.355  3321  3321 W SaltyPreview: no frame yet for 1 lane(s), seeking again
+01-02 14:49:59.033  3321  3321 I ExoPlayerImpl: Release 10044fd [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.transformer, media3.effect]
+01-02 14:49:59.259  3321  3321 I ExoPlayerImpl: Release ba816b5 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.transformer, media3.effect]
+01-02 14:50:00.494  3321  3321 I ExoPlayerImpl: Init 6e8c755 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:50:00.500  3321  3321 I ExoPlayerImpl: Init 252e137 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:50:01.304  3321  3321 W SaltyPreview: no frame yet for 1 lane(s), seeking again
+01-02 14:50:03.322  3321  3321 I ExoPlayerImpl: Release 252e137 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.transformer, media3.effect]
+01-02 14:50:03.338  3321  3321 I ExoPlayerImpl: Init 8d237a3 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:50:03.353  3321  3321 I ExoPlayerImpl: Init f18321e [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:50:05.402  3321  3321 I ExoPlayerImpl: Release 6e8c755 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.transformer, media3.effect]
+01-02 14:50:05.593  3321  3321 I ExoPlayerImpl: Release 8d237a3 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.transformer, media3.effect]
+01-02 14:50:05.712  3321  3321 I ExoPlayerImpl: Release f18321e [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.transformer, media3.effect]
+01-02 14:50:06.503  3321  3321 I ExoPlayerImpl: Init c0f1418 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:50:07.211  3321  3321 W SaltyPreview: no frame yet for 1 lane(s), seeking again
+01-02 14:50:15.781  3321  3321 I ExoPlayerImpl: Release c0f1418 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.transformer, media3.effect]
+01-02 14:50:18.189  3321  3640 I SaltyTest: software H.264 c2.android.avc.encoder: 2048x2048, 1080p yes, up to 12 Mbit/s
+01-02 14:50:18.189  3321  3640 I SaltyTest: software H.264 OMX.google.h264.encoder: 2048x2048, 1080p yes, up to 12 Mbit/s
+01-02 14:50:18.189  3321  3640 I SaltyTest: software HEVC c2.android.hevc.encoder: 512x512, 1080p no, up to 10 Mbit/s
+01-02 14:50:18.190  3321  3640 I SaltyExport: probe:
+01-02 14:50:18.190  3321  3640 I SaltyExport: software H.264 c2.android.avc.encoder: 2048x2048, 1080p yes, up to 12 Mbit/s
+01-02 14:50:18.190  3321  3640 I SaltyExport: software H.264 OMX.google.h264.encoder: 2048x2048, 1080p yes, up to 12 Mbit/s
+01-02 14:50:18.190  3321  3640 I SaltyExport: software HEVC c2.android.hevc.encoder: 512x512, 1080p no, up to 10 Mbit/s
+01-02 14:50:18.539  3321  3640 I SaltyExport: encoder c2.android.avc.encoder: bitrate range [1, 12000000], high profile false, CQ false
+01-02 14:50:27.988  3321  3640 I SaltyExport: ExportReport(width=1920, height=1080, frames=90, videoBitrate=995744, requestedBitrate=12000000, encoder=c2.android.avc.encoder, mode=bitrate, seconds=9.797, route=software H.264)
+01-02 14:50:28.012  3321  3640 I SaltyTest: forced software route 1920x1080: software H.264 c2.android.avc.encoder, 90 frames in 9.797 s, 995744 bit/s, 448330 bytes
+01-02 14:50:28.014  3321  3640 I SaltyExport: probe:
+01-02 14:50:28.014  3321  3640 I SaltyExport: software H.264 c2.android.avc.encoder: 2048x2048, 1080p yes, up to 12 Mbit/s
+01-02 14:50:28.014  3321  3640 I SaltyExport: software H.264 OMX.google.h264.encoder: 2048x2048, 1080p yes, up to 12 Mbit/s
+01-02 14:50:28.014  3321  3640 I SaltyExport: software HEVC c2.android.hevc.encoder: 512x512, 1080p no, up to 10 Mbit/s
+01-02 14:50:28.326  3321  3640 I SaltyExport: encoder c2.android.avc.encoder: bitrate range [1, 12000000], high profile false, CQ false
+01-02 14:50:33.825  3321  3640 I SaltyExport: ExportReport(width=1080, height=1920, frames=90, videoBitrate=564877, requestedBitrate=12000000, encoder=c2.android.avc.encoder, mode=bitrate, seconds=5.811, route=software H.264)
+01-02 14:50:33.846  3321  3640 I SaltyTest: forced software route 1080x1920: software H.264 c2.android.avc.encoder, 90 frames in 5.811 s, 564877 bit/s, 286755 bytes
+01-02 14:50:33.862  3321  3640 I SaltyExport: probe:
+01-02 14:50:33.862  3321  3640 I SaltyExport: software H.264 c2.android.avc.encoder: 2048x2048, 1080p yes, up to 12 Mbit/s
+01-02 14:50:33.862  3321  3640 I SaltyExport: software H.264 OMX.google.h264.encoder: 2048x2048, 1080p yes, up to 12 Mbit/s
+01-02 14:50:33.862  3321  3640 I SaltyExport: software HEVC c2.android.hevc.encoder: 512x512, 1080p no, up to 10 Mbit/s
+01-02 14:50:34.498  3321  3321 I ExoPlayerImpl: Init bb580cb [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:50:47.602  3321  3321 I ExoPlayerImpl: Release bb580cb [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.transformer, media3.effect]
+01-02 14:50:48.965  3321  3321 I ExoPlayerImpl: Init 8e29320 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:50:52.637  3321  9756 I MediaCodec: rendring output error -32
+01-02 14:50:52.639  3321  9756 I MediaCodec: rendring output error -32
+01-02 14:51:03.958  3321  3321 I ExoPlayerImpl: Release 8e29320 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.transformer, media3.effect]
+01-02 14:51:05.495  3321  3321 I ExoPlayerImpl: Init 47e6d00 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:51:14.702  3321  3321 I ExoPlayerImpl: Release 47e6d00 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.transformer, media3.effect]
+01-02 14:51:15.734  3321  3321 I ExoPlayerImpl: Init b53a8d4 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:51:16.442  3321  3321 W SaltyPreview: no frame yet for 1 lane(s), seeking again
+01-02 14:51:17.957  3321  3321 I ExoPlayerImpl: Release b53a8d4 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.transformer, media3.effect]
+01-02 14:51:18.134  3321  3321 I ExoPlayerImpl: Init a6d560c [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:51:19.443  3321  3640 I SaltyTest: canvas 1080x1920: area Rect.fromLTRB(0.0, 312.0, 1080.0, 1416.0) canvas Rect.fromLTRB(230.0, 312.0, 851.0, 1416.0) off by 0.5, 0.0
+01-02 14:51:21.683  3321  3321 I ExoPlayerImpl: Release a6d560c [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.transformer, media3.effect]
+01-02 14:51:21.922  3321  3321 I ExoPlayerImpl: Init a78065a [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:51:22.822  3321  3640 I SaltyTest: canvas 1920x1080: area Rect.fromLTRB(0.0, 312.0, 1080.0, 1416.0) canvas Rect.fromLTRB(0.0, 560.0, 1080.0, 1168.0) off by 0.0, 0.0
+01-02 14:51:25.204  3321  3321 I ExoPlayerImpl: Release a78065a [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.transformer, media3.effect]
+01-02 14:51:25.391  3321  3321 I ExoPlayerImpl: Init a1683b4 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:51:26.100  3321  3321 W SaltyPreview: no frame yet for 1 lane(s), seeking again
+01-02 14:51:26.361  3321  3640 I SaltyTest: canvas 1080x1080: area Rect.fromLTRB(0.0, 312.0, 1080.0, 1416.0) canvas Rect.fromLTRB(0.0, 324.0, 1080.0, 1404.0) off by 0.0, 0.0
+01-02 14:51:28.564  3321  3321 I ExoPlayerImpl: Release a1683b4 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.transformer, media3.effect]
+01-02 14:51:28.748  3321  3321 I ExoPlayerImpl: Init 51d7242 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:51:29.454  3321  3321 W SaltyPreview: no frame yet for 1 lane(s), seeking again
+01-02 14:51:29.914  3321  3640 I SaltyTest: canvas 1080x1350: area Rect.fromLTRB(0.0, 312.0, 1080.0, 1416.0) canvas Rect.fromLTRB(99.0, 312.0, 982.0, 1416.0) off by 0.5, 0.0
+01-02 14:51:32.347  3321  3321 I ExoPlayerImpl: Release 51d7242 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.transformer, media3.effect]
+01-02 14:51:32.532  3321  3321 I ExoPlayerImpl: Init f4d5c5c [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:51:33.541  3321  3640 I SaltyTest: canvas 2000x600: area Rect.fromLTRB(0.0, 312.0, 1080.0, 1416.0) canvas Rect.fromLTRB(0.0, 702.0, 1080.0, 1026.0) off by 0.0, 0.0
+01-02 14:51:35.795  3321  3321 I ExoPlayerImpl: Release f4d5c5c [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.transformer, media3.effect]
+01-02 14:51:36.077  3321  3321 I ExoPlayerImpl: Init 2cc7f2 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:51:36.815  3321  3321 W SaltyPreview: no frame yet for 1 lane(s), seeking again
+01-02 14:51:37.598  3321  3640 I SaltyTest: canvas 1080x1920: area Rect.fromLTRB(0.0, 344.0, 1080.0, 1248.0) canvas Rect.fromLTRB(286.0, 344.0, 794.0, 1248.0) off by 0.0, 0.0
+01-02 14:51:39.797  3321  3321 I ExoPlayerImpl: Release 2cc7f2 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.transformer, media3.effect]
+01-02 14:51:40.039  3321  3321 I ExoPlayerImpl: Init 54fd5 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:51:40.944  3321  3640 I SaltyTest: canvas 1920x1080: area Rect.fromLTRB(0.0, 344.0, 1080.0, 1248.0) canvas Rect.fromLTRB(0.0, 492.0, 1080.0, 1100.0) off by 0.0, 0.0
+01-02 14:51:43.161  3321  3321 I ExoPlayerImpl: Release 54fd5 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.transformer, media3.effect]
+01-02 14:51:43.354  3321  3321 I ExoPlayerImpl: Init 134fa01 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:51:44.642  3321  3640 I SaltyTest: canvas 1080x1080: area Rect.fromLTRB(0.0, 344.0, 1080.0, 1248.0) canvas Rect.fromLTRB(88.0, 344.0, 992.0, 1248.0) off by 0.0, 0.0
+01-02 14:51:46.889  3321  3321 I ExoPlayerImpl: Release 134fa01 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.transformer, media3.effect]
+01-02 14:51:47.122  3321  3321 I ExoPlayerImpl: Init 1094c17 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:51:48.211  3321  3640 I SaltyTest: canvas 1080x1350: area Rect.fromLTRB(0.0, 344.0, 1080.0, 1248.0) canvas Rect.fromLTRB(179.0, 344.0, 902.0, 1248.0) off by 0.5, 0.0
+01-02 14:51:50.479  3321  3321 I ExoPlayerImpl: Release 1094c17 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.transformer, media3.effect]
+01-02 14:51:50.695  3321  3321 I ExoPlayerImpl: Init 78caad3 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:51:51.809  3321  3640 I SaltyTest: canvas 2000x600: area Rect.fromLTRB(0.0, 344.0, 1080.0, 1248.0) canvas Rect.fromLTRB(0.0, 634.0, 1080.0, 958.0) off by 0.0, 0.0
+01-02 14:51:54.148  3321  3321 I ExoPlayerImpl: Release 78caad3 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.transformer, media3.effect]
+01-02 14:51:54.415  3321  3321 I ExoPlayerImpl: Init c6cb004 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:51:55.170  3321  3321 W SaltyPreview: no frame yet for 1 lane(s), seeking again
+01-02 14:51:55.894  3321  3640 I SaltyTest: canvas 1080x1920: area Rect.fromLTRB(0.0, 280.0, 1080.0, 1584.0) canvas Rect.fromLTRB(173.0, 280.0, 907.0, 1584.0) off by 0.0, 0.0
+01-02 14:51:58.095  3321  3321 I ExoPlayerImpl: Release c6cb004 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.transformer, media3.effect]
+01-02 14:51:58.296  3321  3321 I ExoPlayerImpl: Init 8f992f [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:51:59.020  3321  3321 W SaltyPreview: no frame yet for 1 lane(s), seeking again
+01-02 14:51:59.723  3321  3640 I SaltyTest: canvas 1920x1080: area Rect.fromLTRB(0.0, 280.0, 1080.0, 1584.0) canvas Rect.fromLTRB(0.0, 628.0, 1080.0, 1236.0) off by 0.0, 0.0
+01-02 14:52:01.973  3321  3321 I ExoPlayerImpl: Release 8f992f [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.transformer, media3.effect]
+01-02 14:52:02.147  3321  3321 I ExoPlayerImpl: Init 7b1c775 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:52:03.054  3321  3640 I SaltyTest: canvas 1080x1080: area Rect.fromLTRB(0.0, 280.0, 1080.0, 1584.0) canvas Rect.fromLTRB(0.0, 392.0, 1080.0, 1472.0) off by 0.0, 0.0
+01-02 14:52:05.365  3321  3321 I ExoPlayerImpl: Release 7b1c775 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.transformer, media3.effect]
+01-02 14:52:05.544  3321  3321 I ExoPlayerImpl: Init ade82e4 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:52:06.666  3321  3640 I SaltyTest: canvas 1080x1350: area Rect.fromLTRB(0.0, 280.0, 1080.0, 1584.0) canvas Rect.fromLTRB(19.0, 280.0, 1062.0, 1584.0) off by 0.5, 0.0
+01-02 14:52:07.936  3321  3321 I ExoPlayerImpl: Release ade82e4 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.transformer, media3.effect]
+01-02 14:52:08.153  3321  3321 I ExoPlayerImpl: Init 6e542f9 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:52:09.076  3321  3640 I SaltyTest: canvas 2000x600: area Rect.fromLTRB(0.0, 280.0, 1080.0, 1584.0) canvas Rect.fromLTRB(0.0, 770.0, 1080.0, 1094.0) off by 0.0, 0.0
+01-02 14:52:11.681  3321  3321 I ExoPlayerImpl: Release 6e542f9 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.transformer, media3.effect]
+01-02 14:52:14.211  3321  3321 I ExoPlayerImpl: Init 233f61d [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:52:14.960  3321  3321 W SaltyPreview: no frame yet for 1 lane(s), seeking again
+01-02 14:52:15.688  3321  3640 I SaltyTest: narrow undo 0.0..94.0 of 1080.0
+01-02 14:52:15.805  3321  3640 I SaltyTest: narrow redo 94.0..188.0 of 1080.0
+01-02 14:52:15.932  3321  3640 I SaltyTest: narrow grid_menu 188.0..282.0 of 1080.0
+01-02 14:52:15.990  3321  3640 I SaltyTest: narrow skip_back 283.0..378.0 of 1080.0
+01-02 14:52:16.050  3321  3640 I SaltyTest: narrow prev_frame 377.0..472.0 of 1080.0
+01-02 14:52:16.206  3321  3640 I SaltyTest: narrow play 472.0..605.0 of 1080.0
+01-02 14:52:16.294  3321  3640 I SaltyTest: narrow next_frame 605.0..700.0 of 1080.0
+01-02 14:52:16.355  3321  3640 I SaltyTest: narrow skip_forward 701.0..796.0 of 1080.0
+01-02 14:52:16.422  3321  3640 I SaltyTest: narrow layer_actions 796.0..891.0 of 1080.0
+01-02 14:52:16.454  3321  3640 I SaltyTest: narrow preview_res 890.0..985.0 of 1080.0
+01-02 14:52:16.465  3321  3640 I SaltyTest: narrow zoom_fit 986.0..1080.0 of 1080.0
+01-02 14:52:18.799  3321  3321 I ExoPlayerImpl: Release 233f61d [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.transformer, media3.effect]
+01-02 14:52:19.677  3321  3321 I ExoPlayerImpl: Init 4c39e28 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:52:27.959  3321  3321 I ExoPlayerImpl: Release 4c39e28 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.transformer, media3.effect]
+01-02 14:52:29.489  3321  3321 I ExoPlayerImpl: Init 90721f0 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:52:30.353  3321  3321 W SaltyPreview: no frame yet for 1 lane(s), seeking again
+01-02 14:52:37.016  3321  3321 I ExoPlayerImpl: Release 90721f0 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.transformer, media3.effect]
+01-02 14:53:02.499  3321  3321 I ExoPlayerImpl: Init 1b3edad [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:53:13.616  3321  3321 I ExoPlayerImpl: Release 1b3edad [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.transformer, media3.effect]
+01-02 14:53:14.803  3321  3321 I ExoPlayerImpl: Init fc2eef6 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:53:22.292  3321  3321 I ExoPlayerImpl: Release fc2eef6 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.transformer, media3.effect]
+01-02 14:53:23.262  3321  3321 I ExoPlayerImpl: Init 7fe6f30 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:53:26.515  3321  3321 I ExoPlayerImpl: Init 4924ee9 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:53:27.471  3321  3640 I SaltyTest: reorder by handle
+01-02 14:53:28.952  3321  3640 I SaltyTest: reorder by empty row
+01-02 14:53:31.798  3321  3321 I ExoPlayerImpl: Release 7fe6f30 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.transformer, media3.effect]
+01-02 14:53:31.940  3321  3321 I ExoPlayerImpl: Release 4924ee9 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.transformer, media3.effect]
+01-02 14:53:36.386  3321  3321 I ExoPlayerImpl: Init e84909f [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:53:41.448  3321  3321 I ExoPlayerImpl: Release e84909f [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.transformer, media3.effect]
+01-02 14:53:51.604  3321  3321 I ExoPlayerImpl: Init d717571 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:53:52.140  3321 10906 I MediaCodec: rendring output error -32
+01-02 14:53:52.316  3321  3321 W SaltyPreview: no frame yet for 1 lane(s), seeking again
+01-02 14:53:53.018  3321  3321 W SaltyPreview: no frame yet for 1 lane(s), seeking again
+01-02 14:53:53.721  3321  3321 W SaltyPreview: no frame yet for 1 lane(s), seeking again
+01-02 14:53:54.423  3321  3321 W SaltyPreview: no frame yet for 1 lane(s), seeking again
+01-02 14:53:55.126  3321  3321 W SaltyPreview: no frame yet for 1 lane(s), seeking again
+01-02 14:54:12.360  3321  3321 I ExoPlayerImpl: Release d717571 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.transformer, media3.effect]
+01-02 14:54:19.386  3321  3321 I ExoPlayerImpl: Init 87b6661 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:54:24.531  3321  3321 I ExoPlayerImpl: Release 87b6661 [AndroidXMedia3/1.11.2] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.transformer, media3.effect]
+01-02 14:54:31.305  3238  3238 I AndroidRuntime: VM exiting with result code 0.

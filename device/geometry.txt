@@ -1,0 +1,28 @@
+canvas 1080x1920: area Rect.fromLTRB(0.0, 312.0, 1080.0, 1416.0) canvas Rect.fromLTRB(230.0, 312.0, 851.0, 1416.0) off by 0.5, 0.0
+canvas 1920x1080: area Rect.fromLTRB(0.0, 312.0, 1080.0, 1416.0) canvas Rect.fromLTRB(0.0, 560.0, 1080.0, 1168.0) off by 0.0, 0.0
+canvas 1080x1080: area Rect.fromLTRB(0.0, 312.0, 1080.0, 1416.0) canvas Rect.fromLTRB(0.0, 324.0, 1080.0, 1404.0) off by 0.0, 0.0
+canvas 1080x1350: area Rect.fromLTRB(0.0, 312.0, 1080.0, 1416.0) canvas Rect.fromLTRB(99.0, 312.0, 982.0, 1416.0) off by 0.5, 0.0
+canvas 2000x600: area Rect.fromLTRB(0.0, 312.0, 1080.0, 1416.0) canvas Rect.fromLTRB(0.0, 702.0, 1080.0, 1026.0) off by 0.0, 0.0
+canvas 1080x1920: area Rect.fromLTRB(0.0, 344.0, 1080.0, 1248.0) canvas Rect.fromLTRB(286.0, 344.0, 794.0, 1248.0) off by 0.0, 0.0
+canvas 1920x1080: area Rect.fromLTRB(0.0, 344.0, 1080.0, 1248.0) canvas Rect.fromLTRB(0.0, 492.0, 1080.0, 1100.0) off by 0.0, 0.0
+canvas 1080x1080: area Rect.fromLTRB(0.0, 344.0, 1080.0, 1248.0) canvas Rect.fromLTRB(88.0, 344.0, 992.0, 1248.0) off by 0.0, 0.0
+canvas 1080x1350: area Rect.fromLTRB(0.0, 344.0, 1080.0, 1248.0) canvas Rect.fromLTRB(179.0, 344.0, 902.0, 1248.0) off by 0.5, 0.0
+canvas 2000x600: area Rect.fromLTRB(0.0, 344.0, 1080.0, 1248.0) canvas Rect.fromLTRB(0.0, 634.0, 1080.0, 958.0) off by 0.0, 0.0
+canvas 1080x1920: area Rect.fromLTRB(0.0, 280.0, 1080.0, 1584.0) canvas Rect.fromLTRB(173.0, 280.0, 907.0, 1584.0) off by 0.0, 0.0
+canvas 1920x1080: area Rect.fromLTRB(0.0, 280.0, 1080.0, 1584.0) canvas Rect.fromLTRB(0.0, 628.0, 1080.0, 1236.0) off by 0.0, 0.0
+canvas 1080x1080: area Rect.fromLTRB(0.0, 280.0, 1080.0, 1584.0) canvas Rect.fromLTRB(0.0, 392.0, 1080.0, 1472.0) off by 0.0, 0.0
+canvas 1080x1350: area Rect.fromLTRB(0.0, 280.0, 1080.0, 1584.0) canvas Rect.fromLTRB(19.0, 280.0, 1062.0, 1584.0) off by 0.5, 0.0
+canvas 2000x600: area Rect.fromLTRB(0.0, 280.0, 1080.0, 1584.0) canvas Rect.fromLTRB(0.0, 770.0, 1080.0, 1094.0) off by 0.0, 0.0
+narrow undo 0.0..94.0 of 1080.0
+narrow redo 94.0..188.0 of 1080.0
+narrow grid_menu 188.0..282.0 of 1080.0
+narrow skip_back 283.0..378.0 of 1080.0
+narrow prev_frame 377.0..472.0 of 1080.0
+narrow play 472.0..605.0 of 1080.0
+narrow next_frame 605.0..700.0 of 1080.0
+narrow skip_forward 701.0..796.0 of 1080.0
+narrow layer_actions 796.0..891.0 of 1080.0
+narrow preview_res 890.0..985.0 of 1080.0
+narrow zoom_fit 986.0..1080.0 of 1080.0
+reorder by handle
+reorder by empty row

@@ -1,0 +1,4 @@
+t=0.5s mean=1.29 luma_area=0.00% colour_area=0.00% PASS
+t=1.5s mean=1.34 luma_area=0.00% colour_area=0.00% PASS
+t=2.5s mean=1.46 luma_area=0.00% colour_area=0.87% PASS
+t=3.5s mean=1.44 luma_area=0.00% colour_area=1.25% PASS
