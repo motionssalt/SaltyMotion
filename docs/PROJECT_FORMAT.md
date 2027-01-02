@@ -29,3 +29,17 @@ Add one file in `engine/effects/` that calls `salty::registerEffect` with an id,
 
 ## Migration
 When the format changes incompatibly, raise `kFormatVersion` and add a step in `migrate()` in `engine/src/project.cpp` that rewrites version N into N+1. Never change the meaning of an existing field without that.
+
+## formatVersion 2
+All new fields are optional, so a version 1 file needs no rewriting (the app stamps it 2 on open; an empty old project also gets
+`canvas.auto` true).
+
+| Field | Meaning |
+| --- | --- |
+| `canvas.background` | `#RRGGBB` or `#RRGGBBAA`. Video export shows transparency over black; stills keep it. |
+| `canvas.auto` | true: the first imported clip sets size and frame rate. |
+| `markers[]` | `{time: seconds, color: "#RRGGBB", label: string}`. For agents: align cuts to these. |
+| `editor.grid` | `{on, cells (2..64), color}` |
+| `editor.previewResolution` | `full`, `3/4`, `1/2`, `1/4`, `auto` |
+| `editor.loop` | boolean |
+| `editor.markerColor` | colour of new markers |

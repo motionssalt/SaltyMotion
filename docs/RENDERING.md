@@ -20,3 +20,8 @@ Do not commit private media to this public repository, and note that a `media_ur
 
 ## Parity with Android
 `tools/ci/parity.py` compares engine frames from the Android emulator with CLI frames of `samples/sample.json` at 0.5, 1.5, 2.5 and 3.5 s. Tolerance per frame: mean channel difference at most 3/255; after a 9 px box blur, luma differs by more than 16/255 on at most 0.1% of the frame and any colour channel on at most 2% (the decoders upsample chroma differently). The script also checks that a 3 px shift and a +10 brightness error are rejected. The parity clips are tagged BT.601 because the emulator decoder converts every video with the BT.601 matrix: with BT.709 tags the mean difference was 4.3 to 6.1 and flat colours differed by up to 19/255. Phones normally honour the tag, but that has not been tested. The emulator uses a software GPU, so this does not prove parity on a real phone GPU.
+
+## Headless commands added in round 2
+`saltystudio-cli info project.json` prints JSON with duration, canvas settings and markers.
+`saltystudio-cli sequence project.json -o DIR` writes `frame_000000.png` onwards with alpha; `frame` also keeps alpha.
+Render output to MP4 is opaque (over black).

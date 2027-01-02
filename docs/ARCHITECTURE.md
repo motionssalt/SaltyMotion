@@ -37,3 +37,10 @@ It composites on the CPU with Canvas into 8-bit bitmaps and then uploads to GL. 
 
 ## Placeholders
 Text, Audio and Speed panels (marked `PLACEHOLDER` in `EditorScreen.kt`) and the licenses list.
+
+## Editor structure (round 2)
+Modules: `:design` (all Material3 and theme tokens, docs/COMPONENTS.md), `:app`, `engine/` and `cli/`.
+`ui/EditorScreen.kt` stacks, top to bottom, independent composables: `PreviewArea` (ui/PreviewArea.kt), `ControlBar` and
+`TimelineHeader` (ui/ControlBar.kt), `Timeline`, `ToolBar`. Panels and sheets are separate and use the standard sheet.
+The preview canvas is centred by layout (`fitCanvas` in model/Editing.kt), not by the engine, so it does not depend on GL timing.
+Preview resolution sets the surface buffer size; Auto uses `AutoScale` (8 slow frames step down, 90 fast frames step up).
