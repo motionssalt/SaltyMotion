@@ -1,5 +1,6 @@
 package com.motionsalt.saltystudio
 
+import androidx.compose.ui.geometry.Offset
 import android.graphics.Color
 import android.os.SystemClock
 import kotlin.math.abs
@@ -95,18 +96,18 @@ class Round2Test {
 
     @Test fun controlBarChangesAreSavedAndUndoable() {
         open()
-        tap("grid_toggle")
+        tap("grid_menu")
+        compose.await("sheet_GRID")
+        compose.onNodeWithTag("grid_switch").performClick()
         compose.await("grid_overlay")
         saved { it.grid.on }
-        tap("grid_panel")
-        compose.await("sheet_GRID")
         compose.onNodeWithTag("grid_cells_plus").performScrollTo().performClick()
         saved { it.grid.cells == 9 }
         screenshot("sheet_grid")
         back("sheet_GRID", "editor")
         tap("preview_res")
         saved { it.previewRes.label == "3/4" }
-        tap("marker")
+        tap("time_tag")
         saved { it.markers.size == 1 }
         screenshot("marker_lit")
         tap("undo")
@@ -115,26 +116,53 @@ class Round2Test {
         saved { it.markers.size == 1 }
         tap("next_frame")
         tap("next_frame")
-        tap("marker")
+        tap("time_tag")
         saved { it.markers.size == 2 }
-        compose.onNodeWithTag("marker").performTouchInput { longClick() }
+        compose.onNodeWithTag("time_tag").performTouchInput { longClick() }
         tap("marker_Red")
         saved { it.markerColor == 0xFFEF5350.toInt() && it.markers.last().color == it.markerColor }
-        tap("zoom_in")
         tap("zoom_fit")
         screenshot("control_bar")
     }
 
+    @Test fun layerActionsAndReorder() {
+        open()
+        tap("layer_actions")
+        screenshot("layer_actions_none_selected")
+        tap("action_select_all")
+        tap("layer_actions")
+        tap("action_duplicate")
+        saved { it.layers.size == 2 && it.layers.last().name.endsWith(" copy") }
+        val top = { ProjectDoc(ProjectStore(app).load(id)).layers.last().id }
+        val d = app.resources.displayMetrics.density
+        // Rows start under the 30 dp ruler and are 44 dp high. Hold the top row's handle and drag down one row.
+        for ((label, x) in listOf("handle" to -20f * d, "empty row" to 70f * d)) {
+            val before = top()
+            compose.onNodeWithTag("timeline").performTouchInput {
+                val px = if (x < 0) width + x else x
+                down(Offset(px, 52f * d))
+                advanceEventTime(viewConfiguration.longPressTimeoutMillis + 100)
+                repeat(4) { moveBy(Offset(0f, 11f * d)) }
+                up()
+            }
+            log("geometry.txt", "reorder by $label")
+            saved { it.layers.last().id != before }
+            tap("undo")
+            saved { it.layers.last().id == before }
+        }
+        screenshot("layers")
+    }
+
     @Test fun menusAndSheetsCloseOnBackFirst() {
         open()
-        compose.onNodeWithTag("marker").performTouchInput { longClick() }
+        compose.onNodeWithTag("time_tag").performTouchInput { longClick() }
         back("marker_menu", "editor")
         compose.onNodeWithTag("play").performTouchInput { longClick() }
         screenshot("play_menu")
         back("play_menu", "editor")
         tap("project_settings")
         back("sheet_PROJECT", "editor")
-        tap("grid_panel")
+        tap("grid_menu")
         back("sheet_GRID", "editor")
     }
 
@@ -161,7 +189,7 @@ class Round2Test {
             open()
             SystemClock.sleep(600)
             val width = bounds("control_bar").width
-            for (tag in listOf("grid_toggle", "preview_res", "marker", "prev_frame", "play", "next_frame", "undo", "redo", "zoom_fit")) {
+            for (tag in listOf("undo", "redo", "grid_menu", "skip_back", "prev_frame", "play", "next_frame", "skip_forward", "layer_actions", "preview_res", "zoom_fit")) {
                 val b = bounds(tag)
                 log("geometry.txt", "narrow $tag ${b.left}..${b.right} of $width")
                 assertTrue(tag, b.left >= 0 && b.right <= width + 1 && b.width > 20)

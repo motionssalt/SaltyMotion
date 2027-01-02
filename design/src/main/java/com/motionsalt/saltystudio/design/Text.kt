@@ -1,5 +1,8 @@
 package com.motionsalt.saltystudio.design
 
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.padding
@@ -67,4 +70,17 @@ fun DebugLabel(text: String, modifier: Modifier = Modifier) {
 @Composable
 fun HoldText(text: String, onHold: () -> Unit, modifier: Modifier = Modifier) {
     SaltyText(text, modifier.combinedClickable(onClick = {}, onLongClick = onHold), TextKind.CODE, maxLines = 1)
+}
+
+/** The time above the playhead: tap and hold are separate actions. [color] fills the tag. */
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
+@Composable
+fun TimeTag(text: String, color: Color, onClick: () -> Unit, onHold: () -> Unit, modifier: Modifier = Modifier) {
+    val ink = if (color.red * 0.3f + color.green * 0.6f + color.blue * 0.1f > 0.55f) Color.Black else Color.White
+    Text(
+        text,
+        modifier.clip(RoundedCornerShape(6.dp)).background(color).combinedClickable(onClick = onClick, onLongClick = onHold)
+            .padding(horizontal = 8.dp, vertical = 3.dp),
+        color = ink, style = MaterialTheme.typography.labelMedium.copy(fontFamily = FontFamily.Monospace), maxLines = 1,
+    )
 }

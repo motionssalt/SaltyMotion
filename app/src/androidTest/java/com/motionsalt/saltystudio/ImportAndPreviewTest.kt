@@ -61,8 +61,8 @@ class ImportAndPreviewTest {
         .config.getOrNull(SemanticsProperties.Text)?.joinToString { it.text } ?: ""
 
     private fun position(): Double {
-        val (m, s) = text("timecode").substringBefore(" /").split(":")
-        return m.toInt() * 60 + s.toDouble()
+        val (m, s, f) = text("time_tag").split(":")
+        return m.toInt() * 60 + s.toInt() + f.toInt() / savedDoc().fps
     }
 
     private fun previewIsNotBlack(): Boolean {
@@ -85,9 +85,9 @@ class ImportAndPreviewTest {
         stubPicker(asset("media/hd.mp4"))
         newProject()
         compose.onNodeWithTag("import_empty").performClick()
-        compose.waitUntil(30_000) { text("timecode").endsWith("0:08.0") }
+        compose.waitUntil(30_000) { runCatching { savedDoc().duration > 8.0 - 0.1 }.getOrDefault(false) }
         compose.waitUntil(20_000) { previewIsNotBlack() }
-        compose.onNodeWithTag("timecode").performTouchInput { longClick() }
+        compose.onNodeWithTag("grid_menu").performTouchInput { longClick() }
         compose.await("debug")
         // Wait for the preview copy, then measure playback.
         compose.waitUntil(180_000) { File(app.filesDir, "proxies").listFiles()?.any { it.extension == "mp4" } == true }
@@ -126,7 +126,7 @@ class ImportAndPreviewTest {
         stubPicker(asset("media/bars.mp4"), asset("media/detail.mp4"))
         newProject()
         compose.onNodeWithTag("import_empty").performClick()
-        compose.waitUntil(30_000) { text("timecode").endsWith("0:06.0") }
+        compose.waitUntil(30_000) { runCatching { savedDoc().duration > 6.0 - 0.1 }.getOrDefault(false) }
         compose.onNodeWithTag("tool_EFFECTS").performClick()
         compose.await("slider_brightness")
         compose.onNodeWithTag("slider_brightness").performTouchInput { click(centerRight.copy(x = right * 0.8f)) }

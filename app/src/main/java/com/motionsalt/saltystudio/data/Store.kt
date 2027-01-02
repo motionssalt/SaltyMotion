@@ -45,6 +45,15 @@ class Prefs(context: Context) {
     var theme: ThemeChoice
         get() = runCatching { ThemeChoice.valueOf(p.getString("theme", null) ?: "DARK") }.getOrDefault(ThemeChoice.DARK)
         set(value) = p.edit().putString("theme", value.name).apply()
+    /** Saved layer styles: name to style JSON. */
+    val presets: Map<String, String>
+        get() = p.all.filterKeys { it.startsWith("preset:") }.map { it.key.removePrefix("preset:") to it.value.toString() }.toMap()
+    fun addPreset(name: String, style: String) {
+        var unique = name
+        var n = 2
+        while (p.contains("preset:$unique")) unique = "$name ${n++}"
+        p.edit().putString("preset:$unique", style).apply()
+    }
     var exportFolder: Uri?
         get() = p.getString("exportFolder", null)?.let(Uri::parse)
         set(value) = p.edit().putString("exportFolder", value?.toString()).apply()

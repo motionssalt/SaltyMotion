@@ -100,7 +100,7 @@ class BackNavigationTest {
         }
         tap("properties")
         backCloses("sheet_PROPERTIES", "editor")
-        compose.onNodeWithTag("timecode").performTouchInput { longClick() }
+        compose.onNodeWithTag("grid_menu").performTouchInput { longClick() }
         compose.await("debug")
         backCloses("editor", "home")
     }

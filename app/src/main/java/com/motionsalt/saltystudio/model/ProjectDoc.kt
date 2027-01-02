@@ -129,6 +129,64 @@ class ProjectDoc(source: String) {
     fun recolorMarker(marker: Marker, argb: Int) = putMarkers(markers.map { if (it == marker) it.copy(color = argb) else it })
     fun removeMarker(marker: Marker) = putMarkers(markers - marker)
 
+    /** Tap on the playhead time tag: removes the marker under the playhead, otherwise adds one. */
+    fun toggleMarker(time: Double): ProjectDoc = markerAt(markers, time, fps)?.let { removeMarker(it) } ?: addMarker(time)
+
+    /** Copies each layer directly above its original, named "<name> copy". Bottom-first order is kept. */
+    fun duplicateLayers(ids: Set<String>): ProjectDoc = edit { root ->
+        val out = JSONArray()
+        for (c in root.array("layers").objects()) {
+            out.put(c)
+            if (c.getString("id") in ids) out.put(JSONObject(c.toString()).put("id", newId("c")).put("name", c.optString("name") + " copy"))
+        }
+        root.put("layers", out)
+    }
+
+    /** The clipboard form of the chosen layers, bottom first. */
+    fun copyLayers(ids: Set<String>): List<String> =
+        JSONObject(json).array("layers").objects().filter { it.getString("id") in ids }.map { it.toString() }
+
+    /** Adds copied layers on top; the earliest one starts at [time] and their spacing is kept. */
+    fun pasteLayers(copied: List<String>, time: Double): ProjectDoc {
+        if (copied.isEmpty()) return this
+        val items = copied.map { JSONObject(it) }
+        val shift = time - items.minOf { it.optDouble("start", 0.0) }
+        return edit { root ->
+            items.forEach { root.array("layers").put(it.put("id", newId("c")).put("start", it.optDouble("start", 0.0) + shift)) }
+        }
+    }
+
+    /** Every field of a layer that is not its identity, content or timing. */
+    fun styleOf(id: String): String? = JSONObject(json).array("layers").objects().firstOrNull { it.getString("id") == id }?.let { layer ->
+        STRUCTURE_KEYS.forEach { layer.remove(it) }
+        layer.toString()
+    }
+
+    fun pasteStyle(ids: Set<String>, style: String): ProjectDoc = edit { root ->
+        val source = JSONObject(style)
+        root.array("layers").objects().filter { it.getString("id") in ids }.forEach { layer ->
+            layer.keys().asSequence().toList().filter { it !in STRUCTURE_KEYS }.forEach { layer.remove(it) }
+            source.keys().forEach { layer.put(it, source.get(it)) }
+        }
+    }
+
+    /**
+     * Reorders by the rows the user sees (top layer first): [anchor] ends up at [row], and the other [ids]
+     * travel with it as one block.
+     */
+    fun moveLayers(ids: Set<String>, anchor: String, row: Int): ProjectDoc {
+        val shown = layers.asReversed().map { it.id }
+        val block = shown.filter { it == anchor || (anchor in ids && it in ids) }
+        if (anchor !in block) return this
+        val others = shown.filter { it !in block }.toMutableList()
+        others.addAll((row - block.indexOf(anchor)).coerceIn(0, others.size), block)
+        if (others == shown) return this
+        return edit { root ->
+            val byId = root.array("layers").objects().associateBy { it.getString("id") }
+            root.put("layers", JSONArray().apply { others.asReversed().forEach { put(byId.getValue(it)) } })
+        }
+    }
+
     fun setBackground(argb: Int) = edit {
         val c = it.optJSONObject("canvas") ?: JSONObject().also { c -> it.put("canvas", c) }
         c.put("background", formatColor(argb))
@@ -201,6 +259,7 @@ class ProjectDoc(source: String) {
 
     companion object {
         const val FORMAT_VERSION = 3
+        private val STRUCTURE_KEYS = setOf("id", "kind", "name", "mediaId", "start", "in", "out", "hidden", "locked", "text")
 
         fun newId(prefix: String) = prefix + UUID.randomUUID().toString().take(8)
 

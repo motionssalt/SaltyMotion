@@ -73,3 +73,17 @@ fun formatColor(argb: Int): String {
     val rgb = "#%06X".format(argb and 0xFFFFFF)
     return if (argb ushr 24 == 255) rgb else rgb + "%02X".format(argb ushr 24)
 }
+
+/** mm:ss:ff, as shown on the playhead tag. */
+fun frameTimecode(time: Double, fps: Double): String {
+    val rate = maxOf(1, Math.round(fps).toInt())
+    val frames = Math.round(maxOf(0.0, time) * fps)
+    return "%02d:%02d:%02d".format(frames / rate / 60, frames / rate % 60, frames % rate)
+}
+
+/** The nearest marker before or after [time]; without one, the start or end of the timeline. */
+fun skipTarget(markers: List<Marker>, time: Double, direction: Int, fps: Double, duration: Double): Double {
+    val half = 0.5 / fps
+    return if (direction < 0) markers.map { it.time }.filter { it < time - half }.maxOrNull() ?: 0.0
+    else markers.map { it.time }.filter { it > time + half && it <= duration }.minOrNull() ?: duration
+}

@@ -60,16 +60,19 @@ fun EditorScreen(projectId: String, onBack: () -> Unit) {
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
             PreviewArea(vm, zoom, { zoom = it }, debug, import, Modifier.weight(1f))
-            ControlBar(vm)
-            TimelineHeader(vm, zoom, { zoom = it }, { gridPanel = true }, { debug = !debug })
+            ControlBar(vm, { gridPanel = true }, { debug = !debug }, { zoom = 1f })
             Timeline(
-                doc, vm.position, vm.selectedClip,
+                doc, vm.position, vm.selection,
                 onScrubStart = vm.preview::beginScrub,
                 onScrub = { vm.preview.seek(it) },
                 onScrubEnd = vm.preview::endScrub,
-                onSelect = { vm.selectedClip = it },
+                onSelect = { vm.selection = it },
                 onToggleVisible = vm::toggleLayerVisible,
-                modifier = Modifier.fillMaxWidth().height(160.dp),
+                onMove = vm::moveLayer,
+                onMoveEnd = vm::endReorder,
+                onToggleMarker = vm::toggleMarker,
+                onMarkerColor = vm::pickMarkerColor,
+                modifier = Modifier.fillMaxWidth().height(200.dp),
             )
             ToolBar(vm.selectedClip != null) { panel = it }
         }

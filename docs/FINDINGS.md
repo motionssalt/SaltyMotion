@@ -97,3 +97,12 @@ Job logs/artifacts are not reachable from the builder sandbox, so workflows push
   mid grey, and the pale board of the released app was lost. Not caused by the layer UI. Fix: restore 0.6/0.4. The device test is the regression test.
 - Seen in the failing screenshot: the 16:9 clip was not drawn on the portrait canvas. Added an assertion for it to that test.
 - Reference for COPY items: github.com/Comett1225/AbsentMotion (public, Apache-2.0). legacy-saltymotion has docs/workflows only.
+
+## 2027-01-02 Round 2b: Q1 and the Q2 list behaviour (COPY notes from AbsentMotion, Apache-2.0; re-implemented)
+- PlayBar order there: undo, redo, skip back, play, skip forward, copy/paste menu, preview. Decision: one row with three equal slots
+  each side of Play (undo, redo, grid | five transport | actions, resolution, fit). The old timeline header row is removed.
+- CopyPasteMenu: Select all (all unlocked layers), Duplicate (copies directly above, "<name> copy", selection cleared), Save preset,
+  Copy (with its style), Paste (at playhead), Paste style. Decision: "Paste layer" is listed too, copying is useless without it.
+- Reorder there: rows move live while held, edge auto-scroll, a selected block moves together, one undo step.
+- Decision: holding the time tag picks a colour; it recolours the marker under the playhead and sets the colour for new ones.
+  The debug overlay moved from holding the timecode to holding the grid button.

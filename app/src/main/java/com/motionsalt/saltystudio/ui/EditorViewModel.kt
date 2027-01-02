@@ -53,7 +53,14 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
     var canRedo by mutableStateOf(false); private set
     var position by mutableDoubleStateOf(0.0); private set
     var playing by mutableStateOf(false); private set
-    var selectedClip by mutableStateOf<String?>(null)
+    var selection by mutableStateOf(emptySet<String>())
+    var selectedClip: String?
+        get() = selection.singleOrNull()
+        set(value) { selection = setOfNotNull(value) }
+    private var copied by mutableStateOf(emptyList<String>())
+    private var copiedStyle by mutableStateOf<String?>(null)
+    val canPaste get() = copied.isNotEmpty()
+    val canPasteStyle get() = copiedStyle != null && selection.isNotEmpty()
     var loadError by mutableStateOf<String?>(null); private set
     var playbackError by mutableStateOf<String?>(null); private set
     var message by mutableStateOf<String?>(null)
@@ -94,7 +101,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
         doc = history.current
         canUndo = history.canUndo
         canRedo = history.canRedo
-        if (selectedClip != null && doc.clip(selectedClip!!) == null) selectedClip = null
+        if (selection.any { doc.clip(it) == null }) selection = selection.filter { doc.clip(it) != null }.toSet()
         playbackError = null
         preview.setProject(doc)
         if (save) {
@@ -122,8 +129,28 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
     fun setGrid(g: Grid) = change(doc.setGrid(g), mergeKey = "grid")
     fun cyclePreviewRes() = change(doc.setPreviewRes(doc.previewRes.next()))
     fun toggleLoop() = change(doc.setLoop(!doc.loop))
-    fun addMarker() = change(doc.addMarker(position))
-    fun removeMarker(m: Marker) = change(doc.removeMarker(m))
+    fun toggleMarker() = change(doc.toggleMarker(position))
+    fun skip(direction: Int) {
+        preview.pause()
+        preview.seek(skipTarget(doc.markers, position, direction, doc.fps, doc.duration), true)
+    }
+    fun selectAll() { selection = doc.layers.map { it.id }.toSet() }
+    fun duplicateSelection() { change(doc.duplicateLayers(selection)); selection = emptySet() }
+    fun copySelection() {
+        copied = doc.copyLayers(selection)
+        copiedStyle = doc.layers.lastOrNull { it.id in selection }?.let { doc.styleOf(it.id) }
+        message = if (copied.size == 1) "Layer copied" else "${copied.size} layers copied"
+    }
+    fun paste() { change(doc.pasteLayers(copied, position)); selection = emptySet() }
+    fun pasteStyle() { copiedStyle?.let { change(doc.pasteStyle(selection, it)) } }
+    fun savePreset() {
+        val id = selection.singleOrNull() ?: return
+        val style = doc.styleOf(id) ?: return
+        prefs.addPreset(doc.clip(id)?.name?.ifBlank { null } ?: "Preset", style)
+        message = "Preset saved"
+    }
+    fun moveLayer(anchor: String, row: Int) = change(doc.moveLayers(selection, anchor, row), mergeKey = "reorder")
+    fun endReorder() = history.endMerge()
     /** Sets the colour of new markers and recolours the one under the playhead. */
     fun pickMarkerColor(argb: Int) {
         var next = doc.setMarkerColor(argb)

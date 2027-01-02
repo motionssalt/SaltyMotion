@@ -189,25 +189,25 @@
  },
  "round_2b": {
   "status": "in_progress",
-  "current_item": "Q0",
+  "current_item": "Q1",
   "queue": [
    {
     "id": "Q0",
     "title": "Baseline and failing emulator run",
     "status": "in_progress",
-    "notes": ""
+    "notes": "Fix pushed e5d0d56; verification run with Q1 commit"
    },
    {
     "id": "Q1",
     "title": "Editor structure fixes",
-    "status": "pending",
-    "notes": ""
+    "status": "in_progress",
+    "notes": "Code and tests written; awaiting Actions"
    },
    {
     "id": "Q2",
     "title": "Flat layers, reorder, thumbnails, waveforms",
-    "status": "pending",
-    "notes": ""
+    "status": "in_progress",
+    "notes": "Flat list, handle/row reorder, pill select written. Thumbnails, waveforms, lock, colour not done"
    },
    {
     "id": "Q3",
