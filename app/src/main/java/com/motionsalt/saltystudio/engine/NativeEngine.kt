@@ -2,7 +2,7 @@ package com.motionsalt.saltystudio.engine
 
 /** The shared C++ engine (engine/). Every call except [validate] needs the GL thread. */
 object NativeEngine {
-    // salty::Alpha in renderer.h.
+    // salty::Backdrop in renderer.h.
     const val ALPHA_OVER_BLACK = 0
     const val ALPHA_CHECKERBOARD = 1
     const val ALPHA_KEEP = 2

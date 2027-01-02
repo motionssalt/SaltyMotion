@@ -15,7 +15,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p out
-          { cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release && cmake --build build && ctest --test-dir build --output-on-failure -V && tools/ci/test_cli.sh "$PWD/build/saltystudio-cli" "$PWD/out"; } 2>&1 | tee out/log.txt
+          { cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release && cmake --build build && ctest --test-dir build --output-on-failure -V && tools/ci/test_cli.sh "$PWD/build/saltystudio-cli" "$PWD/out" && tools/ci/test_cli_v2.sh "$PWD/build/saltystudio-cli" "$PWD/out"; } 2>&1 | tee out/log.txt
       - if: always()
         env: {GH_TOKEN: '${{ github.token }}'}
         run: tools/ci/push_results.sh engine out

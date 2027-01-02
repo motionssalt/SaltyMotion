@@ -35,19 +35,6 @@ echo garbage > "$w/media/bad.mp4"; sed 's#media/noise.mp4#media/bad.mp4#' "$w/no
 expect_error render "$w/bad.json" -o "$out/x.mp4"
 sed 's#media/noise.mp4#media/missing.mp4#' "$w/noise.json" > "$w/missing.json"
 expect_error render "$w/missing.json" -o "$out/x.mp4"
-echo '{"formatVersion":3}' > "$w/new.json"; expect_error validate "$w/new.json"
+echo '{"formatVersion":4}' > "$w/new.json"; expect_error validate "$w/new.json"
 rm -f "$out/x.mp4"
-# Format 2: transparent background, markers in info, PNG sequence keeps alpha.
-cat > "$w/alpha.json" <<'J'
-{"formatVersion":2,"canvas":{"width":64,"height":36,"fps":10,"background":"#FF000000"},
- "markers":[{"time":0.5,"color":"#FFCC00","label":"beat"}],"media":[{"id":"n","path":"media/noise.mp4"}],
- "tracks":[{"id":"v","clips":[{"id":"c","mediaId":"n","out":0.5,"transform":{"scale":0.5}}]}]}
-J
-"$cli" info "$w/alpha.json" > "$out/info.json"
-grep -q '"label": "beat"' "$out/info.json" && grep -q '"background": "#FF000000"' "$out/info.json" || fail info
-rm -rf "$out/seq"; "$cli" sequence "$w/alpha.json" -o "$out/seq"
-[ "$(ls "$out/seq" | wc -l)" = 5 ] || fail "sequence count"
-[ "$(probe v:0 pix_fmt "$out/seq/frame_000000.png")" = rgba ] || fail "png pix_fmt"
-corner=$(ffmpeg -loglevel error -i "$out/seq/frame_000000.png" -vf "crop=1:1:0:0" -f rawvideo -pix_fmt rgba - | od -An -tu1 | awk '{print $4}')
-[ "$corner" = 0 ] || fail "corner alpha $corner"
 echo "cli tests passed"

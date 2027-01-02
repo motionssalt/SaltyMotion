@@ -1,20 +1,19 @@
-# Project format (formatVersion 1)
+# Project format (formatVersion 3)
 
 A UTF-8 JSON file. Check an edit with `saltystudio-cli validate project.json`. `samples/sample.json` is a full example.
 
 | Field | Type, default, range |
 |---|---|
-| `formatVersion` | integer, required, currently 1. Newer versions are refused. |
+| `formatVersion` | integer, required, currently 3. Newer versions are refused. |
 | `name` | string |
 | `canvas.width`, `canvas.height` | 1920, 1080 (16 to 8192) |
 | `canvas.fps` | 30 (1 to 240) |
 | `canvas.background` | `#RRGGBB`, black |
 | `media[]` | `id` (required, unique), `name`, `path` (absolute, or relative to `--media-dir` or the project file), `uri` (Android content URI) |
-| `tracks[]` | `id` (required), `type` `video` or `audio` (video), `hidden`, `muted`. First track is the bottom layer. |
-| `tracks[].clips[]` | see below |
+| `layers[]` | one timeline row each; the first is at the bottom of the picture. See below |
 
-Clip: `id` (required, unique in the project), `mediaId` (required), `start` (timeline seconds, 0), `in` and `out` (source seconds, `out` > `in`), `speed` (1, 0.1 to 10), `volume` (1, 0 to 4), `transform`, `effects[]`.
-Length on the timeline is `(out - in) / speed`. Keep clips of one track from overlapping.
+Layer: `id` (required, unique), `kind` (required: `video`, `image`, `text`, `audio`), `name`, `mediaId` (required except for text), `hidden`, `muted`, `start` (timeline seconds, 0), `in` and `out` (source seconds, `out` > `in`; required), `speed` (1, 0.1 to 10), `volume` (1, 0 to 4), `transform`, `effects[]`. Text layers also take `text`, `textColor` (`#RRGGBB[AA]`), `textSize` (line height as a fraction of canvas height, 0.1).
+Length on the timeline is `(out - in) / speed`.
 
 `transform`: `x`, `y` (canvas pixels from the centre, +x right, +y down), `scale` (1 = fit inside the canvas), `rotation` (degrees clockwise), `opacity` (0 to 1).
 
@@ -43,3 +42,11 @@ All new fields are optional, so a version 1 file needs no rewriting (the app sta
 | `editor.previewResolution` | `full`, `3/4`, `1/2`, `1/4`, `auto` |
 | `editor.loop` | boolean |
 | `editor.markerColor` | colour of new markers |
+
+## formatVersion 3
+Tracks and categories are gone. Opening a version 1 or 2 file turns every clip into its own layer, in the same stacking order; the track's
+`type` becomes the layer's `kind`, its `hidden` and `muted` move to the layer, and the media name becomes the layer name. Other clip fields are kept.
+
+## Command line
+`saltystudio-cli render | frame --time S | sequence [--from S --to S --fps F --scale K] | audio [--rate HZ --audio-bitrate N] | info | validate`.
+The input may be a project JSON file or a project package (zip with `manifest.json`, `project.json`, `media/`). `info` prints settings, layers and markers as JSON.

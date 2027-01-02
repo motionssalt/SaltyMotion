@@ -84,3 +84,9 @@ Job logs/artifacts are not reachable from the builder sandbox, so workflows push
   Fixed with weighted control-bar slots and new tests controlsFitANarrowPhone and a checkerboard pixel check.
 - Decision (L9, partial): use Android's built-in software encoders as the fallback instead of building OpenH264. Reason: same
   surface pipeline, no native dependency or licence question. Revisit if the 12 Mbit/s cap is not enough on Victor's phone.
+
+## 2027-01-02 11:30 Round 2 session 3: merged wip-round2 engine as formatVersion 3
+- `wip-round2` (340bc39: layers, text, image alpha, I420 packing, sequence/audio/package CLI) was never merged and called its format "2".
+  The released v0.2.0-8 app already writes a different "2" (tracks). Decision: the layers format is formatVersion 3, with a 2->3 step.
+- BUILD_STATE round_2 statuses were stale (LIB, L1, L7 partly done but listed pending). Corrected after verification.
+- Locally: engine ctest, test_cli.sh and test_cli_v2.sh pass. Install deps without sudo: `sed 's/sudo //' tools/ci/linux_deps.sh | bash`.
