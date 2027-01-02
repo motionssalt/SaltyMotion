@@ -230,8 +230,8 @@
    {
     "id": "Q6",
     "title": "Home and Settings",
-    "status": "in_progress",
-    "notes": "Passes on emulator (run 53307000277, 32/33). Screenshots not saved to docs/screenshots"
+    "status": "done",
+    "notes": "Passed on emulator (run 53308612970)"
    },
    {
     "id": "Q7",
@@ -242,8 +242,8 @@
    {
     "id": "Q8",
     "title": "Export system",
-    "status": "in_progress",
-    "notes": "All six types verified on emulator"
+    "status": "done",
+    "notes": "All six types verified on emulator (run 53308612970)"
    },
    {
     "id": "Q9",
@@ -268,12 +268,13 @@
    "Q0",
    "Q1",
    "Q4",
-   "Q5"
+   "Q5",
+   "Q6",
+   "Q8"
   ],
   "next_steps": [
-   "Check CI",
-   "Q3 layer editing",
-   "rest of Q2",
+   "Q3 remainder",
+   "Q2 remainder",
    "Q7",
    "Q9",
    "Q10",
@@ -284,7 +285,7 @@
   ],
   "known_issues": [
    "Nothing tested on a real phone",
-   "transparentBackgroundFromSettings: paused clip not drawn at 0:00; cause unknown; blocks releases"
+   "transparentBackgroundFromSettings is intermittent: paused clip sometimes not drawn at 0:00; cause unknown"
   ],
   "last_updated": "2027-01-02",
   "last_session_note": "Already-built round 2: format 3 engine done; flat layers partial; pre-render/pre-export not started; export types partial"

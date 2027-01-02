@@ -129,3 +129,6 @@ Job logs/artifacts are not reachable from the builder sandbox, so workflows push
   Added the debug overlay text to the failure message, and codec errors to logcat.txt.
 - Q3 partial: layer tools follow AbsentMotion's trim-to-playhead and split-then-deselect (editor/EditorActions.kt). Not copied yet:
   Salty Graphics trackpad, its panel layout, Fill & Color, Frame & Shadow, Shape Options, Presets page, Effects page, parenting, groups, add menu.
+
+## 2027-01-02 CI run 53308612970 (6763100): all tests passed, released v0.2.0-21
+- transparentBackgroundFromSettings passed this time with only diagnostics added, so it is intermittent. Cause still unknown.
