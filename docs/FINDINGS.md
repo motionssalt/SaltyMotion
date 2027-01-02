@@ -146,3 +146,6 @@ Job logs/artifacts are not reachable from the builder sandbox, so workflows push
 - 2 s segments keyed by visible layer JSON + canvas + export settings + encoder; joined with MediaMuxer, audio mixed at join. Pause = cancel, finished segments stay in filesDir/preexport (2 GB cap).
 - If segment headers differ the export falls back to a straight render.
 - Not done: foreground service (the app must stay open), pre-render (In/Out playback cache).
+
+## 2027-01-02 CI run 53311924713: 36/37
+- Q2 audio/waveform/lock/multi-select tests passed. Only softwareHevcRoute failed: emulator c2.android HEVC cannot encode 640x360. Test now uses 320x176.
