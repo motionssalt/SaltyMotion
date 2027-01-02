@@ -13,7 +13,7 @@ import com.motionsalt.saltystudio.design.*
  * undo, redo, grid | marker back, frame back, PLAY, frame forward, marker forward | layer actions, resolution, fit.
  */
 @Composable
-fun ControlBar(vm: EditorViewModel, onGrid: () -> Unit, onDebug: () -> Unit, onFit: () -> Unit, modifier: Modifier = Modifier) {
+fun ControlBar(vm: EditorViewModel, onGrid: () -> Unit, onDebug: () -> Unit, onFit: () -> Unit, onPreExport: () -> Unit, modifier: Modifier = Modifier) {
     val doc = vm.doc
     var playMenu by remember { mutableStateOf(false) }
     var actions by remember { mutableStateOf(false) }
@@ -36,7 +36,10 @@ fun ControlBar(vm: EditorViewModel, onGrid: () -> Unit, onDebug: () -> Unit, onF
                 }
                 val label = (if (vm.playing) "Pause" else "Play") + if (doc.loop) ", looping" else ""
                 PlayButton(icon, label, { if (vm.playing) vm.preview.pause() else vm.preview.play() }, { playMenu = true }, Modifier.testTag("play"))
-                SaltyMenu(playMenu, { playMenu = false }, listOf(MenuEntry(if (doc.loop) "Loop: on" else "Loop: off", "menu_loop") { vm.toggleLoop() }), "play_menu")
+                SaltyMenu(playMenu, { playMenu = false }, listOf(
+                    MenuEntry(if (doc.loop) "Loop: on" else "Loop: off", "menu_loop") { vm.toggleLoop() },
+                    MenuEntry("Pre-export", "menu_pre_export", enabled = doc.clips.isNotEmpty()) { onPreExport() },
+                ), "play_menu")
             }
             RepeatIconAction(R.drawable.ic_frame_forward, "Next frame", { vm.step(1) }, slot.testTag("next_frame"))
             IconAction(R.drawable.ic_skip_next, "Next marker", { vm.skip(1) }, slot.testTag("skip_forward"))

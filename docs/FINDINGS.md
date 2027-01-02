@@ -141,3 +141,8 @@ Job logs/artifacts are not reachable from the builder sandbox, so workflows push
 - Added: audio import (audio-only files probe as width 0), audio layer at the playhead, waveform (50 peaks/s, cached), lock, clip colour.
 - Decision: lock and colour live in the layer menu of the selected layer. Locked layers are skipped by Select all, split, trim, delete.
 - Mitigation for the intermittent empty paused preview: re-attach surface and seek up to 5 times while a video lane has no frame. Root cause still unknown.
+
+## 2027-01-02 Q7 pre-export (design)
+- 2 s segments keyed by visible layer JSON + canvas + export settings + encoder; joined with MediaMuxer, audio mixed at join. Pause = cancel, finished segments stay in filesDir/preexport (2 GB cap).
+- If segment headers differ the export falls back to a straight render.
+- Not done: foreground service (the app must stay open), pre-render (In/Out playback cache).

@@ -83,7 +83,7 @@ fun EditorScreen(projectId: String, onBack: () -> Unit, openExport: Boolean = fa
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
             PreviewArea(vm, zoom, { zoom = it }, debug, import, Modifier.weight(1f))
-            ControlBar(vm, { gridPanel = true }, { debug = !debug }, { zoom = 1f })
+            ControlBar(vm, { gridPanel = true }, { debug = !debug }, { zoom = 1f }, { panel = Panel.EXPORT })
             Timeline(
                 doc, vm.position, vm.selection,
                 onScrubStart = vm.preview::beginScrub,

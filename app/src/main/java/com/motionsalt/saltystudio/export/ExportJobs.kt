@@ -35,7 +35,8 @@ object ExportJobs {
         try {
             return when (kind) {
                 ExportKind.VIDEO -> {
-                    val r = Exporter.export(context, doc, s, temp, progress, cancelled)
+                    val r = if (PreExport.hasSegments(context, doc, s)) PreExport.export(context, doc, s, temp, progress, cancelled)
+                    else Exporter.export(context, doc, s, temp, progress, cancelled)
                     val detail = "%d x %d, measured %.1f Mbit/s (asked %.0f), %s, %s, %s, %.1f fps".format(
                         r.width, r.height, r.videoBitrate / 1e6, r.requestedBitrate / 1e6, r.mode, r.route, r.encoder,
                         r.frames / r.seconds.coerceAtLeast(0.001),

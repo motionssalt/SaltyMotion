@@ -52,6 +52,7 @@ fun ExportPanel(vm: EditorViewModel) {
             AUDIO_RATES[audio], vm.position,
         ),
     )
+    fun settings() = ExportSettings(w, h, fps, bitrate, if (mode == 0) QualityMode.BITRATE else QualityMode.CONSTANT_QUALITY, quality)
     // Asked on first use. Writing our own files works either way on Android 10+, so a refusal does not block.
     val permissions = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { start() }
 
@@ -101,6 +102,10 @@ fun ExportPanel(vm: EditorViewModel) {
                 },
                 Modifier.fillMaxWidth().testTag("start_export"),
                 enabled = doc.clips.isNotEmpty() || kind == ExportKind.PACKAGE,
+            )
+            if (kind == ExportKind.VIDEO) SaltyButton(
+                "Pre-export", { vm.preExport(settings()) }, Modifier.fillMaxWidth().testTag("pre_export"), ButtonKind.OUTLINED,
+                enabled = doc.clips.isNotEmpty(),
             )
         }
     }

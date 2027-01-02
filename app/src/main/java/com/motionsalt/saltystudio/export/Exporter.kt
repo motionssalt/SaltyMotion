@@ -177,11 +177,23 @@ object Exporter {
         )
     }
 
+    /** The usable encoders, best first, for callers that must keep one encoder across several files. */
+    fun routes(settings: ExportSettings): List<EncoderInfo> = planRoutes(encoders(settings.width, settings.height).map { it.info })
+
+    fun segment(
+        context: Context, doc: ProjectDoc, settings: ExportSettings, route: EncoderInfo, frames: IntRange, out: File,
+        progress: (Float) -> Unit, cancelled: () -> Boolean,
+    ): ExportReport = exportWith(
+        encoders(settings.width, settings.height).first { it.info == route }, context, doc, settings, out, progress, cancelled, frames,
+    )
+
     private fun exportWith(
         encoder: Encoder, context: Context, doc: ProjectDoc, settings: ExportSettings, out: File,
-        progress: (Float) -> Unit, cancelled: () -> Boolean,
+        progress: (Float) -> Unit, cancelled: () -> Boolean, range: IntRange? = null,
     ): ExportReport {
-        val frames = Math.round(doc.duration * settings.fps).toInt()
+        // A range is one pre-export segment: those frames only, no sound, timestamps from zero.
+        val first = range?.first ?: 0
+        val frames = range?.count() ?: Math.round(doc.duration * settings.fps).toInt()
         val audioFile = File(context.cacheDir, "export-audio.m4a")
         val started = System.currentTimeMillis()
         var egl: EglCore? = null
@@ -191,7 +203,7 @@ object Exporter {
         var audio: MediaExtractor? = null
         var ok = false
         try {
-            val hasAudio = AudioMix.encode(context, doc, audioFile, cancelled)
+            val hasAudio = range == null && AudioMix.encode(context, doc, audioFile, cancelled)
             val (c, bitrate, mode) = configure(encoder, settings)
             codec = c
             val input = c.createInputSurface()
@@ -252,7 +264,7 @@ object Exporter {
             for (i in 0 until frames) {
                 if (cancelled()) throw ExportCancelled()
                 core.makeCurrent(window)
-                r.draw(i.toDouble() / settings.fps, settings.width, settings.height, 0, false)
+                r.draw((first + i).toDouble() / settings.fps, settings.width, settings.height, 0, false)
                 core.present(window, i * 1_000_000_000L / settings.fps)
                 drain(false)
                 progress((i + 1f) / frames)

@@ -19,6 +19,7 @@ import com.motionsalt.saltystudio.engine.EglCore
 import com.motionsalt.saltystudio.export.ExportCancelled
 import com.motionsalt.saltystudio.export.ExportSettings
 import com.motionsalt.saltystudio.export.Exporter
+import com.motionsalt.saltystudio.export.PreExport
 import com.motionsalt.saltystudio.export.OffscreenRenderer
 import com.motionsalt.saltystudio.media.MediaProbe
 import com.motionsalt.saltystudio.model.ProjectDoc
@@ -215,5 +216,31 @@ class ParityTest {
         log("export.txt", "forced HEVC route: ${report.route} ${report.encoder}, ${report.frames} frames, ${out.length()} bytes")
         org.junit.Assert.assertEquals("software HEVC", report.route)
         org.junit.Assert.assertEquals(Math.round(doc.duration * 30).toInt(), report.frames)
+    }
+
+    /** A video joined from pre-exported segments has the frames and sound of a straight one, and resumes. */
+    @Test fun preExportSegmentsAssembleAndAreReused() {
+        cleanApp()
+        java.io.File(app.filesDir, "preexport").deleteRecursively()
+        val id = projectWith("Segments", "bars.mp4", "bars.mp4")
+        val doc = ProjectDoc(ProjectStore(app).load(id))
+        val settings = ExportSettings(640, 360, 30, 6_000_000)
+        val total = Math.round(doc.duration * 30).toInt()
+        val first = PreExport.render(app, doc, settings, {}, { false })
+        org.junit.Assert.assertEquals(first.files.size, first.rendered)
+        org.junit.Assert.assertEquals(0, PreExport.render(app, doc, settings, {}, { false }).rendered)
+        val out = java.io.File(outDir, "segments.mp4")
+        val report = PreExport.export(app, doc, settings, out, {}, { false })
+        log("export.txt", "segments: ${report.mode}, ${report.frames} frames, ${out.length()} bytes")
+        org.junit.Assert.assertEquals(total, report.frames)
+        org.junit.Assert.assertTrue(report.mode.startsWith("joined"))
+        val ex = android.media.MediaExtractor()
+        ex.setDataSource(out.path)
+        val video = (0 until ex.trackCount).first { ex.getTrackFormat(it).getString(android.media.MediaFormat.KEY_MIME)!!.startsWith("video/") }
+        ex.selectTrack(video)
+        var samples = 0
+        while (ex.sampleTime >= 0) { samples++; if (!ex.advance()) break }
+        ex.release()
+        org.junit.Assert.assertEquals(total, samples)
     }
 }

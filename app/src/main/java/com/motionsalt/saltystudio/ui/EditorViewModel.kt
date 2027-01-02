@@ -280,6 +280,32 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** Renders the video in segments ahead of time. Cancel pauses: finished segments are kept. */
+    fun preExport(settings: com.motionsalt.saltystudio.export.ExportSettings) {
+        if (export is ExportState.Running) return
+        val context = getApplication<Application>()
+        preview.pause()
+        saveNow()
+        cancel.set(false)
+        export = ExportState.Running(0f)
+        val snapshot = doc
+        viewModelScope.launch {
+            val problem = withContext(Dispatchers.Default) {
+                runCatching {
+                    com.motionsalt.saltystudio.export.PreExport.render(context, snapshot, settings, { p ->
+                        viewModelScope.launch { if (export is ExportState.Running) export = ExportState.Running(p) }
+                    }, cancel::get)
+                }.exceptionOrNull()
+            }
+            export = ExportState.Idle
+            message = when (problem) {
+                null -> "Pre-export ready"
+                is ExportCancelled -> "Pre-export paused. Finished parts are kept."
+                else -> "Pre-export failed: ${problem.message}"
+            }
+        }
+    }
+
     fun cancelExport() = cancel.set(true)
     fun clearExport() { if (export !is ExportState.Running) export = ExportState.Idle }
 
