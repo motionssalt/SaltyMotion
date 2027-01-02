@@ -132,3 +132,7 @@ Job logs/artifacts are not reachable from the builder sandbox, so workflows push
 
 ## 2027-01-02 CI run 53308612970 (6763100): all tests passed, released v0.2.0-21
 - transparentBackgroundFromSettings passed this time with only diagnostics added, so it is intermittent. Cause still unknown.
+
+## 2027-01-02 Round 2b, new session (Claude, claude.ai sandbox)
+- Resumed from BUILD_STATE (current Q3). The brief copy in docs has the token redacted; history checked, no token in it.
+- Order for this session: self-contained items first (Q2 remainder, Q9, Q7, Q10) because the Q3 remainder is the largest.
