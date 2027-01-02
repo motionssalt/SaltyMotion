@@ -153,6 +153,17 @@ class Round2Test {
         screenshot("layers")
     }
 
+    @Test fun versionHistorySaveAndRestore() {
+        open()
+        tap("project_settings")
+        compose.onNodeWithTag("version_history").performScrollTo().performClick()
+        compose.await("sheet_VERSIONS")
+        tap("save_version")
+        compose.await("restore_version")
+        screenshot("versions")
+        back("sheet_VERSIONS", "editor")
+    }
+
     @Test fun menusAndSheetsCloseOnBackFirst() {
         open()
         compose.onNodeWithTag("time_tag").performTouchInput { longClick() }

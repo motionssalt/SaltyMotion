@@ -70,6 +70,19 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
     private val cancel = AtomicBoolean(false)
     private var autosave: Job? = null
     private var dirty = false
+    private val versions = versionStore(app)
+    private var lastSnapshot = System.currentTimeMillis()
+    val projectId get() = id.orEmpty()
+
+    /** Keeps the current state: on leaving, before export or a large deletion, and every few minutes of editing. */
+    fun snapshot() {
+        val projectId = id ?: return
+        if (loadError != null) return
+        lastSnapshot = System.currentTimeMillis()
+        runCatching { versions.snapshot(projectId, doc.json) }
+    }
+
+    fun restore(json: String) = change(ProjectDoc(json))
 
     private val proxies: ProxyManager = ProxyManager(app) { preview.setProject(doc, force = true) }
     val preview: PreviewController = PreviewController(
@@ -111,6 +124,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
             autosave = viewModelScope.launch {
                 delay(600)
                 saveNow()
+                if (System.currentTimeMillis() - lastSnapshot > 5 * 60_000) snapshot()
             }
         }
     }
@@ -222,6 +236,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
         val folder = prefs.exportFolder ?: run { export = ExportState.Failed("Choose a folder first."); return }
         preview.pause()
         saveNow()
+        snapshot()
         cancel.set(false)
         export = ExportState.Running(0f)
         val snapshot = doc
@@ -260,6 +275,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
 
     override fun onCleared() {
         saveNow()
+        snapshot()
         cancel.set(true)
         proxies.cancel()
         preview.release()

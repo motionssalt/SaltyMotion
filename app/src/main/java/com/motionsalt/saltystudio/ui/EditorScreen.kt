@@ -33,7 +33,7 @@ enum class Panel(val label: String, val icon: Int) {
 fun EditorScreen(projectId: String, onBack: () -> Unit) {
     val vm: EditorViewModel = viewModel()
     LaunchedEffect(projectId) { vm.open(projectId) }
-    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { vm.preview.pause(); vm.saveNow() }
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { vm.preview.pause(); vm.saveNow(); vm.snapshot() }
     var panel by remember { mutableStateOf<Panel?>(null) }
     var settings by remember { mutableStateOf(false) }
     var gridPanel by remember { mutableStateOf(false) }

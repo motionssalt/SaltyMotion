@@ -64,9 +64,15 @@ fun ProjectSettingsSheet(vm: EditorViewModel, onDismiss: () -> Unit) {
     val c = remember(doc.width, doc.height, doc.fps, doc.background) {
         CanvasChoice(doc.width, doc.height, doc.fps.roundToInt(), doc.background, false)
     }
+    var history by remember { mutableStateOf(false) }
+    if (history) {
+        VersionSheet(vm.projectId, { vm.doc.json }, vm::restore) { history = false }
+        return
+    }
     SaltySheet("Project settings", "sheet_PROJECT", onDismiss) {
         CanvasFields(c, allowAuto = false, onBackground = vm::setBackground)
         // The background applies at once; size and rate apply with the button, so half-typed numbers never do.
         SaltyButton("Apply size and rate", { vm.setCanvas(c.width, c.height, c.rate.toDouble()) }, Modifier.fillMaxWidth().testTag("apply_canvas"), enabled = c.valid)
+        ListRow("Version history", Modifier.testTag("version_history"), subtitle = "Earlier versions", onClick = { history = true })
     }
 }

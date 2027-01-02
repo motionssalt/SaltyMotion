@@ -12,6 +12,7 @@ import com.motionsalt.saltystudio.R
 import com.motionsalt.saltystudio.data.ProjectStore
 import com.motionsalt.saltystudio.data.ProjectSummary
 import com.motionsalt.saltystudio.design.*
+import com.motionsalt.saltystudio.model.ProjectDoc
 
 @Composable
 fun HomeScreen(onOpen: (String) -> Unit, onSettings: () -> Unit) {
@@ -19,6 +20,7 @@ fun HomeScreen(onOpen: (String) -> Unit, onSettings: () -> Unit) {
     val store = remember { ProjectStore(context) }
     var projects by remember { mutableStateOf(store.list()) }
     var creating by remember { mutableStateOf(false) }
+    var history by remember { mutableStateOf<ProjectSummary?>(null) }
     var deleting by remember { mutableStateOf<ProjectSummary?>(null) }
     SaltyScreen(
         "home", "Salty Studio", onBack = null,
@@ -33,7 +35,12 @@ fun HomeScreen(onOpen: (String) -> Unit, onSettings: () -> Unit) {
                     ItemCard(
                         p.name, if (p.broken) "Damaged project file" else timecode(p.duration, false),
                         onClick = { onOpen(p.id) }, onHold = { deleting = p }, modifier = Modifier.testTag("project"),
-                    ) { IconAction(R.drawable.ic_delete, "Delete project", { deleting = p }, Modifier.testTag("deleteProject")) }
+                    ) {
+                        Row {
+                            if (!p.broken) IconAction(R.drawable.ic_undo, "Version history", { history = p }, Modifier.testTag("project_versions"))
+                            IconAction(R.drawable.ic_delete, "Delete project", { deleting = p }, Modifier.testTag("deleteProject"))
+                        }
+                    }
                 }
             }
         }
@@ -49,10 +56,13 @@ fun HomeScreen(onOpen: (String) -> Unit, onSettings: () -> Unit) {
             onOpen(id)
         },
     )
+    history?.let { p ->
+        VersionSheet(p.id, { store.load(p.id) }, { store.save(p.id, ProjectDoc(it)); projects = store.list() }) { history = null }
+    }
     deleting?.let { p ->
         SaltyDialog(
             "Delete ${p.name}?", "deleteDialog", "Delete",
-            onConfirm = { store.delete(p.id); projects = store.list(); deleting = null },
+            onConfirm = { store.delete(p.id); versionStore(context).deleteAll(p.id); projects = store.list(); deleting = null },
             onDismiss = { deleting = null },
         ) { SaltyText("The project is removed. Your media files are not touched.") }
     }
