@@ -63,8 +63,10 @@ class BackNavigationTest {
 
     @Test fun homeDialogs() {
         tap("newProject")
+        tap("add_project")
         backCloses("newProjectSheet", "home")
-        tap("deleteProject")
+        tap("card_menu")
+        tap("card_delete")
         backCloses("deleteDialog", "home")
     }
 
@@ -77,6 +79,7 @@ class BackNavigationTest {
 
     @Test fun newProjectEditorReturnsHome() {
         tap("newProject")
+        tap("add_project")
         compose.await("createProject")
         compose.onNodeWithTag("createProject").performScrollTo().performClick()
         compose.await("editor")
@@ -118,13 +121,13 @@ class BackNavigationTest {
         compose.await("sheet_MEDIA")
         backCloses("sheet_MEDIA", "editor")
         backCloses("editor", "home")
-        tap("openSettings")
-        compose.onNodeWithText("Export folder").performClick()
+        tap("newProject")
+        tap("importPackage")
         assertTrue(device.wait(Until.hasObject(By.pkg(java.util.regex.Pattern.compile(".*documentsui.*"))), 15_000))
         SystemClock.sleep(1000)
         device.pressBack()
         assertTrue(device.wait(Until.hasObject(By.pkg(app.packageName)), 15_000))
-        compose.await("settings")
+        compose.await("home")
     }
 
     @Test fun backFromHomeLeavesTheApp() {

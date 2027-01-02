@@ -7,12 +7,15 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.ListItem
@@ -83,10 +86,13 @@ fun ListRow(
 @Composable
 fun ItemCard(
     title: String, subtitle: String, onClick: () -> Unit, onHold: () -> Unit, modifier: Modifier = Modifier,
+    leading: (@Composable () -> Unit)? = null, selected: Boolean = false,
     trailing: @Composable () -> Unit = {},
 ) {
-    Card(modifier.fillMaxWidth().combinedClickable(onClick = onClick, onLongClick = onHold)) {
+    val colors = if (selected) CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer) else CardDefaults.cardColors()
+    Card(modifier.fillMaxWidth().combinedClickable(onClick = onClick, onLongClick = onHold), colors = colors) {
         Row(Modifier.padding(start = Space.l, top = Space.s, bottom = Space.s, end = Space.xs), verticalAlignment = Alignment.CenterVertically) {
+            if (leading != null) { leading(); Spacer(Modifier.width(Space.m)) }
             Column(Modifier.weight(1f)) {
                 SaltyText(title, kind = TextKind.HEADING, maxLines = 1)
                 SaltyText(subtitle, kind = TextKind.SMALL, tone = Tone.MUTED)

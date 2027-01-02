@@ -24,11 +24,11 @@ import com.motionsalt.saltystudio.ui.isDark
 
 object Routes {
     const val HOME = "home"
-    const val EDITOR = "editor/{id}"
+    const val EDITOR = "editor/{id}?export={export}"
     const val SETTINGS = "settings"
     const val ABOUT = "about"
     const val GALLERY = "gallery"
-    fun editor(id: String) = "editor/$id"
+    fun editor(id: String, export: Boolean = false) = "editor/$id?export=$export"
 }
 
 class MainActivity : ComponentActivity() {
@@ -37,28 +37,34 @@ class MainActivity : ComponentActivity() {
         val prefs = Prefs(this)
         setContent {
             var theme by remember { mutableStateOf(prefs.theme) }
+            var monet by remember { mutableStateOf(prefs.monet) }
+            var seed by remember { mutableStateOf(prefs.seed) }
             val dark = isDark(theme)
             DisposableEffect(dark) {
                 val style = if (dark) SystemBarStyle.dark(0) else SystemBarStyle.light(0, 0)
                 enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
                 onDispose { }
             }
-            SaltyTheme(dark) {
+            SaltyTheme(dark, seed, monet) {
                 // One back stack. Back pops one screen; only Home leaves the app (docs/ARCHITECTURE.md).
                 val nav = rememberNavController()
                 val back: () -> Unit = { if (nav.previousBackStackEntry != null) nav.popBackStack() }
                 NavHost(nav, startDestination = Routes.HOME) {
                     composable(Routes.HOME) {
                         HomeScreen(
-                            onOpen = { nav.navigate(Routes.editor(it)) { launchSingleTop = true } },
+                            onOpen = { id, export -> nav.navigate(Routes.editor(id, export)) { launchSingleTop = true } },
                             onSettings = { nav.navigate(Routes.SETTINGS) { launchSingleTop = true } },
                         )
                     }
-                    composable(Routes.EDITOR) { entry -> EditorScreen(entry.arguments?.getString("id")!!, onBack = back) }
+                    composable(Routes.EDITOR) { entry ->
+                        EditorScreen(entry.arguments?.getString("id")!!, onBack = back, openExport = entry.arguments?.getString("export") == "true")
+                    }
                     composable(Routes.SETTINGS) {
                         SettingsScreen(
                             theme = theme,
                             onTheme = { theme = it; prefs.theme = it },
+                            monet = monet, onMonet = { monet = it; prefs.monet = it },
+                            seed = seed, onSeed = { seed = it; prefs.seed = it },
                             onAbout = { nav.navigate(Routes.ABOUT) { launchSingleTop = true } },
                             onBack = back,
                         )

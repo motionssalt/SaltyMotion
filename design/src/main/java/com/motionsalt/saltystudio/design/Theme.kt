@@ -1,6 +1,12 @@
 package com.motionsalt.saltystudio.design
 
+import android.os.Build
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialExpressiveTheme
+import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.material3.dynamicLightColorScheme
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MotionScheme
 import androidx.compose.material3.darkColorScheme
@@ -21,9 +27,31 @@ private val Light = lightColorScheme(
     secondary = Color(0xFF466800), secondaryContainer = Color(0xFFC6F77B), onSecondaryContainer = Color(0xFF131F00),
 )
 
+private fun scheme(seed: Int, dark: Boolean): ColorScheme {
+    val r = seedRoles(seed, dark)
+    return (if (dark) darkColorScheme() else lightColorScheme()).copy(
+        primary = Color(r.primary), onPrimary = Color(r.onPrimary), primaryContainer = Color(r.primaryContainer), onPrimaryContainer = Color(r.onPrimaryContainer),
+        secondary = Color(r.secondary), onSecondary = Color(r.onSecondary), secondaryContainer = Color(r.secondaryContainer), onSecondaryContainer = Color(r.onSecondaryContainer),
+        tertiary = Color(r.tertiary), onTertiary = Color(r.onTertiary),
+        background = Color(r.surface), onBackground = Color(r.onSurface), surface = Color(r.surface), onSurface = Color(r.onSurface),
+        onSurfaceVariant = Color(r.onSurfaceVariant), outline = Color(r.outline),
+        surfaceContainerLow = Color(r.containerLow), surfaceContainer = Color(r.container),
+        surfaceContainerHigh = Color(r.containerHigh), surfaceContainerHighest = Color(r.containerHighest),
+        error = Color(r.error), onError = Color(r.onError), errorContainer = Color(r.errorContainer), onErrorContainer = Color(r.onErrorContainer),
+    )
+}
+
+/** Monet (Android 12+) wins over the seed colour; with neither, the app's own palette is used. */
 @Composable
-fun SaltyTheme(dark: Boolean, content: @Composable () -> Unit) =
-    MaterialExpressiveTheme(colorScheme = if (dark) Dark else Light, motionScheme = MotionScheme.expressive(), content = content)
+fun SaltyTheme(dark: Boolean, seed: Int? = null, monet: Boolean = false, content: @Composable () -> Unit) {
+    val context = LocalContext.current
+    val colors = when {
+        monet && Build.VERSION.SDK_INT >= 31 -> if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+        seed != null -> remember(seed, dark) { scheme(seed, dark) }
+        else -> if (dark) Dark else Light
+    }
+    MaterialExpressiveTheme(colorScheme = colors, motionScheme = MotionScheme.expressive(), content = content)
+}
 
 object Space {
     val xs = 4.dp

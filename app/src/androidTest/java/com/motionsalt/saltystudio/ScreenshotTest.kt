@@ -31,6 +31,7 @@ class ScreenshotTest {
             screenshot("home_$n")
             if (all) {
                 compose.onNodeWithTag("newProject").performClick()
+        compose.onNodeWithTag("add_project").performClick()
                 compose.await("newProjectSheet")  // otherwise back would land on Home and leave the app
                 screenshot("sheet_new_project_$n")
                 device.pressBack()
@@ -67,6 +68,7 @@ class ScreenshotTest {
         ActivityScenario.launch(MainActivity::class.java).use {
             compose.await("home")
             compose.onNodeWithTag("newProject").performClick()
+        compose.onNodeWithTag("add_project").performClick()
             compose.await("createProject")
             compose.onNodeWithTag("createProject").performScrollTo().performClick()
             compose.await("editor")

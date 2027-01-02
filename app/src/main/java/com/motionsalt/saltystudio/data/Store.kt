@@ -3,6 +3,7 @@ package com.motionsalt.saltystudio.data
 import android.content.Context
 import com.motionsalt.saltystudio.export.ProjectPackage
 import com.motionsalt.saltystudio.model.ProjectDoc
+import org.json.JSONObject
 import java.io.File
 
 data class ProjectSummary(val id: String, val name: String, val modified: Long, val duration: Double, val broken: Boolean)
@@ -37,7 +38,34 @@ class ProjectStore(context: Context) {
 
     fun delete(id: String) {
         file(id).delete()
-        File(imports, id).deleteRecursively()
+        // A duplicate may still use an imported package's media; remove a media folder only when nothing does.
+        val documents = (dir.listFiles { f -> f.extension == "json" } ?: emptyArray()).map { it.readText().replace("\\/", "/") }
+        imports.listFiles()?.filter { folder -> documents.none { "imported/${folder.name}/" in it } }?.forEach { it.deleteRecursively() }
+    }
+
+    fun rename(id: String, name: String) {
+        if (name.isBlank()) return
+        save(id, ProjectDoc(JSONObject(load(id)).put("name", name.trim()).toString()))
+    }
+
+    fun duplicate(id: String): String {
+        val copy = JSONObject(load(id))
+        copy.put("name", copy.optString("name") + " copy")
+        val newId = ProjectDoc.newId("p")
+        save(newId, ProjectDoc(copy.toString()))
+        return newId
+    }
+
+    /** Bytes of the project file and the media it refers to. */
+    fun size(context: Context, id: String): Long {
+        val doc = runCatching { ProjectDoc(load(id)) }.getOrNull() ?: return file(id).length()
+        return file(id).length() + doc.media.sumOf { m ->
+            runCatching {
+                val uri = android.net.Uri.parse(m.uri.ifEmpty { m.path })
+                if (uri.scheme == null || uri.scheme == "file") File(uri.path!!).length()
+                else context.contentResolver.openAssetFileDescriptor(uri, "r")?.use { it.length.coerceAtLeast(0) } ?: 0L
+            }.getOrDefault(0L)
+        }
     }
 
     private val imports = File(context.filesDir, "imported")
@@ -66,6 +94,13 @@ class Prefs(context: Context) {
     var theme: ThemeChoice
         get() = runCatching { ThemeChoice.valueOf(p.getString("theme", null) ?: "DARK") }.getOrDefault(ThemeChoice.DARK)
         set(value) = p.edit().putString("theme", value.name).apply()
+    var monet: Boolean
+        get() = p.getBoolean("monet", false)
+        set(value) = p.edit().putBoolean("monet", value).apply()
+    /** The chosen seed colour, or null for the app's own palette. */
+    var seed: Int?
+        get() = if (p.contains("seed")) p.getInt("seed", 0) else null
+        set(value) = (if (value == null) p.edit().remove("seed") else p.edit().putInt("seed", value)).apply()
     /** Saved layer styles: name to style JSON. */
     val presets: Map<String, String>
         get() = p.all.filterKeys { it.startsWith("preset:") }.map { it.key.removePrefix("preset:") to it.value.toString() }.toMap()

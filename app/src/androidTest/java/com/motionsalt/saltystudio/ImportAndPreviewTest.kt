@@ -53,6 +53,7 @@ class ImportAndPreviewTest {
 
     private fun newProject() {
         compose.onNodeWithTag("newProject").performClick()
+        compose.onNodeWithTag("add_project").performClick()
         compose.onNodeWithTag("createProject").performScrollTo().performClick()
         compose.await("editor")
     }

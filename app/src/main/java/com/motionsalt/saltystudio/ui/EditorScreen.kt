@@ -30,11 +30,11 @@ enum class Panel(val label: String, val icon: Int) {
 
 /** The editor's areas, top to bottom: preview, control bar, timeline header, timeline, tool bar. */
 @Composable
-fun EditorScreen(projectId: String, onBack: () -> Unit) {
+fun EditorScreen(projectId: String, onBack: () -> Unit, openExport: Boolean = false) {
     val vm: EditorViewModel = viewModel()
     LaunchedEffect(projectId) { vm.open(projectId) }
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { vm.preview.pause(); vm.saveNow(); vm.snapshot() }
-    var panel by remember { mutableStateOf<Panel?>(null) }
+    var panel by remember { mutableStateOf(if (openExport) Panel.EXPORT else null) }
     var settings by remember { mutableStateOf(false) }
     var gridPanel by remember { mutableStateOf(false) }
     var renaming by remember { mutableStateOf(false) }

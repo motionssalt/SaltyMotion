@@ -189,6 +189,7 @@ class Round2Test {
 
     @Test fun newProjectSheetShapes() {
         tap("newProject")
+        tap("add_project")
         compose.await("newProjectSheet")
         screenshot("sheet_new_project")
         compose.onNodeWithTag("aspect_9:16").performScrollTo().performClick()
