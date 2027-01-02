@@ -13,7 +13,7 @@ adb install -t -g app/build/outputs/apk/androidTest/debug/app-debug-androidTest.
 adb logcat -c
 timeout 2400 adb shell am instrument -w -r ${TEST_ARGS:-} com.motionsalt.saltystudio.test/androidx.test.runner.AndroidJUnitRunner | tee out/instrument.txt
 adb pull /sdcard/Android/data/com.motionsalt.saltystudio/files/out/. out/device/ || true
-adb logcat -d | grep -E "SaltyTest|SaltyExport|SaltyPreview|SaltyProxy|AndroidRuntime|DEBUG *:|FATAL" | tail -600 > out/logcat.txt
+adb logcat -d | grep -E "SaltyTest|SaltyExport|SaltyPreview|SaltyProxy|ExoPlayerImpl|MediaCodec.*rror|CCodec.*rror|AndroidRuntime|DEBUG *:|FATAL" | tail -600 > out/logcat.txt
 status=0
 grep -q "^OK (" out/instrument.txt || { echo "instrumented tests failed"; status=1; }
 mkdir -p out/linux

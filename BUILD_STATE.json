@@ -189,7 +189,7 @@
  },
  "round_2b": {
   "status": "in_progress",
-  "current_item": "Q6",
+  "current_item": "Q3",
   "queue": [
    {
     "id": "Q0",
@@ -212,8 +212,8 @@
    {
     "id": "Q3",
     "title": "Layer settings and editing options",
-    "status": "pending",
-    "notes": ""
+    "status": "in_progress",
+    "notes": "Layer bar, opacity, transform, split/trim/mute/speed, fit/fill, rename, delete, text layers. See FINDINGS for what is left"
    },
    {
     "id": "Q4",
@@ -231,7 +231,7 @@
     "id": "Q6",
     "title": "Home and Settings",
     "status": "in_progress",
-    "notes": "Implemented; awaiting CI. Screenshots not yet saved to docs/screenshots"
+    "notes": "Passes on emulator (run 53307000277, 32/33). Screenshots not saved to docs/screenshots"
    },
    {
     "id": "Q7",
@@ -243,7 +243,7 @@
     "id": "Q8",
     "title": "Export system",
     "status": "in_progress",
-    "notes": "All six types verified on emulator (run 53305506015). PNG/GIF export preview shows first frame"
+    "notes": "All six types verified on emulator"
    },
    {
     "id": "Q9",
@@ -283,7 +283,8 @@
    "Reference source: public Comett1225/AbsentMotion (Apache-2.0); legacy-saltymotion holds no app source"
   ],
   "known_issues": [
-   "Nothing tested on a real phone"
+   "Nothing tested on a real phone",
+   "transparentBackgroundFromSettings: paused clip not drawn at 0:00; cause unknown; blocks releases"
   ],
   "last_updated": "2027-01-02",
   "last_session_note": "Already-built round 2: format 3 engine done; flat layers partial; pre-render/pre-export not started; export types partial"

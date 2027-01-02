@@ -123,3 +123,9 @@ Job logs/artifacts are not reachable from the builder sandbox, so workflows push
   Suspected race: the video surface attaches after ExoPlayer.prepare(). Added a seek after setVideoSurface. CAUSE NOT CONFIRMED.
 - Q6 decisions: Material Color Utilities (Apache-2.0, commit 8423f34a) vendored into :design for HCT palettes; FAB label "New" opens
   New project / Import; Device info and Help are dialogs in Settings; About is listed as "App info".
+
+## 2027-01-02 CI run 53307000277 (213acdc, Q6): 32/33
+- Only transparentBackgroundFromSettings failed again, so the seek-after-surface fix did NOT work and this is not a one-off (2 of 2 runs since Q8).
+  Added the debug overlay text to the failure message, and codec errors to logcat.txt.
+- Q3 partial: layer tools follow AbsentMotion's trim-to-playhead and split-then-deselect (editor/EditorActions.kt). Not copied yet:
+  Salty Graphics trackpad, its panel layout, Fill & Color, Frame & Shadow, Shape Options, Presets page, Effects page, parenting, groups, add menu.

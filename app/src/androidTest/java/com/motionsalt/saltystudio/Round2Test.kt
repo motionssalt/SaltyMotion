@@ -1,5 +1,6 @@
 package com.motionsalt.saltystudio
 
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.geometry.Offset
 import android.graphics.Color
@@ -278,12 +279,22 @@ class Round2Test {
         }
         assertTrue("two shades of grey: $seen", seen.toSet().size == 2)
         // The clip must still be drawn over the checkerboard, in the middle of the portrait canvas.
-        compose.waitUntil(15_000) {
-            val now = instrumentation.uiAutomation.takeScreenshot()
-            (1..20).any { i ->
-                val p = now.getPixel((canvas.left + canvas.width * i / 21).toInt(), (canvas.top + canvas.height * 0.47f).toInt())
-                abs(Color.red(p) - Color.blue(p)) > 60
+        try {
+            compose.waitUntil(15_000) {
+                val now = instrumentation.uiAutomation.takeScreenshot()
+                (1..20).any { i ->
+                    val p = now.getPixel((canvas.left + canvas.width * i / 21).toInt(), (canvas.top + canvas.height * 0.47f).toInt())
+                    abs(Color.red(p) - Color.blue(p)) > 60
+                }
             }
+        } catch (e: Throwable) {
+            // Say what the preview was doing: frames received, decoder, render time.
+            compose.onNodeWithTag("grid_menu").performTouchInput { longClick() }
+            android.os.SystemClock.sleep(1500)
+            val stats = compose.onNodeWithTag("debug", useUnmergedTree = true).fetchSemanticsNode()
+                .config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.Text)?.joinToString { it.text }
+            screenshot("transparent_failed")
+            throw AssertionError("clip not drawn; preview said: $stats", e)
         }
     }
 
