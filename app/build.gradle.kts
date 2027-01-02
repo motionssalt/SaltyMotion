@@ -30,6 +30,8 @@ android {
     }
     buildFeatures { compose = true; buildConfig = true }
     lint { checkReleaseBuilds = false }
+    // Dependencies ship x86 libraries but the engine is not built for x86: never package them.
+    packaging { jniLibs { excludes += "lib/x86/**" } }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
 }
 
