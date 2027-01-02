@@ -25,3 +25,6 @@ Job logs/artifacts are not reachable from the builder sandbox, so workflows push
 ## 2027-01-02 Engine and CLI built locally
 - Mesa llvmpipe, EGL surfaceless platform, ES 3 context, RGBA16F renderable. engine-tests and tools/ci/test_cli.sh pass locally.
 - x264 ABR with `--bitrate 6M` on noisy 640x360 content gave 6.32 Mbps.
+
+## 2027-01-02 00:05 New session: resume
+- The first android run (53219730945, 6b98668) failed in checkDebugAarMetadata: Compose 1.13.1 needs compileSdk >= 37.1. Set compileSdk 37.2 (runner has it). targetSdk stays 36.

@@ -8,7 +8,7 @@ val build = (project.findProperty("buildNumber") as String?)?.toInt() ?: 1
 
 android {
     namespace = "com.motionsalt.saltystudio"
-    compileSdk = 37
+    compileSdk { version = release(37) { minorApiLevel = 2 } }
     ndkVersion = "30.0.16248370"
     defaultConfig {
         applicationId = "com.motionsalt.saltystudio"

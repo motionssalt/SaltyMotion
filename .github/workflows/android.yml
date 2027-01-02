@@ -22,7 +22,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p out
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "build-tools;37.0.0" "ndk;30.0.16248370" "cmake;3.31.5" >/dev/null || true
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.2" "build-tools;37.0.0" "ndk;30.0.16248370" "cmake;3.31.5" >/dev/null || true
           gradle --no-daemon --console=plain -PbuildNumber=$BUILD_NUMBER testDebugUnitTest assembleDebug assembleDebugAndroidTest assembleRelease 2>&1 | tee out/gradle.log
       - uses: actions/upload-artifact@v4
         with:
