@@ -19,6 +19,7 @@ Tokens: `SaltyTheme(dark)`, `Space`, `Salty.colors`, `TextKind`, `Tone`.
 | `Choices` | labels, selected, onSelect | `Choices(listOf("Dark", "Light"), 0) { }` |
 | `SwitchRow` | label, checked, onChange, tag | `SwitchRow("Show grid", on, ::set, "grid_switch")` |
 | `Stepper` | label, value, range, onChange, tag | `Stepper("Cells", 8, 2..64, ::set, "grid_cells")` |
+| `GradientSlider`, `SaltyDropdown`, `AspectTiles` | see Sheets.kt | colour sliders, sheet lists, shape tiles |
 | `SaltySlider` | value, onChange, modifier, range, onDone | `SaltySlider(v, { v = it })` |
 | `SaltyTextField` | value, onChange, label, number | `SaltyTextField(name, { name = it }, "Name")` |
 | `ColorPicker`, `Swatch` | argb, onChange, withAlpha | `ColorPicker(color, { color = it })` |

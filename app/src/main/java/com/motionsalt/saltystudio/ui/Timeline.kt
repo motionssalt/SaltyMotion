@@ -78,7 +78,7 @@ fun Timeline(
     val rows = doc.layers.asReversed()
     val density = LocalDensity.current
     val ruler = with(density) { RULER.dp.toPx() }
-    val row = with(density) { ROW.dp.toPx() }
+    val row by rememberUpdatedState(with(density) { doc.rowHeight.dp.toPx() })
     fun maxScroll() = maxOf(0f, current.layers.size * row - (height - ruler))
     fun rowAt(y: Float) = floor((y - ruler + scroll.coerceIn(0f, maxScroll())) / row).toInt()
 
@@ -296,6 +296,5 @@ fun Timeline(
 }
 
 private const val RULER = 30
-private const val ROW = 44
 private const val PILL = 48
 private const val HANDLE = 40

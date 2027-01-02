@@ -20,6 +20,7 @@ import com.motionsalt.saltystudio.export.Exporter
 import com.motionsalt.saltystudio.media.MediaProbe
 import com.motionsalt.saltystudio.media.ProxyManager
 import com.motionsalt.saltystudio.model.skipTarget
+import com.motionsalt.saltystudio.model.PreviewRes
 import com.motionsalt.saltystudio.model.Grid
 import com.motionsalt.saltystudio.model.History
 import com.motionsalt.saltystudio.model.Marker
@@ -34,7 +35,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.concurrent.atomic.AtomicBoolean
-import kotlin.math.roundToInt
 
 sealed interface ExportState {
     data object Idle : ExportState
@@ -143,6 +143,9 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
 
     fun setGrid(g: Grid) = change(doc.setGrid(g), mergeKey = "grid")
     fun cyclePreviewRes() = change(doc.setPreviewRes(doc.previewRes.next()))
+    fun setPreviewRes(r: PreviewRes) = change(doc.setPreviewRes(r))
+    fun setSafeZones(on: Boolean) = change(doc.setSafeZones(on))
+    fun setRowHeight(dp: Int) = change(doc.setRowHeight(dp))
     fun toggleLoop() = change(doc.setLoop(!doc.loop))
     fun toggleMarker() = change(doc.toggleMarker(position))
     fun skip(direction: Int) {
@@ -210,15 +213,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
                     runCatching { MediaProbe.name(context, uri) to MediaProbe.read(context, uri) }
                 }
                 result.onSuccess { (name, info) ->
-                    var next = doc
-                    if (next.clips.isEmpty() && next.autoCanvas) {
-                        // The first clip decides the canvas, capped at 4K.
-                        val scale = minOf(1.0, 3840.0 / maxOf(info.width, info.height))
-                        next = next.setCanvas(
-                            (info.width * scale / 2).roundToInt() * 2, (info.height * scale / 2).roundToInt() * 2,
-                            info.fps.roundToInt().coerceIn(1, 60).toDouble(),
-                        )
-                    }
+                    val next = doc
                     val mediaId = ProjectDoc.newId("m")
                     change(next.addMedia(mediaId, name, uri.toString(), info.toJson()).appendClip(mediaId, info.duration))
                     if (info.hdr) message = "$name is HDR. Colours may look different: HDR is not supported yet."

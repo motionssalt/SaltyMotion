@@ -50,8 +50,7 @@ fun HomeScreen(onOpen: (String) -> Unit, onSettings: () -> Unit) {
         onDismiss = { creating = false },
         onCreate = { name, c ->
             creating = false
-            val id = if (c.auto) store.create(name, 1920, 1080, 30.0, c.background, true)
-            else store.create(name, c.width, c.height, c.rate.toDouble(), c.background, false)
+            val id = store.create(name, c.width, c.height, c.fps.toDouble(), c.background, false)
             projects = store.list()
             onOpen(id)
         },

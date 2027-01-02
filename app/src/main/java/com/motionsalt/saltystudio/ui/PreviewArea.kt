@@ -61,6 +61,14 @@ fun PreviewArea(vm: EditorViewModel, zoom: Float, onZoom: (Float) -> Unit, debug
                 update = { it.holder.setFixedSize(bufferW, bufferH) },
                 modifier = Modifier.fillMaxSize(),
             )
+            if (doc.safeZones) Canvas(Modifier.fillMaxSize().testTag("safe_zones_overlay")) {
+                // Action safe at 90 %, title safe at 80 %.
+                for (inset in listOf(0.05f, 0.1f)) drawRect(
+                    Color(0xA0FFFFFF), Offset(size.width * inset, size.height * inset),
+                    androidx.compose.ui.geometry.Size(size.width * (1 - 2 * inset), size.height * (1 - 2 * inset)),
+                    style = androidx.compose.ui.graphics.drawscope.Stroke(1.dp.toPx()),
+                )
+            }
             if (doc.grid.on) Canvas(Modifier.fillMaxSize().testTag("grid_overlay")) {
                 // Square cells: the count is along the shorter side.
                 val cell = minOf(size.width, size.height) / doc.grid.cells

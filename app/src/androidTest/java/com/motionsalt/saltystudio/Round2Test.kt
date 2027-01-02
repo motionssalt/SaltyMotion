@@ -153,6 +153,32 @@ class Round2Test {
         screenshot("layers")
     }
 
+    @Test fun projectSettingsApplyLive() {
+        open()
+        tap("project_settings")
+        compose.onNodeWithTag("aspect_1:1").performScrollTo().performClick()
+        saved { it.width == it.height }
+        compose.onNodeWithTag("frame_rate").performScrollTo().performClick()
+        tap("fps_60")
+        saved { it.fps == 60.0 }
+        compose.onNodeWithTag("advanced").performScrollTo().performClick()
+        compose.onNodeWithTag("safe_zones").performScrollTo().performClick()
+        saved { it.safeZones }
+        screenshot("sheet_project_advanced")
+        back("sheet_PROJECT", "editor")
+    }
+
+    @Test fun newProjectSheetShapes() {
+        tap("newProject")
+        compose.await("newProjectSheet")
+        screenshot("sheet_new_project")
+        compose.onNodeWithTag("aspect_9:16").performScrollTo().performClick()
+        compose.onNodeWithTag("createProject").performScrollTo().performClick()
+        compose.await("editor")
+        screenshot("new_project_portrait")
+        assertTrue(ProjectStore(app).list().any { ProjectDoc(ProjectStore(app).load(it.id)).let { d -> d.width == 1080 && d.height == 1920 } })
+    }
+
     @Test fun versionHistorySaveAndRestore() {
         open()
         tap("project_settings")
@@ -216,7 +242,8 @@ class Round2Test {
         ProjectStore(app).save(id, doc().chooseCanvas(1080, 1920, 30.0))
         open()
         tap("project_settings")
-        compose.onNodeWithTag("color_transparent").performScrollTo().performClick()
+        compose.onNodeWithTag("background").performScrollTo().performClick()
+        tap("bg_Transparent")
         saved { it.background ushr 24 == 0 }
         screenshot("sheet_project_settings")
         back("sheet_PROJECT", "editor")

@@ -74,15 +74,16 @@ fun ColorPicker(argb: Int, onChange: (Int) -> Unit, withAlpha: Boolean = true) {
             })
             if (withAlpha) Swatch(0, "Transparent", alpha == 0, { emit(0) }, Modifier.testTag("color_transparent"))
         }
+        fun hsvColor(hue: Float, sat: Float, value: Float) = Color(android.graphics.Color.HSVToColor(floatArrayOf(hue, sat, value)))
         SaltyText("Hue", kind = TextKind.TINY, tone = Tone.MUTED)
-        SaltySlider(h, { h = it; emit() }, range = 0f..360f)
+        GradientSlider(h / 360f, (0..6).map { hsvColor(it * 60f, 1f, 1f) }, { h = it * 360f; emit() }, "Hue")
         SaltyText("Saturation", kind = TextKind.TINY, tone = Tone.MUTED)
-        SaltySlider(s, { s = it; emit() })
+        GradientSlider(s, listOf(hsvColor(h, 0f, v), hsvColor(h, 1f, v)), { s = it; emit() }, "Saturation")
         SaltyText("Brightness", kind = TextKind.TINY, tone = Tone.MUTED)
-        SaltySlider(v, { v = it; emit() })
+        GradientSlider(v, listOf(Color.Black, hsvColor(h, s, 1f)), { v = it; emit() }, "Brightness")
         if (withAlpha) {
             SaltyText("Opacity ${alpha * 100 / 255}%", kind = TextKind.TINY, tone = Tone.MUTED)
-            SaltySlider(alpha / 255f, { emit((it * 255).toInt()) })
+            GradientSlider(alpha / 255f, listOf(hsvColor(h, s, v).copy(alpha = 0f), hsvColor(h, s, v)), { emit((it * 255).toInt()) }, "Opacity", checker = true)
         }
     }
 }

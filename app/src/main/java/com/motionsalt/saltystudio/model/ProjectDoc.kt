@@ -63,6 +63,9 @@ class ProjectDoc(source: String) {
     val grid: Grid = editor.optJSONObject("grid").let {
         if (it == null) Grid() else Grid(it.optBoolean("on"), it.optInt("cells", 8).coerceIn(2, 64), parseColor(it.optString("color"), Grid().color))
     }
+    val safeZones: Boolean = editor.optBoolean("safeZones", false)
+    /** Timeline row height in dp. */
+    val rowHeight: Int = editor.optInt("rowHeight", 44).coerceIn(36, 72)
     val previewRes: PreviewRes = PreviewRes.of(editor.optString("previewResolution", "full"))
     val loop: Boolean = editor.optBoolean("loop", false)
     val markerColor: Int = parseColor(editor.optString("markerColor"), MARKER_COLORS[0].second)
@@ -112,6 +115,8 @@ class ProjectDoc(source: String) {
         it.put("grid", JSONObject().put("on", g.on).put("cells", g.cells).put("color", formatColor(g.color)))
     }
     fun setPreviewRes(r: PreviewRes) = editorEdit { it.put("previewResolution", r.id) }
+    fun setSafeZones(on: Boolean) = editorEdit { it.put("safeZones", on) }
+    fun setRowHeight(dp: Int) = editorEdit { it.put("rowHeight", dp) }
     fun setLoop(on: Boolean) = editorEdit { it.put("loop", on) }
     fun setMarkerColor(argb: Int) = editorEdit { it.put("markerColor", formatColor(argb)) }
 
