@@ -20,6 +20,8 @@ import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.analytics.AnalyticsListener
 import com.motionsalt.saltystudio.engine.EglCore
 import com.motionsalt.saltystudio.engine.NativeEngine
+import com.motionsalt.saltystudio.model.AutoScale
+import com.motionsalt.saltystudio.model.PreviewRes
 import com.motionsalt.saltystudio.model.ProjectDoc
 import com.motionsalt.saltystudio.model.Track
 import com.motionsalt.saltystudio.model.TrackTimeline
@@ -41,6 +43,7 @@ class PreviewController(
     private val onPosition: (Double) -> Unit,
     private val onPlayingChanged: (Boolean) -> Unit,
     private val onError: (String?) -> Unit,
+    private val onAutoScale: (Float) -> Unit = {},
 ) {
     private val main = Handler(Looper.getMainLooper())
     private val glThread = HandlerThread("preview-gl").apply { start() }
@@ -217,6 +220,7 @@ class PreviewController(
         if (time >= d.duration - 0.05) seek(0.0, exact = true)
         endScrub()
         playing = true
+        playingForGl = true
         lastTickNs = 0
         onPlayingChanged(true)
         Choreographer.getInstance().postFrameCallback(tick)
@@ -225,6 +229,7 @@ class PreviewController(
     fun pause() {
         if (!playing) return
         playing = false
+        playingForGl = false
         lanes.values.forEach { it.player.playWhenReady = false }
         Choreographer.getInstance().removeFrameCallback(tick)
         onPlayingChanged(false)
@@ -249,6 +254,10 @@ class PreviewController(
             if (p.currentMediaItemIndex > index) master.active = p.currentMediaItemIndex
         }
         if (next >= d.duration) {
+            if (d.loop) {
+                seek(0.0, exact = true)
+                return
+            }
             setTime(d.duration)
             pause()
             return
@@ -351,7 +360,7 @@ class PreviewController(
             NativeEngine.setFrame(engine, clip.id.toByteArray(), lane.texture, lane.matrix, info.optInt("width", 16), info.optInt("height", 9), true)
         }
         val (w, h) = core.size(surface)
-        NativeEngine.render(engine, shown, w, h, 0, false)?.let { report(it.decodeToString()) }
+        NativeEngine.render(engine, shown, w, h, 0, false, NativeEngine.ALPHA_CHECKERBOARD)?.let { report(it.decodeToString()) }
         core.present(surface)
         val now = System.nanoTime()
         framesInWindow++
@@ -361,9 +370,16 @@ class PreviewController(
             framesInWindow = 0
         }
         stats = PreviewStats(renderFps, (now - start) / 1e6, dropped, videoFrames, decoder, maxDrift)
+        if (d.previewRes == PreviewRes.AUTO && playingForGl) {
+            val before = autoScale.scale
+            val after = autoScale.frame((now - start) / 1e6, 1000.0 / d.fps)
+            if (after != before) main.post { onAutoScale(after) }
+        }
     }
 
     private val lanesForGl = mutableListOf<Lane>()
+    private val autoScale = AutoScale()
+    @Volatile private var playingForGl = false
 
     /** Publishes the lane list to the GL thread after it changed. */
     private fun syncLanes() {

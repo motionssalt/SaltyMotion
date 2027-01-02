@@ -22,12 +22,39 @@ data class Track(val id: String, val type: String, val muted: Boolean, val hidde
  * An immutable view of a project document (docs/PROJECT_FORMAT.md). Edits copy the JSON,
  * so fields written by other tools (for example an AI agent) survive a save.
  */
-class ProjectDoc(val json: String) {
-    private val root = JSONObject(json)
+class ProjectDoc(source: String) {
+    val json: String
+    private val root = JSONObject(source)
+
+    // Version 1 -> 2 only added optional fields, but round 1 always let the first clip size the canvas.
+    init {
+        json = if (root.optInt("formatVersion", FORMAT_VERSION) == 1) {
+            root.put("formatVersion", FORMAT_VERSION)
+            if (root.optJSONArray("tracks").objects().all { it.optJSONArray("clips").objects().isEmpty() }) {
+                root.optJSONObject("canvas")?.put("auto", true)
+            }
+            root.toString(2)
+        } else source
+    }
     val name: String = root.optString("name", "Untitled")
     val width: Int = root.optJSONObject("canvas")?.optInt("width", 1920) ?: 1920
     val height: Int = root.optJSONObject("canvas")?.optInt("height", 1080) ?: 1080
     val fps: Double = root.optJSONObject("canvas")?.optDouble("fps", 30.0) ?: 30.0
+
+    private val canvas = root.optJSONObject("canvas") ?: JSONObject()
+    private val editor = root.optJSONObject("editor") ?: JSONObject()
+    val background: Int = parseColor(canvas.optString("background"), 0xFF000000.toInt())
+    /** The first imported clip decides size and frame rate. */
+    val autoCanvas: Boolean = canvas.optBoolean("auto", false)
+    val grid: Grid = editor.optJSONObject("grid").let {
+        if (it == null) Grid() else Grid(it.optBoolean("on"), it.optInt("cells", 8).coerceIn(2, 64), parseColor(it.optString("color"), Grid().color))
+    }
+    val previewRes: PreviewRes = PreviewRes.of(editor.optString("previewResolution", "full"))
+    val loop: Boolean = editor.optBoolean("loop", false)
+    val markerColor: Int = parseColor(editor.optString("markerColor"), MARKER_COLORS[0].second)
+    val markers: List<Marker> = root.optJSONArray("markers").objects().map {
+        Marker(it.optDouble("time", 0.0), parseColor(it.optString("color"), MARKER_COLORS[0].second), it.optString("label"))
+    }.sortedBy { it.time }
 
     val media: List<MediaItemRef> = root.optJSONArray("media").objects().map {
         MediaItemRef(it.getString("id"), it.optString("name"), it.optString("uri"), it.optString("path"), it.optJSONObject("info") ?: JSONObject())
@@ -63,6 +90,39 @@ class ProjectDoc(val json: String) {
     }
 
     fun rename(newName: String) = edit { it.put("name", newName) }
+
+    private fun editorEdit(block: (JSONObject) -> Unit) = edit { root ->
+        block(root.optJSONObject("editor") ?: JSONObject().also { root.put("editor", it) })
+    }
+
+    fun setGrid(g: Grid) = editorEdit {
+        it.put("grid", JSONObject().put("on", g.on).put("cells", g.cells).put("color", formatColor(g.color)))
+    }
+    fun setPreviewRes(r: PreviewRes) = editorEdit { it.put("previewResolution", r.id) }
+    fun setLoop(on: Boolean) = editorEdit { it.put("loop", on) }
+    fun setMarkerColor(argb: Int) = editorEdit { it.put("markerColor", formatColor(argb)) }
+
+    private fun putMarkers(list: List<Marker>) = edit { root ->
+        val out = JSONArray()
+        list.sortedBy { it.time }.forEach {
+            out.put(JSONObject().put("time", it.time).put("color", formatColor(it.color)).put("label", it.label))
+        }
+        root.put("markers", out)
+    }
+
+    /** Adds a marker unless the playhead is already on one. */
+    fun addMarker(time: Double) =
+        if (markerAt(markers, time, fps) != null) this else putMarkers(markers + Marker(time, markerColor, ""))
+    fun recolorMarker(marker: Marker, argb: Int) = putMarkers(markers.map { if (it == marker) it.copy(color = argb) else it })
+    fun removeMarker(marker: Marker) = putMarkers(markers - marker)
+
+    fun setBackground(argb: Int) = edit {
+        val c = it.optJSONObject("canvas") ?: JSONObject().also { c -> it.put("canvas", c) }
+        c.put("background", formatColor(argb))
+    }
+
+    /** A size or rate chosen by the user: imports no longer change it. */
+    fun chooseCanvas(w: Int, h: Int, fps: Double) = setCanvas(w, h, fps).edit { it.getJSONObject("canvas").put("auto", false) }
 
     fun setCanvas(w: Int, h: Int, fps: Double) = edit {
         val canvas = it.optJSONObject("canvas") ?: JSONObject().also { c -> it.put("canvas", c) }
@@ -118,11 +178,16 @@ class ProjectDoc(val json: String) {
     }
 
     companion object {
+        const val FORMAT_VERSION = 2
+
         fun newId(prefix: String) = prefix + UUID.randomUUID().toString().take(8)
 
-        fun create(name: String, w: Int = 1920, h: Int = 1080, fps: Double = 30.0) = ProjectDoc(
-            JSONObject().put("formatVersion", 1).put("name", name)
-                .put("canvas", JSONObject().put("width", w).put("height", h).put("fps", fps).put("background", "#000000"))
+        fun create(
+            name: String, w: Int = 1920, h: Int = 1080, fps: Double = 30.0,
+            background: Int = 0xFF000000.toInt(), auto: Boolean = true,
+        ) = ProjectDoc(
+            JSONObject().put("formatVersion", FORMAT_VERSION).put("name", name)
+                .put("canvas", JSONObject().put("width", w).put("height", h).put("fps", fps).put("background", formatColor(background)).put("auto", auto))
                 .put("media", JSONArray())
                 .put("tracks", JSONArray().put(JSONObject().put("id", "video1").put("type", "video").put("clips", JSONArray())))
                 .toString(2),

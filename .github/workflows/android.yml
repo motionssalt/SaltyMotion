@@ -1,7 +1,7 @@
 # Build and unit test, run the emulator tests, then publish a signed release. Never overwrites a release.
 name: android
 on:
-  push: {branches: [main], paths: [app/**, engine/**, "*.gradle.kts", gradle.properties, .github/workflows/android.yml, tools/ci/**]}
+  push: {branches: [main], paths: [app/**, design/**, engine/**, "*.gradle.kts", gradle.properties, .github/workflows/android.yml, tools/ci/**]}
   workflow_dispatch: {}
 permissions: {contents: write}
 concurrency: {group: android, cancel-in-progress: true}
@@ -18,6 +18,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: {gradle-version: "9.9.4"}
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && tools/ci/android_media.sh
+      - run: python3 tools/ci/test_check_ui.py && python3 tools/ci/check_ui.py
       - name: Unit tests and APKs
         run: |
           set -o pipefail
@@ -88,7 +89,7 @@ jobs:
           (umask 077; printf '%s' "$KEYSTORE_B64" | base64 -d > "$ks")
           mkdir -p dist
           for abi in universal arm64-v8a armeabi-v7a x86_64; do
-            in=$(find dl -name "app-$abi-release-unsigned.apk" | head -1); out="dist/SaltyStudio-0.1.$BUILD_NUMBER-$abi.apk"
+            in=$(find dl -name "app-$abi-release-unsigned.apk" | head -1); out="dist/SaltyStudio-0.2.$BUILD_NUMBER-$abi.apk"
             "$tools_dir/apksigner" sign --ks "$ks" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KS_PASS --key-pass env:KEY_PASS \
               --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled true --v4-signing-enabled false --out "$out" "$in"
             got=$("$tools_dir/apksigner" verify --print-certs "$out" | sed -n 's/^.*certificate SHA-256 digest: //p' | sort -u)
@@ -113,16 +114,17 @@ jobs:
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
           set -euo pipefail
-          tag="v0.1.0-$BUILD_NUMBER"
+          tag="v0.2.0-$BUILD_NUMBER"
           if gh release view "$tag" >/dev/null 2>&1; then echo "$tag already exists"; exit 1; fi
           {
-            echo "Salty Studio 0.1.$BUILD_NUMBER (versionCode $BUILD_NUMBER)."
+            echo "Salty Studio 0.2.$BUILD_NUMBER (versionCode $BUILD_NUMBER)."
             echo
             echo "Install the arm64-v8a APK on most phones, or universal if unsure."
             echo "Checks passed: engine and unit tests, emulator tests (back button, import, preview, export, Linux parity), release launch."
+            echo "Partial round 2 build: see docs/README.md for what is and is not done."
             echo "Not tested on a real phone."
           } > notes.md
-          gh release create "$tag" --target "$GITHUB_SHA" --title "Salty Studio 0.1.$BUILD_NUMBER" --notes-file notes.md dist/*.apk dist/SHA256SUMS.txt
+          gh release create "$tag" --target "$GITHUB_SHA" --title "Salty Studio 0.2.$BUILD_NUMBER" --notes-file notes.md dist/*.apk dist/SHA256SUMS.txt
       - if: always()
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |

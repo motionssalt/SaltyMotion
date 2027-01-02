@@ -9,6 +9,7 @@ import android.net.Uri
 import android.os.SystemClock
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onNodeWithTag
@@ -52,7 +53,7 @@ class ImportAndPreviewTest {
 
     private fun newProject() {
         compose.onNodeWithTag("newProject").performClick()
-        compose.onNodeWithTag("createProject").performClick()
+        compose.onNodeWithTag("createProject").performScrollTo().performClick()
         compose.await("editor")
     }
 

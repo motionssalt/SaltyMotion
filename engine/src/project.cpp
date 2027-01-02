@@ -60,7 +60,8 @@ const json& object(const json& o, const std::string& where) {
 }
 
 // Migration story: when the format changes, add a step here that rewrites version N
-// documents into version N+1 and raise kFormatVersion. Nothing to migrate yet.
+// documents into version N+1 and raise kFormatVersion.
+// 1 -> 2 only adds optional fields (markers, editor settings, background alpha): nothing to rewrite.
 void migrate(json&, int) {}
 
 void parse(const json& root, Project& p) {
@@ -81,15 +82,26 @@ void parse(const json& root, Project& p) {
         p.canvas.fps = number(c, "fps", 30, 1, 240, "canvas");
         std::string bg = text(c, "background", "canvas", false);
         if (!bg.empty()) {
-            unsigned r, g, b;
-            if (bg.size() != 7 || bg[0] != '#' || bg.find_first_not_of("0123456789abcdefABCDEF", 1) != std::string::npos ||
+            unsigned r, g, b, a = 255;
+            if ((bg.size() != 7 && bg.size() != 9) || bg[0] != '#' || bg.find_first_not_of("0123456789abcdefABCDEF", 1) != std::string::npos ||
                 std::sscanf(bg.c_str() + 1, "%2x%2x%2x", &r, &g, &b) != 3)
-                throw Fail{"canvas.background must look like #RRGGBB"};
+                throw Fail{"canvas.background must look like #RRGGBB or #RRGGBBAA"};
+            if (bg.size() == 9) std::sscanf(bg.c_str() + 7, "%2x", &a);
             p.canvas.background[0] = r / 255.f;
             p.canvas.background[1] = g / 255.f;
             p.canvas.background[2] = b / 255.f;
+            p.canvas.background[3] = a / 255.f;
         }
     }
+    for (const auto& m : array(doc, "markers", "project")) {
+        object(m, "markers[]");
+        Marker x;
+        x.time = number(m, "time", 0, 0, 86400, "markers[]");
+        x.color = text(m, "color", "markers[]", false);
+        x.label = text(m, "label", "markers[]", false);
+        p.markers.push_back(x);
+    }
+    std::sort(p.markers.begin(), p.markers.end(), [](const Marker& a, const Marker& b) { return a.time < b.time; });
     std::set<std::string> mediaIds, ids;
     for (const auto& m : array(doc, "media", "project")) {
         object(m, "media[]");

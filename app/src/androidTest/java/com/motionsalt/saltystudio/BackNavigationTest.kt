@@ -63,7 +63,7 @@ class BackNavigationTest {
 
     @Test fun homeDialogs() {
         tap("newProject")
-        backCloses("newProjectDialog", "home")
+        backCloses("newProjectSheet", "home")
         tap("deleteProject")
         backCloses("deleteDialog", "home")
     }
@@ -77,7 +77,8 @@ class BackNavigationTest {
 
     @Test fun newProjectEditorReturnsHome() {
         tap("newProject")
-        tap("createProject")
+        compose.await("createProject")
+        compose.onNodeWithTag("createProject").performScrollTo().performClick()
         compose.await("editor")
         backCloses("editor", "home")
     }

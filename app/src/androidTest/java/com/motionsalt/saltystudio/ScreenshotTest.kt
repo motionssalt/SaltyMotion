@@ -31,10 +31,10 @@ class ScreenshotTest {
             screenshot("home_$n")
             if (all) {
                 compose.onNodeWithTag("newProject").performClick()
-                compose.await("newProjectDialog")  // otherwise back would land on Home and leave the app
-                screenshot("dialog_new_project_$n")
+                compose.await("newProjectSheet")  // otherwise back would land on Home and leave the app
+                screenshot("sheet_new_project_$n")
                 device.pressBack()
-                compose.await("newProjectDialog", present = false)
+                compose.await("newProjectSheet", present = false)
             }
             compose.onNodeWithText("Beach edit").performClick()
             compose.await("editor")
@@ -68,7 +68,7 @@ class ScreenshotTest {
             compose.await("home")
             compose.onNodeWithTag("newProject").performClick()
             compose.await("createProject")
-            compose.onNodeWithTag("createProject").performClick()
+            compose.onNodeWithTag("createProject").performScrollTo().performClick()
             compose.await("editor")
             screenshot("editor_empty_dark")
         }

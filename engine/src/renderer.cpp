@@ -1,5 +1,6 @@
 #include "salty/renderer.h"
 #include <GLES2/gl2ext.h>
+#include <algorithm>
 #include <cmath>
 #include <cstring>
 #include "salty/effect.h"
@@ -63,6 +64,8 @@ uniform sampler2D uSrc;
 uniform int uFlip;
 uniform int uHeight;
 uniform ivec2 uOrigin;
+uniform int uAlpha;
+uniform int uCell;
 out vec4 outColor;
 float bayer(ivec2 p) {
     int x = p.x & 7, y = p.y & 7, v = 0;
@@ -75,7 +78,16 @@ void main() {
     if (uFlip == 1) p.y = uHeight - 1 - p.y;
     vec4 c = texelFetch(uSrc, p, 0);
     // The offset stays below half a step, so exact 8-bit values are unchanged.
-    outColor = vec4(clamp(c.rgb + bayer(p) * (0.98 / 255.0), 0.0, 1.0), 1.0);
+    vec3 rgb = c.rgb;
+    float a = 1.0;
+    if (uAlpha == 1) {
+        ivec2 k = p / uCell;
+        rgb += (1.0 - c.a) * (((k.x + k.y) & 1) == 0 ? 0.6 : 0.4);
+    } else if (uAlpha == 2) {
+        a = c.a;
+        rgb = c.a > 0.0 ? c.rgb / c.a : vec3(0.0);
+    }
+    outColor = vec4(clamp(rgb + bayer(p) * (0.98 / 255.0), 0.0, 1.0), a);
 }
 )";
 
@@ -181,7 +193,7 @@ bool Renderer::resize(int w, int h, std::string& error) {
 }
 
 bool Renderer::render(const Project& p, double t, FrameProvider& provider, int outW, int outH, GLuint target,
-                      bool flipY, std::string& error) {
+                      bool flipY, std::string& error, Alpha alpha) {
     if (outW <= 0 || outH <= 0) return true;
     // The canvas is fitted inside the output (letterboxed if the aspect differs).
     const float fit = std::fmin(float(outW) / p.canvas.width, float(outH) / p.canvas.height);
@@ -196,7 +208,8 @@ bool Renderer::render(const Project& p, double t, FrameProvider& provider, int o
     glDisable(GL_DITHER);
     glBindFramebuffer(GL_FRAMEBUFFER, accum_.fbo);
     glViewport(0, 0, w, h);
-    glClearColor(p.canvas.background[0], p.canvas.background[1], p.canvas.background[2], 1);
+    const float* bg = p.canvas.background;
+    glClearColor(bg[0] * bg[3], bg[1] * bg[3], bg[2] * bg[3], bg[3]);  // premultiplied
     glClear(GL_COLOR_BUFFER_BIT);
     glActiveTexture(GL_TEXTURE0);
 
@@ -283,6 +296,8 @@ bool Renderer::render(const Project& p, double t, FrameProvider& provider, int o
     glUniform1i(glGetUniformLocation(fp, "uHeight"), h);
     glBindTexture(GL_TEXTURE_2D, accum_.tex);
     glUniform2i(glGetUniformLocation(fp, "uOrigin"), ox, oy);
+    glUniform1i(glGetUniformLocation(fp, "uAlpha"), static_cast<int>(alpha));
+    glUniform1i(glGetUniformLocation(fp, "uCell"), std::max(4, std::max(w, h) / 48));
     glDrawArrays(GL_TRIANGLES, 0, 3);
     glDisable(GL_SCISSOR_TEST);
     glBindVertexArray(0);

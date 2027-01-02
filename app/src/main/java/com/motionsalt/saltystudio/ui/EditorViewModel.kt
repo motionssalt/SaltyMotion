@@ -19,7 +19,11 @@ import com.motionsalt.saltystudio.export.ExportSettings
 import com.motionsalt.saltystudio.export.Exporter
 import com.motionsalt.saltystudio.media.MediaProbe
 import com.motionsalt.saltystudio.media.ProxyManager
+import com.motionsalt.saltystudio.model.Grid
 import com.motionsalt.saltystudio.model.History
+import com.motionsalt.saltystudio.model.Marker
+import com.motionsalt.saltystudio.model.markerAt
+import com.motionsalt.saltystudio.model.stepFrame
 import com.motionsalt.saltystudio.model.ProjectDoc
 import com.motionsalt.saltystudio.preview.PreviewController
 import kotlinx.coroutines.Dispatchers
@@ -40,6 +44,7 @@ sealed interface ExportState {
 
 class EditorViewModel(app: Application) : AndroidViewModel(app) {
     private val store = ProjectStore(app)
+    var autoScale by mutableStateOf(1f); private set
     val prefs = Prefs(app)
     private var id: String? = null
     private var history = History(ProjectDoc.create("Untitled"))
@@ -60,7 +65,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
 
     private val proxies: ProxyManager = ProxyManager(app) { preview.setProject(doc, force = true) }
     val preview: PreviewController = PreviewController(
-        app, { proxies.proxyFor(it) }, { position = it }, { playing = it }, { playbackError = it },
+        app, { proxies.proxyFor(it) }, { position = it }, { playing = it }, { playbackError = it }, { autoScale = it },
     )
     val proxiesPending get() = proxies.pending
 
@@ -114,6 +119,24 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
         refresh()
     }
 
+    fun setGrid(g: Grid) = change(doc.setGrid(g), mergeKey = "grid")
+    fun cyclePreviewRes() = change(doc.setPreviewRes(doc.previewRes.next()))
+    fun toggleLoop() = change(doc.setLoop(!doc.loop))
+    fun addMarker() = change(doc.addMarker(position))
+    fun removeMarker(m: Marker) = change(doc.removeMarker(m))
+    /** Sets the colour of new markers and recolours the one under the playhead. */
+    fun pickMarkerColor(argb: Int) {
+        var next = doc.setMarkerColor(argb)
+        markerAt(next.markers, position, next.fps)?.let { next = next.recolorMarker(it, argb) }
+        change(next)
+    }
+    fun setBackground(argb: Int) = change(doc.setBackground(argb), mergeKey = "background")
+    fun setCanvas(w: Int, h: Int, fps: Double) = change(doc.chooseCanvas(w, h, fps))
+    fun step(direction: Int) {
+        preview.pause()
+        preview.seek(stepFrame(position, direction, doc.fps, doc.duration), true)
+    }
+
     fun undo() { history.undo(); refresh() }
     fun redo() { history.redo(); refresh() }
     fun rename(name: String) { if (name.isNotBlank()) change(doc.rename(name.trim())) }
@@ -140,7 +163,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
                 }
                 result.onSuccess { (name, info) ->
                     var next = doc
-                    if (next.clips.isEmpty()) {
+                    if (next.clips.isEmpty() && next.autoCanvas) {
                         // The first clip decides the canvas, capped at 4K.
                         val scale = minOf(1.0, 3840.0 / maxOf(info.width, info.height))
                         next = next.setCanvas(

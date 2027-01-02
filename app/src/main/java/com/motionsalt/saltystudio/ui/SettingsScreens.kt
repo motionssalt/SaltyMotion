@@ -3,27 +3,26 @@ package com.motionsalt.saltystudio.ui
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.unit.dp
 import com.motionsalt.saltystudio.BuildConfig
 import com.motionsalt.saltystudio.R
 import com.motionsalt.saltystudio.data.Prefs
 import com.motionsalt.saltystudio.data.ThemeChoice
+import com.motionsalt.saltystudio.design.*
 
 @Composable
 private fun Page(title: String, tag: String, onBack: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
-    Scaffold(
-        modifier = Modifier.testTag(tag),
-        topBar = { TopAppBar(title = { Text(title) }, navigationIcon = { SymbolButton(R.drawable.ic_arrow_back, "Back", onClick = onBack) }) },
-    ) { padding -> Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()), content = content) }
+    SaltyScreen(tag, title, onBack, R.drawable.ic_arrow_back) { padding ->
+        Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()), content = content)
+    }
 }
 
 /** Remembers a folder through the Storage Access Framework. */
@@ -41,33 +40,42 @@ fun rememberFolderPicker(prefs: Prefs, onPicked: () -> Unit): () -> Unit {
 }
 
 @Composable
+fun isDark(choice: ThemeChoice) = when (choice) {
+    ThemeChoice.DARK -> true
+    ThemeChoice.LIGHT -> false
+    ThemeChoice.SYSTEM -> androidx.compose.foundation.isSystemInDarkTheme()
+}
+
+@Composable
 fun SettingsScreen(theme: ThemeChoice, onTheme: (ThemeChoice) -> Unit, onAbout: () -> Unit, onBack: () -> Unit) {
     val context = LocalContext.current
     val prefs = remember { Prefs(context) }
     var folder by remember { mutableStateOf(prefs.exportFolder) }
     val pick = rememberFolderPicker(prefs) { folder = prefs.exportFolder }
     Page("Settings", "settings", onBack) {
-        Text("Theme", Modifier.padding(16.dp, 8.dp), style = MaterialTheme.typography.titleSmall)
-        Choices(listOf("Dark", "Light", "System"), theme.ordinal, Modifier.padding(horizontal = 16.dp)) { onTheme(ThemeChoice.entries[it]) }
-        Spacer(Modifier.height(12.dp))
-        ListItem(
-            headlineContent = { Text("Export folder") },
-            supportingContent = { Text(folder?.lastPathSegment ?: "Not chosen yet") },
-            modifier = Modifier.clickable(onClick = pick),
-        )
-        ListItem(headlineContent = { Text("About") }, modifier = Modifier.testTag("openAbout").clickable(onClick = onAbout))
+        SectionHeader("Theme")
+        Choices(listOf("Dark", "Light", "System"), theme.ordinal, Modifier.padding(horizontal = Space.l)) { onTheme(ThemeChoice.entries[it]) }
+        Spacer(Modifier.height(Space.m))
+        ListRow("Export folder", subtitle = folder?.lastPathSegment ?: "Not chosen yet", onClick = pick)
+        ListRow("About", Modifier.testTag("openAbout"), onClick = onAbout)
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
-fun AboutScreen(onBack: () -> Unit) {
+fun AboutScreen(onBack: () -> Unit, onGallery: () -> Unit) {
+    // Hidden debug menu: hold the version.
+    var menu by remember { mutableStateOf(false) }
     Page("About", "about", onBack) {
-        ListItem(headlineContent = { Text("Salty Studio") }, supportingContent = { Text("By MOTIONSALT") })
-        ListItem(headlineContent = { Text("Version") }, supportingContent = { Text(BuildConfig.VERSION_NAME, Modifier.testTag("versionName")) })
-        ListItem(headlineContent = { Text("Build number") }, supportingContent = { Text(BuildConfig.VERSION_CODE.toString()) })
-        ListItem(
-            headlineContent = { Text("Open source licenses") },
-            supportingContent = { Text("Placeholder. Uses AndroidX and Material Symbols (Apache 2.0) and nlohmann/json (MIT).") },
-        )
+        ListRow("Salty Studio", subtitle = "By MOTIONSALT")
+        Box {
+            ListRow(
+                "Version", Modifier.testTag("version_row").combinedClickable(onClick = {}, onLongClick = { menu = true }),
+                subtitle = BuildConfig.VERSION_NAME, subtitleModifier = Modifier.testTag("versionName"),
+            )
+            SaltyMenu(menu, { menu = false }, listOf(MenuEntry("Component gallery", "open_gallery", onClick = onGallery)), "debug_menu")
+        }
+        ListRow("Build number", subtitle = BuildConfig.VERSION_CODE.toString())
+        ListRow("Open source licenses", subtitle = "Placeholder. Uses AndroidX and Material Symbols (Apache 2.0) and nlohmann/json (MIT).")
     }
 }

@@ -1,7 +1,7 @@
 package com.motionsalt.saltystudio.ui
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.material3.*
+import com.motionsalt.saltystudio.design.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -25,41 +25,42 @@ fun ExportPanel(vm: EditorViewModel) {
 
     when (val state = vm.export) {
         is ExportState.Running -> {
-            Text("Exporting ${(state.progress * 100).toInt()}%. Keep the app open.")
-            LinearWavyProgressIndicator(progress = { state.progress }, modifier = Modifier.fillMaxWidth())
-            OutlinedButton(onClick = vm::cancelExport, Modifier.testTag("cancel_export")) { Text("Cancel") }
+            SaltyText("Exporting ${(state.progress * 100).toInt()}%. Keep the app open.")
+            ProgressBar(state.progress)
+            SaltyButton("Cancel", vm::cancelExport, Modifier.testTag("cancel_export"), ButtonKind.OUTLINED)
         }
         else -> {
             if (state is ExportState.Done) {
                 val r = state.report
-                Text(
+                SaltyText(
                     "Saved ${state.fileName}\n${r.width} x ${r.height}, measured %.1f Mbit/s (asked %.0f), %s, %s".format(
                         r.videoBitrate / 1e6, r.requestedBitrate / 1e6, r.mode, r.encoder,
                     ),
-                    Modifier.testTag("export_done"), color = MaterialTheme.colorScheme.primary,
+                    Modifier.testTag("export_done"), tone = Tone.ACCENT,
                 )
             }
-            if (state is ExportState.Failed) Text(state.message, color = MaterialTheme.colorScheme.error)
-            Text("Resolution: $w x $h")
+            if (state is ExportState.Failed) SaltyText(state.message, tone = Tone.ERROR)
+            SaltyText("Resolution: $w x $h")
             Choices(listOf("480p", "720p", "1080p", "1440p", "4K"), side) { side = it; custom = null }
-            Text("Frames per second")
+            SaltyText("Frames per second")
             Choices(ExportSettings.FRAME_RATES.map { it.toString() }, rate) { rate = it; custom = null }
             Choices(listOf("Bitrate", "Quality"), mode) { mode = it }
             if (mode == 1) {
-                Text("Constant quality $quality. Phones without this mode use the bitrate below.")
-                Slider(quality.toFloat(), { quality = it.roundToInt() }, valueRange = 50f..100f)
+                SaltyText("Constant quality $quality. Phones without this mode use the bitrate below.")
+                SaltySlider(quality.toFloat(), { quality = it.roundToInt() }, range = 50f..100f)
             }
-            Text("Bitrate: ${bitrate / 1_000_000} Mbit/s, about ${(bitrate / 8.0 * doc.duration / 1e6).roundToInt()} MB")
-            Slider((bitrate / 1_000_000).toFloat(), { custom = it.roundToInt() * 1_000_000 }, valueRange = 2f..120f)
-            TextButton(onClick = pick) { Text(folder?.lastPathSegment?.let { "Folder: $it" } ?: "Choose folder") }
-            Button(
-                onClick = {
+            SaltyText("Bitrate: ${bitrate / 1_000_000} Mbit/s, about ${(bitrate / 8.0 * doc.duration / 1e6).roundToInt()} MB")
+            SaltySlider((bitrate / 1_000_000).toFloat(), { custom = it.roundToInt() * 1_000_000 }, range = 2f..120f)
+            SaltyButton(folder?.lastPathSegment?.let { "Folder: $it" } ?: "Choose folder", pick, kind = ButtonKind.TEXT)
+            SaltyButton(
+                if (folder == null) "Choose folder to export" else "Export",
+                {
                     if (folder == null) pick()
                     else vm.startExport(ExportSettings(w, h, fps, bitrate, if (mode == 0) QualityMode.BITRATE else QualityMode.CONSTANT_QUALITY, quality))
                 },
-                modifier = Modifier.fillMaxWidth().testTag("start_export"),
+                Modifier.fillMaxWidth().testTag("start_export"),
                 enabled = doc.clips.isNotEmpty(),
-            ) { Text(if (folder == null) "Choose folder to export" else "Export") }
+            )
         }
     }
 }

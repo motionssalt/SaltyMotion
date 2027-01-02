@@ -60,10 +60,10 @@ FN(void, setFrame)(JNIEnv* env, jobject, jlong h, jbyteArray clipId, jint tex, j
     session(h)->frames[str(env, clipId)] = f;
 }
 FN(void, clearFrames)(JNIEnv*, jobject, jlong h) { session(h)->frames.clear(); }
-FN(jbyteArray, render)(JNIEnv* env, jobject, jlong h, jdouble t, jint w, jint height, jint fbo, jboolean flipY) {
+FN(jbyteArray, render)(JNIEnv* env, jobject, jlong h, jdouble t, jint w, jint height, jint fbo, jboolean flipY, jint alpha) {
     std::string err;
     Session* s = session(h);
-    return s->renderer.render(s->project, t, *s, w, height, GLuint(fbo), flipY, err) ? nullptr : bytes(env, err);
+    return s->renderer.render(s->project, t, *s, w, height, GLuint(fbo), flipY, err, Alpha(alpha)) ? nullptr : bytes(env, err);
 }
 FN(void, destroy)(JNIEnv*, jobject, jlong h) {
     session(h)->renderer.release();  // the GL context must be current

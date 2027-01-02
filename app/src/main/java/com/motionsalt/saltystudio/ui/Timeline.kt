@@ -5,12 +5,13 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.calculatePan
 import androidx.compose.foundation.gestures.calculateZoom
-import androidx.compose.material3.MaterialTheme
+import com.motionsalt.saltystudio.design.Salty
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.input.pointer.PointerEventPass
@@ -25,6 +26,7 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.motionsalt.saltystudio.model.ProjectDoc
+import com.motionsalt.saltystudio.model.markerAt
 import kotlin.math.abs
 import kotlin.math.ceil
 
@@ -39,7 +41,7 @@ fun Timeline(
     val now by rememberUpdatedState(position)
     val current by rememberUpdatedState(doc)
     val measurer = rememberTextMeasurer()
-    val colors = MaterialTheme.colorScheme
+    val colors = Salty.colors
     val videoRows = doc.tracks.filter { it.type == "video" }.asReversed()
     // Placeholder rows for tracks that later prompts will wire up.
     val rows: List<Pair<String, String?>> = videoRows.map { "Video" to it.id } + listOf("Text" to null) +
@@ -96,12 +98,18 @@ fun Timeline(
         while (x(t) < size.width) {
             drawLine(colors.outline, Offset(x(t), ruler - 6.dp.toPx()), Offset(x(t), ruler), 1.dp.toPx())
             val label = if (step < 1) timecode(t) else timecode(t, false)
-            drawText(measurer, label, Offset(x(t) + 3.dp.toPx(), 2.dp.toPx()), TextStyle(color = colors.onSurfaceVariant, fontSize = 10.sp))
+            drawText(measurer, label, Offset(x(t) + 3.dp.toPx(), 2.dp.toPx()), TextStyle(color = colors.muted, fontSize = 10.sp))
             t += step
         }
+        for (m in doc.markers) {
+            val mx = x(m.time)
+            if (mx < 0 || mx > size.width) continue
+            drawRect(Color(m.color), Offset(mx - 3.dp.toPx(), ruler - 9.dp.toPx()), Size(6.dp.toPx(), 9.dp.toPx()))
+        }
+        val here = markerAt(doc.markers, position, doc.fps)?.let { Color(it.color) }
         rows.forEachIndexed { i, (label, trackId) ->
             val top = ruler + i * row
-            drawRoundRect(colors.surfaceContainerHigh, Offset(0f, top + 2.dp.toPx()), Size(size.width, row - 4.dp.toPx()), CornerRadius(6.dp.toPx()))
+            drawRoundRect(colors.row, Offset(0f, top + 2.dp.toPx()), Size(size.width, row - 4.dp.toPx()), CornerRadius(6.dp.toPx()))
             val clips = doc.tracks.firstOrNull { it.id == trackId }?.clips.orEmpty()
             if (clips.isEmpty()) {
                 drawText(measurer, "$label track", Offset(8.dp.toPx(), top + row / 2 - 7.dp.toPx()), TextStyle(color = colors.outline, fontSize = 11.sp))
@@ -112,18 +120,18 @@ fun Timeline(
                 if (right < 0 || left > size.width) continue
                 val origin = Offset(left + 1f, top + 2.dp.toPx())
                 val area = Size(maxOf(2f, right - left - 2f), row - 4.dp.toPx())
-                drawRoundRect(colors.primaryContainer, origin, area, CornerRadius(8.dp.toPx()))
-                if (c.id == selected) drawRoundRect(colors.secondary, origin, area, CornerRadius(8.dp.toPx()), style = Stroke(2.5.dp.toPx()))
+                drawRoundRect(colors.accentContainer, origin, area, CornerRadius(8.dp.toPx()))
+                if (c.id == selected) drawRoundRect(colors.highlight, origin, area, CornerRadius(8.dp.toPx()), style = Stroke(2.5.dp.toPx()))
                 clipRect(left + 6.dp.toPx(), top, maxOf(left + 6.dp.toPx(), right - 4.dp.toPx()), top + row) {
                     drawText(
                         measurer, doc.media(c.mediaId)?.name.orEmpty(), Offset(maxOf(left, 0f) + 8.dp.toPx(), top + row / 2 - 7.dp.toPx()),
-                        TextStyle(color = colors.onPrimaryContainer, fontSize = 11.sp), maxLines = 1,
+                        TextStyle(color = colors.onAccentContainer, fontSize = 11.sp), maxLines = 1,
                     )
                 }
             }
         }
-        drawLine(colors.onSurface, Offset(centre, 0f), Offset(centre, size.height), 2.dp.toPx())
-        drawCircle(colors.onSurface, 4.dp.toPx(), Offset(centre, 4.dp.toPx()))
+        drawLine(here ?: colors.onSurface, Offset(centre, 0f), Offset(centre, size.height), 2.dp.toPx())
+        drawCircle(here ?: colors.onSurface, 4.dp.toPx(), Offset(centre, 4.dp.toPx()))
     }
 }
 

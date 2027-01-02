@@ -2,6 +2,11 @@ package com.motionsalt.saltystudio.engine
 
 /** The shared C++ engine (engine/). Every call except [validate] needs the GL thread. */
 object NativeEngine {
+    // salty::Alpha in renderer.h.
+    const val ALPHA_OVER_BLACK = 0
+    const val ALPHA_CHECKERBOARD = 1
+    const val ALPHA_KEEP = 2
+
     init {
         System.loadLibrary("saltyjni")
     }
@@ -12,7 +17,7 @@ object NativeEngine {
     external fun setProject(handle: Long, json: ByteArray): ByteArray?
     external fun setFrame(handle: Long, clipId: ByteArray, texture: Int, matrix: FloatArray, width: Int, height: Int, external: Boolean)
     external fun clearFrames(handle: Long)
-    external fun render(handle: Long, time: Double, width: Int, height: Int, fbo: Int, flipY: Boolean): ByteArray?
+    external fun render(handle: Long, time: Double, width: Int, height: Int, fbo: Int, flipY: Boolean, alpha: Int = ALPHA_OVER_BLACK): ByteArray?
     external fun destroy(handle: Long)
 
     /** Returns null if the project is valid, otherwise a readable message. */

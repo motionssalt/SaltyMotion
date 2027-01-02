@@ -6,4 +6,4 @@ dependencyResolutionManagement {
     repositories { google(); mavenCentral() }
 }
 rootProject.name = "SaltyStudio"
-include(":app")
+include(":app", ":design")

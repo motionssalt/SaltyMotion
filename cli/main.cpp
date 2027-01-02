@@ -1,4 +1,7 @@
 // saltystudio-cli: renders Salty Studio projects on Linux with the same engine as the app.
+#include <sys/stat.h>
+#include "../engine/third_party/json.hpp"
+
 extern "C" {
 #include <libavcodec/avcodec.h>
 #include <libavformat/avformat.h>
@@ -294,9 +297,9 @@ struct Gl {
         if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) die("output size not supported");
         pixels.resize(size_t(w) * h * 4);
     }
-    const uint8_t* draw(const Project& p, double t, Sources& s) {
+    const uint8_t* draw(const Project& p, double t, Sources& s, Alpha alpha = Alpha::OverBlack) {
         std::string err;
-        if (!renderer.render(p, t, s, w, h, fbo, true, err)) die(err);
+        if (!renderer.render(p, t, s, w, h, fbo, true, err, alpha)) die(err);
         glBindFramebuffer(GL_FRAMEBUFFER, fbo);
         glReadPixels(0, 0, w, h, GL_RGBA, GL_UNSIGNED_BYTE, pixels.data());
         return pixels.data();
@@ -431,10 +434,26 @@ void render(const Project& p, const Options& o, int w, int h, double fps) {
                 o.bitrate > 0 ? ("bitrate " + std::to_string(o.bitrate)).c_str() : ("crf " + std::to_string(o.crf)).c_str());
 }
 
+// Machine-readable summary for agents: settings and markers.
+std::string projectInfo(const Project& p) {
+    nlohmann::json markers = nlohmann::json::array();
+    for (const auto& m : p.markers) markers.push_back({{"time", m.time}, {"color", m.color}, {"label", m.label}});
+    char bg[10];
+    const float* c = p.canvas.background;
+    std::snprintf(bg, sizeof bg, "#%02X%02X%02X%02X", int(std::lround(c[0] * 255)), int(std::lround(c[1] * 255)),
+                  int(std::lround(c[2] * 255)), int(std::lround(c[3] * 255)));
+    return nlohmann::json{{"formatVersion", p.formatVersion}, {"name", p.name}, {"duration", p.duration()},
+                          {"canvas", {{"width", p.canvas.width}, {"height", p.canvas.height}, {"fps", p.canvas.fps}, {"background", bg}}},
+                          {"markers", markers}}
+        .dump(2);
+}
+
 const char* kUsage =
     "usage:\n"
     "  saltystudio-cli render <project.json> -o out.mp4 [--crf N | --bitrate N[k|M]] [--width W --height H] [--fps F] [--media-dir DIR]\n"
     "  saltystudio-cli frame <project.json> --time SECONDS -o out.png [--width W --height H] [--media-dir DIR]\n"
+    "  saltystudio-cli sequence <project.json> -o DIR [--width W --height H] [--fps F] [--media-dir DIR]\n"
+    "  saltystudio-cli info <project.json>\n"
     "  saltystudio-cli validate <project.json>\n"
     "  saltystudio-cli effects\n";
 
@@ -492,6 +511,10 @@ int main(int argc, char** argv) {
         std::printf("ok: %.3f s, %dx%d @ %g fps\n", p.duration(), p.canvas.width, p.canvas.height, p.canvas.fps);
         return 0;
     }
+    if (o.command == "info") {
+        std::printf("%s\n", projectInfo(p).c_str());
+        return 0;
+    }
     if (o.out.empty()) die("missing -o");
     // One missing dimension follows the canvas aspect.
     int w = o.width, h = o.height;
@@ -502,7 +525,19 @@ int main(int argc, char** argv) {
     if (o.command == "frame") {
         Gl gl(w, h);
         Sources sources;
-        writePng(o.out, gl.draw(p, o.time, sources), w, h);
+        writePng(o.out, gl.draw(p, o.time, sources, Alpha::Keep), w, h);
+    } else if (o.command == "sequence") {
+        // -o is a directory; files are frame_000000.png onwards, transparency kept.
+        Gl gl(w, h);
+        Sources sources;
+        mkdir(o.out.c_str(), 0755);
+        const long frames = std::lround(p.duration() * fps);
+        for (long i = 0; i < frames; i++) {
+            char name[32];
+            std::snprintf(name, sizeof name, "/frame_%06ld.png", i);
+            writePng(o.out + name, gl.draw(p, i / fps, sources, Alpha::Keep), w, h);
+        }
+        std::printf("wrote %ld frames to %s\n", frames, o.out.c_str());
     } else if (o.command == "render") {
         render(p, o, (w + 1) / 2 * 2, (h + 1) / 2 * 2, fps);
     } else {

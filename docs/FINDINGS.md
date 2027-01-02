@@ -68,3 +68,12 @@ Job logs/artifacts are not reachable from the builder sandbox, so workflows push
 - Pre-export segments are keyed the same way, plus the export settings.
 - Components live in a new `:design` Gradle module; app code may not import androidx.compose.material3 at all (enforced by a check).
 - 1080p software route: OpenH264 built from source (BSD-2-Clause) rather than x264 (GPL, would force the whole app to GPL).
+
+## 2027-01-02 Round 2 session 2: LIB, L1, L7 and parts of L2/L3
+- Resumed from BUILD_STATE (L0 done). Same access method (GIT_ASKPASS, environment variable).
+- LIB: `:design` module holds all Material3 code; the app has no Material3 dependency, so raw calls cannot compile. tools/ci/check_ui.py (with its own test) also runs in CI.
+- L1: Compose lays the SurfaceView out as exactly the canvas rectangle (`fitCanvas`), preview resolution is applied with `SurfaceHolder.setFixedSize`.
+- Format 2: background may be #RRGGBBAA, `canvas.auto`, `markers[]`, `editor{grid,previewResolution,loop,markerColor}`. Layers without categories (L6) will need format 3.
+- Engine alpha modes: over black (video), checkerboard (preview), keep (stills). CLI gained `info` and `sequence`. engine-tests and test_cli.sh pass locally.
+- Decision: "default marker colour" means a new project starts with the default; a changed colour stays with that project, also across app restarts.
+- Decision: the play menu only lists Loop until Pre-render (L4) and Pre-export (L5) exist, to avoid dead entries.

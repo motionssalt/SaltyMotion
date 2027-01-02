@@ -1,19 +1,15 @@
-package com.motionsalt.saltystudio.ui
+package com.motionsalt.saltystudio.design
 
-import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialExpressiveTheme
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MotionScheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.painterResource
-import com.motionsalt.saltystudio.data.ThemeChoice
+import androidx.compose.ui.unit.dp
 
-// Accents taken from the launcher icon.
+// Accents taken from the launcher icon. Colours, spacing and type are defined only in this module.
 private val Dark = darkColorScheme(
     primary = Color(0xFF52F0B0), onPrimary = Color(0xFF00382A), primaryContainer = Color(0xFF00513D), onPrimaryContainer = Color(0xFF8CF8CB),
     secondary = Color(0xFFB7F257), onSecondary = Color(0xFF223600), secondaryContainer = Color(0xFF344F00), onSecondaryContainer = Color(0xFFD2FF87),
@@ -26,24 +22,33 @@ private val Light = lightColorScheme(
 )
 
 @Composable
-fun isDark(choice: ThemeChoice) = when (choice) {
-    ThemeChoice.DARK -> true
-    ThemeChoice.LIGHT -> false
-    ThemeChoice.SYSTEM -> isSystemInDarkTheme()
-}
-
-@Composable
 fun SaltyTheme(dark: Boolean, content: @Composable () -> Unit) =
     MaterialExpressiveTheme(colorScheme = if (dark) Dark else Light, motionScheme = MotionScheme.expressive(), content = content)
 
-@Composable
-fun SymbolButton(icon: Int, description: String, modifier: Modifier = Modifier, enabled: Boolean = true, onClick: () -> Unit) {
-    IconButton(onClick = onClick, modifier = modifier, enabled = enabled) { Icon(painterResource(icon), description) }
+object Space {
+    val xs = 4.dp
+    val s = 8.dp
+    val m = 12.dp
+    val l = 16.dp
+    val xl = 20.dp
+    val xxl = 24.dp
 }
 
-fun timecode(seconds: Double, tenths: Boolean = true): String {
-    val total = (seconds * 10).toLong()
-    val m = total / 600
-    val s = total / 10 % 60
-    return if (tenths) "%d:%02d.%d".format(m, s, total % 10) else "%d:%02d".format(m, s)
+/** The colours screens may draw with (canvas drawing, backgrounds). */
+data class Palette(
+    val surface: Color, val onSurface: Color, val muted: Color, val outline: Color, val row: Color, val bar: Color,
+    val accent: Color, val accentContainer: Color, val onAccentContainer: Color, val highlight: Color, val error: Color,
+)
+
+object Salty {
+    val colors: Palette
+        @Composable get() = MaterialTheme.colorScheme.let {
+            Palette(
+                it.surface, it.onSurface, it.onSurfaceVariant, it.outline, it.surfaceContainerHigh, it.surfaceContainer,
+                it.primary, it.primaryContainer, it.onPrimaryContainer, it.secondary, it.error,
+            )
+        }
+
+    /** The area around the project canvas is black in every theme so colours are judged fairly. */
+    val viewport = Color.Black
 }

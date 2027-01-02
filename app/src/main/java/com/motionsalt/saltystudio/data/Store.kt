@@ -26,9 +26,12 @@ class ProjectStore(context: Context) {
         check(tmp.renameTo(file(id))) { "Could not save the project" }
     }
 
-    fun create(name: String, width: Int, height: Int): String {
+    fun create(
+        name: String, width: Int, height: Int, fps: Double = 30.0,
+        background: Int = 0xFF000000.toInt(), auto: Boolean = true,
+    ): String {
         val id = ProjectDoc.newId("p")
-        save(id, ProjectDoc.create(name, width, height))
+        save(id, ProjectDoc.create(name, width, height, fps, background, auto))
         return id
     }
 

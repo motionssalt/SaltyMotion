@@ -15,6 +15,13 @@ struct SourceFrame {
     int width = 0, height = 0;  // display size (after rotation)
 };
 
+// What the output holds where the canvas is transparent.
+enum class Alpha {
+    OverBlack,     // video: opaque, as if over black
+    Checkerboard,  // preview
+    Keep,          // stills: straight (not premultiplied) alpha
+};
+
 class FrameProvider {
 public:
     virtual ~FrameProvider() = default;
@@ -29,7 +36,7 @@ public:
     // Renders time t into `target` (0 = default framebuffer) at outW x outH.
     // flipY writes the top picture row first in memory (for glReadPixels based callers).
     bool render(const Project&, double t, FrameProvider&, int outW, int outH, GLuint target, bool flipY,
-                std::string& error);
+                std::string& error, Alpha alpha = Alpha::OverBlack);
     void release();
     bool floatPipeline() const { return floatTargets_; }
 

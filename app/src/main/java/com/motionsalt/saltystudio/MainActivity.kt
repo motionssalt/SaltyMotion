@@ -17,7 +17,8 @@ import com.motionsalt.saltystudio.data.Prefs
 import com.motionsalt.saltystudio.ui.AboutScreen
 import com.motionsalt.saltystudio.ui.EditorScreen
 import com.motionsalt.saltystudio.ui.HomeScreen
-import com.motionsalt.saltystudio.ui.SaltyTheme
+import com.motionsalt.saltystudio.design.SaltyTheme
+import com.motionsalt.saltystudio.ui.GalleryScreen
 import com.motionsalt.saltystudio.ui.SettingsScreen
 import com.motionsalt.saltystudio.ui.isDark
 
@@ -26,6 +27,7 @@ object Routes {
     const val EDITOR = "editor/{id}"
     const val SETTINGS = "settings"
     const val ABOUT = "about"
+    const val GALLERY = "gallery"
     fun editor(id: String) = "editor/$id"
 }
 
@@ -61,7 +63,10 @@ class MainActivity : ComponentActivity() {
                             onBack = back,
                         )
                     }
-                    composable(Routes.ABOUT) { AboutScreen(onBack = back) }
+                    composable(Routes.ABOUT) {
+                        AboutScreen(onBack = back, onGallery = { nav.navigate(Routes.GALLERY) { launchSingleTop = true } })
+                    }
+                    composable(Routes.GALLERY) { GalleryScreen(onBack = back) }
                 }
             }
         }
