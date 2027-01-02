@@ -107,8 +107,8 @@
    {
     "id": "L0",
     "title": "Read, map and baseline",
-    "status": "pending",
-    "notes": ""
+    "status": "done",
+    "notes": "docs/round2_map.md; baseline screenshots are the round 1 emulator captures (same code): only video layers existed, text/audio rows were placeholders. Root cause is from code reading, not reproduced on hardware."
    },
    {
     "id": "LIB",
@@ -183,6 +183,8 @@
     "notes": ""
    }
   ],
-  "decisions": []
+  "decisions": [
+   "L0: baseline screenshots reused from round 1 emulator run; image/text/audio layers could not exist in round 1"
+  ]
  }
 }

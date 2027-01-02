@@ -55,3 +55,16 @@ Job logs/artifacts are not reachable from the builder sandbox, so workflows push
 - Access: git over HTTPS with GIT_ASKPASS reading the token from the builder's private upload (never written elsewhere); REST with curl reading the header from stdin. `GET /repos/motionssalt/saltystudio` = 200, push = true.
 - docs/BUILD_PROMPT_ROUND2.md is the round 2 brief with the token line redacted.
 - The builder sandbox cannot reach dl.google.com/maven.google.com, so Android compiles and tests run on Actions; engine and CLI are built locally.
+
+## 2027-01-02 L0 done
+- Off-centre preview: engine centres inside a full-size SurfaceView using eglQuerySurface size, which lags surfaceChanged by one buffer. Fix will move centring into Compose layout.
+- Engine + CLI build and tests pass locally (apt works as root; no sudo).
+
+## 2027-01-02 Round 2 design decisions (before coding)
+- formatVersion 2: `layers[]` (bottom first), one content item per layer, `kind` video|image|text|audio. v1 migration turns every clip into its own layer, keeping times and stacking. Reason: "a layer is just a layer"; one row per item matches the reference.
+- Style (copy/paste/preset) = every layer field except identity, content and timing, so later style fields work automatically.
+- Text layers are rasterised inside the engine (stb_truetype + a bundled Apache/OFL font) so phone and CLI match. No complex-script shaping.
+- Pre-render validity = a signature per frame of everything visible at that time; an edit invalidates only frames whose signature changes, and undo makes them valid again.
+- Pre-export segments are keyed the same way, plus the export settings.
+- Components live in a new `:design` Gradle module; app code may not import androidx.compose.material3 at all (enforced by a check).
+- 1080p software route: OpenH264 built from source (BSD-2-Clause) rather than x264 (GPL, would force the whole app to GPL).
