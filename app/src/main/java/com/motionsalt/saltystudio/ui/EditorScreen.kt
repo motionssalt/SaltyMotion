@@ -48,13 +48,32 @@ fun EditorScreen(projectId: String, onBack: () -> Unit, openExport: Boolean = fa
         onDispose { view.keepScreenOn = false }
     }
     val doc = vm.doc
+    var layerPanel by remember { mutableStateOf<LayerPanel?>(null) }
+    var layerMenu by remember { mutableStateOf(false) }
+    var renamingLayer by remember { mutableStateOf(false) }
+    val layer = vm.selectedClip?.let { doc.clip(it) }
 
     SaltyScreen(
-        "editor", doc.name, onBack, R.drawable.ic_arrow_back,
-        titleModifier = Modifier.testTag("title").clickable { renaming = true },
+        "editor", layer?.name?.ifBlank { "Layer" } ?: doc.name, onBack, R.drawable.ic_arrow_back,
+        titleModifier = Modifier.testTag("title").clickable { if (layer != null) renamingLayer = true else renaming = true },
         actions = {
+            if (layer != null) {
+                IconAction(R.drawable.ic_delete, "Delete layer", vm::deleteSelection, Modifier.testTag("layer_delete"))
+                Box {
+                    IconAction(R.drawable.ic_more, "Layer menu", { layerMenu = true }, Modifier.testTag("layer_menu"))
+                    SaltyMenu(
+                        layerMenu, { layerMenu = false },
+                        listOf(
+                            MenuEntry("Fit to composition", "layer_fit") { vm.fit(layer.id, false) },
+                            MenuEntry("Fill composition", "layer_fill") { vm.fit(layer.id, true) },
+                        ),
+                        "layer_menu_list",
+                    )
+                }
+            } else {
             IconAction(R.drawable.ic_settings, "Project settings", { settings = true }, Modifier.testTag("project_settings"), enabled = vm.loadError == null)
             SaltyButton("Export", { panel = Panel.EXPORT }, Modifier.padding(end = Space.s).testTag("export_action"), ButtonKind.TONAL, vm.loadError == null)
+            }
         },
         toast = vm.message, onToastShown = { vm.message = null },
     ) { padding ->
@@ -74,6 +93,7 @@ fun EditorScreen(projectId: String, onBack: () -> Unit, openExport: Boolean = fa
                 onMarkerColor = vm::pickMarkerColor,
                 modifier = Modifier.fillMaxWidth().height(200.dp),
             )
+            vm.selectedClip?.let { id -> LayerBar(vm, id, { panel = Panel.SPEED }) { layerPanel = it } }
             ToolBar(vm.selectedClip != null) { panel = it }
         }
     }
@@ -84,10 +104,31 @@ fun EditorScreen(projectId: String, onBack: () -> Unit, openExport: Boolean = fa
                 Panel.MEDIA -> MediaBin(vm, import)
                 Panel.EFFECTS, Panel.PROPERTIES -> ClipProperties(vm)
                 Panel.EXPORT -> ExportPanel(vm)
-                Panel.TEXT -> SaltyText("Text layers are not available yet.")
+                Panel.TEXT -> {
+                    var text by remember { mutableStateOf("") }
+                    SaltyTextField(text, { text = it }, "Text", Modifier.fillMaxWidth().testTag("text_field"))
+                    SaltyButton("Add text layer", { vm.addText(text); panel = null }, Modifier.testTag("add_text"), enabled = text.isNotBlank())
+                }
                 Panel.AUDIO -> SaltyText("Audio tools are not available yet. Clip audio plays and exports.")
-                Panel.SPEED -> SaltyText("Speed controls are not available yet.")
+                Panel.SPEED -> {
+                    val selected = vm.selectedClip?.let { vm.doc.clip(it) }
+                    if (selected == null) SaltyText("Tap a layer to change its speed.")
+                    else {
+                        SaltyText("Speed  %.2fx".format(selected.speed))
+                        val speeds = listOf(0.25, 0.5, 1.0, 1.5, 2.0, 4.0)
+                        Choices(speeds.map { "${it}x" }, speeds.indexOf(selected.speed)) { vm.setSpeed(selected.id, speeds[it]) }
+                    }
+                }
             }
+        }
+    }
+    layerPanel?.let { open ->
+        SaltySheet(open.title, "sheet_${open.name}", { layerPanel = null }) { LayerPanelContent(vm, open) }
+    }
+    if (renamingLayer && layer != null) {
+        var name by remember { mutableStateOf(layer.name) }
+        SaltyDialog("Rename layer", "renameLayerDialog", "Rename", { vm.renameLayer(layer.id, name); renamingLayer = false }, { renamingLayer = false }) {
+            SaltyTextField(name, { name = it }, "Name")
         }
     }
     if (settings) ProjectSettingsSheet(vm) { settings = false }

@@ -26,6 +26,7 @@ import com.motionsalt.saltystudio.model.Marker
 import com.motionsalt.saltystudio.model.markerAt
 import com.motionsalt.saltystudio.model.stepFrame
 import com.motionsalt.saltystudio.model.ProjectDoc
+import com.motionsalt.saltystudio.model.*
 import com.motionsalt.saltystudio.preview.PreviewController
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -194,6 +195,26 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
     fun setEffectParam(clipId: String, param: String, value: Float) =
         change(doc.setEffectParam(clipId, "brightness_contrast", param, value), mergeKey = "$clipId/$param")
     fun endEffectDrag() = history.endMerge()
+
+    fun split() { change(doc.splitLayers(selection, position)); selection = emptySet() }
+    fun trim(atStart: Boolean) = change(doc.trimLayers(selection, position, atStart))
+    fun deleteSelection() { snapshot(); change(doc.removeLayers(selection)) }
+    fun renameLayer(id: String, name: String) { if (name.isNotBlank()) change(doc.renameLayer(id, name.trim())) }
+    fun setMuted(id: String, muted: Boolean) = change(doc.setLayerMuted(id, muted))
+    fun setSpeed(id: String, speed: Double) = change(doc.setLayerSpeed(id, speed))
+    fun setTransform(id: String, t: LayerTransform) = change(doc.setTransform(id, t), mergeKey = "$id/transform")
+    fun fit(id: String, fill: Boolean) {
+        val clip = doc.clip(id) ?: return
+        val info = doc.media(clip.mediaId)?.info
+        val scale = if (fill) fillScale(doc.width, doc.height, info?.optInt("width") ?: 0, info?.optInt("height") ?: 0) else 1f
+        change(doc.setTransform(id, doc.transformOf(id).copy(x = 0f, y = 0f, scale = scale)))
+    }
+    fun addText(text: String) {
+        if (text.isBlank()) return
+        val id = ProjectDoc.newId("c")
+        change(doc.addText(id, text.trim(), position))
+        selectedClip = id
+    }
 
     fun addToTimeline(mediaId: String) {
         val duration = doc.media(mediaId)?.info?.optDouble("duration", 0.0) ?: return
