@@ -68,3 +68,8 @@ Job logs/artifacts are not reachable from the builder sandbox, so workflows push
 - Pre-export segments are keyed the same way, plus the export settings.
 - Components live in a new `:design` Gradle module; app code may not import androidx.compose.material3 at all (enforced by a check).
 - 1080p software route: OpenH264 built from source (BSD-2-Clause) rather than x264 (GPL, would force the whole app to GPL).
+
+## 2027-01-02 Engine and CLI for format 2 (local, llvmpipe)
+- engine-tests, test_cli.sh and new test_cli_v2.sh pass. GPU I420 packing is within 1 code value of the BT.709 formula.
+- Work happens on branch wip-round2 because a push to main publishes a release; merged at the end.
+- Text font: DejaVu Sans Bold (Bitstream Vera licence, engine/assets/font.LICENSE); stb_truetype 1.26 (public domain).

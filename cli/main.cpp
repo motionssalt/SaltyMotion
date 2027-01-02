@@ -7,6 +7,9 @@ extern "C" {
 #include <libswresample/swresample.h>
 #include <libswscale/swscale.h>
 }
+#include <sys/stat.h>
+#include <sys/wait.h>
+#include <unistd.h>
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -98,6 +101,7 @@ struct VideoSource {
     SwsContext* sws = nullptr;
     GLuint tex = 0;
     int rotation = 0;  // clockwise degrees to apply for display
+    bool still = false;  // an image layer: keep its alpha, premultiplied
 
     explicit VideoSource(const std::string& path) {
         if (!dec.open(path, AVMEDIA_TYPE_VIDEO)) die("no video in " + path);
@@ -138,6 +142,9 @@ struct VideoSource {
         uint8_t* dst[4] = {rgba.data(), nullptr, nullptr, nullptr};
         int stride[4] = {w * 4, 0, 0, 0};
         sws_scale(sws, cur->data, cur->linesize, 0, h, dst, stride);
+        if (still)
+            for (size_t i = 0; i < size_t(w) * h * 4; i += 4)
+                for (int c = 0; c < 3; c++) rgba[i + c] = uint8_t((rgba[i + c] * rgba[i + 3] + 127) / 255);
         if (!tex) glGenTextures(1, &tex);
         glBindTexture(GL_TEXTURE_2D, tex);
         glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, rgba.data());
@@ -150,6 +157,7 @@ struct VideoSource {
     void fill(SourceFrame& f) {
         if (dirty) upload();
         f.texture = tex;
+        f.alpha = still;
         const bool swap = rotation == 90 || rotation == 270;
         f.width = swap ? cur->height : cur->width;
         f.height = swap ? cur->width : cur->height;
@@ -189,10 +197,11 @@ std::string resolve(const Media& m) {
 
 struct Sources : FrameProvider {
     std::map<std::string, std::unique_ptr<VideoSource>> byClip;
-    bool frame(const Project& p, const Clip& clip, double t, SourceFrame& f) override {
+    bool frame(const Project& p, const Layer& clip, double t, SourceFrame& f) override {
         auto& s = byClip[clip.id];
         if (!s) s = std::make_unique<VideoSource>(resolve(*p.findMedia(clip.mediaId)));
-        if (!s->advanceTo(t)) return false;
+        s->still = clip.kind == "image";
+        if (!s->advanceTo(s->still ? 0 : t)) return false;
         s->fill(f);
         return true;
     }
@@ -202,17 +211,17 @@ struct Options {
     std::string command, project, out;
     int width = 0, height = 0, crf = 18;
     long bitrate = 0;
-    double fps = 0, time = 0;
+    double fps = 0, time = 0, scale = 1, from = 0, to = -1;
+    int rate = 48000;
+    long audioBitrate = 192000;
+    std::string pattern = "frame_%05d.png";
 };
 
-// Mixes the audio of all clips into interleaved stereo float at 48 kHz. Empty if there is none.
-std::vector<float> mixAudio(const Project& p) {
-    const int rate = 48000;
+// Mixes the audio of all layers into interleaved stereo float. Empty if there is none.
+std::vector<float> mixAudio(const Project& p, int rate = 48000) {
     std::vector<float> mix;
-    for (const Track& track : p.tracks) {
-        if (track.muted || track.hidden) continue;
-        for (const Clip& c : track.clips) {
-            if (c.volume <= 0) continue;
+    for (const Layer& c : p.layers) {
+            if (c.muted || c.hidden || c.volume <= 0 || c.kind == "image" || c.kind == "text") continue;
             Decoder d;
             const std::string path = resolve(*p.findMedia(c.mediaId));
             if (!d.open(path, AVMEDIA_TYPE_AUDIO)) continue;
@@ -248,7 +257,6 @@ std::vector<float> mixAudio(const Project& p) {
             }
             av_frame_free(&f);
             swr_free(&swr);
-        }
     }
     for (float& s : mix) s = std::max(-1.f, std::min(1.f, s));
     return mix;
@@ -294,9 +302,12 @@ struct Gl {
         if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) die("output size not supported");
         pixels.resize(size_t(w) * h * 4);
     }
-    const uint8_t* draw(const Project& p, double t, Sources& s) {
+    const uint8_t* draw(const Project& p, double t, Sources& s, Backdrop backdrop = Backdrop::Black) {
         std::string err;
-        if (!renderer.render(p, t, s, w, h, fbo, true, err)) die(err);
+        RenderOptions opts;
+        opts.flipY = true;
+        opts.backdrop = backdrop;
+        if (!renderer.render(p, t, s, w, h, fbo, opts, err)) die(err);
         glBindFramebuffer(GL_FRAMEBUFFER, fbo);
         glReadPixels(0, 0, w, h, GL_RGBA, GL_UNSIGNED_BYTE, pixels.data());
         return pixels.data();
@@ -431,11 +442,106 @@ void render(const Project& p, const Options& o, int w, int h, double fps) {
                 o.bitrate > 0 ? ("bitrate " + std::to_string(o.bitrate)).c_str() : ("crf " + std::to_string(o.crf)).c_str());
 }
 
+// Audio only: AAC in .m4a or 16-bit PCM in .wav.
+void writeAudio(const Project& p, const Options& o) {
+    std::vector<float> mix = mixAudio(p, o.rate);
+    if (mix.empty()) die("the project has no audio");
+    const bool wav = o.out.size() > 4 && o.out.compare(o.out.size() - 4, 4, ".wav") == 0;
+    AVFormatContext* fmt = nullptr;
+    check(avformat_alloc_output_context2(&fmt, nullptr, wav ? "wav" : "ipod", o.out.c_str()), "output");
+    const AVCodec* ac = avcodec_find_encoder(wav ? AV_CODEC_ID_PCM_S16LE : AV_CODEC_ID_AAC);
+    Encoder sound;
+    sound.ctx = avcodec_alloc_context3(ac);
+    sound.ctx->sample_rate = o.rate;
+    sound.ctx->sample_fmt = wav ? AV_SAMPLE_FMT_S16 : AV_SAMPLE_FMT_FLTP;
+    AVChannelLayout stereo = AV_CHANNEL_LAYOUT_STEREO;
+    av_channel_layout_copy(&sound.ctx->ch_layout, &stereo);
+    sound.ctx->bit_rate = o.audioBitrate;
+    sound.ctx->time_base = {1, o.rate};
+    openEncoder(sound, fmt, ac, nullptr);
+    check(avio_open(&fmt->pb, o.out.c_str(), AVIO_FLAG_WRITE), "cannot write " + o.out);
+    check(avformat_write_header(fmt, nullptr), "header");
+    const size_t total = mix.size() / 2;
+    const size_t block = sound.ctx->frame_size > 0 ? sound.ctx->frame_size : 4096;
+    for (size_t at = 0; at < total; at += block) {
+        const int n = int(std::min(block, total - at));
+        AVFrame* f = av_frame_alloc();
+        f->nb_samples = n;
+        f->format = sound.ctx->sample_fmt;
+        f->sample_rate = o.rate;
+        av_channel_layout_copy(&f->ch_layout, &sound.ctx->ch_layout);
+        check(av_frame_get_buffer(f, 0), "audio frame");
+        for (int i = 0; i < n; i++)
+            for (int ch = 0; ch < 2; ch++) {
+                const float v = mix[(at + i) * 2 + ch];
+                if (wav) reinterpret_cast<int16_t*>(f->data[0])[i * 2 + ch] = int16_t(std::lround(v * 32767));
+                else reinterpret_cast<float*>(f->data[ch])[i] = v;
+            }
+        f->pts = int64_t(at);
+        sound.send(fmt, f);
+        av_frame_free(&f);
+    }
+    sound.send(fmt, nullptr);
+    check(av_write_trailer(fmt), "trailer");
+    avio_closep(&fmt->pb);
+    std::printf("wrote %s: %d Hz, %zu samples\n", o.out.c_str(), o.rate, total);
+}
+
+std::string quote(const std::string& s) {
+    std::string out = "\"";
+    for (unsigned char c : s) {
+        if (c == '"' || c == '\\') out += '\\', out += char(c);
+        else if (c < 0x20) { char b[8]; std::snprintf(b, sizeof b, "\\u%04x", c); out += b; }
+        else out += char(c);
+    }
+    return out + "\"";
+}
+
+// Machine-readable summary for AI agents: settings, layers and markers.
+void info(const Project& p) {
+    const float* b = p.canvas.background;
+    std::printf("{\n  \"formatVersion\": %d,\n  \"name\": %s,\n  \"duration\": %.6f,\n", kFormatVersion, quote(p.name).c_str(), p.duration());
+    std::printf("  \"canvas\": {\"width\": %d, \"height\": %d, \"fps\": %g, \"background\": \"#%02x%02x%02x%02x\"},\n", p.canvas.width,
+                p.canvas.height, p.canvas.fps, int(std::lround(b[0] * 255)), int(std::lround(b[1] * 255)),
+                int(std::lround(b[2] * 255)), int(std::lround(b[3] * 255)));
+    std::printf("  \"layers\": [");
+    for (size_t i = 0; i < p.layers.size(); i++) {
+        const Layer& l = p.layers[i];
+        std::printf("%s\n    {\"id\": %s, \"kind\": %s, \"name\": %s, \"start\": %.6f, \"end\": %.6f, \"hidden\": %s}", i ? "," : "",
+                    quote(l.id).c_str(), quote(l.kind).c_str(), quote(l.name).c_str(), l.start, l.end(), l.hidden ? "true" : "false");
+    }
+    std::printf("\n  ],\n  \"markers\": [");
+    for (size_t i = 0; i < p.markers.size(); i++) {
+        const Marker& m = p.markers[i];
+        std::printf("%s\n    {\"time\": %.6f, \"color\": %s, \"label\": %s}", i ? "," : "", m.time, quote(m.color).c_str(), quote(m.label).c_str());
+    }
+    std::printf("\n  ]\n}\n");
+}
+
+// A project package is a zip with project.json, manifest.json and the media (docs/PROJECT_FORMAT.md).
+std::string unpack(const std::string& zip) {
+    char dir[] = "/tmp/saltypkg-XXXXXX";
+    if (!mkdtemp(dir)) die("cannot create a temporary folder");
+    const pid_t child = fork();
+    if (child == 0) {
+        execlp("unzip", "unzip", "-q", "-o", zip.c_str(), "-d", dir, static_cast<char*>(nullptr));
+        _exit(127);
+    }
+    int status = 0;
+    if (child < 0 || waitpid(child, &status, 0) < 0 || !WIFEXITED(status) || WEXITSTATUS(status) != 0)
+        die("cannot unpack " + zip + " (is unzip installed?)");
+    return dir;
+}
+
 const char* kUsage =
     "usage:\n"
     "  saltystudio-cli render <project.json> -o out.mp4 [--crf N | --bitrate N[k|M]] [--width W --height H] [--fps F] [--media-dir DIR]\n"
     "  saltystudio-cli frame <project.json> --time SECONDS -o out.png [--width W --height H] [--media-dir DIR]\n"
-    "  saltystudio-cli validate <project.json>\n"
+    "  saltystudio-cli sequence <project> -o DIR [--from S --to S] [--fps F] [--scale K] [--pattern frame_%05d.png]\n"
+    "  saltystudio-cli audio <project> -o out.m4a|out.wav [--audio-bitrate N] [--rate 44100|48000]\n"
+    "  saltystudio-cli info <project>\n"
+    "  saltystudio-cli validate <project>\n"
+    "  <project> is a .json project file or a .zip project package.\n"
     "  saltystudio-cli effects\n";
 
 double toNumber(const std::string& s, const std::string& flag) {
@@ -475,9 +581,17 @@ int main(int argc, char** argv) {
         else if (a == "--fps") o.fps = toNumber(value(), a);
         else if (a == "--time") o.time = toNumber(value(), a);
         else if (a == "--media-dir") g_mediaDir = value();
+        else if (a == "--scale") o.scale = toNumber(value(), a);
+        else if (a == "--from") o.from = toNumber(value(), a);
+        else if (a == "--to") o.to = toNumber(value(), a);
+        else if (a == "--rate") o.rate = int(toNumber(value(), a));
+        else if (a == "--audio-bitrate") o.audioBitrate = long(toNumber(value(), a));
+        else if (a == "--pattern") o.pattern = value();
         else if (a[0] != '-' && o.project.empty()) o.project = a;
         else die("unknown argument " + a + "\n" + kUsage);
     }
+    if (o.project.size() > 4 && o.project.compare(o.project.size() - 4, 4, ".zip") == 0)
+        o.project = unpack(o.project) + "/project.json";
     std::ifstream in(o.project);
     if (!in) die("cannot read project " + o.project);
     std::stringstream text;
@@ -492,17 +606,48 @@ int main(int argc, char** argv) {
         std::printf("ok: %.3f s, %dx%d @ %g fps\n", p.duration(), p.canvas.width, p.canvas.height, p.canvas.fps);
         return 0;
     }
+    if (o.command == "info") {
+        info(p);
+        return 0;
+    }
     if (o.out.empty()) die("missing -o");
+    if (o.command == "audio") {
+        if (o.rate != 44100 && o.rate != 48000) die("--rate must be 44100 or 48000");
+        writeAudio(p, o);
+        return 0;
+    }
+    if (o.scale <= 0 || o.scale > 4) die("--scale must be between 0 and 4");
     // One missing dimension follows the canvas aspect.
     int w = o.width, h = o.height;
     if (!w && !h) w = p.canvas.width, h = p.canvas.height;
     else if (!w) w = int(std::lround(double(h) * p.canvas.width / p.canvas.height));
     else if (!h) h = int(std::lround(double(w) * p.canvas.height / p.canvas.width));
+    w = std::max(1, int(std::lround(w * o.scale)));
+    h = std::max(1, int(std::lround(h * o.scale)));
     const double fps = o.fps > 0 ? o.fps : p.canvas.fps;
     if (o.command == "frame") {
         Gl gl(w, h);
         Sources sources;
-        writePng(o.out, gl.draw(p, o.time, sources), w, h);
+        writePng(o.out, gl.draw(p, o.time, sources, Backdrop::Alpha), w, h);
+    } else if (o.command == "sequence") {
+        // The pattern may only contain one integer conversion.
+        const size_t at = o.pattern.find('%');
+        const size_t d = at == std::string::npos ? at : o.pattern.find_first_not_of("0123456789", at + 1);
+        if (d == std::string::npos || o.pattern[d] != 'd' || o.pattern.find('%', at + 1) != std::string::npos ||
+            o.pattern.find('/') != std::string::npos)
+            die("--pattern needs exactly one %d, for example frame_%05d.png");
+        const double to = o.to < 0 ? p.duration() : std::min(o.to, p.duration());
+        const long count = std::lround((to - o.from) * fps);
+        if (count < 1) die("the range is empty");
+        mkdir(o.out.c_str(), 0777);
+        Gl gl(w, h);
+        Sources sources;
+        for (long i = 0; i < count; i++) {
+            char name[256];
+            std::snprintf(name, sizeof name, o.pattern.c_str(), int(i + 1));
+            writePng(o.out + "/" + name, gl.draw(p, o.from + i / fps, sources, Backdrop::Alpha), w, h);
+        }
+        std::printf("wrote %ld frames to %s\n", count, o.out.c_str());
     } else if (o.command == "render") {
         render(p, o, (w + 1) / 2 * 2, (h + 1) / 2 * 2, fps);
     } else {

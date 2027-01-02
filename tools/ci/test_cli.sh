@@ -35,6 +35,6 @@ echo garbage > "$w/media/bad.mp4"; sed 's#media/noise.mp4#media/bad.mp4#' "$w/no
 expect_error render "$w/bad.json" -o "$out/x.mp4"
 sed 's#media/noise.mp4#media/missing.mp4#' "$w/noise.json" > "$w/missing.json"
 expect_error render "$w/missing.json" -o "$out/x.mp4"
-echo '{"formatVersion":2}' > "$w/new.json"; expect_error validate "$w/new.json"
+echo '{"formatVersion":3}' > "$w/new.json"; expect_error validate "$w/new.json"
 rm -f "$out/x.mp4"
 echo "cli tests passed"
