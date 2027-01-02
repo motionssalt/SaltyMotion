@@ -1,0 +1,13 @@
+wrote out/render.mp4: 640x360, 30.000 fps, 120 frames, crf 18
+codec_name=h264
+profile=High
+width=640
+height=360
+r_frame_rate=30/1
+bit_rate=740026
+codec_name=aac
+profile=LC
+r_frame_rate=0/0
+bit_rate=189634
+duration=4.000000
+bit_rate=936120
