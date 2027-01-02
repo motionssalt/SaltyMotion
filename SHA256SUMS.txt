@@ -1,0 +1,4 @@
+15ff978a42f14e1e1b823ee6d265501e3acdb5b022c74e1b445584bab92cf81c  SaltyStudio-0.2.21-arm64-v8a.apk
+d547aded4d84409bce2fa5cdc9fd96bcb1416de74453319b0f8d3ef0edefd070  SaltyStudio-0.2.21-armeabi-v7a.apk
+9f3c080023d9477b8fbef96c55992fee9297bd1c08651e52a7fb69583bd255ba  SaltyStudio-0.2.21-universal.apk
+b39f2086d377747f55c7a74567e4cb0f954ffd47a8d6d914360a52372973517d  SaltyStudio-0.2.21-x86_64.apk

@@ -1,0 +1,3 @@
+package: name='com.motionsalt.saltystudio' versionCode='21' versionName='0.2.21' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+application-label:'Salty Studio'
+native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'

@@ -1,0 +1,8 @@
+Starting: Intent { cmp=com.motionsalt.saltystudio/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.motionsalt.saltystudio/.MainActivity
+TotalTime: 3170
+WaitTime: 3279
+Complete
+3652
